@@ -1422,15 +1422,56 @@ kbd {
   background: var(--link);
 }
 
-/* The card is not boxed: its words, set large, are the only object on the screen. */
+/* The card is not boxed: its words, set large, are the only object on the screen.
+   The screen is one viewport tall at every width: a long card scrolls on its own,
+   so the answer bar never drops below the fold. */
+.study:has(.flashcard) {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
 .flashcard {
+  /* Wide maths may run out past the column (see .flashcard .katex-display), so the
+     scrolling box reaches out that far too, or the scroll would clip it. */
+  --bleed: max(0px, min(50vw - 24px, 560px) - 50%);
   flex: 1;
-  padding: 48px 0 40px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline: calc(-1 * var(--bleed));
+  padding: 48px var(--bleed) 40px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   position: relative;
   animation: rise 0.4s var(--ease);
+}
+/* Centred while it fits, and from the top once it scrolls (where "safe center" is unknown). */
+.flashcard::before,
+.flashcard::after {
+  content: '';
+  flex: 0 0 0;
+}
+.flashcard::before {
+  margin-top: auto;
+}
+.flashcard::after {
+  margin-bottom: auto;
+}
+.flashcard > * {
+  flex-shrink: 0;
+}
+/* A short screen, such as a phone on its side: less air around the card, so more of it shows. */
+@media (max-height: 520px) {
+  .study-top {
+    height: 48px;
+  }
+  .flashcard {
+    padding-block: 16px;
+  }
+  .flashcard hr {
+    margin-block: 16px;
+  }
 }
 .study-top .tools {
   display: flex;
@@ -1599,6 +1640,7 @@ details.more > div {
   display: flex;
   flex-direction: column;
   align-items: center;
+  flex: none;
   min-height: 132px;
 }
 
@@ -3919,26 +3961,7 @@ table.upcoming {
     margin-right: -8px;
   }
   .screen-drill .flashcard {
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    justify-content: flex-start;
     padding: 24px 0;
-  }
-  /* Centred while it fits, and from the top once it scrolls (where "safe center" is unknown). */
-  .screen-drill .flashcard::before,
-  .screen-drill .flashcard::after {
-    content: '';
-    flex: 0 0 0;
-  }
-  .screen-drill .flashcard::before {
-    margin-top: auto;
-  }
-  .screen-drill .flashcard::after {
-    margin-bottom: auto;
-  }
-  .screen-drill .flashcard > * {
-    flex-shrink: 0;
   }
   .flashcard:has(hr) .face.question {
     font-size: 22px;
@@ -3948,7 +3971,6 @@ table.upcoming {
     margin: 24px auto;
   }
   .screen-drill .answer-bar {
-    flex: none;
     min-height: 0;
     padding-top: 10px;
   }
