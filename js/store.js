@@ -26,7 +26,7 @@ export const DECK_DEFAULTS = {
   newPerDay: 20,
   retention: 0.9,
   easyInterval: 4,
-  speak: 'none',
+  speak: 'back',
   frontLang: 'en-US',
   backLang: 'pt-PT',
   speechRate: 0.8,

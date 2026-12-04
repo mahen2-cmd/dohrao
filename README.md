@@ -123,7 +123,7 @@ Each deck has its own:
 - **Easy interval** (default 4 days): how far out Easy sends a card you are learning for the first time. With FSRS, 0 lets FSRS choose, which is what Anki does. With FSRS-7, Easy is always at least a day longer than Good, so a short easy interval may be raised.
 - **Scheduling**: FSRS-6 (the default), FSRS-7 or SM-2.
 - **FSRS retention** (default 90%), used by FSRS-6 and FSRS-7. Higher means fewer forgotten cards and more reviews.
-- **Auto-play audio**: off, front, back or both sides.
+- **Auto-play audio**: off, front, back or both sides. The default is back: the answer is read as soon as it is shown.
 - **Front language** and **Back language** (default English (US) and Portuguese): the language each side is read in.
 - **Speaking speed**, from normal down to very slow.
 - **Keep the audio made for this deck** (on by default). Turn it off for decks that are mostly maths: audio is then made each time a side is played and thrown away after, and `npm run cache-voice` leaves the deck out.
