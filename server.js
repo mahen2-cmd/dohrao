@@ -25,6 +25,11 @@ import { loadSorter } from './server/sorter.js';
 import { ownedDeck, unsortedCards, sortDeck, proposeForDeck, approveProposal } from './server/topics.js';
 import { createTranslator } from './server/translate.js';
 import { createUrduQueue } from './server/urdu-queue.js';
+import { loadVapid, sendPush } from './server/push.js';
+import {
+  reminderSettings, saveReminderSettings, addSubscription, removeSubscription, subscribed, tick,
+} from './server/reminders.js';
+import { reminderText } from './js/reminders.js';
 import { FRONTS } from './js/urdu.js';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
@@ -189,7 +194,7 @@ async function staticFile(path, req, res) {
   // resolved first and must then lie inside one of the served folders.
   if (/\.\.|\\|\0/.test(path)) throw new Error('not found');
   const file = resolve(ROOT, `.${path}`);
-  const allowed = ['index.html', 'manifest.webmanifest'].some((name) => file === join(ROOT, name))
+  const allowed = ['index.html', 'manifest.webmanifest', 'sw.js'].some((name) => file === join(ROOT, name))
     || ['js', 'css', 'vendor', 'icons'].some((dir) => file.startsWith(join(ROOT, dir) + sep));
   if (!allowed) throw new Error('not found');
   const info = await stat(file);
@@ -240,7 +245,7 @@ function clientIp(req) {
  * served through a proxy; `tts` replaces the speech engine and `translator` the Urdu
  * translation (tests use fakes).
  */
-export function createRecallServer({ dataDir, origin, tts, translator, ankiReader = readAnkiPackage, ...rest }) {
+export function createRecallServer({ dataDir, origin, tts, translator, ankiReader = readAnkiPackage, pushSend, ...rest }) {
   mkdirSync(dataDir, { recursive: true });
   const db = openDb(join(dataDir, 'recall.db'));
   // `sorter: null` means sorting is off; leaving the option out looks for a key (and the SDK).
@@ -267,6 +272,10 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
   // Google is only reached once a card actually needs translating.
   let google;
   const urduTranslator = translator ?? { toUrdu: (text) => (google ??= createTranslator()).toUrdu(text) };
+  // The VAPID keys are made on first start; the public one is handed to browsers that subscribe.
+  const vapid = loadVapid(dataDir);
+  const sendReminder = pushSend ?? ((sub, payload) =>
+    sendPush(sub, payload, { vapid, subject: origin ?? 'https://localhost', now: Date.now() }));
   const urduQueue = createUrduQueue({ db, translator: urduTranslator });
   const mediaDir = join(dataDir, 'media');
   const ownOrigin = origin ? new URL(origin).origin : null;
@@ -281,6 +290,8 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     tts: createLimiter({ max: 120, windowMs: 60 * 1000 }),
     // Fitting FSRS is asked for now and then, a deck at a time.
     fit: createLimiter({ max: 20, windowMs: DAY }),
+    // A test notification is a button press; this stops it being used to flood a phone.
+    reminderTest: createLimiter({ max: 10, windowMs: HOUR }),
   };
 
   const backup = () => {
@@ -292,6 +303,7 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
   };
   backup();
   const timer = setInterval(backup, HOUR).unref();
+  const reminderTimer = setInterval(() => tick(db, Date.now(), sendReminder).catch(console.error), 60_000).unref();
 
   const limit = (name, req) => {
     if (!limits[name].hit(clientIp(req), Date.now())) throw new HttpError(429, 'rate-limited');
@@ -470,6 +482,55 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     return sendJson(res, 200, { ...result, usable: reviews.length });
   }
 
+  /** Reminder settings, this device's subscription, and the test notification. */
+  async function reminders(req, res, user, path) {
+    const method = req.method;
+    const asBadRequest = (fn) => {
+      try {
+        return fn();
+      } catch (error) {
+        if (error.message === 'bad-request') throw new HttpError(400, 'bad-request');
+        throw error;
+      }
+    };
+    if (method === 'GET' && path === '/api/reminders') {
+      const endpoint = new URL(req.url, 'http://localhost').searchParams.get('endpoint');
+      return sendJson(res, 200, {
+        settings: reminderSettings(db, user.id),
+        publicKey: vapid.publicKey,
+        subscribed: endpoint ? subscribed(db, user.id, endpoint) : false,
+      });
+    }
+    if (method === 'PUT' && path === '/api/reminders') {
+      const { minute, followup, tz, lang, subscription } = await readJson(req, MAX_FORM);
+      asBadRequest(() => {
+        saveReminderSettings(db, user.id, { minute, followup, tz, lang });
+        if (subscription) addSubscription(db, user.id, subscription, Date.now());
+      });
+      return sendJson(res, 200, {
+        settings: reminderSettings(db, user.id),
+        subscribed: subscription ? subscribed(db, user.id, subscription.endpoint) : subscribed(db, user.id),
+      });
+    }
+    if (method === 'DELETE' && path === '/api/reminders/device') {
+      const { endpoint } = await readJson(req, MAX_FORM);
+      if (typeof endpoint !== 'string') throw new HttpError(400, 'bad-request');
+      removeSubscription(db, user.id, endpoint);
+      return noContent(res);
+    }
+    if (method === 'POST' && path === '/api/reminders/test') {
+      const { endpoint } = await readJson(req, MAX_FORM);
+      if (typeof endpoint !== 'string') throw new HttpError(400, 'bad-request');
+      if (!limits.reminderTest.hit(user.id, Date.now())) throw new HttpError(429, 'rate-limited');
+      const sub = db.prepare('SELECT endpoint, p256dh, auth FROM push_subscriptions WHERE user_id = ? AND endpoint = ?')
+        .get(user.id, endpoint);
+      if (!sub) throw new HttpError(404, 'not-subscribed');
+      await sendReminder(sub, reminderText(reminderSettings(db, user.id)?.lang ?? 'en', 'test'));
+      return noContent(res);
+    }
+    throw new HttpError(404, 'not-found');
+  }
+
   async function api(req, res, path) {
     const method = req.method;
     if (method === 'POST' && path === '/api/signup') {
@@ -487,9 +548,13 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     if (!user) throw new HttpError(401, 'signed-out');
 
     if (method === 'POST' && path === '/api/logout') {
+      // The page sends its push endpoint so a signed-out device stops getting this person's nudges.
+      const { endpoint } = await readJson(req, MAX_FORM).catch(() => ({}));
+      if (typeof endpoint === 'string') removeSubscription(db, user.id, endpoint);
       endSession(db, token);
       return noContent(res, { 'Set-Cookie': cookie('', 0) });
     }
+    if (path.startsWith('/api/reminders')) return reminders(req, res, user, path);
     if (method === 'GET' && path === '/api/me') return sendJson(res, 200, { user });
     if (method === 'GET' && path === '/api/state') return state(res, user);
     if (method === 'POST' && path === '/api/sync') return sync(req, res, user);
@@ -549,6 +614,7 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
   });
   server.on('close', () => {
     clearInterval(timer);
+    clearInterval(reminderTimer);
     urduQueue.stop();
     db.close();
   });

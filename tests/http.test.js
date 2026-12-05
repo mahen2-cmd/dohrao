@@ -10,6 +10,7 @@ import { openDb } from '../server/db.js';
 import { createUser, createInvite } from '../server/auth.js';
 import { applyChanges } from '../server/sync.js';
 import { fitLoad } from '../server/fit.js';
+import { subscribed } from '../server/reminders.js';
 
 const NOW = Date.now();
 const fakeTts = { speak: async () => ({ body: Buffer.from('x'), type: 'audio/mpeg' }), engine: async () => 'Fake' };
@@ -749,4 +750,69 @@ test('fits from different people run one after another', async (t) => {
   const results = await Promise.all(cookies.map((cookie) => call(s.port, 'POST', 'api/decks/d1/fit', { cookie, body: { timezone: 'Europe/Lisbon' } })));
   assert.deepEqual(results.map((r) => r.status), [200, 200, 200]);
   assert.equal(fitLoad().most, 1);
+});
+
+const SUB = { endpoint: 'https://push.example/abc', keys: { p256dh: 'BKey', auth: 'authsecret' } };
+const REMINDER = { minute: 1140, followup: true, tz: 'Europe/London', lang: 'en' };
+
+test('reminder settings, devices and the test notification', async (t) => {
+  const sent = [];
+  const { port, db, invite } = await start(t, { pushSend: async (sub, payload) => { sent.push({ sub, payload }); return 201; } });
+  const { cookie, json: { user } } = await signUp(port, invite);
+  const url = `api/reminders?endpoint=${encodeURIComponent(SUB.endpoint)}`;
+
+  const empty = await call(port, 'GET', url, { cookie });
+  assert.equal(empty.status, 200);
+  assert.equal(empty.json.settings, null);
+  assert.match(empty.json.publicKey, /^[A-Za-z0-9_-]{87}$/);
+  assert.equal(empty.json.subscribed, false);
+
+  const saved = await call(port, 'PUT', 'api/reminders', { cookie, body: { ...REMINDER, subscription: SUB } });
+  assert.equal(saved.status, 200);
+  assert.deepEqual(saved.json, { settings: REMINDER, subscribed: true });
+  assert.equal((await call(port, 'GET', url, { cookie })).json.subscribed, true);
+  assert.equal((await call(port, 'GET', 'api/reminders', { cookie })).json.subscribed, false);
+
+  const bad = await call(port, 'PUT', 'api/reminders', { cookie, body: { ...REMINDER, tz: 'Nowhere/Land' } });
+  assert.equal(bad.status, 400);
+  assert.equal(bad.json.error, 'bad-request');
+
+  const test = await call(port, 'POST', 'api/reminders/test', { cookie, body: { endpoint: SUB.endpoint } });
+  assert.equal(test.status, 204);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].payload.body, 'Reminders are working.');
+  assert.equal(sent[0].sub.endpoint, SUB.endpoint);
+  assert.equal((await call(port, 'POST', 'api/reminders/test', { cookie, body: { endpoint: 'https://push.example/other' } })).status, 404);
+  assert.equal(sent.length, 1);
+
+  assert.equal((await call(port, 'DELETE', 'api/reminders/device', { cookie, body: { endpoint: SUB.endpoint } })).status, 204);
+  assert.equal((await call(port, 'GET', url, { cookie })).json.subscribed, false);
+  assert.equal(subscribed(db, user.id, SUB.endpoint), false);
+});
+
+test('logging out removes the sent endpoint', async (t) => {
+  const { port, db, invite } = await start(t, { pushSend: async () => 201 });
+  const { cookie, json: { user } } = await signUp(port, invite);
+  await call(port, 'PUT', 'api/reminders', { cookie, body: { ...REMINDER, subscription: SUB } });
+  assert.equal(subscribed(db, user.id, SUB.endpoint), true);
+  assert.equal((await call(port, 'POST', 'api/logout', { cookie, body: { endpoint: SUB.endpoint } })).status, 204);
+  assert.equal(subscribed(db, user.id, SUB.endpoint), false);
+  assert.equal((await call(port, 'GET', 'api/me', { cookie })).status, 401);
+});
+
+test('the reminder routes need a session', async (t) => {
+  const { port } = await start(t);
+  const body = { endpoint: SUB.endpoint };
+  assert.equal((await call(port, 'GET', 'api/reminders')).status, 401);
+  assert.equal((await call(port, 'PUT', 'api/reminders', { body: REMINDER })).status, 401);
+  assert.equal((await call(port, 'DELETE', 'api/reminders/device', { body })).status, 401);
+  assert.equal((await call(port, 'POST', 'api/reminders/test', { body })).status, 401);
+});
+
+test('the service worker is served and always rechecked', async (t) => {
+  const { port } = await start(t);
+  const res = await call(port, 'GET', 'sw.js');
+  assert.equal(res.status, 200);
+  assert.match(res.headers['content-type'], /^text\/javascript/);
+  assert.equal(res.headers['cache-control'], 'no-cache');
 });

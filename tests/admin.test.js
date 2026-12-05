@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { openDb } from '../server/db.js';
 import { createUser } from '../server/auth.js';
 import { buildView, applyChanges } from '../server/sync.js';
+import { addSubscription } from '../server/reminders.js';
 import { listUsers, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from '../server/admin.js';
 import { newSchedule, State } from '../js/fsrs.js';
 
@@ -142,6 +143,10 @@ test("progress shows each person's decks, statuses and study days, and only card
   assert.deepEqual(people.map((p) => p.user.name), ['Ana', 'Ben', 'Cal']);
   const benRow = people.find((p) => p.user.id === ben.id);
   assert.deepEqual(benRow.daily, { '2023-11-14': 12 });
+  assert.equal(benRow.reminders, false);
+  addSubscription(db, ben.id, { endpoint: 'https://push.example/b', keys: { p256dh: 'k', auth: 'a' } }, NOW);
+  assert.equal(peopleProgress(db, NOW).find((p) => p.user.id === ben.id).reminders, true);
+  assert.equal(peopleProgress(db, NOW).find((p) => p.user.id === ana.id).reminders, false);
   assert.equal(benRow.cards, undefined);
   assert.equal(benRow.decks.length, 1);
   assert.equal(benRow.decks[0].name, 'Spanish');

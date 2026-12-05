@@ -2,6 +2,7 @@
 import { newSchedule } from '../js/fsrs.js';
 import { cardStatus, deckProgress } from '../js/progress.js';
 import { buildView } from './sync.js';
+import { remindersOn } from './reminders.js';
 import { FRONTS, switchedFront } from '../js/urdu.js';
 
 const parse = (text) => (text ? JSON.parse(text) : {});
@@ -115,7 +116,7 @@ function progressOf(db, user, now) {
     from: d.from ?? null,
     ...deckProgress(view.cards.filter((c) => c.deckId === d.id)),
   }));
-  return { view, row: { user: { id: user.id, username: user.username, name: user.name, role: user.role }, daily: view.daily, log: view.log, decks } };
+  return { view, row: { user: { id: user.id, username: user.username, name: user.name, role: user.role }, reminders: remindersOn(db, user.id), daily: view.daily, log: view.log, decks } };
 }
 
 /** Everyone's progress at a glance, for the admin. */
