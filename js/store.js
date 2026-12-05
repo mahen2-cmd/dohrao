@@ -3,6 +3,7 @@
 import * as api from './api.js';
 import { mergeCounts } from './counts.js';
 import { dayKey, streakOf } from './progress.js';
+import { queueOf } from './queue.js';
 import { readableTopicName, prefixGroup, resolveFilter, inFilter, effectiveTopic } from './topics.js';
 import { URDU_FIELDS } from './urdu.js';
 import { DAY, State, dayStart, newSchedule, nextDayAt, preview } from './fsrs.js';
@@ -1055,24 +1056,7 @@ const isLearning = (c) => c.state === State.Learning || c.state === State.Relear
 // The cards to study today. The new-card allowance is the deck's, whatever the `filter` (a study
 // filter, see `resolveFilter`): the filter picks which cards fill it, and none means all of them.
 function queue(deckId, now, filter) {
-  const d = deck(deckId);
-  const set = resolveFilter(d, filter);
-  const today = dayStart(now);
-  const all = cardsIn(deckId).filter((c) => !c.reserved);
-  const introduced = all.filter((c) => c.introduced >= today).length;
-  const allowance = Math.max(0, d.newPerDay - introduced);
-  return {
-    allowance,
-    learning: all.filter((c) => isLearning(c) && inFilter(c, set, d)).sort((a, b) => a.due - b.due),
-    // Review cards are scheduled in whole days, so anything due today counts.
-    review: all
-      .filter((c) => c.state === State.Review && c.due < nextDayAt(now) && inFilter(c, set, d))
-      .sort((a, b) => a.due - b.due),
-    fresh: all
-      .filter((c) => c.state === State.New && inFilter(c, set, d))
-      .sort((a, b) => (a.pulled ?? a.created) - (b.pulled ?? b.created))
-      .slice(0, allowance),
-  };
+  return queueOf(deck(deckId), cardsIn(deckId), dayStart(now), nextDayAt(now), filter);
 }
 
 /**
