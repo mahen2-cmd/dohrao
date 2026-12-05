@@ -69,7 +69,26 @@ CREATE TABLE IF NOT EXISTS reviews (
   at INTEGER NOT NULL,
   data TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS push_subscriptions (
+  endpoint TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  last_ok INTEGER
+);
+CREATE TABLE IF NOT EXISTS reminders (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  minute INTEGER NOT NULL,
+  followup INTEGER NOT NULL,
+  tz TEXT NOT NULL,
+  lang TEXT NOT NULL,
+  first_sent TEXT,
+  first_pushed TEXT,
+  followup_sent TEXT
+);
 CREATE INDEX IF NOT EXISTS cards_deck ON cards(deck_id);
+CREATE INDEX IF NOT EXISTS push_subscriptions_user ON push_subscriptions(user_id);
 CREATE INDEX IF NOT EXISTS reviews_user_at ON reviews(user_id, at);
 CREATE INDEX IF NOT EXISTS reviews_card ON reviews(card_id);
 CREATE INDEX IF NOT EXISTS progress_card ON progress(card_id);
