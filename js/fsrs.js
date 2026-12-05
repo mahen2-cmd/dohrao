@@ -26,7 +26,7 @@ const DAY_SECS = 86_400;
 export const LEARN_STEPS = [1, 10]; // minutes
 export const RELEARN_STEPS = [10]; // minutes
 export const MAX_INTERVAL = 36500;
-const ROLLOVER_HOUR = 4; // a new day starts at 4am
+export const ROLLOVER_HOUR = 4; // a new day starts at 4am
 
 // Anki's defaults for the SM-2 mode.
 const INITIAL_EASE = 2.5;
