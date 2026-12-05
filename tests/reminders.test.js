@@ -71,10 +71,9 @@ test('moments: before 04:00 falls on the next date', () => {
   assert.equal(on[0].at, atLocal('2026-12-05', 240));
 });
 
-test('moments: no follow-up at or after the end of the study day', () => {
-  const first = atLocal('2026-12-05', 180);
-  const m = momentsFor({ minute: 180, followup: true }, '2026-12-05', atLocal, first + 30 * 60000);
-  assert.deepEqual(m.map((x) => x.kind), ['first']);
-  const exact = momentsFor({ minute: 180, followup: true }, '2026-12-05', atLocal, first + 150 * 60000);
-  assert.equal(exact.length, 1);
+test('moments: follow-up only if it falls before the end of the study day', () => {
+  const first = atLocal('2026-12-05', 300);
+  const at = (end) => momentsFor({ minute: 300, followup: true }, '2026-12-05', atLocal, end);
+  assert.equal(at(first + 150 * 60000).length, 1);
+  assert.equal(at(first + 151 * 60000).length, 2);
 });

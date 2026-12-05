@@ -34,25 +34,25 @@ const TEXT = {
   },
   ur: {
     cards: (n) => `${n} کارڈ`,
-    first: (c, mins) => `${c} باقی ${plural('ہے', 'ہیں', c)}${mins}`,
+    first: (c, mins, n) => `${c} باقی ${plural('ہے', 'ہیں', n)}${mins}`,
     about: (m) => ` · تقریباً ${m} منٹ`,
-    followup: (c) => `ابھی بھی ${c} باقی ${plural('ہے', 'ہیں', c)}۔`,
+    followup: (c, n) => `ابھی بھی ${c} باقی ${plural('ہے', 'ہیں', n)}۔`,
     helps: `${HELPS_AT} بھی کافی ہیں۔`,
     test: 'ریمائنڈر کام کر رہے ہیں۔',
   },
   'ur-Latn': {
     cards: (n) => `${n} ${n === 1 ? 'card' : 'cards'}`,
-    first: (c, mins) => `${c} baqi ${plural('hai', 'hain', c)}${mins}`,
+    first: (c, mins, n) => `${c} baqi ${plural('hai', 'hain', n)}${mins}`,
     about: (m) => ` · taqreeban ${m} min`,
-    followup: (c) => `Abhi bhi ${c} baqi ${plural('hai', 'hain', c)}.`,
+    followup: (c, n) => `Abhi bhi ${c} baqi ${plural('hai', 'hain', n)}.`,
     helps: `${HELPS_AT} bhi kaafi hain.`,
     test: 'Reminders kaam kar rahe hain.',
   },
 };
 
-// Picks the singular or plural verb from a phrase that starts with "1 ".
-function plural(one, many, phrase) {
-  return /^1\s/.test(phrase) ? one : many;
+// Picks the singular or plural form for a count.
+function plural(one, many, n) {
+  return n === 1 ? one : many;
 }
 
 /**
@@ -65,8 +65,8 @@ export function reminderText(lang, kind, { due, minutes } = {}) {
   const cards = t.cards(due);
   let body;
   if (kind === 'test') body = t.test;
-  else if (kind === 'followup') body = due > HELPS_AT ? `${t.followup(cards)} ${t.helps}` : t.followup(cards);
-  else body = t.first(cards, minutes == null ? '' : t.about(minutes));
+  else if (kind === 'followup') body = due > HELPS_AT ? `${t.followup(cards, due)} ${t.helps}` : t.followup(cards, due);
+  else body = t.first(cards, minutes == null ? '' : t.about(minutes), due);
   return { title: 'Dohrao', body };
 }
 
