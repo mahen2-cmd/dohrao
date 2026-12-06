@@ -7,6 +7,7 @@ import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
 import { recentStudy, rightShare } from './progress.js';
+import { registerWorker } from './push.js';
 import * as store from './store.js';
 import { createStudyClock, formatStudyTime, isStudying, wordCount } from './studytime.js';
 import { effectiveTopic, filterLabel, inFilter, readableTopicName, resolveFilter, topicKeyFromFileName, topicLabel } from './topics.js';
@@ -5029,6 +5030,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 applyTheme();
+if ('serviceWorker' in navigator) registerWorker();
 try {
   const [{ signedIn }, me] = await Promise.all([store.load(), api.me().catch(() => null)]);
   // Signed in even if the name did not come back; the menu then just says "Account".

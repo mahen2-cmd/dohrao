@@ -36,7 +36,15 @@ export function speechErrorMessage(status) {
 export const me = () => call('GET', 'api/me');
 export const logIn = (username, password) => call('POST', 'api/login', { username, password });
 export const signUp = ({ code, username, name, password }) => call('POST', 'api/signup', { code, username, name, password });
-export const logOut = () => call('POST', 'api/logout');
+/** Log out; with this device's push `endpoint`, the server also stops reminding it. */
+export const logOut = (endpoint) => call('POST', 'api/logout', endpoint ? { endpoint } : undefined);
+
+export const reminders = {
+  get: (endpoint) => call('GET', `api/reminders${endpoint ? `?endpoint=${part(endpoint)}` : ''}`),
+  save: (body) => call('PUT', 'api/reminders', body),
+  removeDevice: (endpoint) => call('DELETE', 'api/reminders/device', { endpoint }),
+  test: (endpoint) => call('POST', 'api/reminders/test', { endpoint }),
+};
 
 /** How many of your answers on a deck a fit can use: `{ usable, needed }`. */
 export const fitStatus = (deckId) => call('GET', `api/decks/${part(deckId)}/fit`);
