@@ -2674,7 +2674,7 @@ table.upcoming {
 
 .progress-row {
   display: grid;
-  grid-template-columns: minmax(90px, 1fr) auto auto auto auto;
+  grid-template-columns: minmax(90px, 1fr) auto auto auto auto auto;
   align-items: center;
   gap: 18px;
   min-height: 56px;
@@ -3281,6 +3281,17 @@ table.upcoming {
   .give-list .check input {
     width: 22px;
     height: 22px;
+  }
+  .reminders .check {
+    min-height: 44px;
+  }
+  .reminders .check input {
+    width: 22px;
+    height: 22px;
+  }
+  .reminders .field input,
+  .reminders .field select {
+    min-height: 44px;
   }
 }
 
@@ -4226,5 +4237,77 @@ table.upcoming {
   }
   .help-section dd + dt {
     margin-top: 10px;
+  }
+}
+
+/* ---- Reminders ----------------------------------------------------------- */
+
+/* The home page's offer, under the day's figures once the reviews are done. */
+.reminder-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin: -16px 0 40px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.reminder-offer-text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.reminder-offer h2 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.reminder-offer p {
+  color: var(--muted);
+}
+.reminder-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* The Reminders screen. */
+.reminders {
+  max-width: 480px;
+  padding-bottom: 32px;
+}
+.reminders-device {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.reminders-device .check {
+  font-weight: 600;
+}
+.reminders-state {
+  margin-top: 4px;
+}
+.reminders-schedule {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.reminders-schedule .check {
+  margin-bottom: 16px;
+}
+.reminders .field input[type='time'] {
+  width: auto;
+  min-width: 160px;
+}
+.reminders-test {
+  margin-top: 24px;
+}
+@media (max-width: 640px) {
+  .reminder-offer {
+    margin-top: -8px;
+  }
+  .reminder-offer-actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 }

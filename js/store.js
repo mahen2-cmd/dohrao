@@ -274,13 +274,14 @@ export async function refresh() {
  * Send what is left, waiting for a save already on its way, then log out and forget this user's
  * changes kept in the browser. Throws Error('unsaved'), staying signed in with those changes
  * kept, when the server has not taken them all, and Error('signed-out') when the session had
- * already ended.
+ * already ended. `endpoint` is this device's push endpoint, if it has one, so the server stops
+ * sending it reminders.
  */
-export async function logOut() {
+export async function logOut(endpoint) {
   await flush();
   if (server.signedOut) throw new Error('signed-out');
   if (unsent()) throw new Error('unsaved');
-  await api.logOut();
+  await api.logOut(endpoint);
   // Anything changed while logging out stays kept for this user's next login.
   keepPending();
   userId = null;

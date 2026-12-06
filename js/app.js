@@ -7,7 +7,8 @@ import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
 import { recentStudy, rightShare } from './progress.js';
-import { registerWorker } from './push.js';
+import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe } from './push.js';
+import { DEFAULT_MINUTE } from './reminders.js';
 import * as store from './store.js';
 import { createStudyClock, formatStudyTime, isStudying, wordCount } from './studytime.js';
 import { effectiveTopic, filterLabel, inFilter, readableTopicName, resolveFilter, topicKeyFromFileName, topicLabel } from './topics.js';
@@ -118,6 +119,7 @@ const ICONS = {
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>',
   key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
   share: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M18 8v6M15 11h6"/>',
+  bell: '<path d="M6 10a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
 };
 
 function icon(name) {
@@ -1737,7 +1739,8 @@ function storageChip() {
 /** Log out after sending what is left; with answers unsent or no connection, stay signed in and say so. */
 async function logOut() {
   try {
-    await store.logOut();
+    // The server forgets this device's push subscription, so the next person here gets no nudges.
+    await store.logOut(await currentEndpoint().catch(() => null));
   } catch (error) {
     // The session had already ended: start again at the login screen, keeping unsent changes.
     if (error.message === 'signed-out') return location.reload();
@@ -1745,6 +1748,8 @@ async function logOut() {
     else toast('Could not log out without a connection. Try again when you are online.');
     return;
   }
+  unsubscribe().catch(() => {});
+  forgetReminders();
   account = null;
   history.replaceState(null, '', location.pathname + location.search);
   render();
@@ -1763,6 +1768,7 @@ function accountMenu() {
       account?.username && h('div', { class: 'menu-who' }, h('b', null, account.name), h('span', null, account.username)),
       account?.role === 'admin' && h('a', { href: '#/admin' }, icon('shield'), 'Admin'),
       h('button', { class: 'phone-only', type: 'button', onclick: exportBackup }, icon('download'), 'Export backup'),
+      h('a', { href: '#/reminders' }, icon('bell'), 'Reminders'),
       h('a', { href: '#/help' }, icon('help'), 'How it works'),
       h('button', { type: 'button', onclick: logOut }, icon('logout'), 'Log out'),
     ),
@@ -2189,6 +2195,7 @@ function renderHome() {
   const body = decks.length
     ? [
         todayPanel(all, now),
+        reminderOffer(all, now),
         h(
           'div',
           { class: 'section-head' },
@@ -4457,6 +4464,289 @@ function renderOffline() {
   );
 }
 
+// ---- Reminders ------------------------------------------------------------
+// This device's push endpoint and what the server knows about it: { endpoint, subscribed,
+// settings, publicKey }. Checked once per page load (for the home page's offer and the time
+// zone), and again each time the Reminders screen opens.
+
+const reminders = { data: null, loading: null };
+const OFFER_KEY = 'dohrao.reminderOffer';
+const IOS_HINT_KEY = 'dohrao.iosHint';
+const BLOCKED = "Notifications are blocked for this site in the browser's settings.";
+const IOS_HINT = 'To get reminders on iPhone, tap Share, then Add to Home Screen, and open Dohrao from there.';
+
+/** What the server knows about this device's reminders, asked once and then kept. */
+function loadReminders() {
+  reminders.loading ??= (async () => {
+    const endpoint = await currentEndpoint();
+    const { settings, publicKey, subscribed } = await api.reminders.get(endpoint);
+    reminders.data = { endpoint, settings, publicKey, subscribed: Boolean(endpoint && subscribed) };
+    return reminders.data;
+  })();
+  return reminders.loading;
+}
+
+/** Forget what was loaded, so the next `loadReminders` asks the server again. */
+function forgetReminders() {
+  reminders.data = null;
+  reminders.loading = null;
+}
+
+const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+/** The saved settings, or the defaults for someone who never chose any. */
+const reminderSettings = (data) =>
+  data.settings ?? { minute: DEFAULT_MINUTE, followup: true, lang: initialHelpLang(undefined, store.decks()) };
+
+/** A minute after midnight as the person's clock shows it, e.g. "7:00 pm". */
+const clockTime = (minute) => new Date(2000, 0, 1, Math.floor(minute / 60), minute % 60).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+/** A minute after midnight as a time input's "HH:MM", and back. */
+const timeValue = (minute) => `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
+const minuteOf = (value) => {
+  const [hours, minutes] = value.split(':').map(Number);
+  return hours * 60 + minutes;
+};
+
+/** A travelling person's reminders follow them: save the new time zone when it changed. */
+async function refreshZone(data) {
+  const tz = timeZone();
+  if (!data.subscribed || !data.settings || data.settings.tz === tz) return;
+  const { settings } = await api.reminders.save({ ...data.settings, tz });
+  data.settings = settings;
+}
+
+/**
+ * Ask for permission, subscribe this device and save the schedule (the person's own, or the
+ * defaults). Call it straight from a tap. Throws Error('permission-denied') when refused.
+ */
+async function turnOnReminders(data) {
+  const subscription = await subscribe(data.publicKey);
+  const { minute, followup, lang } = reminderSettings(data);
+  const { settings } = await api.reminders.save({ minute, followup, tz: timeZone(), lang, subscription });
+  Object.assign(data, { endpoint: subscription.endpoint, settings, subscribed: true });
+}
+
+/** Say why turning reminders on or saving them failed. */
+function reminderError(error, fallback) {
+  if (error.message === 'signed-out') return location.reload();
+  toast(error.message === 'permission-denied' ? BLOCKED : fallback);
+}
+
+function dismissed(key) {
+  try {
+    return localStorage.getItem(key) === 'dismissed';
+  } catch {
+    return false;
+  }
+}
+
+function dismiss(key) {
+  try {
+    localStorage.setItem(key, 'dismissed');
+  } catch {}
+}
+
+/**
+ * The home page's offer to switch reminders on, once the day's reviews are done and while this
+ * device is not subscribed. The page is drawn without waiting for the server: a hidden
+ * placeholder is swapped for the card when the answer comes, if the page is still showing.
+ */
+function reminderOffer(all, now) {
+  const due = all.reduce((total, { c }) => total + c.total, 0);
+  if (due > 0 || store.stats(now).reviewedToday === 0) return null;
+  const state = pushState();
+  if (state === 'ios-install') return dismissed(IOS_HINT_KEY) ? null : iosHintCard();
+  if (state !== 'ready' || dismissed(OFFER_KEY)) return null;
+  if (reminders.data) return reminders.data.subscribed ? null : offerCard(reminders.data);
+  const placeholder = h('div', { hidden: true });
+  loadReminders()
+    .then((data) => {
+      if (placeholder.isConnected && !data.subscribed) placeholder.replaceWith(offerCard(data));
+    })
+    .catch(() => {});
+  return placeholder;
+}
+
+function offerCard(data) {
+  const { minute, followup } = reminderSettings(data);
+  const line = followup ? `One reminder at ${clockTime(minute)}, and one more later if you haven't studied.` : `One reminder at ${clockTime(minute)}.`;
+  const notNow = h('button', { class: 'btn ghost', type: 'button', onclick: () => {
+    dismiss(OFFER_KEY);
+    card.remove();
+  } }, 'Not now');
+  const remind = h('button', { class: 'btn primary', type: 'button', onclick: async () => {
+    notNow.disabled = remind.disabled = true;
+    try {
+      await turnOnReminders(data);
+    } catch (error) {
+      notNow.disabled = remind.disabled = false;
+      return reminderError(error, "Couldn't turn reminders on. Try again.");
+    }
+    toast('Reminders are on.');
+    card.remove();
+  } }, 'Remind me');
+  const card = h(
+    'section',
+    { class: 'reminder-offer', 'aria-label': 'Reminders' },
+    h('div', { class: 'reminder-offer-text' }, h('h2', null, 'Want a nudge when cards are waiting?'), h('p', null, line)),
+    h('div', { class: 'reminder-offer-actions' }, notNow, remind),
+  );
+  return card;
+}
+
+function iosHintCard() {
+  const card = h(
+    'section',
+    { class: 'reminder-offer', 'aria-label': 'Reminders' },
+    h('div', { class: 'reminder-offer-text' }, h('p', null, IOS_HINT)),
+    h('div', { class: 'reminder-offer-actions' }, h('button', { class: 'btn', type: 'button', onclick: () => {
+      dismiss(IOS_HINT_KEY);
+      card.remove();
+    } }, 'Got it')),
+  );
+  return card;
+}
+
+// The Reminders screen asks the server again each time it opens; `fresh` is cleared on leaving.
+const remindersScreen = { fresh: false, error: false, saving: Promise.resolve() };
+
+async function openRemindersScreen() {
+  remindersScreen.fresh = true;
+  remindersScreen.error = false;
+  forgetReminders();
+  try {
+    await loadReminders();
+  } catch (error) {
+    if (error.message === 'signed-out') return location.reload();
+    remindersScreen.error = true;
+  }
+  if (route().view === 'reminders') render();
+}
+
+/** Draw the Reminders screen again, if it is still the one showing. */
+const redrawReminders = () => route().view === 'reminders' && render();
+
+/** What this device can do, in a line: on, off, blocked, not available, or the iPhone hint. */
+function deviceStateText(state, subscribed) {
+  if (state === 'denied') return "Blocked by the browser. Allow notifications for this site in the browser's settings.";
+  if (subscribed) return 'On';
+  if (state === 'unsupported') return 'Not available in this browser.';
+  if (state === 'ios-install') return IOS_HINT;
+  return 'Off';
+}
+
+/** The Reminders screen: this device's switch, the shared schedule and language, and a test. */
+function renderReminders() {
+  if (!remindersScreen.fresh) openRemindersScreen();
+  const data = reminders.data;
+  const head = h('div', { class: 'page-head' }, h('h1', null, 'Reminders'));
+  let body;
+  if (remindersScreen.error) {
+    body = h('div', { class: 'empty' }, h('h2', null, 'Could not load this page'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: openRemindersScreen }, 'Try again')));
+  } else if (!data) {
+    body = h('p', { class: 'admin-empty' }, 'Loading…');
+  } else {
+    body = remindersForm(data);
+  }
+  app.replaceChildren(h('div', { class: 'page' }, topbar('Reminders'), head, body));
+}
+
+function remindersForm(data) {
+  const state = pushState();
+  const settings = reminderSettings(data);
+
+  // Each change is saved straight away, one after another so a quick second change is not lost
+  // to the first. A failure says so and shows again what the server has.
+  const save = (change) => {
+    const next = { ...reminderSettings(data), ...change, tz: timeZone() };
+    data.settings = next;
+    remindersScreen.saving = remindersScreen.saving
+      .then(() => api.reminders.save(next))
+      .then(({ settings: saved }) => data.settings === next && (data.settings = saved))
+      .catch((error) => {
+        reminderError(error, "Couldn't save your reminders. Try again.");
+        openRemindersScreen();
+      });
+  };
+
+  const onDevice = h('input', {
+    type: 'checkbox',
+    role: 'switch',
+    checked: data.subscribed,
+    // Off can always be chosen; on needs a browser that can subscribe.
+    disabled: !data.subscribed && state !== 'ready',
+    onchange: async () => {
+      onDevice.disabled = true;
+      try {
+        if (onDevice.checked) {
+          await turnOnReminders(data);
+          toast('Reminders are on.');
+        } else {
+          await api.reminders.removeDevice(data.endpoint);
+          Object.assign(data, { endpoint: null, subscribed: false });
+          await unsubscribe().catch(() => {});
+        }
+      } catch (error) {
+        reminderError(error, "Couldn't save your reminders. Try again.");
+      }
+      redrawReminders();
+    },
+  });
+  const time = h('input', {
+    type: 'time',
+    step: 60,
+    required: true,
+    value: timeValue(settings.minute),
+    onchange: () => time.value && save({ minute: minuteOf(time.value) }),
+  });
+  const followup = h('input', { type: 'checkbox', checked: settings.followup, onchange: () => save({ followup: followup.checked }) });
+  const lang = h(
+    'select',
+    { onchange: () => save({ lang: lang.value }) },
+    HELP_LANGS.map(([code, label]) => h('option', { value: code, selected: code === settings.lang }, label)),
+  );
+  const test = h('button', {
+    class: 'btn',
+    type: 'button',
+    disabled: !data.subscribed,
+    onclick: async () => {
+      test.disabled = true;
+      try {
+        await api.reminders.test(data.endpoint);
+      } catch (error) {
+        if (error.message === 'signed-out') return location.reload();
+        if (error.message === 'not-subscribed') {
+          toast('This device is no longer subscribed. Turn reminders on again.');
+          return openRemindersScreen();
+        }
+        toast(error.message === 'rate-limited' ? 'Too many tests. Try again in an hour.' : "The test couldn't be sent. Try again later.");
+      }
+      test.disabled = false;
+    },
+  }, icon('bell'), 'Send a test');
+
+  return h(
+    'div',
+    { class: 'reminders' },
+    h(
+      'section',
+      { class: 'reminders-device' },
+      h('label', { class: 'check' }, onDevice, 'Reminders on this device'),
+      h('p', { class: 'field-note reminders-state', role: 'status' }, deviceStateText(state, data.subscribed)),
+    ),
+    h(
+      'section',
+      { class: 'reminders-schedule' },
+      h('label', { class: 'field' }, h('span', null, 'Time'), time),
+      h('label', { class: 'check' }, followup, "Remind me again later if I haven't studied"),
+      h('label', { class: 'field reminders-lang' }, h('span', null, 'Language of the reminders'), lang),
+      h('small', { class: 'field-note' }, 'Time, follow-up and language apply to all your devices.'),
+    ),
+    h('div', { class: 'reminders-test' }, test),
+  );
+}
+
 // ---- Admin ----------------------------------------------------------------
 // People, invite codes and the decks the admin gives. Loaded from the server on arrival and
 // after each change; `fresh` is cleared on leaving, so coming back loads it again.
@@ -4764,6 +5054,7 @@ function progressSection({ progress }) {
             h('span', { class: 'progress-fact' }, r.streak ? `${r.streak}-day streak` : 'no streak'),
             h('span', { class: 'progress-fact' }, total ? `${learned.toLocaleString()} of ${total.toLocaleString()} learned` : 'no decks yet'),
             h('span', { class: 'progress-fact muted' }, `last studied ${lastStudiedText(r.lastStudied)}`),
+            h('span', { class: 'progress-fact muted' }, p.reminders ? 'reminders on' : 'reminders off'),
           ),
         );
       }, () => h('li', null, h('span', { class: 'progress-row' }, h('b', { class: 'progress-name' }, textOr(p?.user?.name)), h('span', { class: 'progress-fact muted' }, '—'))))),
@@ -4955,6 +5246,7 @@ function render() {
     filtersDeck = null;
   }
   if (view !== 'admin') adminState.fresh = false;
+  if (view !== 'reminders') remindersScreen.fresh = false;
   if (view !== 'admin' || !id) personState.id = null;
   tip.hidden = true;
   if (view === 'admin' && account.role !== 'admin') {
@@ -4966,6 +5258,7 @@ function render() {
   else if (view === 'study' && deck) renderStudy(deck);
   else if (view === 'stats') renderStats(deck);
   else if (view === 'upcoming') renderUpcoming(deck);
+  else if (view === 'reminders') renderReminders();
   else renderHome();
 }
 
@@ -5041,6 +5334,7 @@ try {
   });
   applyTheme();
   render();
+  if (signedIn) loadReminders().then(refreshZone).catch(() => {});
 } catch {
   offline = true;
   applyTheme();

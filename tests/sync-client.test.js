@@ -210,6 +210,14 @@ test('logging out sends what is left and forgets it', async () => {
   assert.equal(store.storageInfo().available, false);
 });
 
+test('logging out sends this device\'s push endpoint, so the server forgets it', async () => {
+  const calls = serve((url) => (url === 'api/state' ? json(200, view()) : url === 'api/logout' ? new Response(null, { status: 204 }) : json(200, { rejected: [] })));
+  await store.load();
+  await store.logOut('https://push.example/abc');
+  const logout = calls.find((c) => c.url === 'api/logout');
+  assert.deepEqual(logout.body, { endpoint: 'https://push.example/abc' });
+});
+
 test('logging out with answers the server has not taken keeps them and stays signed in', async () => {
   let online = false;
   const calls = serve((url) => {
