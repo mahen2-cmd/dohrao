@@ -46,3 +46,13 @@ export function dropCard(round, id) {
 }
 
 export const isDone = (round) => round.queue.length === 0;
+
+/**
+ * Whether a card still belongs in a practice round: still in the deck and, for a whole-deck
+ * round, not on the reserve and in the deck's study filter. A round of hand-picked cards keeps
+ * any card of the deck, as it was chosen card by card.
+ */
+export function staysInRound(card, deck, picked) {
+  if (!card || card.deckId !== deck.id) return false;
+  return picked || (!card.reserved && inFilter(card, resolveFilter(deck, deck.studyFilter), deck));
+}

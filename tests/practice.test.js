@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { Rating, State } from '../js/fsrs.js';
-import { REQUEUE_GAP, answer, currentId, dropCard, isDone, practiceCards, startRound } from '../js/practice.js';
+import { REQUEUE_GAP, answer, currentId, dropCard, isDone, practiceCards, staysInRound, startRound } from '../js/practice.js';
 import * as store from '../js/store.js';
 
 const T0 = new Date(2026, 0, 1, 9, 0, 0).getTime();
@@ -85,4 +85,28 @@ test('dropping a card removes it and shrinks the total', () => {
 
 test('an empty round is done at once', () => {
   assert.equal(isDone(startRound([])), true);
+});
+
+test('a card stays in a round while it fits the pool; hand-picked cards ignore the reserve and topics', () => {
+  store.reset();
+  const deck = store.createDeck({ name: 'Calc' });
+  const other = store.createDeck({ name: 'Other' });
+  const fresh = store.addCard(deck.id, 'new', 'x', T0);
+  const done = store.addCard(deck.id, 'done', 'x', T0);
+  store.answerCard(done.id, Rating.Good, T0);
+  const kept = store.addCard(deck.id, 'kept', 'x', T0);
+  store.answerCard(kept.id, Rating.Good, T0);
+  store.updateCard(kept.id, { reserved: true });
+  const filtered = { ...store.deck(deck.id), topics: [{ id: 't1', name: 'Limits', groupId: null }], studyFilter: ['t:t1'] };
+  const d = store.deck(deck.id);
+
+  // A whole-deck round: studied, unreserved cards in the filter.
+  assert.equal(staysInRound(store.card(done.id), d, false), true);
+  assert.equal(staysInRound(store.card(kept.id), d, false), false);
+  assert.equal(staysInRound(store.card(done.id), filtered, false), false);
+  // A hand-picked round keeps any of the deck's cards: new, reserved, outside the filter.
+  for (const c of [fresh, done, kept]) assert.equal(staysInRound(store.card(c.id), filtered, true), true);
+  // Gone, or moved to another deck: out either way.
+  assert.equal(staysInRound(undefined, d, true), false);
+  assert.equal(staysInRound({ ...store.card(done.id), deckId: other.id }, d, true), false);
 });

@@ -8,7 +8,7 @@ import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pul
 import { mergeAnkiResults } from './ankibatch.js';
 import { folderTotals, pickRange, totalsLine } from './home.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
-import { answer as answerPractice, currentId, dropCard, practiceCards, startRound } from './practice.js';
+import { answer as answerPractice, currentId, dropCard, practiceCards, startRound, staysInRound } from './practice.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
@@ -32,8 +32,9 @@ const toasts = document.getElementById('toasts');
 
 // The card currently on screen in study mode, and the session's answers for undo.
 const session = { deckId: null, cardId: null, revealed: false, done: 0, spoken: null, undo: createUndo() };
-// The practice round on screen: none of its answers is saved (see practice.js).
-const practice = { deckId: null, round: null, cardId: null, revealed: false, spoken: null };
+// The practice round on screen: none of its answers is saved (see practice.js). `picked` holds the
+// ids of a round of hand-picked cards, null for a round over the whole deck.
+const practice = { deckId: null, round: null, cardId: null, revealed: false, spoken: null, picked: null };
 // Who is signed in ({ id, username, name, role }), or null.
 let account = null;
 // Set when the server could not be reached as the app started.
@@ -2909,6 +2910,12 @@ function cardList(deck, view, { filters, filtering, editable, hasTopics, now, co
                 icon('box'),
                 'Back to reserve',
               ),
+            h(
+              'button',
+              { class: 'btn', type: 'button', title: 'Practise just the ticked cards; nothing is scheduled', 'data-short': 'Practise', onclick: () => practisePicked(deck, mine) },
+              icon('play'),
+              'Practise these',
+            ),
             editable && [
               hasTopics &&
                 h('button', { class: 'btn', type: 'button', title: 'Put the ticked cards in a topic, or take them out of one', 'data-short': 'Topic', onclick: () => openMoveToTopic(deck, [...mine]) }, h('span', { class: 'phone-only' }, icon('check')), 'Move to topic…'),
@@ -3930,22 +3937,29 @@ const canPractise = (deck) => practiceCards(deck, store.cardsIn(deck.id)).length
 /** A link that starts a practice round in a deck. */
 const practiceLink = (deck, cls) => h('a', { class: cls, href: `#/practice/${deck.id}` }, 'Practice');
 
-function startPracticeRound(deck) {
+function startPracticeRound(deck, picked = null) {
+  const ids = picked ? picked.filter((id) => staysInRound(store.card(id), deck, true)) : practiceCards(deck, store.cardsIn(deck.id)).map((c) => c.id);
   Object.assign(practice, {
     deckId: deck.id,
-    round: startRound(practiceCards(deck, store.cardsIn(deck.id)).map((c) => c.id)),
+    picked,
+    round: startRound(ids),
     cardId: null,
     revealed: false,
     spoken: null,
   });
 }
 
+/** Practise just these cards of the deck (ticked on the deck page). */
+function practisePicked(deck, ids) {
+  startPracticeRound(deck, [...ids]);
+  location.hash = `#/practice/${deck.id}`;
+}
+
 /** The round's card on screen, after taking out any card deleted, reserved or filtered out since it began. */
 function currentPracticeCard(deck) {
-  const set = resolveFilter(deck, deck.studyFilter);
   for (let id = currentId(practice.round); id; id = currentId(practice.round)) {
     const card = store.card(id);
-    if (card && card.deckId === deck.id && !card.reserved && inFilter(card, set, deck)) {
+    if (staysInRound(card, deck, Boolean(practice.picked))) {
       if (practice.cardId !== id) {
         Object.assign(practice, { cardId: id, revealed: false });
         clock.start(cardWords(card, false));
@@ -4030,7 +4044,7 @@ function renderPractice(deck) {
       { class: 'study-top' },
       h('a', { class: 'icon-btn', href: `#/deck/${deck.id}`, title: 'Stop practising', 'aria-label': 'Stop practising' }, icon('close')),
       h('a', { class: 'icon-btn', href: '#/', title: 'Home (H)', 'aria-label': 'Home' }, icon('home')),
-      h('div', { class: 'study-title' }, filtered ? `${deck.name} · ${label}` : deck.name),
+      h('div', { class: 'study-title' }, practice.picked ? `${deck.name} · Picked cards` : filtered ? `${deck.name} · ${label}` : deck.name),
       statusMark({ kind: 'practice' }, 'Practice', 'state'),
       card && editable && h('div', { class: 'tools' }, iconButton('edit', 'Edit card (E)', () => openCardDialog({ card })), iconButton('trash', 'Delete card', () => removeCard(card), 'danger')),
       card && h('span', { class: 'study-count phone-only' }, `${round.got.toLocaleString()} of ${round.total.toLocaleString()}`),
@@ -4052,7 +4066,7 @@ function renderPractice(deck) {
           h('div', { class: 'badge' }, icon('check')),
           h('h1', null, empty ? 'Nothing to practise yet' : 'Practice done'),
           h('p', null, empty ? 'Study some cards first, then come back to practise them.' : `${round.firstTime.toLocaleString()} of ${round.total.toLocaleString()} right first time`),
-          !empty && h('button', { class: 'btn primary', type: 'button', onclick: () => { startPracticeRound(deck); render(); } }, 'Practice again'),
+          !empty && h('button', { class: 'btn primary', type: 'button', onclick: () => { startPracticeRound(deck, practice.picked); render(); } }, 'Practice again'),
           h('a', { class: empty ? 'btn primary' : 'btn', href: `#/deck/${deck.id}` }, 'Back to deck'),
         ),
       ),
@@ -5636,10 +5650,12 @@ function render() {
   }
   // Leaving practice ends the round; coming back starts a fresh one.
   if (view !== 'practice' && practice.deckId) {
-    Object.assign(practice, { deckId: null, round: null, cardId: null, revealed: false, spoken: null });
+    Object.assign(practice, { deckId: null, round: null, cardId: null, revealed: false, spoken: null, picked: null });
     stopSpeaking();
   }
-  if (view !== 'deck') {
+  // Practising ticked cards keeps the deck page as it was (ticks, search), to come back to.
+  const practisingTicked = view === 'practice' && practice.picked && practice.deckId === filtersDeck;
+  if (view !== 'deck' && !practisingTicked) {
     query = '';
     filtersDeck = null;
   }
