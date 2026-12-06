@@ -4327,3 +4327,75 @@ table.upcoming {
 .status.practice .dot {
   color: var(--review);
 }
+
+/* Picking decks on the home page (Select mode, or Ctrl/⌘-click): a tick box at the start of each
+   row, the row's own buttons out of the way, and a bar over the list to move the picked decks. */
+.picking .deck {
+  position: relative;
+  padding-left: 58px;
+  cursor: pointer;
+  user-select: none;
+}
+.picking .deck .deck-actions,
+.picking .deck .deck-due {
+  visibility: hidden;
+}
+.deck-pick {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  transform: translateY(-50%);
+}
+.deck-pick .icon svg {
+  width: 15px;
+  height: 15px;
+}
+.deck.picked {
+  border-color: var(--link);
+  background: color-mix(in srgb, var(--link) 6%, var(--surface));
+}
+.deck.picked .deck-pick {
+  border-color: var(--link);
+  background: var(--link);
+  color: #fff;
+}
+.pick-bar {
+  position: sticky;
+  top: 8px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px 10px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+.pick-count {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pick-move > summary {
+  list-style: none;
+}
+.pick-move > summary::-webkit-details-marker {
+  display: none;
+}
+@media (max-width: 640px) {
+  .picking .deck {
+    padding-left: 40px;
+  }
+  .deck-pick {
+    left: 6px;
+  }
+}

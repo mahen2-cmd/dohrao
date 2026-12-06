@@ -6,7 +6,7 @@ import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
 import { mergeAnkiResults } from './ankibatch.js';
-import { folderTotals, totalsLine } from './home.js';
+import { folderTotals, pickRange, totalsLine } from './home.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
 import { answer as answerPractice, currentId, dropCard, practiceCards, startRound } from './practice.js';
 import { recentStudy, rightShare } from './progress.js';
@@ -2032,12 +2032,52 @@ async function removeFolder(folder) {
   render();
 }
 
-// The deck being dragged on the home page (desktop only), as the reserve column keeps its cards.
-let draggedDeck = null;
+// The decks being dragged on the home page (desktop only): the picked ones when a picked deck is
+// dragged, otherwise just the one.
+let draggedDecks = null;
 
-/** Make `el` take a dragged deck and file it in `folderId` (null: take it out of its folder). */
+// Decks picked on the home page, by Ctrl/⌘-click or in Select mode, to move together. `anchor` is
+// the last deck toggled, where a Shift-click range starts; `hash` is the page they were picked on.
+const picking = { on: false, ids: new Set(), anchor: null, hash: '' };
+
+function endPicking() {
+  Object.assign(picking, { on: false, ids: new Set(), anchor: null });
+}
+
+/** The shown decks in the order the home page lists them: open folders first, then loose decks. */
+function pageOrder() {
+  const groups = store.homeGroups(store.decks());
+  const open = openFolders();
+  return [...groups.folders.filter((g) => open.has(g.folder.id)).flatMap((g) => g.decks), ...groups.loose].map((d) => d.id);
+}
+
+/** Pick or unpick a deck; with `range`, pick every deck from the last one toggled to this one. */
+function pickDeck(id, range) {
+  if (!picking.on) Object.assign(picking, { on: true, hash: location.hash });
+  if (range && picking.anchor) for (const other of pickRange(pageOrder(), picking.anchor, id)) picking.ids.add(other);
+  else if (picking.ids.has(id)) picking.ids.delete(id);
+  else picking.ids.add(id);
+  picking.anchor = id;
+  render();
+}
+
+/** File the picked decks in `folderId` (null: out of their folders) and say so. */
+function movePicked(folderId) {
+  const ids = pageOrder().filter((id) => picking.ids.has(id));
+  const moved = store.moveDecks(ids, folderId);
+  endPicking();
+  toastMoved(moved, folderId);
+  render();
+}
+
+function toastMoved(count, folderId) {
+  const folder = store.folders().find((f) => f.id === folderId);
+  toast(folder ? `Moved ${plural(count, 'deck')} to ${folder.name}` : `Moved ${plural(count, 'deck')} out of their folders`);
+}
+
+/** Make `el` take dragged decks and file them in `folderId` (null: take them out of their folders). */
 function deckDropTarget(el, folderId) {
-  const accepts = () => draggedDeck && store.folderOf(store.deck(draggedDeck)) !== folderId;
+  const accepts = () => draggedDecks?.some((id) => store.folderOf(store.deck(id)) !== folderId);
   el.addEventListener('dragover', (e) => {
     if (!accepts()) return;
     e.preventDefault();
@@ -2057,19 +2097,18 @@ function deckDropTarget(el, folderId) {
 }
 
 /**
- * Put the dragged deck in `folderId`'s group (null: the loose list), filing it there if it was
- * elsewhere: just before or after `at.id`, or last when `at` is not given.
+ * Put the dragged decks in `folderId`'s group (null: the loose list), filing them there if they
+ * were elsewhere: just before or after `at.id`, or last when `at` is not given.
  */
 function dropDeck(folderId, at) {
-  const id = draggedDeck;
-  draggedDeck = null;
+  const ids = draggedDecks;
+  draggedDecks = null;
   document.body.classList.remove('dragging-deck');
-  if (store.folderOf(store.deck(id)) !== folderId) store.setDeckFolder(id, folderId);
-  const groups = store.homeGroups(store.decks());
-  const group = folderId ? groups.folders.find((g) => g.folder.id === folderId)?.decks ?? [] : groups.loose;
-  const ids = group.map((d) => d.id).filter((other) => other !== id);
-  ids.splice(at ? ids.indexOf(at.id) + (at.after ? 1 : 0) : ids.length, 0, id);
-  store.reorderDecks(ids);
+  const moved = store.moveDecks(ids, folderId, at);
+  if (ids.length > 1) {
+    endPicking();
+    toastMoved(moved, folderId);
+  }
   render();
 }
 
@@ -2082,21 +2121,28 @@ const lowerHalf = (e) => {
 /** One deck's row on the home page, shared by the loose list and each folder. */
 function deckRow({ deck, c }) {
   const drags = !isPhone();
+  const picked = picking.ids.has(deck.id);
   return h(
     'li',
     {
-      class: 'deck',
+      class: `deck${picked ? ' picked' : ''}`,
       'data-deck': deck.id,
+      // In Select mode a click anywhere on the row picks it, rather than opening the deck.
+      onclick: (e) => {
+        if (!picking.on) return;
+        e.preventDefault();
+        pickDeck(deck.id, e.shiftKey);
+      },
       ...(drags && {
         draggable: 'true',
         ondragstart: (e) => {
-          draggedDeck = deck.id;
+          draggedDecks = picked ? pageOrder().filter((id) => picking.ids.has(id)) : [deck.id];
           e.dataTransfer.effectAllowed = 'move';
           e.dataTransfer.setData('text/plain', deck.name);
           document.body.classList.add('dragging-deck');
         },
         ondragend: () => {
-          draggedDeck = null;
+          draggedDecks = null;
           document.body.classList.remove('dragging-deck');
           for (const el of document.querySelectorAll('.drop-target')) el.classList.remove('drop-target');
           for (const el of document.querySelectorAll('.deck.drop-before, .deck.drop-after')) el.classList.remove('drop-before', 'drop-after');
@@ -2104,7 +2150,7 @@ function deckRow({ deck, c }) {
         // Another deck dropped on this row goes just above or below it, in this row's group.
         // The row takes the drop itself, so the loose list around it does not also file the deck.
         ondragover: (e) => {
-          if (!draggedDeck || draggedDeck === deck.id) return;
+          if (!draggedDecks || draggedDecks.includes(deck.id)) return;
           e.preventDefault();
           e.stopPropagation();
           e.dataTransfer.dropEffect = 'move';
@@ -2119,11 +2165,11 @@ function deckRow({ deck, c }) {
         },
         ondrop: (e) => {
           e.currentTarget.classList.remove('drop-before', 'drop-after');
-          if (!draggedDeck) return;
+          if (!draggedDecks) return;
           e.preventDefault();
           e.stopPropagation();
-          if (draggedDeck === deck.id) {
-            draggedDeck = null;
+          if (draggedDecks.includes(deck.id)) {
+            draggedDecks = null;
             document.body.classList.remove('dragging-deck');
             return;
           }
@@ -2131,9 +2177,21 @@ function deckRow({ deck, c }) {
         },
       }),
     },
+    picking.on && h('span', { class: 'deck-pick', role: 'checkbox', 'aria-checked': String(picked), 'aria-label': `Pick ${deck.name}` }, picked && icon('check')),
     h(
       'a',
-      { class: 'deck-main', href: `#/deck/${deck.id}`, draggable: drags ? 'false' : null },
+      {
+        class: 'deck-main',
+        href: `#/deck/${deck.id}`,
+        draggable: drags ? 'false' : null,
+        // Ctrl/⌘-click picks the deck instead of opening it, and starts Select mode.
+        onclick: (e) => {
+          if (picking.on || !(e.ctrlKey || e.metaKey)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          pickDeck(deck.id, false);
+        },
+      },
       h('span', { class: 'deck-name' }, deck.name),
       deckFrom(deck),
       h('span', { class: 'deck-meta wide-only' }, plural(c.cards, 'card') + (c.reserve ? ` · ${c.reserve.toLocaleString()} on reserve` : '') + (c.tomorrow.total ? ` · ${c.tomorrow.total.toLocaleString()} tomorrow` : '')),
@@ -2211,6 +2269,36 @@ function folderSection(folder, rows, open) {
   );
 }
 
+function pickMode() {
+  Object.assign(picking, { on: true, hash: location.hash });
+  render();
+}
+
+/** The bar over the deck list in Select mode: how many are picked, where to move them, and Done. */
+function pickBar() {
+  const count = picking.ids.size;
+  const item = (label, folderId, glyph) => h('button', { type: 'button', onclick: () => movePicked(folderId) }, glyph && icon(glyph), label);
+  const move = h(
+    'details',
+    { class: 'menu pick-move' },
+    h('summary', { class: 'btn primary' }, 'Move to folder'),
+    h(
+      'div',
+      { class: 'menu-items', onclick: () => move.removeAttribute('open') },
+      store.folders().map((f) => item(f.name, f.id)),
+      item('No folder', null),
+      h('button', { type: 'button', onclick: () => openFolderDialog({ onsave: (made) => movePicked(made.id) }) }, icon('plus'), 'New folder…'),
+    ),
+  );
+  return h(
+    'div',
+    { class: 'pick-bar', role: 'region', 'aria-label': 'Picked decks' },
+    h('span', { class: 'pick-count' }, count ? `${plural(count, 'deck')} picked` : 'Pick decks to move'),
+    count > 0 && move,
+    h('button', { class: 'btn', type: 'button', onclick: () => (endPicking(), render()) }, 'Done'),
+  );
+}
+
 function renderHome() {
   const now = Date.now();
   const decks = store.decks();
@@ -2242,18 +2330,21 @@ function renderHome() {
             'div',
             { class: 'actions' },
             h('button', { class: 'btn wide-only', type: 'button', title: 'Import decks from an Anki .apkg file', onclick: pickAnkiFile }, icon('upload'), 'Import from Anki'),
+            !picking.on && h('button', { class: 'btn wide-only', type: 'button', title: 'Pick decks to move into a folder (or Ctrl/⌘-click a deck)', onclick: () => pickMode() }, icon('check'), 'Select'),
             h('button', { class: 'btn wide-only', type: 'button', onclick: () => openDeckDialog() }, icon('plus'), 'New deck'),
             menu(
               'New deck or import',
               [
                 h('button', { type: 'button', onclick: () => openDeckDialog() }, icon('plus'), 'New deck'),
                 h('button', { type: 'button', onclick: pickAnkiFile }, icon('upload'), 'Import from Anki'),
+                h('button', { type: 'button', onclick: () => pickMode() }, icon('check'), 'Select decks'),
               ],
               'plus',
               'phone-only',
             ),
           ),
         ),
+        picking.on && pickBar(),
         folderSections,
         looseList,
         hiddenSection(hidden, now),
@@ -2275,7 +2366,7 @@ function renderHome() {
   app.replaceChildren(
     h(
       'div',
-      { class: 'page' },
+      { class: `page${picking.on ? ' picking' : ''}` },
       topbar(partOfDay(now)),
       !decks.length && h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Decks'), h('p', { class: 'sub' }, 'Nothing here yet'))),
       body,
@@ -5510,6 +5601,8 @@ function render() {
     query = '';
     filtersDeck = null;
   }
+  // Picks belong to the page they were made on.
+  if (picking.on && location.hash !== picking.hash) endPicking();
   if (view !== 'admin') adminState.fresh = false;
   if (view !== 'reminders') remindersScreen.fresh = false;
   if (view !== 'admin' || !id) personState.id = null;
@@ -5530,6 +5623,10 @@ function render() {
 
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
+  if (picking.on && e.key === 'Escape') {
+    endPicking();
+    return render();
+  }
   if (route().view === 'practice') return practiceKey(e);
   if (route().view !== 'study') return;
   // Ctrl+Z in a text box is the browser's own undo of the typing.
