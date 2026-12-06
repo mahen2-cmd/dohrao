@@ -755,6 +755,14 @@ test('fits from different people run one after another', async (t) => {
 const SUB = { endpoint: 'https://push.example/abc', keys: { p256dh: 'BKey', auth: 'authsecret' } };
 const REMINDER = { minute: 1140, followup: true, tz: 'Europe/London', lang: 'en' };
 
+test('a bad subscription leaves the reminder settings unsaved', async (t) => {
+  const { port, invite } = await start(t, { pushSend: async () => 201 });
+  const { cookie } = await signUp(port, invite);
+  const bad = await call(port, 'PUT', 'api/reminders', { cookie, body: { ...REMINDER, subscription: { ...SUB, endpoint: 'http://push.example/abc' } } });
+  assert.equal(bad.status, 400);
+  assert.equal((await call(port, 'GET', 'api/reminders', { cookie })).json.settings, null);
+});
+
 test('reminder settings, devices and the test notification', async (t) => {
   const sent = [];
   const { port, db, invite } = await start(t, { pushSend: async (sub, payload) => { sent.push({ sub, payload }); return 201; } });

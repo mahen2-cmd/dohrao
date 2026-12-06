@@ -503,9 +503,17 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     }
     if (method === 'PUT' && path === '/api/reminders') {
       const { minute, followup, tz, lang, subscription } = await readJson(req, MAX_FORM);
+      // Settings and subscription are saved together, or neither.
       asBadRequest(() => {
-        saveReminderSettings(db, user.id, { minute, followup, tz, lang });
-        if (subscription) addSubscription(db, user.id, subscription, Date.now());
+        db.exec('BEGIN');
+        try {
+          saveReminderSettings(db, user.id, { minute, followup, tz, lang });
+          if (subscription) addSubscription(db, user.id, subscription, Date.now());
+          db.exec('COMMIT');
+        } catch (error) {
+          db.exec('ROLLBACK');
+          throw error;
+        }
       });
       return sendJson(res, 200, {
         settings: reminderSettings(db, user.id),
