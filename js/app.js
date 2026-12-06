@@ -4530,6 +4530,7 @@ async function turnOnReminders(data) {
 /** Say why turning reminders on or saving them failed. */
 function reminderError(error, fallback) {
   if (error.message === 'signed-out') return location.reload();
+  if (error.message === 'no-worker') return toast("Reminders aren't available in this browser right now. Reload and try again.");
   toast(error.message === 'permission-denied' ? BLOCKED : fallback);
 }
 

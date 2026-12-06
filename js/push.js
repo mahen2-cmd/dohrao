@@ -16,14 +16,13 @@ export function pushState({ nav = navigator, win = window } = {}) {
   return win.Notification.permission === 'denied' ? 'denied' : 'ready';
 }
 
+let registering = null;
+
 /** Register the service worker, resolving to null when this browser cannot. */
-export async function registerWorker() {
-  if (!('serviceWorker' in navigator)) return null;
-  try {
-    return await navigator.serviceWorker.register('sw.js', { scope: './' });
-  } catch {
-    return null;
-  }
+export function registerWorker() {
+  if (!('serviceWorker' in navigator)) return Promise.resolve(null);
+  registering = navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => null);
+  return registering;
 }
 
 /** Turn the server's base64url public key into the bytes the push service wants. */
@@ -35,10 +34,15 @@ function keyBytes(publicKey) {
 /**
  * Ask permission and subscribe this device, resolving to the subscription as JSON (`endpoint` and
  * `keys`). Call it straight from a tap, since browsers only show the prompt then.
+ * Throws Error('permission-denied') or Error('no-worker').
  */
 export async function subscribe(publicKey) {
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') throw new Error('permission-denied');
+  // `ready` never settles when registration failed, so check that first and try once more.
+  let worker = await (registering ?? registerWorker());
+  if (!worker) worker = await registerWorker();
+  if (!worker) throw new Error('no-worker');
   const registration = await navigator.serviceWorker.ready;
   const subscription = await registration.pushManager.subscribe({
     userVisibleOnly: true,
