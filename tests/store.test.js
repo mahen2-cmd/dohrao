@@ -1362,3 +1362,21 @@ test('statistics report study time by day and deck', () => {
   assert.equal(onlyA.time.today, 120);
   assert.deepEqual(onlyA.time.byDeck, { [a.id]: 180, [b.id]: 30 });
 });
+
+test('several decks move into a folder together, last and in the order given', () => {
+  store.reset();
+  const [a, b, c, d] = ['A', 'B', 'C', 'D'].map((name) => store.createDeck({ name }));
+  const f = store.createFolder('Textbooks');
+  store.setDeckFolder(d.id, f.id);
+  assert.equal(store.moveDecks([c.id, 'no-such-deck', a.id], f.id), 2);
+  const group = () => store.homeGroups(store.decks()).folders[0].decks.map((x) => x.name);
+  assert.deepEqual(group(), ['D', 'C', 'A']);
+  assert.deepEqual(store.homeGroups(store.decks()).loose.map((x) => x.name), ['B']);
+  // Placed at a row: just after D.
+  store.moveDecks([b.id], f.id, { id: d.id, after: true });
+  assert.deepEqual(group(), ['D', 'B', 'C', 'A']);
+  // Out of the folder, back to the loose list.
+  assert.equal(store.moveDecks([b.id, c.id], null), 2);
+  assert.deepEqual(group(), ['D', 'A']);
+  assert.deepEqual(store.homeGroups(store.decks()).loose.map((x) => x.name), ['B', 'C']);
+});

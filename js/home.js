@@ -22,3 +22,11 @@ export function totalsLine({ cards, reserve, tomorrow }) {
     .filter(Boolean)
     .join(' · ');
 }
+
+/** The ids from `anchor` to `id` in page order, both included; just `id` when there is no anchor on the page. */
+export function pickRange(order, anchor, id) {
+  const from = order.indexOf(anchor);
+  const to = order.indexOf(id);
+  if (from < 0 || to < 0) return [id];
+  return order.slice(Math.min(from, to), Math.max(from, to) + 1);
+}

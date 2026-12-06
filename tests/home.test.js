@@ -19,3 +19,12 @@ test('the totals line reads like a deck row and leaves out zeros', () => {
   assert.equal(totalsLine({ cards: 5, reserve: 0, tomorrow: 1 }), '5 cards · 1 tomorrow');
   assert.equal(totalsLine({ cards: 0, reserve: 0, tomorrow: 0 }), '');
 });
+
+test('a shift-pick takes every deck between the last pick and this one, in page order', async () => {
+  const { pickRange } = await import('../js/home.js');
+  const order = ['a', 'b', 'c', 'd', 'e'];
+  assert.deepEqual(pickRange(order, 'b', 'd'), ['b', 'c', 'd']);
+  assert.deepEqual(pickRange(order, 'd', 'b'), ['b', 'c', 'd']);
+  assert.deepEqual(pickRange(order, null, 'c'), ['c']);
+  assert.deepEqual(pickRange(order, 'gone', 'c'), ['c']);
+});

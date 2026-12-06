@@ -564,6 +564,28 @@ export function setDeckFolder(deckId, folderId) {
   save();
 }
 
+/**
+ * File several decks in a folder at once (null: out of their folders), in the order given:
+ * last in that group, or just before or after the deck `at.id`. Ids that are no longer
+ * shown decks are skipped. Returns how many decks moved.
+ */
+export function moveDecks(ids, folderId, at) {
+  const moving = ids.map(deck).filter((d) => d && !isHidden(d));
+  for (const d of moving) {
+    if ((d.folder ?? null) !== (folderId ?? null)) delete d.homeOrder;
+    if (folderId) d.folder = folderId;
+    else delete d.folder;
+  }
+  const groups = homeGroups(state.decks);
+  const group = folderId ? groups.folders.find((g) => g.folder.id === folderId)?.decks ?? [] : groups.loose;
+  const movingIds = new Set(moving.map((d) => d.id));
+  const order = group.map((d) => d.id).filter((id) => !movingIds.has(id));
+  const place = at && order.includes(at.id) ? order.indexOf(at.id) + (at.after ? 1 : 0) : order.length;
+  order.splice(place, 0, ...moving.map((d) => d.id));
+  reorderDecks(order);
+  return moving.length;
+}
+
 /** The deck's folder id, or null when it has none or its folder no longer exists. */
 export const folderOf = (d) => (d?.folder && folders().some((f) => f.id === d.folder) ? d.folder : null);
 
