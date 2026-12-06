@@ -11,7 +11,7 @@ Practice today covers every studied card in the deck's chosen topics. The user w
 - **While the round runs:**
   - the deck's topic filter and the reserve don't take cards out of it;
   - a card that is deleted or moved to another deck does leave it.
-- **Again:** "Practice again" repeats the same picked cards.
+- **Again:** "Practise again" repeats the same picked cards.
 - **Ending:** leaving the practice page ends the round. The deck's Practice button then works as before.
 - **Ticks:** they stay on the deck page after the round, so the same cards can be practised again from there.
 

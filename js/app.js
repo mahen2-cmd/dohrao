@@ -3417,6 +3417,7 @@ function reserveColumn(deck, editable, options) {
           moveButton('To top', 'Move to the front of the reserve, to be pulled in first', toTop),
           moveButton('To bottom', 'Move to the end of the reserve, to be pulled in last', toBottom),
         ],
+        h('button', { class: 'btn', type: 'button', title: 'Practise just the ticked cards; nothing is scheduled', onclick: () => practisePicked(deck, ticked) }, icon('play'), 'Practise these'),
         editable && [
           hasTopics && h('button', { class: 'btn', type: 'button', title: 'Put the ticked cards in a topic, or take them out of one', onclick: () => openMoveToTopic(deck, ticked) }, 'Move to topic…'),
           h('button', { class: 'btn', type: 'button', title: 'Add a copy of each ticked card with its front and back swapped, on the reserve', onclick: () => addReversedCards(ticked) }, icon('swap'), 'Add reversed'),
@@ -3955,7 +3956,10 @@ function practisePicked(deck, ids) {
   location.hash = `#/practice/${deck.id}`;
 }
 
-/** The round's card on screen, after taking out any card deleted, reserved or filtered out since it began. */
+/**
+ * The round's card on screen, after taking out any card deleted or moved since it began (and, in
+ * a whole-deck round, any put on the reserve or filtered out).
+ */
 function currentPracticeCard(deck) {
   for (let id = currentId(practice.round); id; id = currentId(practice.round)) {
     const card = store.card(id);
@@ -4064,9 +4068,9 @@ function renderPractice(deck) {
           'div',
           { class: 'done' },
           h('div', { class: 'badge' }, icon('check')),
-          h('h1', null, empty ? 'Nothing to practise yet' : 'Practice done'),
-          h('p', null, empty ? 'Study some cards first, then come back to practise them.' : `${round.firstTime.toLocaleString()} of ${round.total.toLocaleString()} right first time`),
-          !empty && h('button', { class: 'btn primary', type: 'button', onclick: () => { startPracticeRound(deck, practice.picked); render(); } }, 'Practice again'),
+          h('h1', null, empty ? (practice.picked ? 'These cards are gone' : 'Nothing to practise yet') : 'Practice done'),
+          h('p', null, empty ? (practice.picked ? 'The cards you picked were deleted or moved to another deck.' : 'Study some cards first, then come back to practise them.') : `${round.firstTime.toLocaleString()} of ${round.total.toLocaleString()} right first time`),
+          !empty && h('button', { class: 'btn primary', type: 'button', onclick: () => { startPracticeRound(deck, practice.picked); render(); } }, 'Practise again'),
           h('a', { class: empty ? 'btn primary' : 'btn', href: `#/deck/${deck.id}` }, 'Back to deck'),
         ),
       ),

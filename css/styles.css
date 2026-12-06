@@ -3917,6 +3917,10 @@ table.upcoming {
   }
   .bulk > .btn[data-short]::after {
     content: attr(data-short);
+    /* Six buttons on a 320px phone leave about 50px each: a long label wraps rather than spills. */
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
     font-size: 12px;
   }
   .bulk > .menu > summary::after {
