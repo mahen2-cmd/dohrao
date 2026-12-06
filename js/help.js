@@ -38,6 +38,11 @@ export const HELP = {
         text: ['Missed a day? That’s fine. Your cards wait for you.'],
       },
       {
+        id: 'reminders',
+        heading: 'Reminders',
+        text: ['Dohrao can remind you when cards are waiting: once at a time you choose, and once more later if you haven’t studied. Turn it on from Reminders in the account menu. On an iPhone, add Dohrao to the Home Screen first.'],
+      },
+      {
         id: 'buttons',
         heading: 'The four buttons',
         terms: [
@@ -96,6 +101,11 @@ export const HELP = {
         text: ['کوئی دن رہ گیا؟ کوئی بات نہیں۔ آپ کے کارڈ آپ کا انتظار کریں گے۔'],
       },
       {
+        id: 'reminders',
+        heading: 'Reminders',
+        text: ['دہراؤ آپ کو یاد دلا سکتا ہے کہ کارڈ انتظار کر رہے ہیں: ایک بار آپ کے چنے ہوئے وقت پر، اور اگر آپ نے پڑھائی نہ کی ہو تو کچھ دیر بعد ایک بار اور۔ اسے اکاؤنٹ مینو میں Reminders سے چالو کریں۔ آئی فون پر پہلے دہراؤ کو Home Screen پر شامل کریں۔'],
+      },
+      {
         id: 'buttons',
         heading: 'چار بٹن',
         terms: [
@@ -152,6 +162,11 @@ export const HELP = {
           'Jab kuch baqi na rahe to aaj ka kaam khatam.',
         ],
         text: ['Koi din reh gaya? Koi baat nahin. Aap ke cards aap ka intezar karenge.'],
+      },
+      {
+        id: 'reminders',
+        heading: 'Reminders',
+        text: ['Dohrao aap ko yaad dila sakta hai ke cards intezar kar rahe hain: aik baar aap ke chune hue waqt par, aur agar aap ne parhai na ki ho to kuch dair baad aik baar aur. Isay account menu mein Reminders se chalu karein. iPhone par pehle Dohrao ko Home Screen par shamil karein.'],
       },
       {
         id: 'buttons',

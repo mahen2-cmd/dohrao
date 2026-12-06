@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { HELP, HELP_LANGS, initialHelpLang, isHelpKey } from '../js/help.js';
 
 const LANGS = ['en', 'ur', 'ur-Latn'];
-const IDS = ['daily', 'buttons', 'counts', 'reserve', 'keys'];
+const IDS = ['daily', 'reminders', 'buttons', 'counts', 'reserve', 'keys'];
 const all = (lang) => JSON.stringify(HELP[lang]);
 
 test('the toggle offers English, Urdu and Roman Urdu, in that order', () => {
@@ -26,13 +26,13 @@ test('the buttons, counts and keys keep their English names in every language', 
     const section = (id) => HELP[lang].sections.find((s) => s.id === id);
     assert.deepEqual(section('buttons').terms.map(([t]) => t), ['Again', 'Hard', 'Good', 'Easy'], lang);
     assert.deepEqual(section('counts').terms.map(([t]) => t), ['New', 'Learning', 'Due'], lang);
-    assert.deepEqual(section('keys').keys.map(([k]) => k), HELP.en.sections[4].keys.map(([k]) => k), lang);
+    assert.deepEqual(section('keys').keys.map(([k]) => k), HELP.en.sections[5].keys.map(([k]) => k), lang);
     for (const label of ['Start review', 'Show answer', 'Nothing due', 'Pull in']) assert.ok(all(lang).includes(label), `${lang}: ${label}`);
   }
 });
 
 test('the shortcuts listed are the ones the study screen has, plus ? for this page', () => {
-  assert.deepEqual(HELP.en.sections[4].keys.map(([k]) => k), [['Space', 'Enter'], ['1', '2', '3', '4'], ['R'], ['E'], ['H'], ['Ctrl+Z'], ['?']]);
+  assert.deepEqual(HELP.en.sections[5].keys.map(([k]) => k), [['Space', 'Enter'], ['1', '2', '3', '4'], ['R'], ['E'], ['H'], ['Ctrl+Z'], ['?']]);
 });
 
 test('a saved choice wins; an unknown one is ignored', () => {

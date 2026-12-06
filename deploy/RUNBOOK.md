@@ -197,6 +197,16 @@ Images and audio are not in the database. To keep a copy of those as well:
 rsync -av root@203.0.113.10:/var/lib/recall/media ~/recall-backups/
 ```
 
+Reminders keep their push keys in `/var/lib/recall/vapid.json`. The daily backup copies only the
+database, and `pull-backups.sh` pulls only `backups/` and `media/`, so `vapid.json` is in neither.
+Copy it down once and keep it with the rest (it is part of any copy of the whole data folder):
+
+```bash
+scp root@203.0.113.10:/var/lib/recall/vapid.json ~/recall-backups/
+```
+
+If it is lost, the server makes new keys, and every person has to switch Reminders on again.
+
 **To restore a backup**, put it in place of the database while Recall is stopped:
 
 ```bash
