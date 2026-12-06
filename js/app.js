@@ -5,6 +5,7 @@ import { HELP, HELP_LANGS, HELP_LANG_KEY, initialHelpLang, isHelpKey } from './h
 import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
+import { folderTotals, totalsLine } from './home.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
 import { answer as answerPractice, currentId, dropCard, practiceCards, startRound } from './practice.js';
 import { recentStudy, rightShare } from './progress.js';
@@ -2141,11 +2142,17 @@ function folderSection(folder, rows, open) {
   const sum = (key) => rows.reduce((total, { c }) => total + c[key], 0);
   const due = sum('total');
   const label = `${folder.name} · ${rows.length ? plural(rows.length, 'deck') : 'empty'}`;
+  const line = totalsLine(folderTotals(rows.map((row) => row.c)));
   const summary = h(
     'summary',
     null,
     icon('next'),
-    h('span', { class: 'folder-name' }, label),
+    h(
+      'span',
+      { class: 'folder-title' },
+      h('span', { class: 'folder-name' }, label),
+      line && h('span', { class: 'deck-meta folder-meta' }, line),
+    ),
     // On a phone the pills give way to today's total, as on the deck rows.
     rows.length > 0 && countPills({ new: sum('new'), learning: sum('learning'), review: sum('review') }),
     due > 0 && h('span', { class: 'folder-due phone-only' }, h('i', { class: 'dot' }), due.toLocaleString()),
