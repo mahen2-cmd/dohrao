@@ -151,6 +151,23 @@ test('stats track reviews today and the streak', () => {
   assert.deepEqual(store.stats(T0 + 3 * DAY), { reviewedToday: 0, streak: 0, studiedToday: 0 });
 });
 
+test('practice time counts as study time and nothing else', () => {
+  const deck = setup();
+  const a = store.addCard(deck.id, 'a', 'a', T0);
+  store.answerCard(a.id, Rating.Good, T0);
+  const before = structuredClone(store.card(a.id));
+  const reviews = store.reviewLog().length;
+  const T = T0 + DAY;
+  store.addStudyTime(deck.id, 12_400, T);
+  assert.deepEqual(store.stats(T), { reviewedToday: 0, streak: 1, studiedToday: 12 });
+  assert.deepEqual(store.card(a.id), before);
+  assert.equal(store.reviewLog().length, reviews);
+  store.addStudyTime(deck.id, 400, T); // under half a second
+  assert.equal(store.stats(T).studiedToday, 12);
+  store.addStudyTime(deck.id, 10 * 3_600_000, T); // capped at an hour
+  assert.equal(store.stats(T).studiedToday, 12 + 3600);
+});
+
 test('recent days list the reviews on each day, ending today', () => {
   const deck = setup();
   const a = store.addCard(deck.id, 'a', 'a', T0);

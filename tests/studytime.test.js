@@ -80,6 +80,7 @@ test('formatStudyTime', () => {
 test('the clock runs only on the study screen, in view, focused, with no dialog open', () => {
   const at = { view: 'study', hidden: false, focused: true, dialogOpen: false };
   assert.equal(isStudying(at), true);
+  assert.equal(isStudying({ ...at, view: 'practice' }), true);
   assert.equal(isStudying({ ...at, view: 'stats' }), false);
   assert.equal(isStudying({ ...at, hidden: true }), false);
   assert.equal(isStudying({ ...at, focused: false }), false);

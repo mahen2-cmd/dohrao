@@ -1219,6 +1219,15 @@ export function answerCard(id, rating, now = Date.now(), { count = true, duratio
   return before;
 }
 
+/** Count `ms` of active time on a deck as study time with no answer, as practice does. Nothing else changes. */
+export function addStudyTime(deckId, ms, now = Date.now()) {
+  const seconds = Math.round(Math.min(Math.max(0, ms), MAX_ACTIVE) / 1000);
+  if (seconds <= 0) return;
+  const byDeck = (state.time[dayKey(now)] ??= {});
+  byDeck[deckId] = (byDeck[deckId] ?? 0) + seconds;
+  save();
+}
+
 /** Put back a card's scheduling as `answerCard` handed it back, undoing the answer. False when the card is gone. */
 export function restoreCard(copy) {
   // The answer leaves the review log even when its card has gone since.

@@ -77,5 +77,5 @@ export function formatStudyTime(seconds) {
   return m ? `${h} h ${m} min` : `${h} h`;
 }
 
-/** Whether someone can be at work on a card: on the study screen, in view and focused, with no dialog over it. */
-export const isStudying = ({ view, hidden, focused, dialogOpen }) => view === 'study' && !hidden && focused && !dialogOpen;
+/** Whether someone can be at work on a card: on the study or practice screen, in view and focused, with no dialog over it. */
+export const isStudying = ({ view, hidden, focused, dialogOpen }) => (view === 'study' || view === 'practice') && !hidden && focused && !dialogOpen;
