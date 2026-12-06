@@ -50,6 +50,12 @@ export function removeSubscription(db, userId, endpoint) {
   db.prepare('DELETE FROM push_subscriptions WHERE user_id = ? AND endpoint = ?').run(userId, endpoint);
 }
 
+/** One of a person's subscriptions as { endpoint, p256dh, auth }, or undefined. */
+export function subscription(db, userId, endpoint) {
+  return db.prepare('SELECT endpoint, p256dh, auth FROM push_subscriptions WHERE user_id = ? AND endpoint = ?')
+    .get(userId, endpoint);
+}
+
 /** Whether a person has this subscription, or any subscription when no endpoint is given. */
 export function subscribed(db, userId, endpoint) {
   const row = endpoint === undefined

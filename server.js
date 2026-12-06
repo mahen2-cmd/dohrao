@@ -27,7 +27,7 @@ import { createTranslator } from './server/translate.js';
 import { createUrduQueue } from './server/urdu-queue.js';
 import { loadVapid, sendPush } from './server/push.js';
 import {
-  reminderSettings, saveReminderSettings, addSubscription, removeSubscription, subscribed, tick,
+  reminderSettings, saveReminderSettings, addSubscription, removeSubscription, subscribed, subscription, tick,
 } from './server/reminders.js';
 import { reminderText } from './js/reminders.js';
 import { FRONTS } from './js/urdu.js';
@@ -522,10 +522,20 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
       const { endpoint } = await readJson(req, MAX_FORM);
       if (typeof endpoint !== 'string') throw new HttpError(400, 'bad-request');
       if (!limits.reminderTest.hit(user.id, Date.now())) throw new HttpError(429, 'rate-limited');
-      const sub = db.prepare('SELECT endpoint, p256dh, auth FROM push_subscriptions WHERE user_id = ? AND endpoint = ?')
-        .get(user.id, endpoint);
+      const sub = subscription(db, user.id, endpoint);
       if (!sub) throw new HttpError(404, 'not-subscribed');
-      await sendReminder(sub, reminderText(reminderSettings(db, user.id)?.lang ?? 'en', 'test'));
+      let status;
+      try {
+        status = await sendReminder(sub, reminderText(reminderSettings(db, user.id)?.lang ?? 'en', 'test'));
+      } catch (error) {
+        console.error('test push failed:', error);
+        throw new HttpError(502, 'push-failed');
+      }
+      if (status === 404 || status === 410) {
+        removeSubscription(db, user.id, endpoint);
+        throw new HttpError(404, 'not-subscribed');
+      }
+      if (!(status >= 200 && status < 300)) throw new HttpError(502, 'push-failed');
       return noContent(res);
     }
     throw new HttpError(404, 'not-found');

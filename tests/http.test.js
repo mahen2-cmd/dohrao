@@ -816,3 +816,31 @@ test('the service worker is served and always rechecked', async (t) => {
   assert.match(res.headers['content-type'], /^text\/javascript/);
   assert.equal(res.headers['cache-control'], 'no-cache');
 });
+
+test('the test notification reports what the push service said', async (t) => {
+  let status = 410;
+  const { port, db, invite } = await start(t, { pushSend: async () => status });
+  const { cookie, json: { user } } = await signUp(port, invite);
+  const send = () => call(port, 'POST', 'api/reminders/test', { cookie, body: { endpoint: SUB.endpoint } });
+  await call(port, 'PUT', 'api/reminders', { cookie, body: { ...REMINDER, subscription: SUB } });
+  assert.equal((await send()).status, 404);
+  assert.equal(subscribed(db, user.id, SUB.endpoint), false);
+
+  await call(port, 'PUT', 'api/reminders', { cookie, body: { ...REMINDER, subscription: SUB } });
+  status = 500;
+  const failed = await send();
+  assert.equal(failed.status, 502);
+  assert.equal(failed.json.error, 'push-failed');
+  assert.equal(subscribed(db, user.id, SUB.endpoint), true);
+});
+
+test('on a shared phone, the earlier person logging out leaves the new owner subscribed', async (t) => {
+  const { port, db, invite } = await start(t, { pushSend: async () => 201 });
+  const a = await signUp(port, invite, 'ann');
+  const b = await signUp(port, invite, 'ben');
+  await call(port, 'PUT', 'api/reminders', { cookie: a.cookie, body: { ...REMINDER, subscription: SUB } });
+  await call(port, 'PUT', 'api/reminders', { cookie: b.cookie, body: { ...REMINDER, subscription: SUB } });
+  await call(port, 'POST', 'api/logout', { cookie: a.cookie, body: { endpoint: SUB.endpoint } });
+  assert.equal(subscribed(db, b.json.user.id, SUB.endpoint), true);
+  assert.equal(subscribed(db, a.json.user.id, SUB.endpoint), false);
+});
