@@ -106,7 +106,7 @@ A subscription whose endpoint is already stored under another user (a shared dev
 
 **Time zone.** The browser sends `Intl.DateTimeFormat().resolvedOptions().timeZone` when reminders are switched on or changed, and on each app start while reminders are on, so travel is picked up. The server validates it with `Intl` and refuses unknown zones.
 
-**VAPID keys** are generated on first start and stored in the data folder (`<RECALL_DATA>/vapid.json`, mode 600), so they survive deploys and are covered by backups. The public key is served to the app; the subject is `RECALL_ORIGIN` (no email address is used).
+**VAPID keys** are generated on first start and stored in the data folder (`<RECALL_DATA>/vapid.json`, mode 600), so they survive deploys. The database backup does not include them, but `deploy/pull-backups.sh` pulls the file down with the rest. The public key is served to the app; the subject is `RECALL_ORIGIN` (no email address is used).
 
 ## Server
 
@@ -152,7 +152,7 @@ The due count is computed from `buildView(db, userId)` with a pure function shar
 
 ## Deploy
 
-Server and app go out together (`deploy/deploy.sh`). No new packages. Caddy needs no change. The README gets a "Reminders" line under Features and the RUNBOOK a note that `vapid.json` in the data folder must be kept: losing it silently breaks every subscription, and people would have to switch reminders on again.
+Server and app go out together (`deploy/deploy.sh`). No new packages. Caddy needs no change. The README gets a "Reminders" line under Features and the RUNBOOK a note that `vapid.json` in the data folder must be kept (the daily pull copies it): losing it silently breaks every subscription, and without a copy people would have to switch reminders on again.
 
 ## Notification text in three languages
 

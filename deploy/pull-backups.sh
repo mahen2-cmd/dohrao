@@ -21,6 +21,8 @@ ssh_opts='ssh -o BatchMode=yes -o ConnectTimeout=20'
 # --partial keeps half-sent files to resume; no --delete, so the copies here outlive the server's.
 rsync -a --partial -e "$ssh_opts" "$target:/var/lib/recall/backups/" "$dest/db/"
 rsync -a --partial -e "$ssh_opts" "$target:/var/lib/recall/media/" "$dest/media/"
+# The reminder keys. An older server may not have the file yet, so a missing one is fine.
+rsync -a --partial -e "$ssh_opts" "$target:/var/lib/recall/vapid.json" "$dest/" 2>/dev/null || echo "No vapid.json on $target yet; skipped." >&2
 
 # Keep the newest $keep daily databases. Hand-named ones (recall-before-…) are left alone.
 mapfile -t daily < <(find "$dest/db" -maxdepth 1 -name 'recall-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].db' -printf '%f\n' | sort)
