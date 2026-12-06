@@ -108,7 +108,8 @@ test('sendPush posts the encrypted body', async () => {
     const { url, init } = calls[0];
     assert.equal(url, sub.endpoint);
     assert.equal(init.method, 'POST');
-    assert.equal(init.headers.TTL, '43200');
+    assert.equal(init.redirect, 'error');
+    assert.equal(init.headers.TTL, '7200');
     assert.equal(init.headers.Urgency, 'normal');
     assert.equal(init.headers['Content-Encoding'], 'aes128gcm');
     assert.equal(init.headers['Content-Type'], 'application/octet-stream');

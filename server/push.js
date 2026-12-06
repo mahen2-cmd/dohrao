@@ -6,6 +6,9 @@ import { join } from 'node:path';
 
 const RECORD_SIZE = 4096;
 const TTL_SECONDS = 12 * 3600;
+// How long a push service keeps a message for an offline device: two hours, so a reminder
+// does not turn up the next morning.
+const MESSAGE_TTL_SECONDS = 2 * 3600;
 
 const hkdf = (salt, ikm, info, length) => Buffer.from(hkdfSync('sha256', ikm, salt, info, length));
 const b64url = (data) => Buffer.from(data).toString('base64url');
@@ -71,8 +74,10 @@ export async function sendPush(sub, payload, { vapid, subject, now, fetch = glob
   const body = encrypt(Buffer.from(JSON.stringify(payload)), sub);
   const res = await fetch(sub.endpoint, {
     method: 'POST',
+    // The endpoint is the user's to choose, so never follow it to another address.
+    redirect: 'error',
     headers: {
-      TTL: String(TTL_SECONDS),
+      TTL: String(MESSAGE_TTL_SECONDS),
       Urgency: 'normal',
       'Content-Encoding': 'aes128gcm',
       'Content-Type': 'application/octet-stream',
