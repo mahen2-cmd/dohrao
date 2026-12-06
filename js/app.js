@@ -6,7 +6,7 @@ import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
-import { answer as answerPractice, currentId, dropCard, isDone, practiceCards, startRound } from './practice.js';
+import { answer as answerPractice, currentId, dropCard, practiceCards, startRound } from './practice.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
@@ -3509,15 +3509,19 @@ function revealCount() {
   }
 }
 
-function reveal() {
-  session.revealed = true;
-  clock.input();
+function countReveal() {
   const shown = revealCount();
   if (shown < REVEAL_HINTS) {
     try {
       localStorage.setItem(HINT_KEY, String(shown + 1));
     } catch {}
   }
+}
+
+function reveal() {
+  session.revealed = true;
+  clock.input();
+  countReveal();
   render();
 }
 
@@ -3789,6 +3793,7 @@ function currentPracticeCard(deck) {
 function revealPractice() {
   practice.revealed = true;
   clock.input();
+  countReveal();
   render();
 }
 
