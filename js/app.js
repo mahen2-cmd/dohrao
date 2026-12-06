@@ -6,6 +6,7 @@ import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
+import { answer as answerPractice, currentId, dropCard, isDone, practiceCards, startRound } from './practice.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
@@ -29,6 +30,8 @@ const toasts = document.getElementById('toasts');
 
 // The card currently on screen in study mode, and the session's answers for undo.
 const session = { deckId: null, cardId: null, revealed: false, done: 0, spoken: null, undo: createUndo() };
+// The practice round on screen: none of its answers is saved (see practice.js).
+const practice = { deckId: null, round: null, cardId: null, revealed: false, spoken: null };
 // Who is signed in ({ id, username, name, role }), or null.
 let account = null;
 // Set when the server could not be reached as the app started.
@@ -3078,6 +3081,7 @@ function renderDeck(deck) {
             editable && h('button', { type: 'button', class: 'danger', onclick: () => removeDeck(deck) }, icon('trash'), 'Delete deck'),
           ]),
           hasTopics && h('button', { class: 'btn topic-pick wide-only', type: 'button', title: 'Choose which topics to study', onclick: () => openTopicPicker(deck) }, h('span', null, filterLabel(deck, deck.studyFilter)), icon('chevron')),
+          canPractise(deck) && practiceLink(deck, 'btn wide-only'),
           c.total > 0
             ? h('a', { class: 'btn primary wide-only', href: `#/study/${deck.id}` }, icon('play'), `Study ${c.total}`)
             : h('button', { class: 'btn primary wide-only', type: 'button', disabled: true }, 'Nothing due'),
@@ -3389,6 +3393,7 @@ function deckDock(deck, c, editable) {
       'div',
       { class: 'dock-row' },
       editable && h('button', { class: 'btn dock-add', type: 'button', title: 'Add card', 'aria-label': 'Add card', onclick: () => openCardDialog({ deckId: deck.id }) }, icon('plus')),
+      canPractise(deck) && practiceLink(deck, 'btn lg'),
       c.total > 0
         ? h('a', { class: 'btn primary lg', href: `#/study/${deck.id}` }, icon('play'), `Study ${c.total.toLocaleString()}`)
         : h('button', { class: 'btn primary lg', type: 'button', disabled: true }, 'Nothing due'),
@@ -3438,6 +3443,14 @@ function intervalRuler(options, now) {
 
 // Sessions up to this many cards show a segment per card in the progress bar.
 const MAX_SEGMENTS = 24;
+
+/** How far through a session: one segment per card when short, a single bar when long. */
+function sessionBar(done, total, word = 'done') {
+  const label = `${done} of ${total} cards ${word}`;
+  return total > 1 && total <= MAX_SEGMENTS
+    ? h('div', { class: 'progress segments', role: 'img', 'aria-label': label }, Array.from({ length: total }, (_, i) => h('i', { class: i < done ? 'done' : '' })))
+    : h('div', { class: 'progress', role: 'img', 'aria-label': label }, h('div', { style: `width: ${total ? (done / total) * 100 : 100}%` }));
+}
 
 /** A side that is a word or a short phrase, plain text on one line, which the card sets larger. */
 const isShort = (text) => text.length <= 28 && !/\n|\\[([]|\[image:/.test(text);
@@ -3601,9 +3614,9 @@ function attachSwipe(card, options, now) {
 }
 
 /** On a phone, the study card's tools in a sheet: edit, listen again, delete. Null when there are none. */
-function cardOptions(card, deck) {
+function cardOptions(card, deck, revealed = session.revealed) {
   const editable = store.editable(deck.id);
-  const side = session.revealed ? 'back' : 'front';
+  const side = revealed ? 'back' : 'front';
   const items = [
     editable && h('button', { type: 'button', onclick: () => openCardDialog({ card }) }, icon('edit'), 'Edit card'),
     canSpeak() && hasSpeech(card, deck, side) && h('button', { type: 'button', onclick: () => speakSideOf(card, deck, side) }, icon('speaker'), 'Listen again'),
@@ -3622,12 +3635,7 @@ function renderStudy(deck) {
   const filtered = resolveFilter(deck, deck.studyFilter) !== null;
   const label = filterLabel(deck, deck.studyFilter);
   const total = session.done + c.total;
-  const progress = total ? (session.done / total) * 100 : 100;
-  // A short session shows one segment per card; a long one, a single bar.
-  const bar =
-    total > 1 && total <= MAX_SEGMENTS
-      ? h('div', { class: 'progress segments', role: 'img', 'aria-label': `${session.done} of ${total} cards done` }, Array.from({ length: total }, (_, i) => h('i', { class: i < session.done ? 'done' : '' })))
-      : h('div', { class: 'progress', role: 'img', 'aria-label': `${session.done} of ${total} cards done` }, h('div', { style: `width: ${progress}%` }));
+  const bar = sessionBar(session.done, total);
 
   const top = [
     h(
@@ -3676,6 +3684,7 @@ function renderStudy(deck) {
           !empty && !filtered && h('p', null, tomorrowText(c)),
           topicDone && h('button', { class: 'btn primary', type: 'button', onclick: () => { store.updateDeck(deck.id, { studyFilter: [] }); render(); } }, 'Study everything'),
           h('a', { class: topicDone ? 'btn' : 'btn primary', href: empty ? `#/deck/${deck.id}` : '#/' }, empty ? 'Go to deck' : 'Back to decks'),
+          !empty && canPractise(deck) && practiceLink(deck, 'btn'),
         ),
       ),
     );
@@ -3739,6 +3748,213 @@ function renderStudy(deck) {
   const flashcard = app.querySelector('.flashcard');
   if (!session.revealed) flashcard.addEventListener('click', (e) => isPhone() && isRevealTap(e.target, flashcard) && reveal());
   else if (isPhone()) attachSwipe(flashcard, options, now);
+}
+
+// ---- Practice ---------------------------------------------------------------
+
+/** Whether a deck has any cards to practise. */
+const canPractise = (deck) => practiceCards(deck, store.cardsIn(deck.id)).length > 0;
+
+/** A link that starts a practice round in a deck. */
+const practiceLink = (deck, cls) => h('a', { class: cls, href: `#/practice/${deck.id}` }, 'Practice');
+
+function startPracticeRound(deck) {
+  Object.assign(practice, {
+    deckId: deck.id,
+    round: startRound(practiceCards(deck, store.cardsIn(deck.id)).map((c) => c.id)),
+    cardId: null,
+    revealed: false,
+    spoken: null,
+  });
+}
+
+/** The round's card on screen, after taking out any card deleted, reserved or filtered out since it began. */
+function currentPracticeCard(deck) {
+  const set = resolveFilter(deck, deck.studyFilter);
+  for (let id = currentId(practice.round); id; id = currentId(practice.round)) {
+    const card = store.card(id);
+    if (card && card.deckId === deck.id && !card.reserved && inFilter(card, set, deck)) {
+      if (practice.cardId !== id) {
+        Object.assign(practice, { cardId: id, revealed: false });
+        clock.start(cardWords(card, false));
+      }
+      return card;
+    }
+    dropCard(practice.round, id);
+  }
+  practice.cardId = null;
+  return null;
+}
+
+function revealPractice() {
+  practice.revealed = true;
+  clock.input();
+  render();
+}
+
+/** Answer the practice card: nothing is scheduled, only the time spent is kept as study time. */
+function answerPracticeCard(gotIt) {
+  if (!practice.cardId || !practice.revealed) return;
+  store.addStudyTime(practice.deckId, clock.take(Date.now()));
+  answerPractice(practice.round, gotIt);
+  Object.assign(practice, { cardId: null, revealed: false });
+  render();
+}
+
+/** On a phone, swipe a shown practice answer: right for Got it, left for Missed it. */
+function attachPracticeSwipe(card) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollsX = (el) => el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible';
+  card.style.touchAction = 'pan-y';
+  const stamp = h('div', { class: 'swipe-stamp', 'aria-hidden': 'true' });
+  card.after(stamp);
+  let start = null;
+  const show = (dx, dy) => {
+    const rating = classifySwipe({ dx, dy, width: card.clientWidth, height: card.clientHeight, verticalAllowed: false });
+    if (!reduce) {
+      card.style.setProperty('--swipe-x', `${dx}px`);
+      card.style.setProperty('--swipe-rot', `${Math.max(-8, Math.min(8, dx / 20))}deg`);
+    }
+    const got = rating === Rating.Good ? true : rating === Rating.Again ? false : null;
+    stamp.className = `swipe-stamp ${got == null ? '' : got ? 'on good' : 'on again'}`;
+    stamp.textContent = got == null ? '' : got ? 'GOT IT' : 'MISSED IT';
+    return got;
+  };
+  const reset = () => {
+    start = null;
+    card.classList.remove('swiping');
+    show(0, 0);
+  };
+  card.addEventListener('pointerdown', (e) => {
+    if (start || e.pointerType !== 'touch' || !canSwipeFrom(e.target, { scrollsX, stop: card })) return;
+    start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    card.classList.add('swiping');
+  });
+  card.addEventListener('pointermove', (e) => {
+    if (start && e.pointerId === start.id) show(e.clientX - start.x, e.clientY - start.y);
+  });
+  card.addEventListener('pointerup', (e) => {
+    if (!start || e.pointerId !== start.id) return;
+    const got = show(e.clientX - start.x, e.clientY - start.y);
+    if (got == null) reset();
+    else answerPracticeCard(got);
+  });
+  card.addEventListener('pointercancel', (e) => start && e.pointerId === start.id && reset());
+}
+
+function renderPractice(deck) {
+  if (practice.deckId !== deck.id || !practice.round) startPracticeRound(deck);
+  const round = practice.round;
+  const card = currentPracticeCard(deck);
+  if (card) clock.setWords(cardWords(card, practice.revealed));
+  const filtered = resolveFilter(deck, deck.studyFilter) !== null;
+  const label = filterLabel(deck, deck.studyFilter);
+  const editable = store.editable(deck.id);
+
+  const top = [
+    h(
+      'div',
+      { class: 'study-top' },
+      h('a', { class: 'icon-btn', href: `#/deck/${deck.id}`, title: 'Stop practising', 'aria-label': 'Stop practising' }, icon('close')),
+      h('a', { class: 'icon-btn', href: '#/', title: 'Home (H)', 'aria-label': 'Home' }, icon('home')),
+      h('div', { class: 'study-title' }, filtered ? `${deck.name} · ${label}` : deck.name),
+      statusMark({ kind: 'practice' }, 'Practice', 'state'),
+      card && editable && h('div', { class: 'tools' }, iconButton('edit', 'Edit card (E)', () => openCardDialog({ card })), iconButton('trash', 'Delete card', () => removeCard(card), 'danger')),
+      card && h('span', { class: 'study-count phone-only' }, `${round.got.toLocaleString()} of ${round.total.toLocaleString()}`),
+      card && cardOptions(card, deck, practice.revealed),
+    ),
+    sessionBar(round.got, round.total, 'right'),
+  ];
+
+  if (!card) {
+    const empty = round.total === 0;
+    app.replaceChildren(
+      h(
+        'div',
+        { class: 'study screen-drill' },
+        top,
+        h(
+          'div',
+          { class: 'done' },
+          h('div', { class: 'badge' }, icon('check')),
+          h('h1', null, empty ? 'Nothing to practise yet' : 'Practice done'),
+          h('p', null, empty ? 'Study some cards first, then come back to practise them.' : `${round.firstTime.toLocaleString()} of ${round.total.toLocaleString()} right first time`),
+          !empty && h('button', { class: 'btn primary', type: 'button', onclick: () => { startPracticeRound(deck); render(); } }, 'Practice again'),
+          h('a', { class: empty ? 'btn primary' : 'btn', href: `#/deck/${deck.id}` }, 'Back to deck'),
+        ),
+      ),
+    );
+    return;
+  }
+
+  // Read the side that has just appeared, once.
+  const shown = `${card.id}:${practice.revealed}`;
+  if (practice.spoken !== shown) {
+    practice.spoken = shown;
+    const side = practice.revealed ? 'back' : 'front';
+    if (speaksSide(card, deck, side)) speakSideOf(card, deck, side);
+    else stopSpeaking();
+    if (!practice.revealed && speaksSide(card, deck, 'back')) prepareSideSpeech(card, deck, 'back');
+  }
+
+  app.replaceChildren(
+    h(
+      'div',
+      { class: 'study practice screen-drill' },
+      top,
+      h(
+        'div',
+        { class: 'flashcard' },
+        h('div', { class: `face question ${isShortSide(card, deck, 'front') ? 'short' : ''}` }, sideFace(card, deck, 'front')),
+        speakButton(card, deck, 'front'),
+        practice.revealed && [h('hr'), h('div', { class: `face answer ${isShortSide(card, deck, 'back') ? 'short' : ''}` }, sideFace(card, deck, 'back')), speakButton(card, deck, 'back')],
+      ),
+      h(
+        'div',
+        { class: 'answer-bar' },
+        practice.revealed
+          ? h(
+              'div',
+              { class: 'ratings two' },
+              h('button', { class: 'rate again', type: 'button', title: 'Missed it (1)', onclick: () => answerPracticeCard(false) }, h('span', { class: 'label' }, 'Missed it'), h('kbd', null, '1')),
+              h('button', { class: 'rate good', type: 'button', title: 'Got it (3, Space or Enter)', onclick: () => answerPracticeCard(true) }, h('span', { class: 'label' }, 'Got it'), h('kbd', null, '3 · Space')),
+            )
+          : [
+              revealCount() < REVEAL_HINTS && h('p', { class: 'reveal-hint phone-only' }, 'Tap anywhere to show the answer'),
+              h('button', { class: 'btn primary lg', type: 'button', onclick: revealPractice }, 'Show answer', h('kbd', null, 'Space')),
+            ],
+      ),
+    ),
+  );
+  markOverflow(app);
+  const flashcard = app.querySelector('.flashcard');
+  if (!practice.revealed) flashcard.addEventListener('click', (e) => isPhone() && isRevealTap(e.target, flashcard) && revealPractice());
+  else if (isPhone()) attachPracticeSwipe(flashcard);
+}
+
+/** The practice screen's keys: as in study, with 1 for Missed it and 3, Space or Enter for Got it. */
+function practiceKey(e) {
+  if (e.target.closest?.('input, textarea, select, [contenteditable], button, a, summary')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key.toLowerCase() === 'h') {
+    location.hash = '#/';
+    return;
+  }
+  const card = practice.cardId && store.card(practice.cardId);
+  if (!card) return;
+  const deck = store.deck(card.deckId);
+  if (e.key === ' ' || e.key === 'Enter') {
+    e.preventDefault();
+    if (practice.revealed) answerPracticeCard(true);
+    else revealPractice();
+  } else if (practice.revealed && (e.key === '1' || e.key === '3')) {
+    answerPracticeCard(e.key === '3');
+  } else if (e.key.toLowerCase() === 'r' && canSpeak()) {
+    speakSideOf(card, deck, deck.speak === 'front' || !practice.revealed ? 'front' : 'back');
+  } else if (e.key.toLowerCase() === 'e' && store.editable(deck.id)) {
+    e.preventDefault();
+    openCardDialog({ card });
+  }
 }
 
 // ---- Statistics -----------------------------------------------------------
@@ -5222,8 +5438,11 @@ function route() {
   return { view, id, deck: id && store.deck(id) };
 }
 
+// The screens where a card is being worked on, and the study time clock may run.
+const STUDY_VIEWS = ['study', 'practice'];
+
 function render() {
-  if (route().view !== 'study') clock.pause();
+  if (!STUDY_VIEWS.includes(route().view)) clock.pause();
   const { view, id, deck } = route();
   if (offline) return;
   // How it works is readable signed in or out, so a newcomer with only a link can read it.
@@ -5242,6 +5461,11 @@ function render() {
     session.deckId = null;
     stopSpeaking();
   }
+  // Leaving practice ends the round; coming back starts a fresh one.
+  if (view !== 'practice' && practice.deckId) {
+    Object.assign(practice, { deckId: null, round: null, cardId: null, revealed: false, spoken: null });
+    stopSpeaking();
+  }
   if (view !== 'deck') {
     query = '';
     filtersDeck = null;
@@ -5257,6 +5481,7 @@ function render() {
   else if (view === 'admin') renderAdmin();
   else if (view === 'deck' && deck) renderDeck(deck);
   else if (view === 'study' && deck) renderStudy(deck);
+  else if (view === 'practice' && deck) renderPractice(deck);
   else if (view === 'stats') renderStats(deck);
   else if (view === 'upcoming') renderUpcoming(deck);
   else if (view === 'reminders') renderReminders();
@@ -5264,7 +5489,9 @@ function render() {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (document.querySelector('dialog[open]') || route().view !== 'study') return;
+  if (document.querySelector('dialog[open]')) return;
+  if (route().view === 'practice') return practiceKey(e);
+  if (route().view !== 'study') return;
   // Ctrl+Z in a text box is the browser's own undo of the typing.
   if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
   if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'z') {

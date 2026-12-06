@@ -4311,3 +4311,12 @@ table.upcoming {
     justify-content: flex-end;
   }
 }
+
+/* Practice: two answers, Missed it and Got it, side by side at every width. */
+.ratings.two,
+.screen-drill .ratings.two {
+  grid-template-columns: 1fr 1fr;
+}
+.status.practice .dot {
+  color: var(--review);
+}
