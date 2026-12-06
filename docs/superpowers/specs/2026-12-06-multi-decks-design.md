@@ -25,7 +25,7 @@ The user builds decks a chapter per file (14 University Physics files on 2026-12
   - It turns on a tick box at the start of every deck row.
   - In Select mode, a click or tap anywhere on a row toggles it, and the row's own buttons (Study, settings, hide, delete) are hidden.
   - Picking with Ctrl/⌘ also turns Select mode on, so the ticks show what's picked.
-- **The bar.** While Select mode is on, a sticky bar shows at the bottom of the page: "3 decks picked", a "Move to folder" menu and "Done". With nothing picked it says "Pick decks to move".
+- **The bar.** While Select mode is on, a bar sticks to the top of the deck list (the phone's Start review button already fills the bottom): "3 decks picked", a "Move to folder" menu and "Done". With nothing picked it says "Pick decks to move".
   - The menu holds every folder, "No folder" (taking them out) and "New folder…", which asks for a name, then files them.
   - Done (or Escape) leaves Select mode and clears the picks.
 - **Dragging (computer)**

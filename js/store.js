@@ -570,6 +570,8 @@ export function setDeckFolder(deckId, folderId) {
  * shown decks are skipped. Returns how many decks moved.
  */
 export function moveDecks(ids, folderId, at) {
+  // A folder gone meanwhile (deleted on another device) leaves the decks loose.
+  if (folderId && !folders().some((f) => f.id === folderId)) folderId = null;
   const moving = ids.map(deck).filter((d) => d && !isHidden(d));
   for (const d of moving) {
     if ((d.folder ?? null) !== (folderId ?? null)) delete d.homeOrder;

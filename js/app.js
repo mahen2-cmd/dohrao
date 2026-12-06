@@ -149,7 +149,11 @@ document.addEventListener('click', (e) => {
   for (const open of document.querySelectorAll('details.menu[open]')) if (!open.contains(e.target) || e.target === open) open.removeAttribute('open');
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && isPhone()) for (const open of document.querySelectorAll('details.menu[open]')) open.removeAttribute('open');
+  if (e.key !== 'Escape' || !isPhone()) return;
+  const menus = document.querySelectorAll('details.menu[open]');
+  // Marked handled, so Escape on a sheet closes only the sheet (not Select mode too).
+  if (menus.length) e.preventDefault();
+  for (const open of menus) open.removeAttribute('open');
 });
 // A sheet takes the focus when it opens, so a keyboard or screen reader lands in it.
 document.addEventListener(
@@ -1612,16 +1616,20 @@ const ANKI_BUSY_TRIES = 6;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Send one Anki file to be read, waiting out a busy server. Resolves to its result, or throws the reason. */
-async function readAnkiFile(file) {
+async function readAnkiFile(file, onBusy) {
   for (let attempt = 1; ; attempt++) {
     // The whole package goes, as the server stores the images the cards show.
     const res = await fetch('api/anki', { method: 'POST', body: file });
     if (res.ok) return res.json();
     const reason = await res.text();
     if (res.status !== 429 || attempt >= ANKI_BUSY_TRIES) throw new Error(reason || 'Could not read that file.');
+    onBusy();
     await sleep((Number(res.headers.get('Retry-After')) || 10) * 1000);
   }
 }
+
+// True while a batch of Anki files is being read.
+let ankiReading = false;
 
 function pickAnkiFile() {
   const input = h('input', {
@@ -1631,22 +1639,37 @@ function pickAnkiFile() {
     onchange: async () => {
       const files = [...input.files];
       if (!files.length) return;
-      // With several files, a line says how far the reading has got, until it ends.
-      const status = files.length > 1 && h('div', { class: 'toast', role: 'status' });
-      if (status) toasts.append(status);
-      const results = [];
-      for (const [i, file] of files.entries()) {
-        if (status) status.textContent = `Reading ${i + 1} of ${files.length}…`;
-        try {
-          results.push({ file: file.name, data: await readAnkiFile(file) });
-        } catch (error) {
-          results.push({ file: file.name, error: error.message || 'Could not read that file.' });
+      // One batch at a time: a second would only compete with the first for the server.
+      if (ankiReading) return toast('Still reading the last Anki files. Try again when they are done.');
+      ankiReading = true;
+      // A line says how far the reading has got (with several files) or that the server is busy.
+      const status = h('div', { class: 'toast', role: 'status' });
+      const say = (text) => {
+        status.textContent = text;
+        if (!status.isConnected) toasts.append(status);
+      };
+      try {
+        const results = [];
+        for (const [i, file] of files.entries()) {
+          const where = files.length > 1 ? `Reading ${i + 1} of ${files.length}…` : '';
+          if (where) say(where);
+          try {
+            const data = await readAnkiFile(file, () => say(`The server is busy with another import. Trying again… ${where}`.trim()));
+            results.push({ file: file.name, data });
+          } catch (error) {
+            results.push({ file: file.name, error: error.message || 'Could not read that file.' });
+          }
         }
+        status.remove();
+        const merged = mergeAnkiResults(results);
+        if (merged.failed.length === files.length) return toast(merged.failed[0].error);
+        openAnkiDialog(files.length === 1 ? files[0].name : `${files.length} files`, merged);
+      } catch (error) {
+        toast(error.message || 'Could not import those files.');
+      } finally {
+        status.remove();
+        ankiReading = false;
       }
-      status?.remove();
-      const merged = mergeAnkiResults(results);
-      if (merged.failed.length === files.length) return toast(merged.failed[0].error);
-      openAnkiDialog(files.length === 1 ? files[0].name : `${files.length} files`, merged);
     },
   });
   input.click();
@@ -2044,27 +2067,35 @@ function endPicking() {
   Object.assign(picking, { on: false, ids: new Set(), anchor: null });
 }
 
-/** The shown decks in the order the home page lists them: open folders first, then loose decks. */
-function pageOrder() {
+/**
+ * The shown decks in the order the home page lists them: folders first, then loose decks. With
+ * `onScreen`, only decks in open folders, as a Shift-click range takes what can be seen.
+ */
+function pageOrder(onScreen = false) {
   const groups = store.homeGroups(store.decks());
   const open = openFolders();
-  return [...groups.folders.filter((g) => open.has(g.folder.id)).flatMap((g) => g.decks), ...groups.loose].map((d) => d.id);
+  const folders = onScreen ? groups.folders.filter((g) => open.has(g.folder.id)) : groups.folders;
+  return [...folders.flatMap((g) => g.decks), ...groups.loose].map((d) => d.id);
 }
+
+/** The picked decks still shown (a sync may have hidden or deleted some), in page order. */
+const pickedIds = () => pageOrder().filter((id) => picking.ids.has(id));
 
 /** Pick or unpick a deck; with `range`, pick every deck from the last one toggled to this one. */
 function pickDeck(id, range) {
   if (!picking.on) Object.assign(picking, { on: true, hash: location.hash });
-  if (range && picking.anchor) for (const other of pickRange(pageOrder(), picking.anchor, id)) picking.ids.add(other);
+  if (range && picking.anchor) for (const other of pickRange(pageOrder(true), picking.anchor, id)) picking.ids.add(other);
   else if (picking.ids.has(id)) picking.ids.delete(id);
   else picking.ids.add(id);
   picking.anchor = id;
   render();
+  // The page is drawn afresh: keep the keyboard on the deck just picked.
+  app.querySelector(`.deck[data-deck="${CSS.escape(id)}"] .deck-main`)?.focus();
 }
 
 /** File the picked decks in `folderId` (null: out of their folders) and say so. */
 function movePicked(folderId) {
-  const ids = pageOrder().filter((id) => picking.ids.has(id));
-  const moved = store.moveDecks(ids, folderId);
+  const moved = store.moveDecks(pickedIds(), folderId);
   endPicking();
   toastMoved(moved, folderId);
   render();
@@ -2105,7 +2136,7 @@ function dropDeck(folderId, at) {
   draggedDecks = null;
   document.body.classList.remove('dragging-deck');
   const moved = store.moveDecks(ids, folderId, at);
-  if (ids.length > 1) {
+  if (picking.ids.has(ids[0]) && picking.on) {
     endPicking();
     toastMoved(moved, folderId);
   }
@@ -2136,7 +2167,7 @@ function deckRow({ deck, c }) {
       ...(drags && {
         draggable: 'true',
         ondragstart: (e) => {
-          draggedDecks = picked ? pageOrder().filter((id) => picking.ids.has(id)) : [deck.id];
+          draggedDecks = picked ? pickedIds() : [deck.id];
           e.dataTransfer.effectAllowed = 'move';
           e.dataTransfer.setData('text/plain', deck.name);
           document.body.classList.add('dragging-deck');
@@ -2177,13 +2208,16 @@ function deckRow({ deck, c }) {
         },
       }),
     },
-    picking.on && h('span', { class: 'deck-pick', role: 'checkbox', 'aria-checked': String(picked), 'aria-label': `Pick ${deck.name}` }, picked && icon('check')),
+    picking.on && h('span', { class: 'deck-pick', 'aria-hidden': 'true' }, picked && icon('check')),
     h(
       'a',
       {
         class: 'deck-main',
         href: `#/deck/${deck.id}`,
         draggable: drags ? 'false' : null,
+        // In Select mode the link picks rather than opens, so it says whether it is picked.
+        role: picking.on ? 'checkbox' : null,
+        'aria-checked': picking.on ? String(picked) : null,
         // Ctrl/⌘-click picks the deck instead of opening it, and starts Select mode.
         onclick: (e) => {
           if (picking.on || !(e.ctrlKey || e.metaKey)) return;
@@ -2272,11 +2306,19 @@ function folderSection(folder, rows, open) {
 function pickMode() {
   Object.assign(picking, { on: true, hash: location.hash });
   render();
+  app.querySelector('.pick-bar .btn')?.focus();
+}
+
+/** Leave Select mode, putting the keyboard back on the Select button. */
+function leavePicking() {
+  endPicking();
+  render();
+  app.querySelector('.select-decks')?.focus();
 }
 
 /** The bar over the deck list in Select mode: how many are picked, where to move them, and Done. */
 function pickBar() {
-  const count = picking.ids.size;
+  const count = pickedIds().length;
   const item = (label, folderId, glyph) => h('button', { type: 'button', onclick: () => movePicked(folderId) }, glyph && icon(glyph), label);
   const move = h(
     'details',
@@ -2293,9 +2335,9 @@ function pickBar() {
   return h(
     'div',
     { class: 'pick-bar', role: 'region', 'aria-label': 'Picked decks' },
-    h('span', { class: 'pick-count' }, count ? `${plural(count, 'deck')} picked` : 'Pick decks to move'),
+    h('span', { class: 'pick-count', 'aria-live': 'polite' }, count ? `${plural(count, 'deck')} picked` : 'Pick decks to move'),
     count > 0 && move,
-    h('button', { class: 'btn', type: 'button', onclick: () => (endPicking(), render()) }, 'Done'),
+    h('button', { class: 'btn', type: 'button', onclick: leavePicking }, 'Done'),
   );
 }
 
@@ -2330,7 +2372,7 @@ function renderHome() {
             'div',
             { class: 'actions' },
             h('button', { class: 'btn wide-only', type: 'button', title: 'Import decks from an Anki .apkg file', onclick: pickAnkiFile }, icon('upload'), 'Import from Anki'),
-            !picking.on && h('button', { class: 'btn wide-only', type: 'button', title: 'Pick decks to move into a folder (or Ctrl/⌘-click a deck)', onclick: () => pickMode() }, icon('check'), 'Select'),
+            !picking.on && h('button', { class: 'btn wide-only select-decks', type: 'button', title: 'Pick decks to move into a folder (or Ctrl/⌘-click a deck)', onclick: () => pickMode() }, icon('check'), 'Select'),
             h('button', { class: 'btn wide-only', type: 'button', onclick: () => openDeckDialog() }, icon('plus'), 'New deck'),
             menu(
               'New deck or import',
@@ -5623,9 +5665,11 @@ function render() {
 
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
-  if (picking.on && e.key === 'Escape') {
-    endPicking();
-    return render();
+  if (picking.on && e.key === 'Escape' && !e.defaultPrevented) {
+    // Escape first closes an open menu (Move to folder, a folder's ⋯); only then leaves Select mode.
+    const menus = document.querySelectorAll('details.menu[open]');
+    if (menus.length) return menus.forEach((open) => open.removeAttribute('open'));
+    return leavePicking();
   }
   if (route().view === 'practice') return practiceKey(e);
   if (route().view !== 'study') return;

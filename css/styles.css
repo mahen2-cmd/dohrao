@@ -4392,6 +4392,10 @@ table.upcoming {
   display: none;
 }
 @media (max-width: 640px) {
+  /* The bar holds the Move to folder sheet; above the tab bar, so the sheet and its backdrop are too. */
+  .pick-bar {
+    z-index: 42;
+  }
   .picking .deck {
     padding-left: 40px;
   }

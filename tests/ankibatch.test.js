@@ -40,3 +40,9 @@ test('a file that failed is listed and adds nothing; sound shows if any file had
   assert.equal(merged.decks.length, 1);
   assert.equal(merged.sound, true);
 });
+
+test('a deck in a later file whose cards were all met already comes out empty', () => {
+  const merged = mergeAnkiResults([file('a.apkg', [deck(1, 'A', [11])]), file('b.apkg', [deck(2, 'B', [11])])]);
+  assert.deepEqual(merged.decks.map((d) => [d.name, d.cards.length]), [['A', 1], ['B', 0]]);
+  assert.equal(merged.repeated, 1);
+});

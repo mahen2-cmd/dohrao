@@ -1380,3 +1380,18 @@ test('several decks move into a folder together, last and in the order given', (
   assert.deepEqual(group(), ['D', 'A']);
   assert.deepEqual(store.homeGroups(store.decks()).loose.map((x) => x.name), ['B', 'C']);
 });
+
+test('moving decks skips hidden ones, can place them before a row, and treats a deleted folder as none', () => {
+  store.reset();
+  const [a, b, c] = ['A', 'B', 'C'].map((name) => store.createDeck({ name }));
+  const f = store.createFolder('Textbooks');
+  store.setHidden(c.id, true);
+  assert.equal(store.moveDecks([a.id, c.id], f.id), 1);
+  assert.equal(store.folderOf(store.deck(c.id)), null);
+  store.moveDecks([b.id], f.id, { id: a.id, after: false });
+  assert.deepEqual(store.homeGroups(store.decks()).folders[0].decks.map((x) => x.name), ['B', 'A']);
+  // A folder deleted (say, by another device) while the menu was open: the decks go loose.
+  store.moveDecks([a.id], 'no-such-folder');
+  assert.equal('folder' in store.deck(a.id), false);
+  assert.deepEqual(store.homeGroups(store.decks()).loose.map((x) => x.name), ['A']);
+});
