@@ -24,7 +24,10 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windows) => {
       const open = windows.find((client) => client.url.startsWith(self.registration.scope));
-      return open ? open.focus() : self.clients.openWindow('./');
+      if (!open) return self.clients.openWindow('./');
+      // Take the open window to the app's home too, where the cards are waiting.
+      const home = new URL('./', self.registration.scope).href;
+      return (open.navigate ? open.navigate(home).catch(() => open) : Promise.resolve(open)).then((client) => (client ?? open).focus());
     }),
   );
 });
