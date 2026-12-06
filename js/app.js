@@ -5,6 +5,7 @@ import { HELP, HELP_LANGS, HELP_LANG_KEY, initialHelpLang, isHelpKey } from './h
 import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
+import { mergeAnkiResults } from './ankibatch.js';
 import { folderTotals, totalsLine } from './home.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
 import { answer as answerPractice, currentId, dropCard, practiceCards, startRound } from './practice.js';
@@ -1606,27 +1607,52 @@ function openImportDialog(deck, fileName, rows, toReserve = false) {
 
 // ---- Import decks from Anki ---------------------------------------------------
 
+// The server reads one Anki file at a time for everyone; a busy answer is retried this often.
+const ANKI_BUSY_TRIES = 6;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Send one Anki file to be read, waiting out a busy server. Resolves to its result, or throws the reason. */
+async function readAnkiFile(file) {
+  for (let attempt = 1; ; attempt++) {
+    // The whole package goes, as the server stores the images the cards show.
+    const res = await fetch('api/anki', { method: 'POST', body: file });
+    if (res.ok) return res.json();
+    const reason = await res.text();
+    if (res.status !== 429 || attempt >= ANKI_BUSY_TRIES) throw new Error(reason || 'Could not read that file.');
+    await sleep((Number(res.headers.get('Retry-After')) || 10) * 1000);
+  }
+}
+
 function pickAnkiFile() {
   const input = h('input', {
     type: 'file',
     accept: '.apkg,.colpkg',
+    multiple: true,
     onchange: async () => {
-      const file = input.files[0];
-      if (!file) return;
-      try {
-        // The whole package goes, as the server stores the images the cards show.
-        const res = await fetch('api/anki', { method: 'POST', body: file });
-        if (!res.ok) throw new Error(await res.text());
-        openAnkiDialog(file.name, await res.json());
-      } catch (error) {
-        toast(error.message || 'Could not read that file.');
+      const files = [...input.files];
+      if (!files.length) return;
+      // With several files, a line says how far the reading has got, until it ends.
+      const status = files.length > 1 && h('div', { class: 'toast', role: 'status' });
+      if (status) toasts.append(status);
+      const results = [];
+      for (const [i, file] of files.entries()) {
+        if (status) status.textContent = `Reading ${i + 1} of ${files.length}…`;
+        try {
+          results.push({ file: file.name, data: await readAnkiFile(file) });
+        } catch (error) {
+          results.push({ file: file.name, error: error.message || 'Could not read that file.' });
+        }
       }
+      status?.remove();
+      const merged = mergeAnkiResults(results);
+      if (merged.failed.length === files.length) return toast(merged.failed[0].error);
+      openAnkiDialog(files.length === 1 ? files[0].name : `${files.length} files`, merged);
     },
   });
   input.click();
 }
 
-function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImages }) {
+function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImages, repeated = 0, failed = [] }) {
   const known = store.ankiCardIds();
   const incoming = decks
     .map((deck) => ({ ...deck, cards: deck.cards.filter((card) => !known.has(card.ankiId)) }))
@@ -1649,6 +1675,8 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
       .join(', ');
   };
   const notes = [
+    ...failed.map(({ file, error }) => `${file} could not be read: ${error}`),
+    repeated > 0 && `${plural(repeated, 'card')} ${repeated === 1 ? 'appears' : 'appear'} in more than one file and will be imported once.`,
     ...duplicates.map(({ deck, cards }) => `${plural(cards, 'card')} ${cards === 1 ? 'is' : 'are'} already in “${deck}” and will be skipped.`),
     suspended && `${plural(suspended, 'suspended card')} will be left out.`,
     blank && `${plural(blank, 'card')} with no text on the front will be left out.`,
