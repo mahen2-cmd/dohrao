@@ -3,7 +3,7 @@
 import * as api from './api.js';
 import { mergeCounts } from './counts.js';
 import { dayKey, streakOf } from './progress.js';
-import { queueOf } from './queue.js';
+import { DEFAULT_NEW_PER_DAY, queueOf } from './queue.js';
 import { readableTopicName, prefixGroup, resolveFilter, inFilter, effectiveTopic } from './topics.js';
 import { URDU_FIELDS } from './urdu.js';
 import { DAY, State, dayStart, newSchedule, nextDayAt, preview } from './fsrs.js';
@@ -24,7 +24,7 @@ import { DAY, State, dayStart, newSchedule, nextDayAt, preview } from './fsrs.js
 // person's answers) and `fsrs7Params` (34 FSRS-7 parameters, fitted). Both are personal.
 export const DECK_DEFAULTS = {
   scheduler: 'fsrs',
-  newPerDay: 20,
+  newPerDay: DEFAULT_NEW_PER_DAY,
   retention: 0.9,
   easyInterval: 4,
   speak: 'back',

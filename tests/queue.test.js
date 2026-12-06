@@ -50,6 +50,14 @@ test('reserve and hidden decks do not count', () => {
   assert.equal(dueTotal(view, today, nextDayAt(now)), 0);
 });
 
+test('a deck with no newPerDay gets the default allowance of 20 new cards', () => {
+  const now = new Date(2026, 0, 1, 9).getTime();
+  const cards = (n) => Array.from({ length: n }, (_, i) => ({ id: i, deckId: 'g', state: State.New, created: i }));
+  const view = (n) => ({ decks: [{ id: 'g', name: 'Given' }], cards: cards(n) });
+  assert.equal(dueTotal(view(3), dayStart(now), nextDayAt(now)), 3);
+  assert.equal(dueTotal(view(30), dayStart(now), nextDayAt(now)), 20);
+});
+
 test('minutesFor estimates from the last 30 study days', () => {
   const same = { daily: { '2026-12-04': 30 }, time: { '2026-12-04': { d: 600 } } };
   assert.equal(minutesFor(12, same, '2026-12-05'), 4);

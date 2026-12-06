@@ -4,6 +4,9 @@
 import { State } from './fsrs.js';
 import { inFilter, resolveFilter } from './topics.js';
 
+/** New cards a deck introduces each day unless it says otherwise. */
+export const DEFAULT_NEW_PER_DAY = 20;
+
 const isLearning = (c) => c.state === State.Learning || c.state === State.Relearning;
 
 /**
@@ -15,7 +18,7 @@ export function queueOf(deck, cards, today, tomorrow, filter) {
   const set = resolveFilter(deck, filter);
   const all = cards.filter((c) => !c.reserved);
   const introduced = all.filter((c) => c.introduced >= today).length;
-  const allowance = Math.max(0, deck.newPerDay - introduced);
+  const allowance = Math.max(0, (deck.newPerDay ?? DEFAULT_NEW_PER_DAY) - introduced);
   return {
     allowance,
     learning: all.filter((c) => isLearning(c) && inFilter(c, set, deck)).sort((a, b) => a.due - b.due),
