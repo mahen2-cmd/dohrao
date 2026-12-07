@@ -6,6 +6,7 @@ import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
 import { mergeAnkiResults } from './ankibatch.js';
+import { naturalOrder, suggestFolderName } from './importfolder.js';
 import { folderTotals, pickRange, totalsLine } from './home.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
 import { answer as answerPractice, currentId, dropCard, practiceCards, startRound, staysInRound } from './practice.js';
@@ -1687,6 +1688,31 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
   const fresh = incoming.reduce((sum, deck) => sum + deck.cards.filter((card) => card.state === State.New).length, 0);
   const reserved = h('input', { type: 'checkbox' });
 
+  // The folder the decks this import makes are filed in. Several new decks default to a new
+  // folder named after what their names share ("Decision Theory"); decks already here stay put.
+  const newDecks = store.newAnkiDecks(incoming);
+  const suggested = newDecks.length > 1 ? suggestFolderName(newDecks.map((deck) => deck.name)) : '';
+  const NEW_FOLDER = '\u0000new';
+  const canMake = store.folders().length < store.MAX_FOLDERS;
+  const folderName = h('input', { type: 'text', maxLength: 80, value: suggested, placeholder: 'e.g. Textbooks' });
+  const nameField = h('label', { class: 'field' }, h('span', null, 'New folder’s name'), folderName);
+  const folderChoice = h(
+    'select',
+    null,
+    h('option', { value: '', selected: !(suggested && canMake) }, 'No folder'),
+    store.folders().map((f) => h('option', { value: f.id }, f.name)),
+    canMake && h('option', { value: NEW_FOLDER, selected: Boolean(suggested) }, 'New folder…'),
+  );
+  const making = () => folderChoice.value === NEW_FOLDER;
+  const submit = h('button', { class: 'btn primary', type: 'submit', disabled: !total }, total ? `Import ${plural(total, 'card')}` : 'Import');
+  const update = () => {
+    nameField.style.display = making() ? '' : 'none';
+    submit.disabled = !total || (making() && !folderName.value.trim());
+  };
+  folderChoice.addEventListener('change', update);
+  folderName.addEventListener('input', update);
+  update();
+
   const breakdown = (cards) => {
     const count = (...states) => cards.filter((card) => states.includes(card.state)).length;
     return [
@@ -1716,12 +1742,23 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
     {
       onsubmit: (e) => {
         e.preventDefault();
+        if (submit.disabled) return;
         const touched = new Set();
-        const added = store.importAnkiDecks(incoming, Date.now(), { reserved: reserved.checked, touched });
+        const created = new Set();
+        const added = store.importAnkiDecks(incoming, Date.now(), { reserved: reserved.checked, touched, created });
+        let folder = null;
+        if (created.size && newDecks.length && folderChoice.value) {
+          folder = making() ? store.createFolder(folderName.value) : store.folders().find((f) => f.id === folderChoice.value);
+          if (folder) {
+            store.moveDecks(naturalOrder([...created].map(store.deck)).map((d) => d.id), folder.id);
+            keepFolderOpen(folder.id, true);
+          }
+        }
         dialog.close();
         for (const id of touched) requestSort(id);
+        const into = folder ? ` into ${folder.name}` : '';
         const onReserve = !reserved.checked ? '' : fresh === added ? ' onto the reserve' : `, ${fresh.toLocaleString()} of them on reserve`;
-        toast(`Imported ${plural(added, 'card')} from Anki${onReserve}`);
+        toast(`Imported ${plural(added, 'card')} from Anki${into}${onReserve}`);
       },
     },
     h(
@@ -1740,6 +1777,13 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
           h('tbody', null, incoming.map((deck) => h('tr', null, h('td', null, deck.name), h('td', null, breakdown(deck.cards))))),
         ),
       ),
+    newDecks.length > 0 &&
+      h(
+        'div',
+        { style: 'margin-top: 14px' },
+        h('label', { class: 'field' }, h('span', null, newDecks.length === 1 ? 'Folder for the new deck' : `Folder for the ${newDecks.length} new decks`), folderChoice),
+        nameField,
+      ),
     fresh > 0 &&
       h(
         'label',
@@ -1752,7 +1796,7 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
       'div',
       { class: 'modal-foot' },
       h('button', { class: 'btn', type: 'button', onclick: () => dialog.close() }, 'Cancel'),
-      h('button', { class: 'btn primary', type: 'submit', disabled: !total }, total ? `Import ${plural(total, 'card')}` : 'Import'),
+      submit,
     ),
   );
   const dialog = modal('Import from Anki', form, { onclose: render });
