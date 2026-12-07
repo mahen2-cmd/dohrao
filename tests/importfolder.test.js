@@ -9,6 +9,11 @@ test('suggests the shared part of the deck names, cut at a separator', () => {
   assert.equal(suggestFolderName(['Stewart - 9.1', 'Stewart - 9.2']), 'Stewart');
 });
 
+test('Anki subdeck names, joined with ::, leave no stray colon', () => {
+  assert.equal(suggestFolderName(['Languages::Portuguese', 'Languages::Spanish']), 'Languages');
+  assert.equal(suggestFolderName(['Bio::Cell::A', 'Bio::Cell::B']), 'Bio::Cell');
+});
+
 test('no suggestion without a shared prefix, a separator, or with a single name', () => {
   assert.equal(suggestFolderName(['Biology', 'Chemistry']), '');
   assert.equal(suggestFolderName(['Deck 1', 'Deck 2']), '');

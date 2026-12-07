@@ -1,7 +1,7 @@
 // Filing the decks an Anki import creates into a folder: a name to suggest for a new folder,
 // and the order the decks go in.
 
-// What ends a book's name in a deck's name: "Decision Theory: Ch. 1", "Physics — Waves".
+// What ends a book's name in a deck's name: "Decision Theory: Ch. 1", "Physics — Waves", "Book::Ch. 1".
 const SEPARATORS = [':', ' — ', ' – ', ' - '];
 
 /**
@@ -19,7 +19,8 @@ export function suggestFolderName(names) {
   }
   const cut = Math.max(...SEPARATORS.map((s) => prefix.lastIndexOf(s)));
   if (cut < 0) return '';
-  const name = prefix.slice(0, cut).trim();
+  // Anki joins subdecks with '::', so the cut can leave a colon behind: "Languages:".
+  const name = prefix.slice(0, cut).replace(/[\s:–—-]+$/, '');
   return name.length >= 2 ? name : '';
 }
 
