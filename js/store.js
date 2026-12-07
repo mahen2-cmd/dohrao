@@ -668,9 +668,9 @@ export function addCards(deckId, pairs, now = Date.now(), { reserved = false, to
  * Add decks read from an Anki file by the server, with every card's schedule as it was.
  * Importing the same file again adds only the cards that are not here yet. With `reserved`,
  * the new cards go on their deck's reserve, in Anki's order; cards already being studied keep
- * their schedule. Returns how many cards were added; a `touched` Set collects the ids of the decks that got cards.
+ * their schedule. Returns how many cards were added; a `touched` Set collects the ids of the decks that got cards, and a `created` Set those of the decks it made.
  */
-export function importAnkiDecks(imported, now = Date.now(), { reserved = false, touched } = {}) {
+export function importAnkiDecks(imported, now = Date.now(), { reserved = false, touched, created } = {}) {
   const known = ankiCardIds();
   let added = 0;
   for (const { ankiId, name, settings, cards } of imported) {
@@ -681,6 +681,7 @@ export function importAnkiDecks(imported, now = Date.now(), { reserved = false, 
     if (!d) {
       d = { ...DECK_DEFAULTS, ...settings, id: uid(), name, ankiId, created: now };
       state.decks.push(d);
+      created?.add(d.id);
     }
     for (const { history = [], ...c } of fresh) {
       const card = { ...newSchedule(now), ...c, id: uid(), deckId: d.id, ...reserveFlag(reserved && c.state === State.New) };
@@ -699,6 +700,14 @@ export function importAnkiDecks(imported, now = Date.now(), { reserved = false, 
 
 /** Anki's ids of the cards already imported. */
 export const ankiCardIds = () => new Set(state.cards.map((c) => c.ankiId).filter(Boolean));
+
+/** The incoming Anki decks an import would make here: those with new cards and no deck of yours yet. */
+export function newAnkiDecks(imported) {
+  const known = ankiCardIds();
+  return imported.filter(
+    ({ ankiId, cards }) => cards.some((c) => !known.has(c.ankiId)) && !state.decks.some((x) => x.ankiId === ankiId && editable(x.id)),
+  );
+}
 
 /**
  * Where the cards of an Anki file that are already here live: `[{ deck, cards }]`, one entry

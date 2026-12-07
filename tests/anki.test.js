@@ -353,6 +353,22 @@ test('importing into Recall adds decks once and makes the cards due as in Anki',
   assert.equal(store.cardsIn(deck.id).length, 8);
 });
 
+test('an Anki import says which decks it creates, not those it only tops up', async () => {
+  store.reset();
+  const { decks } = await readAnkiCollection(legacy(), NOW);
+  assert.deepEqual(store.newAnkiDecks(decks).map((d) => d.name), ['Languages::Portuguese']);
+  const created = new Set();
+  store.importAnkiDecks(decks, NOW, { created });
+  const [deck] = store.decks();
+  assert.deepEqual([...created], [deck.id]);
+  // Topping up the same deck creates nothing.
+  store.deleteCard(store.cardsIn(deck.id)[0].id);
+  assert.deepEqual(store.newAnkiDecks(decks), []);
+  const again = new Set();
+  assert.equal(store.importAnkiDecks(decks, NOW, { created: again }), 1);
+  assert.equal(again.size, 0);
+});
+
 test('an Anki import says which decks already hold its cards', async () => {
   store.reset();
   const { decks } = await readAnkiCollection(legacy(), NOW);
