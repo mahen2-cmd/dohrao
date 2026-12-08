@@ -106,7 +106,11 @@ On a writing deck every card is typed. The front shows the English (or the Urdu)
 - **Right:** a green mark, then **Hard**, **Good** or **Easy**.
 - **Wrong, or left empty:** your answer with the mistakes marked, the right answer under it, and **Again** alone.
 
-Capitals, punctuation and extra spaces don't count; accents and articles do, so "o ano" is right and "ano" or "o anó" is wrong. When an answer gives choices, such as "Obrigado. / Obrigada." for "Thank you (m / f)", either one is right; when the English lists several things, such as "the father / the mother", the whole answer is needed, and it can be typed with commas or spaces in place of the slash. Notes in brackets, like "(Lisbon word)", and anything below a "Show more" line don't need typing. A card whose answer is an image or maths is shown and rated as on any other deck. A deck is made a writing deck by its owner with `scripts/make-writing-deck.js`; the people it is given to study it the same way. Practice mode flips the cards as usual.
+Capitals, punctuation and extra spaces don't count; accents and articles do, so "o ano" is right and "ano" or "o anó" is wrong. When an answer gives choices, such as "Obrigado. / Obrigada." for "Thank you (m / f)", either one is right; when the English lists several things, such as "the father / the mother", the whole answer is needed, and it can be typed with commas or spaces in place of the slash. Notes in brackets, like "(Lisbon word)", and anything below a "Show more" line don't need typing. A card whose answer is an image or maths is shown and rated as on any other deck. A deck is made a writing deck by its owner, copying an existing deck on the server with `node scripts/copy-deck.js --data <dir> --username <owner> --deck "<deck>" --writing`; the people it is given to study it the same way. Practice mode flips the cards as usual.
+
+### Reversed decks
+
+The same script with `--reversed` copies a deck with each card's front and back swapped, so Português A1 (English front) gives "Português A1 – Reversed" with the Portuguese on the front. The deck's languages swap with the sides, so each side is still read in its own language, and the Urdu stays with the English, now on the back. It is studied like any deck: Show answer, then rate. Auto-play reads the back by default; set it to **Front** in the deck's settings to hear the Portuguese as each card appears.
 
 ### On a phone
 

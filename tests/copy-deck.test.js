@@ -9,7 +9,8 @@ import { openDb } from '../server/db.js';
 import { createUser } from '../server/auth.js';
 import { CARD_CONTENT } from '../server/fields.js';
 import { State } from '../js/fsrs.js';
-import { makeWritingDeck } from '../scripts/make-writing-deck.js';
+import { copyDeck } from '../scripts/copy-deck.js';
+import { needsUrdu, portugueseSide } from '../js/urdu.js';
 
 const NOW = 1_800_000_000_000;
 const NAME = 'Português A1 – Writing';
@@ -36,7 +37,7 @@ async function setup(db = openDb(':memory:')) {
   return { db, admin, ben, cards };
 }
 
-const run = (db, extra = {}) => makeWritingDeck(db, { ownerUsername: 'admin', sourceName: 'Português A1', name: NAME, now: NOW, ...extra });
+const run = (db, extra = {}) => copyDeck(db, { ownerUsername: 'admin', sourceName: 'Português A1', name: NAME, writing: true, now: NOW, ...extra });
 const rows = (db, table) => db.prepare(`SELECT * FROM ${table} ORDER BY rowid`).all();
 const pick = (obj, keys) => Object.fromEntries(Object.entries(obj).filter(([k]) => keys.includes(k)));
 
@@ -111,7 +112,7 @@ test('dry run writes nothing', async () => {
     const db = openDb(join(dir, 'recall.db'));
     await setup(db);
     db.close();
-    const cli = spawnSync(process.execPath, ['scripts/make-writing-deck.js', '--data', dir, '--username', 'admin', '--deck', 'Português A1', '--dry-run'], { encoding: 'utf8' });
+    const cli = spawnSync(process.execPath, ['scripts/copy-deck.js', '--data', dir, '--username', 'admin', '--deck', 'Português A1', '--writing', '--dry-run'], { encoding: 'utf8' });
     assert.equal(cli.status, 0, cli.stderr);
     assert.match(cli.stdout, /Dry run\. Would copy 3 cards into "Português A1 – Writing"/);
     const check = openDb(join(dir, 'recall.db'));
@@ -129,7 +130,7 @@ test('a real run backs up first, then copies, and a second run is refused', asyn
     const db = openDb(join(dir, 'recall.db'));
     await setup(db);
     db.close();
-    const cli = () => spawnSync(process.execPath, ['scripts/make-writing-deck.js', '--data', dir, '--username', 'admin', '--deck', 'Português A1'], { encoding: 'utf8' });
+    const cli = () => spawnSync(process.execPath, ['scripts/copy-deck.js', '--data', dir, '--username', 'admin', '--deck', 'Português A1', '--writing'], { encoding: 'utf8' });
     const first = cli();
     assert.equal(first.status, 0, first.stderr);
     assert.match(first.stdout, /Copied 3 cards into "Português A1 – Writing"/);
@@ -143,4 +144,47 @@ test('a real run backs up first, then copies, and a second run is refused', asyn
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("a reversed copy swaps each card's sides and the deck's languages", async () => {
+  const { db, cards: source } = await setup();
+  const { deckId } = run(db, { writing: false, reversed: true, name: 'Português A1 – Reversed' });
+  const deck = JSON.parse(db.prepare('SELECT data FROM decks WHERE id = ?').get(deckId).data);
+  assert.equal(deck.frontLang, 'pt-PT');
+  assert.equal(deck.backLang, 'en-US');
+  assert.equal('writing' in deck, false);
+  const copies = db.prepare('SELECT data FROM cards WHERE deck_id = ?').all(deckId).map((r) => JSON.parse(r.data));
+  for (const s of source) {
+    const c = copies.find((x) => x.created === s.created);
+    assert.equal(c.front, s.back);
+    assert.equal(c.back, s.front);
+    assert.equal(portugueseSide(c, deck), 'front');
+  }
+  const withUrdu = copies.find((c) => c.urdu);
+  assert.equal(needsUrdu(withUrdu, deck), false);
+});
+
+const cliIn = async (args) => {
+  const dir = mkdtempSync(join(tmpdir(), 'copy-'));
+  const db = openDb(join(dir, 'recall.db'));
+  await setup(db);
+  db.close();
+  const out = spawnSync(process.execPath, ['scripts/copy-deck.js', '--data', dir, '--username', 'admin', '--deck', 'Português A1', ...args], { encoding: 'utf8' });
+  const check = openDb(join(dir, 'recall.db'));
+  const decks = rows(check, 'decks').length;
+  check.close();
+  rmSync(dir, { recursive: true, force: true });
+  return { out, decks };
+};
+
+test('the CLI needs --writing or --reversed', async () => {
+  const { out, decks } = await cliIn([]);
+  assert.equal(out.status, 2);
+  assert.equal(decks, 1);
+});
+
+test('the CLI names a reversed copy', async () => {
+  const { out } = await cliIn(['--reversed', '--dry-run']);
+  assert.equal(out.status, 0, out.stderr);
+  assert.match(out.stdout, /Would copy 3 cards into "Português A1 – Reversed"/);
 });
