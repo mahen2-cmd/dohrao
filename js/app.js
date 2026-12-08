@@ -3937,7 +3937,8 @@ function renderStudy(deck) {
   const expected = typedAnswer(card, deck);
   const allowed = allowedRatings(session.correct);
   const spaceRating = session.correct === false ? Rating.Again : Rating.Good;
-  const typedFocused = document.activeElement?.classList.contains('typed-answer');
+  const focusedBox = document.activeElement?.classList.contains('typed-answer') ? document.activeElement : null;
+  const caret = focusedBox ? [focusedBox.selectionStart, focusedBox.selectionEnd] : null;
 
   // Read the side that has just appeared, once.
   const shown = `${card.id}:${session.revealed}`;
@@ -4000,11 +4001,14 @@ function renderStudy(deck) {
   else if (session.revealed && isPhone()) attachSwipe(flashcard, options, now, allowed);
   // The box keeps the keyboard across redraws; on a desktop it takes it as each card appears.
   const box = app.querySelector('.typed-answer');
-  if (box && (typedFocused || !isPhone())) {
+  if (box && (focusedBox || !isPhone())) {
     box.focus();
-    box.setSelectionRange(box.value.length, box.value.length);
+    box.setSelectionRange(...(caret ?? [box.value.length, box.value.length]));
   }
 }
+
+/** Whether an answer is being typed on the study screen right now. */
+const typingAnswer = () => route().view === 'study' && document.activeElement?.classList.contains('typed-answer');
 
 /** The answer box of a typed card, with the accent letters under it. Enter checks. */
 function answerBox(expected) {
@@ -5883,7 +5887,9 @@ try {
   // Signed in even if the name did not come back; the menu then just says "Account".
   if (signedIn) account = me?.user ?? {};
   store.onStorageChange((message) => {
-    render();
+    // A redraw while someone types an answer would swap the box under them, closing a phone's
+    // keyboard or cutting a word being composed. The next check or answer draws the change.
+    if (!typingAnswer()) render();
     if (message) toast(message);
   });
   applyTheme();

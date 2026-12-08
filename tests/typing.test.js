@@ -20,7 +20,7 @@ test('the expected answer drops bracketed notes', () => {
 });
 
 test('either side of a slash is an answer, as is the whole', () => {
-  assert.deepEqual(expect('interessado / interessada').options, ['interessado / interessada', 'interessado', 'interessada']);
+  assert.deepEqual(expect('interessado / interessada').options, ['interessado interessada', 'interessado', 'interessada']);
 });
 
 test('only the text before Show more is asked for', () => {
@@ -75,4 +75,24 @@ test('only writing: true makes a writing deck', () => {
   assert.equal(isWritingDeck({ writing: true }), true);
   assert.equal(isWritingDeck({}), false);
   assert.equal(isWritingDeck({ writing: 'yes' }), false);
+});
+
+const pair = (front, back) => expectedAnswer({ front, back }, deck);
+
+test('a list on the front needs every part of the answer', () => {
+  const e = pair('the father / the mother', 'o pai / a mãe');
+  assert.equal(checkAnswer('o pai', e), false);
+  assert.equal(checkAnswer('o pai / a mãe', e), true);
+  assert.equal(checkAnswer('Sim', pair('Yes / No', 'Sim. / Não.')), false);
+});
+
+test('choices in brackets on the front still accept one part', () => {
+  const e = pair('Thank you (m / f)', 'Obrigado. / Obrigada.');
+  assert.equal(checkAnswer('obrigada', e), true);
+  assert.equal(checkAnswer('interessado', pair('interested', 'interessado / interessada')), true);
+});
+
+test('the whole answer may be typed with commas, spaces or a bare slash', () => {
+  const e = pair('the father / the mother', 'o pai / a mãe');
+  for (const typed of ['o pai, a mãe', 'o pai a mãe', 'o pai/a mãe']) assert.equal(checkAnswer(typed, e), true, typed);
 });

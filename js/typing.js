@@ -1,12 +1,13 @@
 // Typed answers on writing decks: what counts as right, where a wrong answer differs, and
 // which ratings each outcome allows. Pure, so the study screen and the tests share it.
 import { hasRichContent, speechText, splitMore } from './content.js';
-import { portugueseSide } from './urdu.js';
+import { englishSide, portugueseSide } from './urdu.js';
 
 /** The accent buttons under the answer box, in order. */
 export const ACCENTS = ['á', 'à', 'â', 'ã', 'ç', 'é', 'ê', 'í', 'ó', 'ô', 'õ', 'ú'];
 
-const PUNCTUATION = /[.,!?¡¿;:"'«»\-–—]/g;
+// A slash counts as a space, so "o pai / a mãe" may be typed "o pai, a mãe" or "o pai a mãe".
+const PUNCTUATION = /[.,!?¡¿;:"'«»\-–—/]/g;
 
 /** Text as compared: no bracketed notes or punctuation, lower case, single spaces. Accents stay. */
 export const normaliseAnswer = (text) =>
@@ -22,8 +23,16 @@ export const normaliseAnswer = (text) =>
 const plainShown = (raw) => speechText(splitMore(raw).shown.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' '));
 
 /**
+ * Whether a " / " on the Portuguese side offers choices rather than a list: it does unless the
+ * English side lists several things too ("the father / the mother"). A " / " in brackets, as in
+ * "Thank you (m / f)", is a note about choices, not a list.
+ */
+const offersChoices = (card, deck) => !plainShown(card[englishSide(card, deck)] ?? '').replace(/\([^)]*\)/g, ' ').includes(' / ');
+
+/**
  * What a card's Portuguese side asks to be typed: `shown`, its text, and `options`, the answers
- * accepted (the whole, then each side of a " / "). Null when it holds an image or maths, or no words.
+ * accepted: the whole, and each side of a " / " when those are choices (see offersChoices). Null
+ * when it holds an image or maths, or no words.
  */
 export function expectedAnswer(card, deck) {
   const raw = card[portugueseSide(card, deck)] ?? '';
@@ -31,7 +40,7 @@ export function expectedAnswer(card, deck) {
   const shown = plainShown(raw);
   const whole = normaliseAnswer(shown);
   if (!whole) return null;
-  const parts = shown.includes(' / ') ? shown.split(' / ').map(normaliseAnswer) : [];
+  const parts = shown.includes(' / ') && offersChoices(card, deck) ? shown.split(' / ').map(normaliseAnswer) : [];
   return { shown, options: [...new Set([whole, ...parts])].filter(Boolean) };
 }
 
@@ -64,7 +73,7 @@ export function diffAnswer(typed, expected) {
   const kept = lcsMarks(lower, Array.from(target));
   const runs = [];
   chars.forEach((c, i) => {
-    const ok = kept[i] || /[\s.,!?¡¿;:"'«»\-–—]/.test(c);
+    const ok = kept[i] || /[\s.,!?¡¿;:"'«»\-–—/]/.test(c);
     if (runs.length && runs.at(-1).ok === ok) runs.at(-1).text += c;
     else runs.push({ text: c, ok });
   });
