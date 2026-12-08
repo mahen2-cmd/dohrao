@@ -236,6 +236,19 @@ test('topic fields are shared with people the deck is given to', async () => {
   assert.equal(view.cards.find((c) => c.id === 'c1').topic, 't1');
 });
 
+test('a writing deck reaches the people it is given to and only its owner changes it', async () => {
+  const { db, ana, ben, deck } = await seed();
+  applyChanges(db, ana.id, { decks: [{ ...deck, writing: true }] }, NOW);
+  give(db, 'd1', ben.id);
+  const given = buildView(db, ben.id, NOW).decks[0];
+  assert.equal(given.writing, true);
+  applyChanges(db, ben.id, { decks: [{ ...given, writing: false, newPerDay: 5 }] }, NOW);
+  assert.equal(JSON.parse(db.prepare('SELECT data FROM decks WHERE id = ?').get('d1').data).writing, true);
+  const after = buildView(db, ben.id, NOW).decks[0];
+  assert.equal(after.writing, true);
+  assert.equal(after.newPerDay, 5);
+});
+
 test('stale card content keeps the newer topic', async () => {
   const { db, ana } = await seed();
   setStored(db, 'cards', 'c1', { topic: 't9', topicBy: 'ai', topicAt: NOW + 50 });

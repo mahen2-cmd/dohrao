@@ -532,6 +532,7 @@ test("a given deck's content cannot be edited, but it can be studied and its res
   assert.throws(() => store.addReversed(['g0'], T0), readOnly);
   assert.throws(() => store.deleteDeck('given'), readOnly);
   for (const key of DECK_SHARED) assert.throws(() => store.updateDeck('given', { [key]: 'x' }), readOnly);
+  assert.throws(() => store.updateDeck('given', { writing: false }), readOnly);
   assert.equal(store.card('g0').front, 'one');
   assert.equal(store.cardsIn('given').length, 3);
   assert.equal(store.decks().length, 2);
