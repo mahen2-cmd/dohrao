@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { ACCENTS, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck, normaliseAnswer } from '../js/typing.js';
+
+const deck = { frontLang: 'en-GB', backLang: 'pt-PT' };
+const expect = (back) => expectedAnswer({ front: 'x', back }, deck);
+
+test('the accent buttons, in order', () => {
+  assert.deepEqual(ACCENTS, ['á', 'à', 'â', 'ã', 'ç', 'é', 'ê', 'í', 'ó', 'ô', 'õ', 'ú']);
+});
+
+test('normalising ignores case, punctuation and spacing but keeps accents', () => {
+  assert.equal(normaliseAnswer('  A Casa é NOVA. '), 'a casa é nova');
+  assert.equal(normaliseAnswer('«Olá!» — tudo bem?'), 'olá tudo bem');
+});
+
+test('the expected answer drops bracketed notes', () => {
+  assert.deepEqual(expect('a bica (Lisbon word)').options, ['a bica']);
+});
+
+test('either side of a slash is an answer, as is the whole', () => {
+  assert.deepEqual(expect('interessado / interessada').options, ['interessado / interessada', 'interessado', 'interessada']);
+});
+
+test('only the text before Show more is asked for', () => {
+  assert.equal(expect('o ano\nShow more\nnotes').shown, 'o ano');
+});
+
+test('images, maths and empty answers cannot be typed', () => {
+  assert.equal(expect('[image:0123456789abcdef0123456789abcdef.png]'), null);
+  assert.equal(expect('\\( x^2 \\)'), null);
+  assert.equal(expect('...'), null);
+});
+
+test('a reversed card takes its answer from the front', () => {
+  assert.deepEqual(expectedAnswer({ front: 'o gato', back: 'the cat', reversed: true }, deck).options, ['o gato']);
+});
+
+test('accents count, capitals and the full stop do not', () => {
+  const e = expect('Olá.');
+  assert.equal(checkAnswer('olá', e), true);
+  assert.equal(checkAnswer('OLÁ', e), true);
+  assert.equal(checkAnswer('ola', e), false);
+  assert.equal(checkAnswer('', e), false);
+});
+
+test('articles count, spacing does not', () => {
+  const e = expect('o ano');
+  assert.equal(checkAnswer('ano', e), false);
+  assert.equal(checkAnswer('o anó', e), false);
+  assert.equal(checkAnswer(' o  ano ', e), true);
+});
+
+test('one option of several is right', () => {
+  assert.equal(checkAnswer('interessada', expect('interessado / interessada')), true);
+});
+
+test('the diff marks the wrong letters of what was typed', () => {
+  const runs = diffAnswer('o anó', expect('o ano'));
+  assert.equal(runs.map((r) => r.text).join(''), 'o anó');
+  const wrong = runs.filter((r) => !r.ok);
+  assert.equal(wrong.length, 1);
+  assert.equal(wrong[0].text, 'ó');
+  assert.deepEqual(diffAnswer('', expect('o ano')), []);
+});
+
+test('which ratings are allowed', () => {
+  assert.deepEqual(allowedRatings(null), [1, 2, 3, 4]);
+  assert.deepEqual(allowedRatings(true), [2, 3, 4]);
+  assert.deepEqual(allowedRatings(false), [1]);
+});
+
+test('only writing: true makes a writing deck', () => {
+  assert.equal(isWritingDeck({ writing: true }), true);
+  assert.equal(isWritingDeck({}), false);
+  assert.equal(isWritingDeck({ writing: 'yes' }), false);
+});

@@ -1,0 +1,78 @@
+// Typed answers on writing decks: what counts as right, where a wrong answer differs, and
+// which ratings each outcome allows. Pure, so the study screen and the tests share it.
+import { hasRichContent, speechText, splitMore } from './content.js';
+import { portugueseSide } from './urdu.js';
+
+/** The accent buttons under the answer box, in order. */
+export const ACCENTS = ['á', 'à', 'â', 'ã', 'ç', 'é', 'ê', 'í', 'ó', 'ô', 'õ', 'ú'];
+
+const PUNCTUATION = /[.,!?¡¿;:"'«»\-–—]/g;
+
+/** Text as compared: no bracketed notes or punctuation, lower case, single spaces. Accents stay. */
+export const normaliseAnswer = (text) =>
+  String(text ?? '')
+    .normalize('NFC')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(PUNCTUATION, ' ')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** A side's plain text before any "Show more" line, without markup. */
+const plainShown = (raw) => speechText(splitMore(raw).shown.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' '));
+
+/**
+ * What a card's Portuguese side asks to be typed: `shown`, its text, and `options`, the answers
+ * accepted (the whole, then each side of a " / "). Null when it holds an image or maths, or no words.
+ */
+export function expectedAnswer(card, deck) {
+  const raw = card[portugueseSide(card, deck)] ?? '';
+  if (hasRichContent(raw)) return null;
+  const shown = plainShown(raw);
+  const whole = normaliseAnswer(shown);
+  if (!whole) return null;
+  const parts = shown.includes(' / ') ? shown.split(' / ').map(normaliseAnswer) : [];
+  return { shown, options: [...new Set([whole, ...parts])].filter(Boolean) };
+}
+
+/** Whether what was typed is one of the accepted answers. */
+export const checkAnswer = (typed, expected) => expected.options.includes(normaliseAnswer(typed));
+
+/** The characters of `a` that are part of a longest common subsequence with `b`. */
+function lcsMarks(a, b) {
+  const t = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const kept = new Array(a.length).fill(false);
+  for (let i = 0, j = 0; i < a.length && j < b.length; ) {
+    if (a[i] === b[j]) { kept[i++] = true; j++; }
+    else if (t[i + 1][j] >= t[i][j + 1]) i++;
+    else j++;
+  }
+  return kept;
+}
+
+/** How far apart two strings are, by the characters they don't share in order. */
+const distance = (a, b) => a.length + b.length - 2 * lcsMarks(a, b).filter(Boolean).length;
+
+/** What was typed, in runs marked `ok: false` where it differs from the nearest accepted answer. */
+export function diffAnswer(typed, expected) {
+  const chars = Array.from(String(typed ?? '').normalize('NFC'));
+  if (chars.length === 0) return [];
+  const lower = chars.map((c) => c.toLowerCase());
+  const target = expected.options.reduce((best, o) => (distance(lower, Array.from(o)) < distance(lower, Array.from(best)) ? o : best));
+  const kept = lcsMarks(lower, Array.from(target));
+  const runs = [];
+  chars.forEach((c, i) => {
+    const ok = kept[i] || /[\s.,!?¡¿;:"'«»\-–—]/.test(c);
+    if (runs.length && runs.at(-1).ok === ok) runs.at(-1).text += c;
+    else runs.push({ text: c, ok });
+  });
+  return runs;
+}
+
+/** The ratings allowed: all four on an untyped card, Hard to Easy when right, Again when wrong. */
+export const allowedRatings = (correct) => (correct === null ? [1, 2, 3, 4] : correct ? [2, 3, 4] : [1]);
+
+/** Whether a deck asks for every answer to be typed. */
+export const isWritingDeck = (deck) => deck?.writing === true;
