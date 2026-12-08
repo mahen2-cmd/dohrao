@@ -99,6 +99,15 @@ After that, the schedule depends on the deck's scheduling setting:
 
 In all three, forgetting a review card sends it through one 10-minute relearning step. A deck can switch between them at any time, because all three sets of scheduling data are kept for every card.
 
+### Writing decks
+
+On a writing deck every card is typed. The front shows the English (or the Urdu), you type the Portuguese in the box and press **Enter** or **Check**. The buttons under the box add accented letters: á à â ã ç é ê í ó ô õ ú.
+
+- **Right:** a green mark, then **Hard**, **Good** or **Easy**.
+- **Wrong, or left empty:** your answer with the mistakes marked, the right answer under it, and **Again** alone.
+
+Capitals, punctuation and extra spaces don't count; accents and articles do, so "o ano" is right and "ano" or "o anó" is wrong. When an answer gives choices, such as "interessado / interessada", either one is right. Notes in brackets, like "(Lisbon word)", and anything below a "Show more" line don't need typing. A card whose answer is an image or maths is shown and rated as on any other deck. A deck is made a writing deck by its owner with `scripts/make-writing-deck.js`; the people it is given to study it the same way. Practice mode flips the cards as usual.
+
 ### On a phone
 
 - **Tap the card** to show the answer, or press **Show answer** at the bottom.
@@ -111,6 +120,7 @@ In all three, forgetting a review card sends it through one 10-minute relearning
 | Key | Action |
 |---|---|
 | `Space` or `Enter` | Show the answer, then rate Good |
+| `Enter` | On a writing deck, check what you typed; then `Space` or `Enter` rates Good, or Again after a wrong answer |
 | `1` `2` `3` `4` | Again, Hard, Good, Easy |
 | `R` | Replay the audio |
 | `E` | Edit the current card |
@@ -128,6 +138,8 @@ Each deck has its own:
 - **Front language** and **Back language** (default English (US) and Portuguese): the language each side is read in.
 - **Speaking speed**, from normal down to very slow.
 - **Keep the audio made for this deck** (on by default). Turn it off for decks that are mostly maths: audio is then made each time a side is played and thrown away after, and `npm run cache-voice` leaves the deck out.
+
+A writing deck says so in its settings. It isn't something you can switch; see [Writing decks](#writing-decks).
 
 ## Maths and images
 

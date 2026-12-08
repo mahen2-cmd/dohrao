@@ -4328,6 +4328,103 @@ table.upcoming {
 .screen-drill .ratings.two {
   grid-template-columns: 1fr 1fr;
 }
+/* Writing decks: after a right answer Hard, Good and Easy; after a wrong one Again alone. */
+.ratings.three,
+.screen-drill .ratings.three {
+  grid-template-columns: 1fr 1.35fr 1fr;
+}
+.ratings.one,
+.screen-drill .ratings.one {
+  grid-template-columns: minmax(0, 280px);
+  justify-content: center;
+}
+
+/* The answer box of a typed card, the accent letters under it, and the marked result. */
+.typed {
+  width: min(100%, 540px);
+  margin: 32px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.typed-answer {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-card);
+  font-size: clamp(21px, 2.8vw, 26px);
+  text-align: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.typed-answer:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.accents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.accents button {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  font-family: var(--font-card);
+  font-size: 18px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+.accents button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.typed-result {
+  margin: 28px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-card);
+  font-size: clamp(21px, 2.8vw, 26px);
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: reveal 0.35s var(--ease);
+}
+.typed-result.right {
+  color: var(--review);
+}
+.typed-result.wrong {
+  display: block;
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+.typed-result.wrong mark {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: 3px;
+  text-decoration-color: var(--danger);
+}
+.typed-result .none {
+  color: var(--muted);
+  font-style: italic;
+}
+@media (max-width: 640px) {
+  .typed {
+    margin-top: 20px;
+  }
+  .accents button {
+    min-width: 34px;
+    height: 36px;
+  }
+}
+
 .status.practice .dot {
   color: var(--review);
 }

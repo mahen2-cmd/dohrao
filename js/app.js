@@ -16,6 +16,7 @@ import { DEFAULT_MINUTE } from './reminders.js';
 import * as store from './store.js';
 import { createStudyClock, formatStudyTime, isStudying, wordCount } from './studytime.js';
 import { effectiveTopic, filterLabel, inFilter, readableTopicName, resolveFilter, topicKeyFromFileName, topicLabel } from './topics.js';
+import { ACCENTS, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck } from './typing.js';
 import { canTranslateDecks, englishSide, frontShows, portugueseText, shownSide } from './urdu.js';
 
 const app = document.getElementById('app');
@@ -32,7 +33,9 @@ tabbedQuery.addEventListener('change', () => render());
 const toasts = document.getElementById('toasts');
 
 // The card currently on screen in study mode, and the session's answers for undo.
-const session = { deckId: null, cardId: null, revealed: false, done: 0, spoken: null, undo: createUndo() };
+// On a writing deck `typed` is what is in the answer box and `correct` how it was marked (null
+// until checked, and always null on a card that cannot be typed).
+const session = { deckId: null, cardId: null, revealed: false, typed: '', correct: null, done: 0, spoken: null, undo: createUndo() };
 // The practice round on screen: none of its answers is saved (see practice.js). `picked` holds the
 // ids of a round of hand-picked cards, null for a round over the whole deck.
 const practice = { deckId: null, round: null, cardId: null, revealed: false, spoken: null, picked: null };
@@ -741,6 +744,7 @@ function openDeckDialog(deck) {
       h('label', { class: 'field' }, h('span', null, 'Scheduling'), scheduler),
       h('label', { class: 'field' }, h('span', null, 'FSRS retention (%)'), retention),
     ),
+    deck?.writing && h('small', { class: 'field-note' }, 'Writing deck: every card is typed.'),
     h('small', { class: 'field-note' }, 'SM-2 grows each interval by the card\u2019s ease, as Anki does out of the box. FSRS-6 matches Anki with FSRS switched on. FSRS-7 is the newest model, and also learns from answers given minutes apart. You can switch at any time.'),
     deck && fitSection(deck),
     canSpeak() && [
@@ -3688,6 +3692,8 @@ function currentStudyCard(deckId, now) {
     card = store.nextCard(deckId, now, deck.studyFilter);
     session.cardId = card?.id ?? null;
     session.revealed = false;
+    session.typed = '';
+    session.correct = null;
     session.shownAt = Date.now(); // the answer's time, for the review log, counts from here
     if (card) clock.start(cardWords(card, false));
   }
@@ -3745,8 +3751,17 @@ function reveal() {
   render();
 }
 
+/** What a card on a writing deck asks to be typed, or null when it is studied by flipping. */
+const typedAnswer = (card, deck) => (isWritingDeck(deck) ? expectedAnswer(card, deck) : null);
+
+/** Mark what was typed and show the answer. */
+function check(expected) {
+  session.correct = checkAnswer(session.typed, expected);
+  reveal();
+}
+
 function rate(rating) {
-  if (!session.cardId || !session.revealed) return;
+  if (!session.cardId || !session.revealed || !allowedRatings(session.correct).includes(rating)) return;
   const count = session.undo.countAnswer(session.cardId);
   const now = Date.now();
   const duration = session.shownAt ? now - session.shownAt : null;
@@ -3762,9 +3777,11 @@ function undoAnswer() {
   // A card deleted since it was answered cannot come back; undo goes further back instead.
   const copy = session.undo.undo(store.restoreCard);
   if (copy) {
-    Object.assign(session, { cardId: copy.id, revealed: true, done: Math.max(0, session.done - 1), shownAt: Date.now() });
     const back = store.card(copy.id);
-    if (back) clock.start(cardWords(back, true));
+    // A typed card comes back to an empty answer box, to be answered again.
+    const typed = back && typedAnswer(back, store.deck(back.deckId)) !== null;
+    Object.assign(session, { cardId: copy.id, revealed: !typed, typed: '', correct: null, done: Math.max(0, session.done - 1), shownAt: Date.now() });
+    if (back) clock.start(cardWords(back, !typed));
     stopSpeaking();
   }
   render();
@@ -3775,7 +3792,7 @@ function undoAnswer() {
  * The card follows the finger; past the threshold a stamp shows the answer and when the card
  * would come back, and letting go there rates it. Short of it the card springs back.
  */
-function attachSwipe(card, options, now) {
+function attachSwipe(card, options, now, allowed = allowedRatings(null)) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scrollsX = (el) => el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible';
   // A card long enough to scroll keeps up and down for scrolling. Its length can change after
@@ -3799,7 +3816,8 @@ function attachSwipe(card, options, now) {
 
   const show = (dx, dy) => {
     const box = { dx, dy, width: card.clientWidth, height: card.clientHeight, verticalAllowed };
-    const rating = classifySwipe(box);
+    const swiped = classifySwipe(box);
+    const rating = allowed.includes(swiped) ? swiped : null;
     const leaning = swipeLeaning(box);
     if (!reduce) {
       card.style.setProperty('--swipe-x', `${dx}px`);
@@ -3851,7 +3869,7 @@ function cardOptions(card, deck, revealed = session.revealed) {
 
 function renderStudy(deck) {
   const now = Date.now();
-  if (session.deckId !== deck.id) Object.assign(session, { deckId: deck.id, cardId: null, revealed: false, done: 0, spoken: null, undo: createUndo() });
+  if (session.deckId !== deck.id) Object.assign(session, { deckId: deck.id, cardId: null, revealed: false, typed: '', correct: null, done: 0, spoken: null, undo: createUndo() });
   const card = currentStudyCard(deck.id, now);
   // The idle limit follows the card as it now reads: its answer shown, or its text edited.
   if (card) clock.setWords(cardWords(card, session.revealed));
@@ -3916,6 +3934,10 @@ function renderStudy(deck) {
   }
 
   const options = session.revealed ? store.previewCard(card.id, now) : null;
+  const expected = typedAnswer(card, deck);
+  const allowed = allowedRatings(session.correct);
+  const spaceRating = session.correct === false ? Rating.Again : Rating.Good;
+  const typedFocused = document.activeElement?.classList.contains('typed-answer');
 
   // Read the side that has just appeared, once.
   const shown = `${card.id}:${session.revealed}`;
@@ -3937,6 +3959,8 @@ function renderStudy(deck) {
         { class: 'flashcard' },
         h('div', { class: `face question ${isShortSide(card, deck, 'front') ? 'short' : ''}` }, sideFace(card, deck, 'front')),
         speakButton(card, deck, 'front'),
+        expected && !session.revealed && answerBox(expected),
+        expected && session.revealed && typedResult(expected),
         session.revealed && [h('hr'), h('div', { class: `face answer ${isShortSide(card, deck, 'back') ? 'short' : ''}` }, sideFace(card, deck, 'back')), speakButton(card, deck, 'back')],
       ),
       h(
@@ -3947,31 +3971,84 @@ function renderStudy(deck) {
               intervalRuler(options, now),
               h(
                 'div',
-                { class: 'ratings' },
+                { class: `ratings ${{ 1: 'one', 3: 'three' }[allowed.length] ?? ''}` },
                 // Space and Enter also answer Good, so Good is the one the screen leans toward.
-                RATINGS.map(({ rating, label, kind }) =>
+                RATINGS.filter(({ rating }) => allowed.includes(rating)).map(({ rating, label, kind }) =>
                   h(
                     'button',
-                    { class: `rate ${kind}`, type: 'button', title: rating === Rating.Good ? 'Good (3, Space or Enter)' : `${label} (${rating})`, onclick: () => rate(rating) },
+                    { class: `rate ${kind}`, type: 'button', title: rating === spaceRating ? `${label} (${rating}, Space or Enter)` : `${label} (${rating})`, onclick: () => rate(rating) },
                     h('span', { class: 'label' }, label),
                     h('span', { class: 'ivl' }, (options[rating].state === State.Review ? '' : '<') + formatInterval(options[rating].due - now)),
-                    h('kbd', null, rating === Rating.Good ? '3 · Space' : String(rating)),
+                    h('kbd', null, rating === spaceRating ? `${rating} · Space` : String(rating)),
                   ),
                 ),
               ),
             ]
-          : [
-              revealCount() < REVEAL_HINTS && h('p', { class: 'reveal-hint phone-only' }, 'Tap anywhere to show the answer'),
-              h('button', { class: 'btn primary lg', type: 'button', onclick: reveal }, 'Show answer', h('kbd', null, 'Space')),
-            ],
+          : expected
+            ? h('button', { class: 'btn primary lg', type: 'button', onclick: () => check(expected) }, 'Check', h('kbd', null, 'Enter'))
+            : [
+                revealCount() < REVEAL_HINTS && h('p', { class: 'reveal-hint phone-only' }, 'Tap anywhere to show the answer'),
+                h('button', { class: 'btn primary lg', type: 'button', onclick: reveal }, 'Show answer', h('kbd', null, 'Space')),
+              ],
       ),
     ),
   );
   markOverflow(app);
   // On a phone a tap anywhere on the card shows the answer.
   const flashcard = app.querySelector('.flashcard');
-  if (!session.revealed) flashcard.addEventListener('click', (e) => isPhone() && isRevealTap(e.target, flashcard) && reveal());
-  else if (isPhone()) attachSwipe(flashcard, options, now);
+  if (!session.revealed && !expected) flashcard.addEventListener('click', (e) => isPhone() && isRevealTap(e.target, flashcard) && reveal());
+  else if (session.revealed && isPhone()) attachSwipe(flashcard, options, now, allowed);
+  // The box keeps the keyboard across redraws; on a desktop it takes it as each card appears.
+  const box = app.querySelector('.typed-answer');
+  if (box && (typedFocused || !isPhone())) {
+    box.focus();
+    box.setSelectionRange(box.value.length, box.value.length);
+  }
+}
+
+/** The answer box of a typed card, with the accent letters under it. Enter checks. */
+function answerBox(expected) {
+  const box = h('input', {
+    class: 'typed-answer', type: 'text', lang: 'pt', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off',
+    'aria-label': 'Your answer', placeholder: 'Type the answer', value: session.typed,
+    oninput: () => (session.typed = box.value),
+    onkeydown: (e) => {
+      // The box always has the keyboard, so Ctrl+Z in an empty box takes back the last answer.
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && box.value === '' && session.undo.size > 0) {
+        e.preventDefault();
+        undoAnswer();
+        return;
+      }
+      if (e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault();
+      check(expected);
+    },
+  });
+  box.spellcheck = false; // h() would set the string 'false', which counts as on
+  const insert = (letter) => {
+    const start = box.selectionStart ?? box.value.length;
+    box.setRangeText(letter, start, box.selectionEnd ?? start, 'end');
+    session.typed = box.value;
+    box.focus();
+  };
+  const accents = h(
+    'div',
+    { class: 'accents', 'aria-label': 'Accented letters' },
+    // pointerdown is stopped so the box keeps the keyboard (and a phone keeps it open).
+    ACCENTS.map((letter) => h('button', { type: 'button', tabindex: '-1', lang: 'pt', onpointerdown: (e) => e.preventDefault(), onclick: () => insert(letter) }, letter)),
+  );
+  return h('div', { class: 'typed' }, box, accents);
+}
+
+/** What was typed, marked right, or wrong with its mistakes highlighted. */
+function typedResult(expected) {
+  if (session.correct) return h('div', { class: 'typed-result right', lang: 'pt' }, icon('check'), h('span', null, session.typed.trim()));
+  const runs = diffAnswer(session.typed.trim(), expected);
+  return h(
+    'div',
+    { class: 'typed-result wrong', lang: 'pt' },
+    runs.length ? runs.map((r) => (r.ok ? r.text : h('mark', null, r.text))) : h('span', { class: 'none' }, 'No answer'),
+  );
 }
 
 // ---- Practice ---------------------------------------------------------------
@@ -5755,9 +5832,13 @@ document.addEventListener('keydown', (e) => {
 
   if (e.key === ' ' || e.key === 'Enter') {
     e.preventDefault();
-    if (session.revealed) rate(Rating.Good);
+    const box = app.querySelector('.typed-answer');
+    if (session.revealed) rate(session.correct === false ? Rating.Again : Rating.Good);
+    else if (box) box.focus();
     else reveal();
   } else if (session.revealed && ['1', '2', '3', '4'].includes(e.key)) {
+    // Kept from the next card's answer box, which takes the keyboard as it appears.
+    e.preventDefault();
     rate(Number(e.key));
   } else if (e.key.toLowerCase() === 'r' && canSpeak()) {
     // Replay: the side this deck reads aloud, or else whichever side appeared last.
