@@ -59,10 +59,10 @@ export function parseTopicFiles(dir, groups) {
 }
 
 /** Save a copy of the database before changing it. Refuses to overwrite an earlier copy. */
-export function backupBefore(db, dataDir, date = new Date()) {
+export function backupBefore(db, dataDir, date = new Date(), label = 'topics') {
   const dir = join(dataDir, 'backups');
   mkdirSync(dir, { recursive: true });
-  const path = join(dir, `recall-before-topics-${date.toISOString().slice(0, 10)}.db`);
+  const path = join(dir, `recall-before-${label}-${date.toISOString().slice(0, 10)}.db`);
   if (existsSync(path)) throw new Error(`${path} already exists; move it aside first`);
   db.exec(`VACUUM INTO '${path.replaceAll("'", "''")}'`);
   return path;
