@@ -43,7 +43,8 @@ export function copyDeck(db, { ownerUsername, sourceName, name, writing = false,
   const copied = pick(JSON.parse(source.data), DECK_COPIED);
   if (reversed) [copied.frontLang, copied.backLang] = [copied.backLang, copied.frontLang];
   for (const key of ['frontLang', 'backLang']) if (copied[key] === undefined) delete copied[key];
-  const deck = { name, created: now, ...(writing && { writing: true }), ...copied };
+  // A reversed copy has the Portuguese on the front, which is what auto-play should read.
+  const deck = { name, created: now, ...(writing && { writing: true }), ...(reversed && { speakDefault: 'front' }), ...copied };
   db.exec('BEGIN');
   try {
     db.prepare('INSERT INTO decks (id, owner_id, data) VALUES (?, ?, ?)').run(deckId, ownerId, JSON.stringify(deck));

@@ -1396,3 +1396,18 @@ test('moving decks skips hidden ones, can place them before a row, and treats a 
   assert.equal('folder' in store.deck(a.id), false);
   assert.deepEqual(store.homeGroups(store.decks()).loose.map((x) => x.name), ['A']);
 });
+
+test("a deck's auto-play default applies until the person picks their own", () => {
+  store.importData(JSON.stringify({
+    decks: [
+      { id: 'rev', name: 'Reversed', assigned: true, from: 'Ana', speakDefault: 'front' },
+      { id: 'mine', name: 'Chosen', assigned: true, from: 'Ana', speakDefault: 'front', speak: 'none' },
+      { id: 'plain', name: 'Plain' },
+    ],
+    cards: [],
+  }));
+  assert.equal(store.deck('rev').speak, 'front');
+  assert.equal(store.deck('mine').speak, 'none');
+  assert.equal(store.deck('plain').speak, 'back');
+  assert.throws(() => store.updateDeck('rev', { speakDefault: 'back' }), { message: 'read-only deck' });
+});

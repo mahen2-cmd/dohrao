@@ -1,7 +1,7 @@
 // Which fields are shared content and which are per-user progress.
 
 /** Deck fields every user sees; the rest of a deck's fields are personal. */
-export const DECK_SHARED = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing'];
+export const DECK_SHARED = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing', 'speakDefault'];
 
 /** Card fields that are content; the rest (due, state, ...) are progress. */
 export const CARD_CONTENT = ['front', 'back', 'created', 'updated', 'ankiId', 'reversed', 'topic', 'topicBy', 'topicAt', 'urdu', 'urduRoman', 'urduOf', 'urduBy', 'urduAt'];

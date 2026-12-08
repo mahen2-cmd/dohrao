@@ -22,6 +22,9 @@ import { DAY, State, dayStart, newSchedule, nextDayAt, preview } from './fsrs.js
 //                 is made each time it is played, and `npm run cache-voice` leaves the deck out
 // A deck may also carry `fsrsParams` (21 FSRS-6 parameters, from an Anki import or fitted to the
 // person's answers) and `fsrs7Params` (34 FSRS-7 parameters, fitted). Both are personal.
+/** What auto-play can read: nothing, one side or both. */
+const SPEAK_SIDES = ['none', 'front', 'back', 'both'];
+
 export const DECK_DEFAULTS = {
   scheduler: 'fsrs',
   newPerDay: DEFAULT_NEW_PER_DAY,
@@ -414,7 +417,8 @@ function normalize(data) {
   }
   const decks = data.decks
     .filter((d) => d && d.id && typeof d.name === 'string')
-    .map((d) => ({ ...DECK_DEFAULTS, created: Date.now(), ...d }));
+    // A deck's owner can set the auto-play its people start with; their own choice still wins.
+    .map((d) => ({ ...DECK_DEFAULTS, created: Date.now(), ...(SPEAK_SIDES.includes(d.speakDefault) && { speak: d.speakDefault }), ...d }));
   const ids = new Set(decks.map((d) => d.id));
   const cards = data.cards
     .filter((c) => c && c.id && ids.has(c.deckId))
@@ -457,7 +461,7 @@ export const deck = (id) => state.decks.find((d) => d.id === id);
 // A deck given by the admin (`assigned: true`, from its owner `from`) is studied like any other,
 // but its name, languages and cards are the owner's. These deck fields come from the owner, as
 // listed in server/fields.js.
-const SHARED_DECK_KEYS = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing'];
+const SHARED_DECK_KEYS = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing', 'speakDefault'];
 
 /** Whether a deck's name and cards can be changed here: not for a deck given by the admin. */
 export const editable = (deckId) => !deck(deckId)?.assigned;

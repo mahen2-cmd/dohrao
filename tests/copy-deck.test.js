@@ -153,6 +153,7 @@ test("a reversed copy swaps each card's sides and the deck's languages", async (
   assert.equal(deck.frontLang, 'pt-PT');
   assert.equal(deck.backLang, 'en-US');
   assert.equal('writing' in deck, false);
+  assert.equal(deck.speakDefault, 'front');
   const copies = db.prepare('SELECT data FROM cards WHERE deck_id = ?').all(deckId).map((r) => JSON.parse(r.data));
   for (const s of source) {
     const c = copies.find((x) => x.created === s.created);

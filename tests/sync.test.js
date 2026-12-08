@@ -249,6 +249,13 @@ test('a writing deck reaches the people it is given to and only its owner change
   assert.equal(after.newPerDay, 5);
 });
 
+test("a deck's auto-play default reaches the people it is given to", async () => {
+  const { db, ana, ben, deck } = await seed();
+  applyChanges(db, ana.id, { decks: [{ ...deck, speakDefault: 'front' }] }, NOW);
+  give(db, 'd1', ben.id);
+  assert.equal(buildView(db, ben.id, NOW).decks[0].speakDefault, 'front');
+});
+
 test('stale card content keeps the newer topic', async () => {
   const { db, ana } = await seed();
   setStored(db, 'cards', 'c1', { topic: 't9', topicBy: 'ai', topicAt: NOW + 50 });

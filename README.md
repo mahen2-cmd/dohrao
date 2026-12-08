@@ -110,7 +110,7 @@ Capitals, punctuation and extra spaces don't count; accents and articles do, so 
 
 ### Reversed decks
 
-The same script with `--reversed` copies a deck with each card's front and back swapped, so Português A1 (English front) gives "Português A1 – Reversed" with the Portuguese on the front. The deck's languages swap with the sides, so each side is still read in its own language, and the Urdu stays with the English, now on the back. It is studied like any deck: Show answer, then rate. Auto-play reads the back by default; set it to **Front** in the deck's settings to hear the Portuguese as each card appears.
+The same script with `--reversed` copies a deck with each card's front and back swapped, so Português A1 (English front) gives "Português A1 – Reversed" with the Portuguese on the front. The deck's languages swap with the sides, so each side is still read in its own language, and the Urdu stays with the English, now on the back. It is studied like any deck: Show answer, then rate. A reversed copy starts everyone's auto-play on the **front**, so the Portuguese is read as each card appears; each person can still change it in the deck's settings.
 
 ### On a phone
 
