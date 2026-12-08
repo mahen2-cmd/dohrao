@@ -6,6 +6,31 @@ import { englishSide, portugueseSide } from './urdu.js';
 /** The accent buttons under the answer box, in order. */
 export const ACCENTS = ['á', 'à', 'â', 'ã', 'ç', 'é', 'ê', 'í', 'ó', 'ô', 'õ', 'ú'];
 
+/**
+ * Accents typed from any keyboard: a mark straight after a letter, which it looks like, turns
+ * the pair into the accented letter (a~ ã, a' á, a` à, e^ ê, c, ç). Keyed by mark, then letter.
+ */
+export const ACCENT_MARKS = {
+  '~': { a: 'ã', o: 'õ' },
+  "'": { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' },
+  '`': { a: 'à' },
+  '^': { a: 'â', e: 'ê', o: 'ô' },
+  ',': { c: 'ç' },
+};
+
+/**
+ * The text with the letter and mark just before `caret` made into one accented letter, and where
+ * the caret then is; null when those two characters are not a letter and its mark.
+ */
+export function accentMark(value, caret) {
+  if (caret < 2) return null;
+  const letter = value[caret - 2];
+  const accented = ACCENT_MARKS[value[caret - 1]]?.[letter.toLowerCase()];
+  if (!accented) return null;
+  const replaced = letter === letter.toLowerCase() ? accented : accented.toUpperCase();
+  return { value: value.slice(0, caret - 2) + replaced + value.slice(caret), caret: caret - 1 };
+}
+
 // A slash counts as a space, so "o pai / a mãe" may be typed "o pai, a mãe" or "o pai a mãe".
 const PUNCTUATION = /[.,!?¡¿;:"'«»\-–—/]/g;
 

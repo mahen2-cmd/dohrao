@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { ACCENTS, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck, normaliseAnswer } from '../js/typing.js';
+import { ACCENTS, ACCENT_MARKS, accentMark, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck, normaliseAnswer } from '../js/typing.js';
 
 const deck = { frontLang: 'en-GB', backLang: 'pt-PT' };
 const expect = (back) => expectedAnswer({ front: 'x', back }, deck);
@@ -95,4 +95,29 @@ test('choices in brackets on the front still accept one part', () => {
 test('the whole answer may be typed with commas, spaces or a bare slash', () => {
   const e = pair('the father / the mother', 'o pai / a mãe');
   for (const typed of ['o pai, a mãe', 'o pai a mãe', 'o pai/a mãe']) assert.equal(checkAnswer(typed, e), true, typed);
+});
+
+test('a mark typed after a letter becomes its accent', () => {
+  const at = (value) => accentMark(value, value.length);
+  assert.deepEqual(at('a~'), { value: 'ã', caret: 1 });
+  assert.deepEqual(at('nao~'), { value: 'naõ', caret: 3 });
+  assert.deepEqual(at("voce^"), { value: 'você', caret: 4 });
+  assert.deepEqual(at("cafe'"), { value: 'café', caret: 4 });
+  assert.deepEqual(at('a`'), { value: 'à', caret: 1 });
+  assert.deepEqual(at('c,'), { value: 'ç', caret: 1 });
+  assert.deepEqual(at('A~'), { value: 'Ã', caret: 1 });
+  assert.deepEqual(at('C,'), { value: 'Ç', caret: 1 });
+});
+
+test('the mark works mid-word, where the caret is', () => {
+  assert.deepEqual(accentMark('maca, ok', 5), null);          // a comma after "a" is just a comma
+  assert.deepEqual(accentMark('mac,a', 4), { value: 'maça', caret: 3 });
+});
+
+test('marks that make no Portuguese letter are left alone', () => {
+  for (const v of ['b~', "x'", 'i^', 'u`', 'a,', '~', 'é~', '']) assert.equal(accentMark(v, v.length), null, v);
+});
+
+test('every accent button letter has a mark', () => {
+  for (const letter of ACCENTS) assert.ok(Object.values(ACCENT_MARKS).some((m) => Object.values(m).includes(letter)), letter);
 });

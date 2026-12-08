@@ -16,7 +16,7 @@ import { DEFAULT_MINUTE } from './reminders.js';
 import * as store from './store.js';
 import { createStudyClock, formatStudyTime, isStudying, wordCount } from './studytime.js';
 import { effectiveTopic, filterLabel, inFilter, readableTopicName, resolveFilter, topicKeyFromFileName, topicLabel } from './topics.js';
-import { ACCENTS, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck } from './typing.js';
+import { ACCENTS, ACCENT_MARKS, accentMark, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck } from './typing.js';
 import { canTranslateDecks, englishSide, frontShows, portugueseText, shownSide } from './urdu.js';
 
 const app = document.getElementById('app');
@@ -4012,11 +4012,31 @@ const typingAnswer = () => route().view === 'study' && document.activeElement?.c
 
 /** The answer box of a typed card, with the accent letters under it. Enter checks. */
 function answerBox(expected) {
+  let marked = null; // the last mark swapped for its accent, which Backspace can undo
   const box = h('input', {
     class: 'typed-answer', type: 'text', lang: 'pt', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off',
     'aria-label': 'Your answer', placeholder: 'Type the answer', value: session.typed,
-    oninput: () => (session.typed = box.value),
+    oninput: (e) => {
+      marked = null;
+      // A mark typed after its letter (a~, c,) becomes the accented letter.
+      const swap = e.inputType === 'insertText' && !e.isComposing && accentMark(box.value, box.selectionStart);
+      if (swap) {
+        marked = { before: box.value, after: swap.value, caret: swap.caret };
+        box.value = swap.value;
+        box.setSelectionRange(swap.caret, swap.caret);
+      }
+      session.typed = box.value;
+    },
     onkeydown: (e) => {
+      // Backspace straight after a swap gives back the letter and mark, for a real "c,".
+      if (e.key === 'Backspace' && marked && box.value === marked.after && box.selectionStart === marked.caret && box.selectionEnd === marked.caret) {
+        e.preventDefault();
+        box.value = marked.before;
+        box.setSelectionRange(marked.caret + 1, marked.caret + 1);
+        session.typed = box.value;
+        marked = null;
+        return;
+      }
       // The box always has the keyboard, so Ctrl+Z in an empty box takes back the last answer.
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && box.value === '' && session.undo.size > 0) {
         e.preventDefault();
@@ -4039,9 +4059,19 @@ function answerBox(expected) {
     'div',
     { class: 'accents', 'aria-label': 'Accented letters' },
     // pointerdown is stopped so the box keeps the keyboard (and a phone keeps it open).
-    ACCENTS.map((letter) => h('button', { type: 'button', tabindex: '-1', lang: 'pt', onpointerdown: (e) => e.preventDefault(), onclick: () => insert(letter) }, letter)),
+    ACCENTS.map((letter) => h('button', { type: 'button', tabindex: '-1', lang: 'pt', title: `Or type ${markFor(letter)}`, onpointerdown: (e) => e.preventDefault(), onclick: () => insert(letter) }, letter)),
   );
-  return h('div', { class: 'typed' }, box, accents);
+  const hint = h('p', { class: 'accent-hint' }, 'Or type a mark after the letter: ', ['a~ ã', "a' á", 'a` à', 'e^ ê', 'c, ç'].map((pair) => h('kbd', null, pair)));
+  return h('div', { class: 'typed' }, box, accents, hint);
+}
+
+/** The letter and mark that type an accented letter, such as "a~" for ã. */
+function markFor(accented) {
+  for (const [mark, letters] of Object.entries(ACCENT_MARKS)) {
+    const base = Object.keys(letters).find((l) => letters[l] === accented);
+    if (base) return base + mark;
+  }
+  return '';
 }
 
 /** What was typed, marked right, or wrong with its mistakes highlighted. */
