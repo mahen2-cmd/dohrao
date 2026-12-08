@@ -101,7 +101,7 @@ In all three, forgetting a review card sends it through one 10-minute relearning
 
 ### Writing decks
 
-On a writing deck every card is typed. The front shows the English (or the Urdu), you type the Portuguese in the box and press **Enter** or **Check**. The buttons under the box add accented letters: á à â ã ç é ê í ó ô õ ú. From any keyboard you can also type a mark straight after the letter, and the box swaps the pair for the accented letter: `a~` ã, `a'` á, `` a` `` à, `e^` ê, `c,` ç (and the same for o, i, u and capitals: `o~` õ, `o^` ô, `i'` í). Backspace straight after a swap gives back the letter and mark, for a real comma after a c.
+On a writing deck every card is typed. The front shows the English (or the Urdu), you type the Portuguese in the box and press **Enter** or **Check**. The buttons under the box add accented letters: á à â ã ç é ê í ó ô õ ú. From any keyboard you can also type a mark straight after the letter, and the box swaps the pair for the accented letter: `a~` ã, `a'` á, `` a` `` à, `e^` ê, `c,` ç (and the same for o, i, u and capitals: `o~` õ, `o^` ô, `i'` í). Backspace straight after a swap gives back the letter and mark, for a real comma after a c. A "Typing accents" key lists every mark: beside the card on a wide screen, under the box on a narrower one, and left out on phones, where a long press on a letter gives its accents.
 
 - **Right:** a green mark, then **Hard**, **Good** or **Easy**.
 - **Wrong, or left empty:** your answer with the mistakes marked, the right answer under it, and **Again** alone.

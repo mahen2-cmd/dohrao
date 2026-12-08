@@ -4061,9 +4061,18 @@ function answerBox(expected) {
     // pointerdown is stopped so the box keeps the keyboard (and a phone keeps it open).
     ACCENTS.map((letter) => h('button', { type: 'button', tabindex: '-1', lang: 'pt', title: `Or type ${markFor(letter)}`, onpointerdown: (e) => e.preventDefault(), onclick: () => insert(letter) }, letter)),
   );
-  const hint = h('p', { class: 'accent-hint' }, 'Or type a mark after the letter: ', ['a~ ã', "a' á", 'a` à', 'e^ ê', 'c, ç'].map((pair) => h('kbd', null, pair)));
-  return h('div', { class: 'typed' }, box, accents, hint);
+  return h('div', { class: 'typed' }, box, accents, accentKey());
 }
+
+/** The key to typing accents from a keyboard: each accented letter beside the letter and mark that make it. */
+const accentKey = () =>
+  h(
+    'aside',
+    { class: 'accent-key', 'aria-label': 'Typing accents' },
+    h('h2', null, 'Typing accents'),
+    h('p', null, 'Type the letter, then the mark:'),
+    h('dl', null, ACCENTS.map((letter) => h('div', null, h('dt', null, h('kbd', null, markFor(letter))), h('span', { class: 'arrow', 'aria-hidden': 'true' }, '→'), h('dd', { lang: 'pt' }, letter)))),
+  );
 
 /** The letter and mark that type an accented letter, such as "a~" for ã. */
 function markFor(accented) {
