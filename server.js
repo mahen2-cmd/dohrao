@@ -17,7 +17,7 @@ import {
   AuthError, signUp, logIn, createSession, userForSession, endSession, setPassword,
   createInvite, listInvites, revokeInvite, createLimiter,
 } from './server/auth.js';
-import { buildView, applyChanges, access as deckAccess } from './server/sync.js';
+import { buildView, applyChanges, firstAnswers, access as deckAccess } from './server/sync.js';
 import { FIT_MIN_ANSWERS, runFit, usableReviews } from './server/fit.js';
 import { listUsers, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from './server/admin.js';
 import { backupDb } from './server/backup.js';
@@ -575,6 +575,7 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     if (path.startsWith('/api/reminders')) return reminders(req, res, user, path);
     if (method === 'GET' && path === '/api/me') return sendJson(res, 200, { user });
     if (method === 'GET' && path === '/api/state') return state(res, user);
+    if (method === 'GET' && path === '/api/first-answers') return sendJson(res, 200, firstAnswers(db, user.id));
     if (method === 'POST' && path === '/api/sync') return sync(req, res, user);
     if (method === 'GET' && path === '/api/tts') return speech(req, res, user);
     if (method === 'POST' && path === '/api/anki') {

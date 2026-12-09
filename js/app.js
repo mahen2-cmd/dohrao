@@ -10,6 +10,7 @@ import { naturalOrder, suggestFolderName } from './importfolder.js';
 import { folderTotals, pickRange, totalsLine } from './home.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
 import { answer as answerPractice, currentId, dropCard, practiceCards, startRound, staysInRound } from './practice.js';
+import { pileSeries } from './pile.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
@@ -4479,6 +4480,51 @@ function studyTimePanel(s, today) {
   );
 }
 
+// When each card was first answered, for the Studying pile chart: fetched once, when the chart is
+// first shown. Until it arrives, or if it can't be had, cards fall back to when they were added.
+let firstAnswered = null;
+let firstAnsweredAsked = false;
+
+function loadFirstAnswers() {
+  if (firstAnsweredAsked) return;
+  firstAnsweredAsked = true;
+  api.firstAnswers()
+    .then((answers) => (firstAnswered = answers ?? {}))
+    .catch(() => (firstAnswered = {}))
+    .finally(() => route().view === 'stats' && render());
+}
+
+/** How many cards were in study at the end of each day, week or month of the period, oldest first. */
+function pilePanel(deck, decks, today) {
+  loadFirstAnswers();
+  const { days, bin, span } = statsRange;
+  const every = { 1: 7, 7: 4, 30: 3 }[bin];
+  const cards = deck ? store.cardsIn(deck.id) : decks.flatMap((d) => store.cardsIn(d.id));
+  const bins = [];
+  for (let i = days - bin; i >= 0; i -= bin) bins.push({ from: addDays(today, -(i + bin - 1)), to: addDays(today, -i), i });
+  const ends = bins.map(({ to }) => Math.min(addDays(to, 1).getTime() - 1, Date.now()));
+  const counts = pileSeries(cards, firstAnswered ?? {}, [...ends, addDays(today, -days).getTime() - 1]);
+  const before = counts.pop();
+  const items = bins.map(({ from, to, i }, n) => ({
+    value: counts[n],
+    label: bin > 1 ? `${shortDate.format(from)} to ${shortDate.format(to)}` : i === 0 ? 'Today' : longDate.format(from),
+    tick: (bins.length - 1 - n) % every ? null : i === 0 && bin === 1 ? 'Today' : shortDate.format(from),
+    tip: `${plural(counts[n], 'card')} in study`,
+  }));
+  const now = counts.at(-1) ?? 0;
+  const added = now - before;
+  const sub = firstAnswered === null
+    ? 'Loading…'
+    : `${plural(now, 'card')} in study now${added > 0 ? `, ${added.toLocaleString()} more than ${{ month: 'a month', year: 'a year' }[span] ?? 'three months'} ago` : ''}.`;
+  return panel(
+    'Studying pile',
+    sub,
+    columnChart(items, 'card'),
+    h('p', { class: 'panel-note' }, 'Each card counts from when it was pulled in from the reserve, or else first answered or added. Cards since deleted or sent back to the reserve are left out.'),
+    dataTable('Cards in study', ['When', 'Cards'], items.map((item) => [item.label, item.value])),
+  );
+}
+
 /** How the period's study time splits between decks, most first; shown when two or more decks have some. */
 function timeByDeckPanel(s, decks) {
   const rows = decks.filter((d) => s.time.byDeck[d.id] > 0).map((d) => [d, s.time.byDeck[d.id]]).sort((a, b) => b[1] - a[1]);
@@ -4706,6 +4752,7 @@ function renderStats(deck) {
             ),
             forecastPanel(s, today),
             studyTimePanel(s, today),
+            pilePanel(deck, decks, today),
             !deck && timeByDeckPanel(s, decks),
             activity.section,
             cardsPanel(s),

@@ -99,6 +99,13 @@ test('sign up, then state and sync work with the cookie', async (t) => {
   assert.deepEqual(state.json.cards.map((c) => c.front), ['hola']);
   assert.equal(state.json.savedAt, NOW);
 
+  const review = { id: 'r1', cardId: card.id, deckId: deck.id, at: NOW + 1, rating: 3, state: 0, elapsed: null, duration: 4000, scheduler: 'fsrs', retention: 0.9, intervalBefore: 0, intervalAfter: 0 };
+  assert.equal((await call(port, 'POST', 'api/sync', { cookie: res.cookie, body: { reviews: [review] } })).status, 200);
+  const first = await call(port, 'GET', 'api/first-answers', { cookie: res.cookie });
+  assert.equal(first.status, 200);
+  assert.deepEqual(first.json, { [card.id]: NOW + 1 });
+  assert.equal((await call(port, 'GET', 'api/first-answers')).status, 401);
+
   // Malformed changes are refused before they reach the store.
   for (const body of [{ decks: 'x' }, { cards: [1] }, { deletedCards: [{}] }, { log: [] }, { savedAt: 'now' }, [], 'nope']) {
     const bad = await call(port, 'POST', 'api/sync', { cookie: res.cookie, body });

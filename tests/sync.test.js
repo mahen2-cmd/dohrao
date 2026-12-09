@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { openDb } from '../server/db.js';
 import { createUser } from '../server/auth.js';
-import { buildView, applyChanges, reviewsOf } from '../server/sync.js';
+import { buildView, applyChanges, firstAnswers, reviewsOf } from '../server/sync.js';
 import { newSchedule } from '../js/fsrs.js';
 import { setUrduSwitch } from '../server/admin.js';
 import { frontShows } from '../js/urdu.js';
@@ -767,4 +767,13 @@ test("a review's active time must be null or 0..3,600,000 ms", async () => {
   const good = [entry('g1', { active: null }), entry('g2'), entry('g3', { active: 3_600_000 })];
   assert.deepEqual(applyChanges(db, ana.id, { reviews: good }, NOW), { rejected: [] });
   assert.equal(reviewsOf(db, ana.id).length, 3);
+});
+
+test("each card's first answer, for the person who gave it", async () => {
+  const { db, ana, ben } = await seed();
+  applyChanges(db, ana.id, { reviews: [entry('r1', { at: NOW + 9 }), entry('r2', { at: NOW + 3 }), entry('r3', { cardId: 'c2', at: NOW + 7 })] }, NOW);
+  give(db, 'd1', ben.id);
+  applyChanges(db, ben.id, { reviews: [entry('r4', { at: NOW + 1 })] }, NOW);
+  assert.deepEqual(firstAnswers(db, ana.id), { c1: NOW + 3, c2: NOW + 7 });
+  assert.deepEqual(firstAnswers(db, ben.id), { c1: NOW + 1 });
 });

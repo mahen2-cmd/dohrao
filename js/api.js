@@ -34,6 +34,8 @@ export function speechErrorMessage(status) {
 
 /** The signed-in user: `{ user }`. */
 export const me = () => call('GET', 'api/me');
+/** When the signed-in user first answered each card: `{ cardId: at }`. */
+export const firstAnswers = () => call('GET', 'api/first-answers');
 export const logIn = (username, password) => call('POST', 'api/login', { username, password });
 export const signUp = ({ code, username, name, password }) => call('POST', 'api/signup', { code, username, name, password });
 /** Log out; with this device's push `endpoint`, the server also stops reminding it. */

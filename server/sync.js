@@ -107,6 +107,12 @@ function applyReview(db, userId, r, room) {
   return true;
 }
 
+/** When `userId` first answered each card they have answered: `{ cardId: at }`. */
+export function firstAnswers(db, userId) {
+  const rows = db.prepare('SELECT card_id, MIN(at) AS at FROM reviews WHERE user_id = ? GROUP BY card_id').all(userId);
+  return Object.fromEntries(rows.map((r) => [r.card_id, r.at]));
+}
+
 /** Everything in `userId`'s review log, oldest first. */
 export function reviewsOf(db, userId) {
   return db.prepare('SELECT data FROM reviews WHERE user_id = ? ORDER BY at, rowid').all(userId).map((row) => JSON.parse(row.data));

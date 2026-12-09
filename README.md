@@ -233,6 +233,7 @@ A deck can be split into **topics**, and topics can sit in **groups** (Verbs, Gr
 The chart button in the top bar opens the statistics for all decks; the one on a deck's page opens that deck's. Choose a period of 1 month, 3 months or 1 year.
 
 - **Forecast.** The reviews already scheduled for each coming day (or week, or 30 days, for the longer periods). Today's bar includes anything overdue. New cards are not counted.
+- **Studying pile.** How many cards were in study (out of the reserve) at the end of each day, or week or month for the longer periods. Nothing records the pile day by day, so it is rebuilt from when each card now in study was pulled in from the reserve, or else first answered or added. Cards since deleted or sent back to the reserve are left out, and pull times are only recorded from late October 2026.
 - **Activity.** A calendar of the past year, darker on days with more reviews.
 - **Cards.** How many are new, learning, young (in review with an interval under 21 days) and mature (21 days or more), as in Anki.
 - **Answer buttons.** How often you pressed Again, Hard, Good and Easy on learning, young and mature cards. **Retention** is the share of young and mature reviews that were not answered Again.
