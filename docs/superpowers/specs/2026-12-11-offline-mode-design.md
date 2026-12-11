@@ -112,6 +112,7 @@ The background check uses a short timeout, about 8 seconds, so a weak signal nev
   - A test covers this across the change types (answers, card edits, deck settings, new and deleted cards and decks, hidden decks, the review log).
   - Where the server changes what it was sent (refused changes, fields it fills in), the sync result says so, and the phone drops its fingerprint and downloads again. The existing refused-changes reload already covers part of this.
 - **Cost:** working out the fingerprint means building the view and hashing it, about a few MB of JSON for the largest user. This is done once per `api/state` request, and twice per sync that carries `base`. If that proves slow on the 2-core server, the fingerprint can be cached per user and cleared whenever anything that user can see changes. That cache is an optimisation for later, not part of this work.
+  - Measured (2026-12-11, dev laptop, one user with 20,000 cards, 7 MB of JSON): `buildView` about 150 ms plus `fingerprintOf` about 70 ms, about 230 ms in all, over the 150 ms mark. A sync with `base` builds the view twice and fingerprints three times, so roughly 450 ms. The largest real account is under 10,000 cards, about half that; the 2-core server will be slower than the laptop. If it is felt, the per-user cache above is the next step.
 
 ### 5. Syncing while open
 

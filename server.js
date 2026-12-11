@@ -18,6 +18,8 @@ import {
   createInvite, listInvites, revokeInvite, createLimiter,
 } from './server/auth.js';
 import { buildView, applyChanges, firstAnswers, access as deckAccess } from './server/sync.js';
+import { fingerprintOf } from './server/fingerprint.js';
+import { overlay } from './js/overlay.js';
 import { FIT_MIN_ANSWERS, runFit, usableReviews } from './server/fit.js';
 import { listUsers, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from './server/admin.js';
 import { backupDb } from './server/backup.js';
@@ -328,9 +330,22 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
   }
 
   async function sync(req, res, user) {
-    const changes = await readJson(req, MAX_BODY);
+    const { base, ...changes } = await readJson(req, MAX_BODY);
     if (!validChanges(changes)) throw new HttpError(400, 'bad-request');
-    const result = applyChanges(db, user.id, changes, Date.now());
+    // A phone that names the fingerprint its copy had gets the new one back, but only when the
+    // server can tell the phone's copy now equals its own: the copy was current, nothing was
+    // refused, and the changes laid over the old view give exactly the new one.
+    const engine = typeof base === 'string' ? await voice.engine().catch(() => '') : null;
+    const now = Date.now();
+    const before = engine === null ? null : buildView(db, user.id, now);
+    const result = applyChanges(db, user.id, changes, now);
+    if (before && result.rejected.length === 0 && fingerprintOf(before, engine) === base) {
+      const expected = structuredClone(before);
+      overlay(expected, changes);
+      if (changes.savedAt !== undefined) expected.savedAt = changes.savedAt;
+      const after = fingerprintOf(buildView(db, user.id, now), engine);
+      if (fingerprintOf(expected, engine) === after) result.fingerprint = after;
+    }
     const deckIds = new Set([...(changes.cards ?? []).map((c) => c.deckId), ...(changes.decks ?? []).map((d) => d.id)]);
     // The changes are saved by now; a fault in the Urdu scan must not report them as unsaved.
     try {
@@ -341,9 +356,13 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     sendJson(res, 200, result);
   }
 
-  async function state(res, user) {
+  async function state(req, res, user) {
     const engine = await voice.engine().catch(() => '');
-    sendJson(res, 200, buildView(db, user.id, Date.now()), { 'X-Tts-Engine': encodeURIComponent(engine) });
+    const view = buildView(db, user.id, Date.now());
+    const etag = `"${fingerprintOf(view, engine)}"`;
+    const headers = { ETag: etag, 'X-Tts-Engine': encodeURIComponent(engine) };
+    if (etagMatches(req.headers['if-none-match'], etag)) return res.writeHead(304, { 'Cache-Control': 'no-store', ...headers }).end();
+    sendJson(res, 200, view, headers);
   }
 
   /** Sort a deck in the background; a failure is logged and ends the job. */
@@ -574,7 +593,7 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     }
     if (path.startsWith('/api/reminders')) return reminders(req, res, user, path);
     if (method === 'GET' && path === '/api/me') return sendJson(res, 200, { user });
-    if (method === 'GET' && path === '/api/state') return state(res, user);
+    if (method === 'GET' && path === '/api/state') return state(req, res, user);
     if (method === 'GET' && path === '/api/first-answers') return sendJson(res, 200, firstAnswers(db, user.id));
     if (method === 'POST' && path === '/api/sync') return sync(req, res, user);
     if (method === 'GET' && path === '/api/tts') return speech(req, res, user);

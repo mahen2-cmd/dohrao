@@ -302,7 +302,8 @@ test('the app files are cached by the phone and revalidated with an ETag', async
   const { cookie } = await signUp(port, invite);
   const state = await call(port, 'GET', 'api/state', { cookie });
   assert.equal(state.headers['cache-control'], 'no-store');
-  assert.equal(state.headers.etag, undefined);
+  // api/state's ETag is the collection's fingerprint, which the app sends itself; the browser keeps no copy.
+  assert.match(state.headers.etag, /^"[A-Za-z0-9_-]{22}"$/);
 });
 
 test('tts audio is cacheable on the phone', async (t) => {
