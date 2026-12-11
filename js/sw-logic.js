@@ -72,6 +72,11 @@
         if (!response.ok) throw new Error(url + ' ' + response.status);
         await cache.put(url, response);
       }
+      // A deploy while the files came down could have mixed old and new ones under this name.
+      var again = await fetch(new URL('api/app-files', scope).href, { cache: 'no-store' });
+      if (!again.ok) throw new Error('app-files ' + again.status);
+      var after = (await again.json()).version;
+      if (after !== version) throw new Error('version changed during download: ' + version + ' -> ' + after);
       await cache.put(marker(scope, '__complete'), new Response(version));
     }
     var changed = (await currentVersion(caches, scope)) !== version;

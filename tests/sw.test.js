@@ -134,9 +134,9 @@ test('updateApp asks for the list without the HTTP cache and files revalidated',
   const caches = fakeCaches();
   const modes = [];
   const inner = fakeFetch('v1', FILES);
-  await updateApp({ caches, fetch: (url, init) => { modes.push(init?.cache); return inner(url); }, scope: SCOPE });
-  assert.equal(modes[0], 'no-store');
-  assert.ok(modes.slice(1).every((mode) => mode === 'no-cache'));
+  await updateApp({ caches, fetch: (url, init) => { modes.push([String(url).endsWith('api/app-files'), init?.cache]); return inner(url); }, scope: SCOPE });
+  assert.ok(modes.every(([list, mode]) => mode === (list ? 'no-store' : 'no-cache')));
+  assert.equal(modes.filter(([list]) => list).length, 2);
 });
 
 test('a failed download leaves the current cache in use and retries later', async () => {
@@ -183,4 +183,20 @@ test('a complete cache that never became current is made current without downloa
   assert.equal(result.changed, true);
   assert.deepEqual(fetch.calls, ['api/app-files']);
   assert.equal(await current(caches), 'v1');
+});
+
+test('a deploy during the download is not stored as complete or made current', async () => {
+  const caches = fakeCaches();
+  await updateApp({ caches, fetch: fakeFetch('v1', FILES), scope: SCOPE });
+  // The list says v2, but by the time the files are fetched the server has moved on to v3.
+  let lists = 0;
+  const v2 = fakeFetch('v2', FILES);
+  const v3 = fakeFetch('v3', FILES);
+  const midDeploy = (url, init) => {
+    if (String(url).endsWith('api/app-files')) lists += 1;
+    return (lists > 1 || String(url).endsWith('js/app.js') ? v3 : v2)(url, init);
+  };
+  await assert.rejects(updateApp({ caches, fetch: midDeploy, scope: SCOPE }));
+  assert.equal(await current(caches), 'v1');
+  assert.ok(!caches.stores.get('app-v2')?.has(`${SCOPE}__complete`));
 });
