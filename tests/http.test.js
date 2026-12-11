@@ -13,7 +13,11 @@ import { fitLoad } from '../server/fit.js';
 import { subscribed } from '../server/reminders.js';
 
 const NOW = Date.now();
-const fakeTts = { speak: async () => ({ body: Buffer.from('x'), type: 'audio/mpeg' }), engine: async () => 'Fake' };
+const fakeTts = {
+  speak: async () => ({ body: Buffer.from('x'), type: 'audio/mpeg' }),
+  engine: async () => 'Fake',
+  saved: async () => false,
+};
 
 /** A server on a free port with a temp data folder, an admin and an invite. */
 async function start(t, options = {}) {
@@ -652,6 +656,44 @@ test('each person may ask for 120 pieces of speech a minute', async (t) => {
   assert.equal(over.status, 429);
   assert.deepEqual(over.json, { error: 'rate-limited' });
   assert.equal((await call(port, 'GET', 'api/tts?text=hi&lang=pt-PT', { cookie: other })).status, 200);
+});
+
+test('download=1 serves a saved clip without counting it', async (t) => {
+  const made = [];
+  const tts = { ...fakeTts, saved: async (text) => text.startsWith('kept'), speak: async (text) => (made.push(text), { body: Buffer.from('x'), type: 'audio/mpeg' }) };
+  const { port, invite } = await start(t, { tts });
+  const { cookie } = await signUp(port, invite);
+  // More than either limit allows, all straight away.
+  for (let i = 0; i < 125; i++) {
+    const res = await call(port, 'GET', `api/tts?text=kept${i}&lang=pt-PT&download=1`, { cookie });
+    assert.equal(res.status, 200, `download ${i + 1}`);
+    assert.equal(res.headers['cache-control'], 'private, max-age=31536000, immutable');
+  }
+  assert.equal(made.length, 125);
+  // Played audio still has its full 120 a minute.
+  for (let i = 0; i < 120; i++) assert.equal((await call(port, 'GET', `api/tts?text=word${i}&lang=pt-PT`, { cookie })).status, 200, `request ${i + 1}`);
+});
+
+test('download=1 makes at most one new clip every 3 seconds per user', async (t) => {
+  const { port, invite } = await start(t);
+  const { cookie } = await signUp(port, invite);
+  const { cookie: other } = await call(port, 'POST', 'api/signup', { body: { code: invite, username: 'cal', name: 'Cal', password: 'cal-password' } });
+  assert.equal((await call(port, 'GET', 'api/tts?text=new1&lang=pt-PT&download=1', { cookie })).status, 200);
+  const over = await call(port, 'GET', 'api/tts?text=new2&lang=pt-PT&download=1', { cookie });
+  assert.equal(over.status, 429);
+  assert.equal(over.headers['retry-after'], '3');
+  assert.deepEqual(over.json, { error: 'rate-limited' });
+  assert.equal((await call(port, 'GET', 'api/tts?text=new2&lang=pt-PT&download=1', { cookie: other })).status, 200, 'someone else still can');
+  // Playing is not held up by a download.
+  assert.equal((await call(port, 'GET', 'api/tts?text=new3&lang=pt-PT', { cookie })).status, 200);
+});
+
+test('download=1 is not limited by the 120 per minute', async (t) => {
+  const { port, invite } = await start(t);
+  const { cookie } = await signUp(port, invite);
+  for (let i = 0; i < 120; i++) assert.equal((await call(port, 'GET', `api/tts?text=word${i}&lang=pt-PT`, { cookie })).status, 200, `request ${i + 1}`);
+  assert.equal((await call(port, 'GET', 'api/tts?text=again&lang=pt-PT', { cookie })).status, 429);
+  assert.equal((await call(port, 'GET', 'api/tts?text=again&lang=pt-PT&download=1', { cookie })).status, 200);
 });
 
 // ---- Fitting FSRS ---------------------------------------------------------------

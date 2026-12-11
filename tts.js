@@ -213,7 +213,7 @@ export function createTts({ root, dataDir }) {
 
   /** Audio for `text`, from the cache or made into `dir` (data/audio/ unless given). */
   async function generate(text, lang, dir = audioDir) {
-    const hash = createHash('sha256').update(text).digest('hex').slice(0, 32);
+    const hash = hashOf(text);
     // Use the best engine that works, so a failure or being offline still gives some audio.
     let failure;
     const list = await engines(lang);
@@ -236,6 +236,21 @@ export function createTts({ root, dataDir }) {
     throw failure;
   }
 
+  /** The text as it is spoken and kept: spaces closed up, trimmed and cut to MAX_TEXT. */
+  const clean = (raw) => String(raw ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
+  const hashOf = (text) => createHash('sha256').update(text).digest('hex').slice(0, 32);
+
+  /** Whether the audio for `text` is already kept by any engine that can speak `lang`; makes nothing. */
+  async function saved(raw, lang) {
+    const text = clean(raw);
+    if (!text || (lang && !/^[a-z]{2,3}(-[A-Z]{2})?$/.test(lang))) return false;
+    const hash = hashOf(text);
+    for (const { name } of await engines(lang || undefined)) {
+      if (await cached(join(audioDir, name.replace(/[^\w.-]/g, '_'), hash))) return true;
+    }
+    return false;
+  }
+
   /**
    * Generate and cache the audio for `text` if it is not cached yet. Returns
    * `{ file, engine, preferred, fresh }`: the engine that made it, whether that is the first
@@ -243,7 +258,7 @@ export function createTts({ root, dataDir }) {
    * `lang` is a language such as 'en-US'; without it the configured voice's language is used.
    */
   async function prepare(raw, lang, dir) {
-    const text = String(raw ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
+    const text = clean(raw);
     if (!text) throw new Error('Nothing to say');
     if (lang && !/^[a-z]{2,3}(-[A-Z]{2})?$/.test(lang)) throw new Error('Unknown language');
     if (dir) return generate(text, lang || undefined, dir);
@@ -272,5 +287,5 @@ export function createTts({ root, dataDir }) {
     }
   }
 
-  return { engine, prepare, speak };
+  return { engine, prepare, saved, speak };
 }

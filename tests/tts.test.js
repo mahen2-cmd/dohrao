@@ -99,3 +99,26 @@ test('an Azure call that hangs is given up, so it cannot hold a slot for ever', 
   await assert.rejects(tts.prepare('olá', 'pt-PT'));
   assert.match(urls[0], /microsoft/);
 });
+
+test('saved says whether a clip is already made, whatever its spacing', async (t) => {
+  const dataDir = await mkdtemp(join(tmpdir(), 'recall-tts-test-'));
+  const realFetch = globalThis.fetch;
+  t.after(async () => {
+    globalThis.fetch = realFetch;
+    await rm(dataDir, { recursive: true, force: true });
+  });
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    return new Response(Buffer.from('fake mp3'), { status: 200, headers: { 'content-type': 'audio/mpeg' } });
+  };
+  const tts = createTts({ root: dataDir, dataDir });
+  assert.equal(await tts.saved('olá mundo', 'pt-PT'), false);
+  assert.equal(calls, 0, 'checking makes nothing');
+  await tts.prepare('olá mundo', 'pt-PT');
+  assert.equal(await tts.saved('olá mundo', 'pt-PT'), true);
+  assert.equal(await tts.saved('  olá   mundo ', 'pt-PT'), true);
+  assert.equal(await tts.saved('olá mundo', 'en-US'), false);
+  assert.equal(await tts.saved('', 'pt-PT'), false);
+  assert.equal(await tts.saved('olá', 'bad lang'), false);
+});

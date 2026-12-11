@@ -10,7 +10,8 @@
 
   /**
    * What a request is: 'app' (the app's own files, kept per version), 'media' (pictures, never
-   * changed under a name), 'tts' (played audio a deck lets us keep) or 'network' (everything else).
+   * changed under a name), 'tts' (played audio a deck lets us keep) or 'network' (everything else,
+   * including audio downloaded for offline, which the page itself puts in the tts cache).
    */
   function kindOf(url, scope) {
     var base = new URL(scope);
@@ -19,7 +20,8 @@
     if (path === '' || path === 'index.html' || path === 'manifest.webmanifest') return 'app';
     if (APP_DIRS.some(function (dir) { return path.startsWith(dir); })) return 'app';
     if (path.startsWith('api/media/') && path.length > 'api/media/'.length) return 'media';
-    if (path === 'api/tts' && url.searchParams.get('save') !== '0') return 'tts';
+    // A download for offline (download=1) is stored by the page under the played address.
+    if (path === 'api/tts' && url.searchParams.get('save') !== '0' && !url.searchParams.has('download')) return 'tts';
     return 'network';
   }
 

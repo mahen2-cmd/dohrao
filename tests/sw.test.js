@@ -34,6 +34,10 @@ test('audio is tts unless the deck says not to keep it', () => {
   assert.equal(kind('api/tts?text=ol%C3%A1&lang=pt-PT&save=0'), 'network');
 });
 
+test('a download goes to the network; the page keeps it under the played address', () => {
+  assert.equal(kind('api/tts?text=ol%C3%A1&lang=pt-PT&download=1'), 'network');
+});
+
 test('every other api call and unknown paths go to the network', () => {
   assert.equal(kind('api/sync'), 'network');
   assert.equal(kind('api/state'), 'network');

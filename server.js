@@ -318,6 +318,8 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     media: createLimiter({ max: IMAGES_PER_DAY, windowMs: DAY }),
     // Studying with auto-play asks for a few a card, far fewer than this.
     tts: createLimiter({ max: 120, windowMs: 60 * 1000 }),
+    // Downloading a deck's audio for offline: clips not made yet are made one every 3 seconds.
+    ttsMake: createLimiter({ max: 1, windowMs: 3000 }),
     // Fitting FSRS is asked for now and then, a deck at a time.
     fit: createLimiter({ max: 20, windowMs: DAY }),
     // A test notification is a button press; this stops it being used to flood a phone.
@@ -349,7 +351,13 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     const params = new URL(req.url, 'http://localhost').searchParams;
     const lang = params.get('lang');
     if (lang && !TTS_LANGS.includes(lang)) throw new HttpError(400, 'bad-request');
-    if (!limits.tts.hit(user.id, Date.now())) throw new HttpError(429, 'rate-limited');
+    if (params.get('download') === '1') {
+      // A download for offline: saved clips come at once, new ones are made slowly, and
+      // neither counts against what playing may ask for.
+      if (!(await voice.saved(params.get('text'), lang)) && !limits.ttsMake.hit(user.id, Date.now())) {
+        return sendJson(res, 429, { error: 'rate-limited' }, { 'Retry-After': '3' });
+      }
+    } else if (!limits.tts.hit(user.id, Date.now())) throw new HttpError(429, 'rate-limited');
     const save = params.get('save') !== '0';
     const { body, type } = await voice.speak(params.get('text'), lang, { save });
     // Saved audio never changes, so phones can keep what they have played.
