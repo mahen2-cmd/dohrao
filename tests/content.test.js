@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { hasRichContent, imageNames, imageType, mathSpans, mathToken, parseContent, speechText, splitMore } from '../js/content.js';
+import { bulletRuns, hasRichContent, imageNames, imageType, mathSpans, mathToken, parseContent, speechText, splitMore } from '../js/content.js';
 import { mathSpeech } from '../js/mathspeech.js';
 import { PNG } from './zip.js';
 
@@ -83,4 +83,17 @@ test('splits a side at a "Show more" line into what shows and what waits', () =>
   assert.deepEqual(splitMore('Just an answer'), { shown: 'Just an answer', more: null });
   assert.deepEqual(splitMore('We show more care here'), { shown: 'We show more care here', more: null });
   assert.deepEqual(splitMore('Answer\nShow more\n  '), { shown: 'Answer', more: null });
+});
+
+test('groups bullet lines into runs, so they can line up', () => {
+  assert.deepEqual(bulletRuns('Just an answer'), [{ text: 'Just an answer', list: false }]);
+  assert.deepEqual(bulletRuns('Intro\n• one\n  • two\n\nVol2 · 2:07'), [
+    { text: 'Intro', list: false },
+    { text: '• one\n  • two', list: true },
+    { text: '\nVol2 · 2:07', list: false },
+  ]);
+  assert.deepEqual(bulletRuns('• only'), [{ text: '• only', list: true }]);
+  // A bullet inside display maths is left alone.
+  const maths = '\\[ a\n• b \\]';
+  assert.deepEqual(bulletRuns(maths), [{ text: maths, list: false }]);
 });

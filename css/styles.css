@@ -406,6 +406,10 @@ kbd {
   color: var(--muted);
   font-weight: 500;
 }
+/* A zero steps back, so the count that has cards in it is the one read first. */
+.count.zero {
+  opacity: 0.55;
+}
 
 .status {
   display: inline-flex;
@@ -961,7 +965,8 @@ kbd {
 }
 .deck-columns {
   display: grid;
-  grid-template-columns: 380px minmax(0, 1fr);
+  /* The reserve takes a third, up to 380px, so the studying cards keep room for their words. */
+  grid-template-columns: minmax(320px, 32%) minmax(0, 1fr);
   gap: 28px;
   align-items: start;
 }
@@ -1468,6 +1473,11 @@ kbd {
   justify-content: flex-start;
   position: relative;
   animation: rise 0.4s var(--ease);
+  /* A long card fades out at its top and bottom edges as it scrolls, instead of being cut
+     through a line of text or the speaker button. The fade lies within the padding, so a
+     card that fits, or one scrolled to its end, is not touched by it. */
+  --fade: 24px;
+  mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }
 /* Centred while it fits, and from the top once it scrolls (where "safe center" is unknown). */
 .flashcard::before,
@@ -1491,6 +1501,7 @@ kbd {
   }
   .flashcard {
     padding-block: 16px;
+    --fade: 14px;
   }
   .flashcard hr {
     margin-block: 16px;
@@ -1522,6 +1533,18 @@ kbd {
   color: var(--answer);
   text-wrap: pretty;
   animation: reveal 0.35s var(--ease);
+}
+/* Bullet lines stay centred as a block but start from one left edge, so the bullets line up. */
+.face .bullets {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+/* A bullet line that wraps carries on under its words, not under the bullet. */
+.face .bullets > div {
+  padding-left: 0.7em;
+  text-indent: -0.7em;
 }
 /* The part of a back side after its "Show more" line, folded until it is opened. */
 details.more {
@@ -3526,9 +3549,9 @@ table.upcoming {
 /* ---- Phone, thumb first ------------------------------------------------- */
 /* Everything pressed often sits low on the screen. Above 640px none of this applies. */
 
-/* ---- Deck page up to 899px: the phone's Cards / Reserve / Topics tabs ---- */
+/* ---- Deck page up to 1099px: the phone's Cards / Reserve / Topics tabs ---- */
 
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
   .deck-tabs {
     display: grid;
     grid-auto-flow: column;
@@ -3724,12 +3747,16 @@ table.upcoming {
   .deck-main {
     padding: 14px 0;
   }
+  /* A long name wraps onto a second line rather than losing its end, and is cut only after that. */
   .deck-name {
     font-size: 16px;
     font-weight: 600;
-    white-space: nowrap;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-wrap: pretty;
   }
   .deck-meta {
     font-size: 13px;

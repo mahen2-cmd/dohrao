@@ -47,6 +47,31 @@ export function speechText(text) {
     .trim();
 }
 
+const BULLET = /^\s*•/;
+
+/**
+ * A side split into runs of lines: `{ text, list }`, where `list` marks consecutive lines that
+ * start with a bullet (•). The line break between two runs is dropped, as each run is drawn as
+ * its own block. A side with no bullets, or one whose bullets sit inside maths, is one run.
+ */
+export function bulletRuns(raw) {
+  const text = String(raw ?? '');
+  const lines = text.split('\n');
+  if (!lines.some((line) => BULLET.test(line))) return [{ text, list: false }];
+  const runs = [];
+  let at = 0;
+  for (const line of lines) {
+    const list = BULLET.test(line);
+    const last = runs.at(-1);
+    if (last && last.list === list) last.lines.push(line);
+    else runs.push({ list, start: at, lines: [line] });
+    at += line.length + 1;
+  }
+  const inMath = (i) => mathSpans(text).some((m) => m.start < i && i < m.end);
+  if (runs.slice(1).some((run) => inMath(run.start))) return [{ text, list: false }];
+  return runs.map(({ list, lines: l }) => ({ text: l.join('\n'), list }));
+}
+
 // A line starting "Show more" folds away the rest of a side. Decks from Anki carry it as the
 // <summary> of a <details> block, which turns into plain text on import.
 const MORE = /^[ \t]*show more[ \t:.…▾▼⌄↓>»-]*/im;

@@ -1,5 +1,5 @@
 import * as api from './api.js';
-import { hasRichContent, imageToken, mathSpans, mathToken, parseContent, speechText, splitMore } from './content.js';
+import { bulletRuns, hasRichContent, imageToken, mathSpans, mathToken, parseContent, speechText, splitMore } from './content.js';
 import { DAY, MINUTE, Rating, State, dayStart } from './fsrs.js';
 import { HELP, HELP_LANGS, HELP_LANG_KEY, initialHelpLang, isHelpKey } from './help.js';
 import { parseSpreadsheet } from './importer.js';
@@ -32,7 +32,7 @@ const app = document.getElementById('app');
 const phoneQuery = matchMedia(PHONE_QUERY);
 const isPhone = () => phoneQuery.matches;
 phoneQuery.addEventListener('change', () => render());
-// Up to 899px the deck page shows tabs instead of the reserve beside the cards.
+// Up to 1099px the deck page shows tabs instead of the reserve beside the cards.
 const tabbedQuery = matchMedia(TABBED_DECK_QUERY);
 const isTabbedDeck = () => tabbedQuery.matches;
 tabbedQuery.addEventListener('change', () => render());
@@ -267,19 +267,27 @@ const rich = (text, editMath) => {
 };
 
 /** A back side's nodes, with what follows a "Show more" line folded away until it is opened. */
-const foldable = (text) => {
+const foldable = (text, show = rich) => {
   const { shown, more } = splitMore(text);
-  if (more == null) return rich(shown);
+  if (more == null) return show(shown);
   return [
-    ...rich(shown),
-    h('details', { class: 'more' }, h('summary', null, h('span', { class: 'when-closed' }, 'Show more'), h('span', { class: 'when-open' }, 'Show less')), h('div', null, rich(more))),
+    ...show(shown),
+    h('details', { class: 'more' }, h('summary', null, h('span', { class: 'when-closed' }, 'Show more'), h('span', { class: 'when-open' }, 'Show less')), h('div', null, show(more))),
   ];
 };
 
-/** The nodes that show one side of a card: its text, and the Urdu under or in place of its English. */
-function sideFace(card, deck, side) {
+/** A side's nodes with each run of bullet lines in a block of its own, which the study screen lines up on the left. */
+const bulleted = (text) =>
+  bulletRuns(text).flatMap((run) => (run.list ? [h('div', { class: 'bullets' }, run.text.split('\n').map((line) => h('div', null, rich(line.trimStart()))))] : rich(run.text)));
+
+/**
+ * The nodes that show one side of a card: its text, and the Urdu under or in place of its English.
+ * `study` marks the large centred faces, where bullet lines are set in a block of their own.
+ */
+function sideFace(card, deck, side, study = false) {
   const shown = urduShown(card, deck, side);
-  const show = side === 'back' ? foldable : rich;
+  const text = study ? bulleted : rich;
+  const show = side === 'back' ? (t) => foldable(t, text) : text;
   if (!shown) return show(card[side]);
   const roman = shown.urduLang === 'ur-Latn';
   const urdu = h('div', roman ? { class: 'urdu roman', lang: 'ur-Latn' } : { class: 'urdu', lang: 'ur', dir: 'rtl' });
@@ -3270,7 +3278,7 @@ function renderDeck(deck) {
   ];
 
   const options = { filters, filtering, editable, hasTopics, now };
-  // Up to 899px one list fills the chosen tab; wider, the reserve and the studying cards sit side by side.
+  // Up to 1099px one list fills the chosen tab; wider, the reserve and the studying cards sit side by side.
   const reserveCol = !tabbed && reserveColumn(deck, editable, options);
   const lists = tabbed ? [cardList(deck, deckTab === 'reserve' ? 'reserve' : 'cards', options)] : [reserveCol.list, cardList(deck, 'cards', options)].filter(Boolean);
   if (tabbed) {
@@ -4068,11 +4076,11 @@ function renderStudy(deck) {
       h(
         'div',
         { class: 'flashcard' },
-        h('div', { class: `face question ${isShortSide(card, deck, 'front') ? 'short' : ''}` }, sideFace(card, deck, 'front')),
+        h('div', { class: `face question ${isShortSide(card, deck, 'front') ? 'short' : ''}` }, sideFace(card, deck, 'front', true)),
         speakButton(card, deck, 'front'),
         expected && !session.revealed && answerBox(expected),
         expected && session.revealed && typedResult(expected),
-        session.revealed && [h('hr'), h('div', { class: `face answer ${isShortSide(card, deck, 'back') ? 'short' : ''}` }, sideFace(card, deck, 'back')), speakButton(card, deck, 'back')],
+        session.revealed && [h('hr'), h('div', { class: `face answer ${isShortSide(card, deck, 'back') ? 'short' : ''}` }, sideFace(card, deck, 'back', true)), speakButton(card, deck, 'back')],
       ),
       h(
         'div',
@@ -4370,9 +4378,9 @@ function renderPractice(deck) {
       h(
         'div',
         { class: 'flashcard' },
-        h('div', { class: `face question ${isShortSide(card, deck, 'front') ? 'short' : ''}` }, sideFace(card, deck, 'front')),
+        h('div', { class: `face question ${isShortSide(card, deck, 'front') ? 'short' : ''}` }, sideFace(card, deck, 'front', true)),
         speakButton(card, deck, 'front'),
-        practice.revealed && [h('hr'), h('div', { class: `face answer ${isShortSide(card, deck, 'back') ? 'short' : ''}` }, sideFace(card, deck, 'back')), speakButton(card, deck, 'back')],
+        practice.revealed && [h('hr'), h('div', { class: `face answer ${isShortSide(card, deck, 'back') ? 'short' : ''}` }, sideFace(card, deck, 'back', true)), speakButton(card, deck, 'back')],
       ),
       h(
         'div',

@@ -5,7 +5,7 @@ import { inTab } from './phone.js';
 
 // Up to this width the deck page shows the phone's Cards / Reserve / Topics tabs; wider, the
 // reserve and the cards being studied sit side by side.
-export const TABBED_DECK_QUERY = '(max-width: 899px)';
+export const TABBED_DECK_QUERY = '(max-width: 1099px)';
 
 const DEFAULT_AMOUNT = 10;
 
