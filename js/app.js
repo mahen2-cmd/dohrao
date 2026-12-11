@@ -781,7 +781,7 @@ function openDeckDialog(deck) {
   const NEW_FOLDER = '\u0000new';
   const folderOptions = (selected) => [
     h('option', { value: '', selected: !selected }, 'No folder'),
-    store.folders().map((f) => h('option', { value: f.id, selected: f.id === selected }, f.name)),
+    store.folderTree().map((entry) => h('option', { value: entry.folder.id, selected: entry.folder.id === selected }, indented(entry))),
     h('option', { value: NEW_FOLDER }, 'New folder…'),
   ];
   let folderChosen = (deck && store.folderOf(deck)) ?? '';
@@ -1817,7 +1817,7 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
     'select',
     null,
     h('option', { value: '', selected: !(suggested && canMake) }, 'No folder'),
-    store.folders().map((f) => h('option', { value: f.id }, f.name)),
+    store.folderTree().map((entry) => h('option', { value: entry.folder.id }, indented(entry))),
     canMake && h('option', { value: NEW_FOLDER, selected: Boolean(suggested) }, 'New folder…'),
   );
   const making = () => folderChoice.value === NEW_FOLDER;
@@ -2150,6 +2150,9 @@ function hiddenSection(hidden, now) {
 // open is remembered on this device; they start closed.
 
 const OPEN_FOLDERS_KEY = 'recall.openFolders';
+
+/** A folder's name in a list of options, stepped in by how deep it sits (`store.folderTree`'s entries). */
+const indented = ({ folder, depth }) => '\u00a0\u00a0\u00a0'.repeat(Math.min(depth, 4)) + folder.name;
 
 function openFolders() {
   try {
@@ -2591,7 +2594,8 @@ function leavePicking() {
 /** The bar over the deck list in Select mode: how many are picked, where to move them, and Done. */
 function pickBar() {
   const count = pickedIds().length;
-  const item = (label, folderId, glyph) => h('button', { type: 'button', onclick: () => movePicked(folderId) }, glyph && icon(glyph), label);
+  const item = (label, folderId, depth = 0) =>
+    h('button', { type: 'button', style: depth ? `padding-inline-start: ${10 + 14 * Math.min(depth, 4)}px` : null, onclick: () => movePicked(folderId) }, label);
   const move = h(
     'details',
     { class: 'menu pick-move' },
@@ -2599,7 +2603,7 @@ function pickBar() {
     h(
       'div',
       { class: 'menu-items', onclick: () => move.removeAttribute('open') },
-      store.folders().map((f) => item(f.name, f.id)),
+      store.folderTree().map(({ folder, depth }) => item(folder.name, folder.id, depth)),
       item('No folder', null),
       h('button', { type: 'button', onclick: () => openFolderDialog({ onsave: (made) => movePicked(made.id) }) }, icon('plus'), 'New folder…'),
     ),
