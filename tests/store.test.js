@@ -841,7 +841,7 @@ test('folders can be created, renamed and deleted, and deleting moves decks back
   store.setDeckFolder(b.id, f.id);
   assert.equal(store.folderOf(store.deck(a.id)), f.id);
   assert.equal(store.folderOf(store.deck(c.id)), null);
-  assert.equal(store.deleteFolder(f.id), 2);
+  assert.deepEqual(store.deleteFolder(f.id), { decks: 2, folders: 0 });
   assert.equal(store.folderOf(store.deck(a.id)), null);
   assert.equal(store.folderOf(store.deck(b.id)), null);
   assert.equal('folder' in store.deck(a.id), false);
@@ -991,6 +991,102 @@ test('at most 50 folders, with names cut to 80 characters', () => {
   assert.equal(f.name, 'n'.repeat(80));
   store.renameFolder(f.id, 'r'.repeat(81));
   assert.equal(store.folders()[0].name, 'r'.repeat(80));
+});
+
+// ---- Nested folders ----
+
+/** P › C1 › G, and a top-level Q. */
+function tree() {
+  const deck = setup();
+  const p = store.createFolder('P');
+  const c1 = store.createFolder('C1', p.id);
+  const g = store.createFolder('G', c1.id);
+  const q = store.createFolder('Q');
+  return { deck, p, c1, g, q };
+}
+
+const treeIds = () => store.folderTree().map(({ folder, depth }) => [folder.id, depth]);
+const parentOf = (id) => store.folders().find((f) => f.id === id).parent;
+
+test('folders can be made inside folders and read as a tree', () => {
+  const { deck: a, p, c1, g, q } = tree();
+  const b = store.createDeck({ name: 'B' });
+  assert.deepEqual(treeIds(), [[p.id, 0], [c1.id, 1], [g.id, 2], [q.id, 0]]);
+  assert.equal('parent' in store.folders()[0], false);
+  assert.equal(parentOf(c1.id), p.id);
+  // An unknown parent makes a top-level folder.
+  assert.equal('parent' in store.createFolder('Loose', 'no-such-folder'), false);
+  store.setDeckFolder(a.id, g.id);
+  store.setDeckFolder(b.id, p.id);
+  const groups = store.homeGroups(store.decks());
+  const top = groups.folders[0];
+  assert.equal(top.folder.id, p.id);
+  assert.deepEqual(top.decks.map((d) => d.id), [b.id]);
+  assert.deepEqual(top.folders[0].folders[0].decks.map((d) => d.id), [a.id]);
+  assert.deepEqual(groups.folders.map((n) => n.folder.id), [p.id, q.id, store.folders()[4].id]);
+  assert.deepEqual(store.folderNode(groups, g.id).decks.map((d) => d.id), [a.id]);
+  assert.equal(store.folderNode(groups, 'no-such-folder'), null);
+  assert.deepEqual([...store.folderInside(c1.id)].sort(), [c1.id, g.id].sort());
+});
+
+test('an orphaned or looping parent reads as top level', () => {
+  const deck = setup();
+  store.setSetting('folders', [
+    { id: 'x', name: 'X', parent: 'gone' },
+    { id: 'y', name: 'Y', parent: 'z' },
+    { id: 'z', name: 'Z', parent: 'y' },
+    { id: 's', name: 'S', parent: 's' },
+  ]);
+  for (const id of ['x', 'y', 'z', 's']) assert.equal(store.folderParent(id), null);
+  assert.deepEqual(treeIds(), [['x', 0], ['y', 0], ['z', 0], ['s', 0]]);
+  store.setDeckFolder(deck.id, 'z');
+  assert.deepEqual(store.folderNode(store.homeGroups(store.decks()), 'z').decks.map((d) => d.id), [deck.id]);
+});
+
+test('moveFolder refuses itself and its descendants', () => {
+  const { p, c1, g, q } = tree();
+  const before = store.folders();
+  assert.equal(store.moveFolder(p.id, g.id), false);
+  assert.equal(store.moveFolder(p.id, p.id), false);
+  assert.equal(store.moveFolder('no-such-folder', null), false);
+  assert.equal(store.moveFolder(p.id, 'no-such-folder'), false);
+  assert.deepEqual(store.folders(), before);
+  assert.equal(store.moveFolder(g.id, null), true);
+  assert.equal('parent' in store.folders().find((f) => f.id === g.id), false);
+  assert.equal(store.folders().at(-1).id, g.id);
+  assert.equal(store.moveFolder(q.id, c1.id), true);
+  store.moveFolder(g.id, c1.id);
+  assert.deepEqual(treeIds(), [[p.id, 0], [c1.id, 1], [q.id, 2], [g.id, 2]]);
+});
+
+test('deleteFolder moves contents up one level', () => {
+  const { deck: a, p, c1, g } = tree();
+  const b = store.createDeck({ name: 'B' });
+  const c = store.createDeck({ name: 'C' });
+  store.setDeckFolder(a.id, c1.id);
+  store.setDeckFolder(b.id, c1.id);
+  store.setDeckFolder(c.id, p.id);
+  store.reorderDecks([a.id, b.id]);
+  store.updateDeck(c.id, { homeOrder: 0 });
+  assert.deepEqual(store.deleteFolder(c1.id), { decks: 2, folders: 1 });
+  assert.equal(parentOf(g.id), p.id);
+  assert.equal(store.folderOf(store.deck(a.id)), p.id);
+  assert.equal('homeOrder' in store.deck(a.id), false);
+  const node = store.folderNode(store.homeGroups(store.decks()), p.id);
+  assert.deepEqual(node.decks.map((d) => d.id), [c.id, a.id, b.id]);
+  assert.deepEqual(node.folders.map((n) => n.folder.id), [g.id]);
+  assert.deepEqual(store.deleteFolder(p.id), { decks: 3, folders: 1 });
+  assert.equal('parent' in store.folders().find((f) => f.id === g.id), false);
+  for (const d of [a, b, c]) assert.equal(store.folderOf(store.deck(d.id)), null);
+  assert.equal(store.decks().length, 3);
+  assert.equal(store.decks().some(store.isHidden), false);
+});
+
+test('moveDecks files decks in a nested folder', () => {
+  const { deck: a, g } = tree();
+  assert.equal(store.moveDecks([a.id], g.id), 1);
+  assert.equal(store.folderOf(store.deck(a.id)), g.id);
+  assert.deepEqual(store.folderNode(store.homeGroups(store.decks()), g.id).decks.map((d) => d.id), [a.id]);
 });
 
 test('a deck filed into another folder goes to the end of it', () => {

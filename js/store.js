@@ -896,9 +896,10 @@ export function setHidden(id, hidden) {
 
 // ---- Folders --------------------------------------------------------------
 
-// Folders group decks on the person's own home page, one level deep. The list is kept in
-// their settings, in display order, so it follows them between devices. A deck's folder is
-// its personal pref `folder`, absent when the deck is loose.
+// Folders group decks on the person's own home page, and may sit inside other folders. The
+// list is kept flat in their settings, in display order among siblings, so it follows them
+// between devices. A folder's `parent` is the id of the folder it sits in, absent at the top
+// level. A deck's folder is its personal pref `folder`, absent when the deck is loose.
 
 // At most this many folders, and this long a name (the name field's maxLength).
 export const MAX_FOLDERS = 50;
@@ -916,12 +917,59 @@ function folderName(name) {
   return trimmed;
 }
 
-/** Make a folder at the end of the list. Names may repeat; ids tell them apart. */
-export function createFolder(name) {
+const folderById = (id) => folders().find((f) => f.id === id);
+
+/**
+ * The folder the folder `id` sits in, or null at the top level. A parent that is gone (deleted
+ * on another device, or by an older copy of the app) or that would make a loop counts as the
+ * top level, so no folder is ever lost from the page.
+ */
+export function folderParent(id) {
+  const byId = new Map(folders().map((f) => [f.id, f]));
+  const seen = new Set([id]);
+  for (let at = byId.get(id)?.parent; at !== undefined; at = byId.get(at).parent) {
+    if (!byId.has(at) || seen.has(at)) return null;
+    seen.add(at);
+  }
+  return byId.get(id)?.parent ?? null;
+}
+
+/** Every folder in page order, each folder's own folders just under it, with its depth (0 at the top level). */
+export function folderTree() {
+  const list = folders();
+  const parents = new Map(list.map((f) => [f.id, folderParent(f.id)]));
+  const walk = (parent, depth) =>
+    list.filter((f) => parents.get(f.id) === parent).flatMap((folder) => [{ folder, depth }, ...walk(folder.id, depth + 1)]);
+  return walk(null, 0);
+}
+
+/** The folder's id and those of every folder inside it, at any depth. */
+export function folderInside(id) {
+  const inside = new Set([id]);
+  for (const { folder } of folderTree()) if (inside.has(folderParent(folder.id))) inside.add(folder.id);
+  return inside;
+}
+
+/** Make a folder at the end of the list, inside `parentId` when that folder exists. Names may repeat; ids tell them apart. */
+export function createFolder(name, parentId = null) {
   if (folders().length >= MAX_FOLDERS) throw new Error('too-many-folders');
   const folder = { id: uid(), name: folderName(name) };
+  if (parentId && folderById(parentId)) folder.parent = parentId;
   setSetting('folders', [...folders(), folder]);
   return folder;
+}
+
+/**
+ * Put a folder inside `parentId` (null: at the top level), last among the folders there. A
+ * folder can't go inside itself or a folder inside it. Returns whether it moved.
+ */
+export function moveFolder(id, parentId) {
+  const folder = folderById(id);
+  if (!folder || (parentId && (!folderById(parentId) || folderInside(id).has(parentId)))) return false;
+  const { parent, ...moved } = folder;
+  if (parentId) moved.parent = parentId;
+  setSetting('folders', [...folders().filter((f) => f.id !== id), moved]);
+  return true;
 }
 
 export function renameFolder(id, name) {
@@ -930,17 +978,30 @@ export function renameFolder(id, name) {
   setSetting('folders', folders().map((f) => (f.id === id ? { ...f, name: trimmed } : f)));
 }
 
-/** Remove a folder. Its decks go back to the loose list, never deleted or hidden. Returns how many moved. */
+/**
+ * Remove a folder. What it held moves up one level, to the folder it sat in or the top level:
+ * nothing is ever deleted or hidden. Returns how many decks and folders moved.
+ */
 export function deleteFolder(id) {
-  let moved = 0;
+  const up = folderParent(id);
+  const moved = { decks: 0, folders: 0 };
   for (const d of state.decks) {
-    if (d.folder === id) {
-      delete d.folder;
-      delete d.homeOrder;
-      moved++;
+    if (folderOf(d) === id) {
+      if (up) d.folder = up;
+      else delete d.folder;
+      delete d.homeOrder; // it goes to the end of its new group
+      moved.decks++;
     }
   }
-  setSetting('folders', folders().filter((f) => f.id !== id));
+  const kept = folders()
+    .filter((f) => f.id !== id)
+    .map((f) => {
+      if (folderParent(f.id) !== id) return f;
+      moved.folders++;
+      const { parent, ...rest } = f;
+      return up ? { ...rest, parent: up } : rest;
+    });
+  setSetting('folders', kept);
   return moved;
 }
 
@@ -969,7 +1030,7 @@ export function moveDecks(ids, folderId, at) {
     else delete d.folder;
   }
   const groups = homeGroups(state.decks);
-  const group = folderId ? groups.folders.find((g) => g.folder.id === folderId)?.decks ?? [] : groups.loose;
+  const group = folderId ? folderNode(groups, folderId)?.decks ?? [] : groups.loose;
   const movingIds = new Set(moving.map((d) => d.id));
   const order = group.map((d) => d.id).filter((id) => !movingIds.has(id));
   const place = at && order.includes(at.id) ? order.indexOf(at.id) + (at.after ? 1 : 0) : order.length;
@@ -1001,18 +1062,40 @@ const byHomeOrder = (list) => [...list].sort((a, b) => {
 });
 
 /**
- * The home page's grouping: folders in list order (empty ones too), then loose decks, each
- * group sorted by homeOrder and otherwise in the order given. A hidden deck goes only under hidden, whatever its folder.
+ * The home page's grouping: the top-level folders in list order (empty ones too), each with
+ * the folders inside it as `folders` and its own decks, then loose decks. Each group of decks
+ * is sorted by homeOrder and otherwise in the order given. A hidden deck goes only under
+ * hidden, whatever its folder.
  */
 export function homeGroups(list) {
   const hidden = list.filter(isHidden);
   const shown = list.filter((d) => !isHidden(d));
+  const all = folders();
+  const parents = new Map(all.map((f) => [f.id, folderParent(f.id)]));
+  const nodes = (parent) =>
+    all.filter((f) => parents.get(f.id) === parent).map((folder) => ({
+      folder,
+      folders: nodes(folder.id),
+      decks: byHomeOrder(shown.filter((d) => folderOf(d) === folder.id)),
+    }));
   return {
-    folders: folders().map((folder) => ({ folder, decks: byHomeOrder(shown.filter((d) => folderOf(d) === folder.id)) })),
+    folders: nodes(null),
     loose: byHomeOrder(shown.filter((d) => folderOf(d) === null)),
     hidden,
     shown, // every deck not hidden, in the list's order: what today's figures count
   };
+}
+
+/** The folder `id`'s node anywhere in `homeGroups`' tree, or null. */
+export function folderNode(groups, id) {
+  const find = (nodes) => {
+    for (const node of nodes) {
+      const found = node.folder.id === id ? node : find(node.folders);
+      if (found) return found;
+    }
+    return null;
+  };
+  return find(groups.folders);
 }
 
 export function deleteDeck(id) {
