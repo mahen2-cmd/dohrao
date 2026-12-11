@@ -15,7 +15,7 @@ import { pileSeries } from './pile.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
-import { NEEDS_CONNECTION, chipText, isNetworkError } from './offline.js';
+import { NEEDS_CONNECTION, chipText, isNetworkError, shouldRetryFirstAnswers } from './offline.js';
 import * as store from './store.js';
 import { createStudyClock, formatStudyTime, isStudying, wordCount } from './studytime.js';
 import { effectiveTopic, filterLabel, inFilter, readableTopicName, resolveFilter, topicKeyFromFileName, topicLabel } from './topics.js';
@@ -4501,26 +4501,32 @@ let firstAnswered = null;
 let firstAnsweredAsked = false;
 // Set when that fetch failed for want of a connection; the chart then says so.
 let firstAnswersOffline = false;
+let firstAnswersFailedAt = 0;
 
 function loadFirstAnswers() {
-  if (firstAnsweredAsked && !(firstAnswersOffline && !store.storageInfo().offline)) return;
+  const retry = firstAnswersOffline;
+  if (!shouldRetryFirstAnswers({ offline: store.storageInfo().offline, failedOffline: firstAnswersOffline, asked: firstAnsweredAsked, sinceFailure: Date.now() - firstAnswersFailedAt })) return;
   firstAnswersOffline = false;
+  if (retry) firstAnswered = null;
   firstAnsweredAsked = true;
   api.firstAnswers()
     .then((answers) => (firstAnswered = answers ?? {}))
     .catch((error) => {
       firstAnswered = {};
-      if (isNetworkError(error)) firstAnswersOffline = true;
+      if (isNetworkError(error)) {
+        firstAnswersOffline = true;
+        firstAnswersFailedAt = Date.now();
+      }
     })
     .finally(() => route().view === 'stats' && render());
 }
 
 /** How many cards were in study at the end of each day, week or month of the period, oldest first. */
 function pilePanel(deck, decks, today) {
+  loadFirstAnswers();
   if (store.storageInfo().offline || firstAnswersOffline) {
     return panel('Studying pile', NEEDS_CONNECTION, h('p', { class: 'panel-note' }, 'The chart comes back when Dohrao can reach the server.'));
   }
-  loadFirstAnswers();
   const { days, bin, span } = statsRange;
   const every = { 1: 7, 7: 4, 30: 3 }[bin];
   const cards = deck ? store.cardsIn(deck.id) : decks.flatMap((d) => store.cardsIn(d.id));

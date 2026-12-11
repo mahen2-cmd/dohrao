@@ -31,3 +31,15 @@ test('isNetworkError', () => {
   assert.equal(isNetworkError(new Error('Server said no')), false);
   assert.equal(isNetworkError(null), false);
 });
+
+import { RETRY_AFTER, shouldRetryFirstAnswers } from '../js/offline.js';
+
+test('first answers: asked once, never offline, retried after a network failure', () => {
+  assert.equal(shouldRetryFirstAnswers({ offline: false, failedOffline: false, asked: false }), true);
+  assert.equal(shouldRetryFirstAnswers({ offline: false, failedOffline: false, asked: true }), false);
+  assert.equal(shouldRetryFirstAnswers({ offline: true, failedOffline: false, asked: false }), false);
+  assert.equal(shouldRetryFirstAnswers({ offline: true, failedOffline: true, asked: true, sinceFailure: 1e9 }), false);
+  // Failed while the store said online: tries again, but not in a tight loop.
+  assert.equal(shouldRetryFirstAnswers({ offline: false, failedOffline: true, asked: true, sinceFailure: 100 }), false);
+  assert.equal(shouldRetryFirstAnswers({ offline: false, failedOffline: true, asked: true, sinceFailure: RETRY_AFTER }), true);
+});

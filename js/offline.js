@@ -17,3 +17,16 @@ export function isNetworkError(error) {
   if (!error) return false;
   return error instanceof TypeError || error.name === 'AbortError' || error.name === 'TimeoutError';
 }
+
+/** How long after a failed fetch of first answers another try may be made. */
+export const RETRY_AFTER = 5000;
+
+/**
+ * Whether to ask the server for when cards were first answered: never while offline, once when
+ * not yet asked, and again (not sooner than RETRY_AFTER) after a failure for want of a connection.
+ */
+export function shouldRetryFirstAnswers({ offline, failedOffline, asked, sinceFailure = Infinity }) {
+  if (offline) return false;
+  if (!asked) return true;
+  return failedOffline && sinceFailure >= RETRY_AFTER;
+}
