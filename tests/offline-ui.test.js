@@ -43,3 +43,18 @@ test('first answers: asked once, never offline, retried after a network failure'
   assert.equal(shouldRetryFirstAnswers({ offline: false, failedOffline: true, asked: true, sinceFailure: 100 }), false);
   assert.equal(shouldRetryFirstAnswers({ offline: false, failedOffline: true, asked: true, sinceFailure: RETRY_AFTER }), true);
 });
+
+test('safeToReload is true only on the home page with nothing open, typed or sending', async () => {
+  const { safeToReload } = await import('../js/offline.js');
+  const idle = { view: '', dialogOpen: false, typing: false, sending: false };
+  assert.equal(safeToReload(idle), true);
+  for (const view of ['study', 'practice', 'deck', 'reminders', 'help']) assert.equal(safeToReload({ ...idle, view }), false, view);
+  assert.equal(safeToReload({ ...idle, dialogOpen: true }), false);
+  assert.equal(safeToReload({ ...idle, typing: true }), false);
+  assert.equal(safeToReload({ ...idle, sending: true }), false);
+});
+
+test('the iPhone hint names offline and reminders', async () => {
+  const { IOS_HINT } = await import('../js/offline.js');
+  assert.equal(IOS_HINT, "To use Dohrao offline and get reminders on iPhone, tap Share, then Add to Home Screen, and open Dohrao from there. You'll log in once more there.");
+});

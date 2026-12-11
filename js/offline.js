@@ -30,3 +30,14 @@ export function shouldRetryFirstAnswers({ offline, failedOffline, asked, sinceFa
   if (!asked) return true;
   return failedOffline && sinceFailure >= RETRY_AFTER;
 }
+
+/** The iPhone card: Safari only keeps offline data and sends reminders for a Home Screen app. */
+export const IOS_HINT = "To use Dohrao offline and get reminders on iPhone, tap Share, then Add to Home Screen, and open Dohrao from there. You'll log in once more there.";
+
+/**
+ * Whether the page may reload itself to switch to a new version: only on the home page, with no
+ * dialog open, no answer being typed and no save on its way.
+ */
+export function safeToReload({ view, dialogOpen, typing, sending }) {
+  return view === '' && !dialogOpen && !typing && !sending;
+}

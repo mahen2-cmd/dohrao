@@ -15,7 +15,7 @@ import { pileSeries } from './pile.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe, workerVersion } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
-import { NEEDS_CONNECTION, chipText, isNetworkError, shouldRetryFirstAnswers } from './offline.js';
+import { IOS_HINT, NEEDS_CONNECTION, chipText, isNetworkError, safeToReload, shouldRetryFirstAnswers } from './offline.js';
 import { mediaNames, mediaUrl, prefetch } from './offline-media.js';
 import { audioStatus, downloadAudio, ttsUrl } from './audio-download.js';
 import { deckClips, hasSpeech, sideSpeech, speaksSide, urduShown } from './speech-parts.js';
@@ -5359,9 +5359,9 @@ function renderOffline() {
 
 const reminders = { data: null, loading: null };
 const OFFER_KEY = 'dohrao.reminderOffer';
-const IOS_HINT_KEY = 'dohrao.iosHint';
+// A new key from the reminders-only hint, so people who closed that one see the offline wording once.
+const IOS_HINT_KEY = 'dohrao.iosHint2';
 const BLOCKED = "Notifications are blocked for this site in the browser's settings.";
-const IOS_HINT = 'To get reminders on iPhone, tap Share, then Add to Home Screen, and open Dohrao from there.';
 
 /** What the server knows about this device's reminders, asked once and then kept. */
 function loadReminders() {
@@ -5443,10 +5443,11 @@ function dismiss(key) {
  * placeholder is swapped for the card when the answer comes, if the page is still showing.
  */
 function reminderOffer(all, now) {
+  const state = pushState();
+  // The iPhone card covers offline use as well as reminders, so it shows whatever the day's reviews.
+  if (state === 'ios-install') return dismissed(IOS_HINT_KEY) ? null : iosHintCard();
   const due = all.reduce((total, { c }) => total + c.total, 0);
   if (due > 0 || store.stats(now).reviewedToday === 0) return null;
-  const state = pushState();
-  if (state === 'ios-install') return dismissed(IOS_HINT_KEY) ? null : iosHintCard();
   if (state !== 'ready' || dismissed(OFFER_KEY)) return null;
   if (reminders.data) return reminders.data.subscribed ? null : offerCard(reminders.data);
   const placeholder = h('div', { hidden: true });
@@ -5488,7 +5489,7 @@ function offerCard(data) {
 function iosHintCard() {
   const card = h(
     'section',
-    { class: 'reminder-offer', 'aria-label': 'Reminders' },
+    { class: 'reminder-offer', 'aria-label': 'Offline and reminders' },
     h('div', { class: 'reminder-offer-text' }, h('p', null, IOS_HINT)),
     h('div', { class: 'reminder-offer-actions' }, h('button', { class: 'btn', type: 'button', onclick: () => {
       dismiss(IOS_HINT_KEY);
@@ -6118,7 +6119,24 @@ function route() {
 // The screens where a card is being worked on, and the study time clock may run.
 const STUDY_VIEWS = ['study', 'practice'];
 
+// Set when the worker has a new version of the app ready; the page switches to it at a safe moment.
+let updateReady = false;
+
+/** Reload into the new version once it is ready and nothing would be lost; true when reloading. */
+function reloadWhenSafe() {
+  if (!updateReady) return false;
+  const safe = safeToReload({
+    view: route().view,
+    dialogOpen: !!document.querySelector('dialog[open]'),
+    typing: typingAnswer(),
+    sending: store.storageInfo().waiting > 0,
+  });
+  if (safe) location.reload();
+  return safe;
+}
+
 function render() {
+  if (reloadWhenSafe()) return;
   if (!STUDY_VIEWS.includes(route().view)) clock.pause();
   const { view, id, deck } = route();
   if (offline) return;
@@ -6237,6 +6255,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) clock.pause();
   else if (studying()) clock.input();
   if (document.hidden) return;
+  if (reloadWhenSafe()) return;
   if (!document.querySelector('dialog[open]') && route().view !== 'study') render();
   if (!document.querySelector('dialog[open]')) store.refresh();
 });
@@ -6263,13 +6282,36 @@ function fetchPictures() {
   if (urls.length) prefetch(urls, { fetch: fetchOne }).catch(() => {});
 }
 
+/** Ask once for storage the browser will not clear, so offline decks and answers survive. */
+function askPersistentStorage() {
+  try {
+    if (localStorage.getItem('dohrao.persistAsked')) return;
+    localStorage.setItem('dohrao.persistAsked', '1');
+  } catch {
+    return;
+  }
+  navigator.storage?.persist?.().catch?.(() => {});
+}
+
 applyTheme();
 if ('serviceWorker' in navigator) {
   registerWorker();
   // Tell the worker which version of the app this page runs, so it keeps serving that version's
   // files until a reload, even after a new version has downloaded.
+  let pageVersion = null;
   workerVersion().then((version) => {
+    pageVersion = version;
     if (version) navigator.serviceWorker.controller?.postMessage({ type: 'hello', version });
+  });
+  // The worker announces each version that becomes current, the first download included. Only a
+  // version different from the one this page runs calls for a reload.
+  navigator.serviceWorker.addEventListener('message', async (event) => {
+    if (event.data?.type !== 'app-updated') return;
+    pageVersion ??= await workerVersion();
+    if (pageVersion === null) pageVersion = event.data.version;
+    if (event.data.version === pageVersion) return;
+    updateReady = true;
+    reloadWhenSafe();
   });
 }
 try {
@@ -6290,6 +6332,7 @@ try {
   if (signedIn) {
     loadReminders().then(refreshZone).catch(() => {});
     fetchPictures();
+    askPersistentStorage();
   }
 } catch {
   offline = true;
