@@ -205,6 +205,28 @@ test('a 200 for someone else signs out rather than mixing two people', async () 
   assert.ok(storage.getItem('recall.pending.u1'));
 });
 
+test('a stalled api/me in the background check times out, marks offline, and a later check works', async () => {
+  await keepCopy();
+  store.setCheckTimeout(30);
+  let stall = true;
+  const calls = [];
+  globalThis.fetch = async (url, options = {}) => {
+    calls.push({ url, headers: options.headers ?? {} });
+    if (url === 'api/me') return stall ? new Promise(() => {}) : json(200, { user: ANA });
+    return json(200, { ...view(), cards: [...view().cards, { id: 'c3', deckId: 'd1', front: 'três', back: 'three', created: T0 + 2 }] }, { ETag: '"fp1"' });
+  };
+  await store.load();
+  await settle(80);
+  assert.equal(store.storageInfo().offline, true);
+  assert.equal(store.card('c3'), undefined);
+
+  stall = false;
+  await store.checkServer();
+  assert.equal(store.storageInfo().offline, false);
+  assert.ok(store.card('c3'));
+  assert.equal((await readCopy('u1')).fingerprint, 'fp1');
+});
+
 test('logging out deletes this user\'s copy', async () => {
   serve((url) => (url === 'api/state' ? json(200, view(), { ETag: '"fp0"' }) : url === 'api/logout' ? new Response(null, { status: 204 }) : json(200, { rejected: [], fingerprint: 'fp1' })));
   store.setCopyDelay(20);

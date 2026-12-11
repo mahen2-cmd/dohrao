@@ -325,6 +325,16 @@ class Timeout extends Error {
   name = 'TimeoutError';
 }
 
+/** `promise`, or a Timeout error once `ms` have passed without it settling. */
+function within(promise, ms) {
+  let timer;
+  const expire = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Timeout('timed out')), ms);
+    timer.unref?.();
+  });
+  return Promise.race([promise, expire]).finally(() => clearTimeout(timer));
+}
+
 /**
  * `api/state`, read: its status, the fingerprint from its ETag (Caddy's weak `W/"…-gzip"` form
  * taken back to the plain one), the voice and, on a 200, the state. With a `timeout`, the server
@@ -480,7 +490,7 @@ async function checkOnce() {
   try {
     got = await getState(fingerprint ? { 'If-None-Match': `"${fingerprint}"` } : {}, checkTimeout);
     // A new state must be this user's: another person may have logged in since (in another tab).
-    if (got.data) me = await whoAmI();
+    if (got.data) me = await within(whoAmI(), checkTimeout);
   } catch {
     if (userId === who && server.available) {
       setOffline(true);
