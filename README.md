@@ -322,6 +322,16 @@ To change the engine or voice, create `tts.json` in the data folder (`/var/lib/r
 
 Changes take effect on the next sentence played; no restart is needed.
 
+## Offline
+
+Dohrao works without a connection once it has been opened online and you are logged in. The app's files are kept by a service worker, and your decks, cards, progress and the pictures on them are kept on the device in the browser's storage (IndexedDB). Cards are studied and answered offline as usual; answers wait on the device, even if the browser is closed, and are sent when the connection returns. The top bar shows whether you are online, offline or have changes still to send. A new version of the app is picked up at a safe moment, not in the middle of a card.
+
+These need a connection: importing from Anki, adding pictures, AI sorting, the admin pages, the reminders settings, signing up and logging in, and the studying-pile chart in Statistics.
+
+Voice clips are saved as you hear them. To have a deck's audio ready offline, use **Download audio for offline** in its settings; it can take a while for a big deck.
+
+On an iPhone, use Safari's Share, then **Add to Home Screen**. Safari clears the saved data of sites you have not opened for about a week, but not of Home Screen apps, so Dohrao suggests this once you are logged in.
+
 ## Your data
 
 Everything lives in one data folder: `RECALL_DATA`, which is `./data` when running locally and `/var/lib/recall` on the server, outside the code folder.
@@ -341,6 +351,8 @@ The local `data/` folder is git-ignored, so none of it is ever committed.
 - Deleting a card or deck leaves its images in `media/`, as other cards may show the same ones.
 - The top bar shows whether your changes are saved. If the connection drops, it says so; your changes are held in the browser and sent when it is back.
 - Copying backups off the server, and restoring one, is in the [runbook](deploy/RUNBOOK.md#7-backups).
+
+The server must accept requests from older versions of the app: new fields optional, nothing old refused. Phones keep working offline with the copy of the app they last loaded, sometimes for days, so an old copy will still be sending changes after a deploy.
 
 The server listens only on 127.0.0.1, so it is reached through Caddy. It accepts requests only for its own address, refuses API calls made from other websites, and limits how often anyone can try to log in or sign up.
 
