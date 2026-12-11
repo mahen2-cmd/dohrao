@@ -1,4 +1,4 @@
-// What the home page works out without a page: a folder's totals over its decks.
+// What the home page works out without a page: a folder's totals over its decks, at every depth.
 
 /** Add up the folder's decks' counts (as `store.counts` gives them): all cards, on reserve, and tomorrow. */
 export function folderTotals(counts) {
@@ -9,6 +9,16 @@ export function folderTotals(counts) {
     totals.tomorrow += c.tomorrow.total;
   }
   return totals;
+}
+
+/** A folder node's decks (as `store.homeGroups` gives them): its own, then each inner folder's, at every depth. */
+export const subtreeDecks = (node) => [...node.decks, ...node.folders.flatMap(subtreeDecks)];
+
+/** The folder's heading: "Physics · 2 folders · 3 decks", leaving out what it has none of. */
+export function folderLabel(name, folders, decks) {
+  const count = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
+  const parts = [folders && count(folders, 'folder'), decks && count(decks, 'deck')].filter(Boolean);
+  return `${name} · ${parts.length ? parts.join(' · ') : 'empty'}`;
 }
 
 /** The folder's line under its name, worded like a deck row's; empty when it holds no cards. */
