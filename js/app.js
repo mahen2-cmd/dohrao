@@ -16,11 +16,14 @@ import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe, workerVersion } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
 import { NEEDS_CONNECTION, chipText, isNetworkError, shouldRetryFirstAnswers } from './offline.js';
+import { mediaNames, mediaUrl, prefetch } from './offline-media.js';
+import { audioStatus, downloadAudio, ttsUrl } from './audio-download.js';
+import { deckClips, hasSpeech, sideSpeech, speaksSide, urduShown } from './speech-parts.js';
 import * as store from './store.js';
 import { createStudyClock, formatStudyTime, isStudying, wordCount } from './studytime.js';
 import { effectiveTopic, filterLabel, inFilter, readableTopicName, resolveFilter, topicKeyFromFileName, topicLabel } from './topics.js';
 import { ACCENTS, ACCENT_MARKS, accentMark, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck } from './typing.js';
-import { canTranslateDecks, englishSide, frontShows, portugueseText, shownSide } from './urdu.js';
+import { canTranslateDecks, englishSide, frontShows, portugueseText } from './urdu.js';
 
 const app = document.getElementById('app');
 
@@ -237,8 +240,6 @@ function markOverflow(root) {
   });
 }
 
-const mediaUrl = (name) => `api/media/${encodeURIComponent(name)}`;
-
 function mathElement(tex, display, onclick) {
   const el = h('span', { class: `math${display ? ' display' : ''}${onclick ? ' editable' : ''}`, title: onclick && 'Edit this maths', onclick });
   if (globalThis.katex) globalThis.katex.render(tex, el, { displayMode: display, throwOnError: false });
@@ -264,13 +265,6 @@ const rich = (text, editMath) => {
     });
   });
 };
-
-/** How a card side is shown with its Urdu, or null when the side shows no Urdu. */
-function urduShown(card, deck, side) {
-  if (side !== englishSide(card, deck)) return null;
-  const shown = shownSide(card, deck);
-  return shown.urdu == null ? null : shown;
-}
 
 /** A back side's nodes, with what follows a "Show more" line folded away until it is opened. */
 const foldable = (text) => {
@@ -431,13 +425,11 @@ const LANGUAGES = [
   ['en-US', 'English (US)'],
   ['en-GB', 'English (UK)'],
 ];
-const URDU_LANG = 'ur-PK';
 let player = null;
 let speechToken = 0;
 let lastUtterance = null;
 let endPart = null; // ends the part being read, when speech is stopped
 
-const ttsUrl = (text, lang, save = true) => `api/tts?text=${encodeURIComponent(text)}&lang=${encodeURIComponent(lang)}${save ? '' : '&save=0'}`;
 const serverVoice = () => store.storageInfo().voice;
 const canSpeak = () => Boolean(serverVoice()) || 'speechSynthesis' in window;
 
@@ -463,21 +455,27 @@ async function speak(parts, rate = 1, save = true) {
   }
 }
 
+/** The phone's own voice for `lang`, or null when it has none. */
+const browserVoice = (lang) => speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-') === lang) ?? null;
+
+/** Read one part with the browser's own voice; `voice` null leaves the choice to the browser. */
+function speakWithBrowser(text, lang, rate, voice = browserVoice(lang)) {
+  // Kept referenced: Chrome can drop an utterance nothing refers to, and then never end it.
+  const utterance = (lastUtterance = new SpeechSynthesisUtterance(text));
+  utterance.lang = lang;
+  utterance.rate = rate;
+  utterance.voice = voice;
+  return new Promise((resolve) => {
+    utterance.addEventListener('end', () => resolve(true));
+    utterance.addEventListener('error', () => resolve(false));
+    endPart = () => resolve(false);
+    speechSynthesis.speak(utterance);
+  });
+}
+
 /** Read one part aloud. Resolves once it has ended: true, or false when it failed or was stopped. */
 async function speakPart(text, lang, rate, save, token) {
-  if (!serverVoice()) {
-    // Kept referenced: Chrome can drop an utterance nothing refers to, and then never end it.
-    const utterance = (lastUtterance = new SpeechSynthesisUtterance(text));
-    utterance.lang = lang;
-    utterance.rate = rate;
-    utterance.voice = speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-') === lang) ?? null;
-    return new Promise((resolve) => {
-      utterance.addEventListener('end', () => resolve(true));
-      utterance.addEventListener('error', () => resolve(false));
-      endPart = () => resolve(false);
-      speechSynthesis.speak(utterance);
-    });
-  }
+  if (!serverVoice()) return speakWithBrowser(text, lang, rate);
   try {
     const res = await fetch(ttsUrl(text, lang, save));
     if (!res.ok) throw new Error(api.speechErrorMessage(res.status));
@@ -497,9 +495,17 @@ async function speakPart(text, lang, rate, save, token) {
     await player.play();
     return await ended;
   } catch (error) {
+    if (token !== speechToken) return false;
+    // Offline with the clip not downloaded: the phone's own voice reads it, if it has one.
+    if (isNetworkError(error) && error.name !== 'AbortError') {
+      const voice = 'speechSynthesis' in window ? browserVoice(lang) : null;
+      if (voice) return speakWithBrowser(text, lang, rate, voice);
+      toast('Audio not downloaded');
+      return false;
+    }
     // The browser refuses sound before the first click or key press; that is not an error.
     const blocked = error.name === 'NotAllowedError' || error.name === 'AbortError';
-    if (token === speechToken && !blocked) toast(error.message || 'Could not play audio');
+    if (!blocked) toast(error.message || 'Could not play audio');
     return false;
   }
 }
@@ -509,33 +515,8 @@ function prepareSpeech(text, lang) {
   if (serverVoice() && text.trim()) fetch(ttsUrl(text, lang)).catch(() => {});
 }
 
-// A reversed card shows the deck's back on its front, so each of its sides takes the
-// language and the auto-play setting of the deck's other side.
-const deckSide = (card, side) => (card.reversed ? (side === 'front' ? 'back' : 'front') : side);
-const sideLang = (card, deck, side) => deck[`${deckSide(card, side)}Lang`];
-
-/**
- * What one side of a card reads aloud, as `{ text, lang }` parts in order: the words it
- * shows, in its language, then any Urdu it shows. The Urdu is always read from its own
- * script, even when Roman Urdu is shown.
- */
-function sideSpeech(card, deck, side) {
-  const lang = sideLang(card, deck, side);
-  const shown = urduShown(card, deck, side);
-  if (!shown) return [{ text: speechText(card[side]), lang }];
-  return [
-    ...(shown.english == null ? [] : [{ text: speechText(shown.english), lang }]),
-    { text: card.urdu, lang: URDU_LANG },
-  ];
-}
-
-/** Whether one side of a card has any words to read aloud. */
-const hasSpeech = (card, deck, side) => sideSpeech(card, deck, side).some(({ text }) => text.trim() !== '');
-
 /** Read the words on one side of a card aloud, each part in its own language. */
 const speakSideOf = (card, deck, side) => speak(sideSpeech(card, deck, side), deck.speechRate, deck.saveAudio);
-
-const speaksSide = (card, deck, side) => deck.speak === deckSide(card, side) || deck.speak === 'both';
 
 /** Make a side's audio ahead of time, unless its deck keeps no audio to play later. */
 function prepareSideSpeech(card, deck, side) {
@@ -554,6 +535,115 @@ const speakButton = (card, deck, side) =>
   canSpeak() &&
   hasSpeech(card, deck, side) &&
   h('button', { class: 'speak', type: 'button', title: `Listen to the ${side} (R)`, 'aria-label': `Listen to the ${side}`, onclick: () => speakSideOf(card, deck, side) }, icon('speaker'));
+
+// ---- Audio for offline ----------------------------------------------------
+// A deck's auto-play audio can be downloaded on its page. The clips go in the service worker's
+// tts-v1 cache, under the address a side is played from, so playing offline finds them.
+
+const TTS_CACHE = 'tts-v1';
+// Downloads under way, by deck id: { controller, progress }.
+const audioDownloads = new Map();
+// How the last download of each deck ended: { saved, failed, paused }.
+const audioResults = new Map();
+
+const canKeepAudio = () => Boolean(serverVoice()) && 'caches' in window;
+const cacheKey = (url) => new URL(url, document.baseURI).href;
+
+/** Whether a clip is kept, asking the cache each time. */
+const hasClip = async (url) => Boolean(await (await caches.open(TTS_CACHE)).match(cacheKey(url), { ignoreVary: true }));
+
+/** Like hasClip, but from one listing of the cache, for counting many clips at once. */
+async function clipLister() {
+  const keys = new Set((await (await caches.open(TTS_CACHE)).keys()).map((request) => request.url));
+  return async (url) => keys.has(cacheKey(url));
+}
+
+const audioLineOf = (deckId) => [...document.querySelectorAll('.audio-line')].find((el) => el.dataset.deck === deckId);
+
+/** Redraw a deck's audio line where it is on the page, if it is. */
+function redrawAudioLine(deckId) {
+  const el = audioLineOf(deckId);
+  const deck = store.deck(deckId);
+  if (el && deck) drawAudioLine(el, deck);
+}
+
+async function startAudioDownload(deck) {
+  if (audioDownloads.has(deck.id)) return;
+  if (store.storageInfo().offline) return toast(NEEDS_CONNECTION);
+  const clips = deckClips(deck, store.cardsIn(deck.id));
+  const job = { controller: new AbortController(), progress: { done: 0, total: clips.length } };
+  audioDownloads.set(deck.id, job);
+  audioResults.delete(deck.id);
+  redrawAudioLine(deck.id);
+  try {
+    const cache = await caches.open(TTS_CACHE);
+    const result = await downloadAudio(clips, {
+      fetch: (url, init) => fetch(url, init),
+      hasClip,
+      keep: (url, response) => cache.put(cacheKey(url), response),
+      signal: job.controller.signal,
+      onProgress: (progress) => {
+        job.progress = progress;
+        redrawAudioLine(deck.id);
+      },
+    });
+    if (!result.cancelled) audioResults.set(deck.id, result);
+  } catch (error) {
+    toast(error.message || 'Could not download the audio');
+  } finally {
+    audioDownloads.delete(deck.id);
+    redrawAudioLine(deck.id);
+  }
+}
+
+async function removeOfflineAudio(deck) {
+  const cache = await caches.open(TTS_CACHE);
+  for (const { text, lang } of deckClips(deck, store.cardsIn(deck.id))) await cache.delete(cacheKey(ttsUrl(text, lang)));
+  audioResults.delete(deck.id);
+  redrawAudioLine(deck.id);
+  toast('Offline audio removed');
+}
+
+/** The deck page's line on its audio for offline, or null when the deck has none to download. */
+function audioLine(deck) {
+  if (!canKeepAudio() || !deckClips(deck, store.cardsIn(deck.id)).length) return null;
+  const el = h('div', { class: 'audio-line', 'data-deck': deck.id });
+  drawAudioLine(el, deck);
+  return el;
+}
+
+async function drawAudioLine(el, deck) {
+  const draw = (el.dataset.draw = String(Number(el.dataset.draw ?? 0) + 1));
+  const job = audioDownloads.get(deck.id);
+  const button = (label, onclick, extra = {}) => h('button', { class: 'btn', type: 'button', onclick, ...extra }, label);
+  if (job) {
+    const { done, total } = job.progress;
+    el.replaceChildren(
+      h('span', null, `Downloading audio for offline: ${done.toLocaleString()} of ${total.toLocaleString()} sides`),
+      button('Cancel', () => job.controller.abort()),
+    );
+    return;
+  }
+  const clips = deckClips(deck, store.cardsIn(deck.id));
+  let status;
+  try {
+    status = await audioStatus(clips, await clipLister());
+  } catch {
+    return; // the cache cannot be read: leave the line empty
+  }
+  if (el.dataset.draw !== draw || audioDownloads.has(deck.id)) return;
+  const { saved, total } = status;
+  const result = audioResults.get(deck.id);
+  const text = result?.paused
+    ? 'Paused: the voice service is busy. Press Download to carry on.'
+    : `Audio saved for offline: ${saved.toLocaleString()} of ${total.toLocaleString()} sides` +
+      (result?.failed ? ` (${result.failed.toLocaleString()} failed)` : '');
+  el.replaceChildren(
+    h('span', null, text),
+    saved < total && button('Download audio for offline', () => startAudioDownload(deck)),
+    saved > 0 && button('Remove offline audio', () => removeOfflineAudio(deck)),
+  );
+}
 
 // ---- Theme ----------------------------------------------------------------
 
@@ -3327,6 +3417,7 @@ function renderDeck(deck) {
       ),
       cards.length > 0 && tabbed && deckTabs(deck, c, cards, editable || hasTopics),
       phone ? sortBar(deck) : status,
+      audioLine(deck),
       cards.length > 0 && tabbed && deckTab === 'topics' && topicsTab(deck, editable),
       content,
       deckDock(deck, c, editable),
@@ -6146,6 +6237,28 @@ document.addEventListener('visibilitychange', () => {
   if (!document.querySelector('dialog[open]')) store.refresh();
 });
 
+// Pictures asked for in this page's life. One that failed is dropped from here, so the next pass
+// tries it again.
+const picturesAsked = new Set();
+
+/** Fetch, in the background, each card picture not asked for yet, so the worker keeps it for offline. */
+function fetchPictures() {
+  if (store.storageInfo().offline) return;
+  const urls = mediaNames(store.allCards()).filter((url) => !picturesAsked.has(url));
+  for (const url of urls) picturesAsked.add(url);
+  const fetchOne = async (url) => {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) picturesAsked.delete(url);
+      return res;
+    } catch (error) {
+      picturesAsked.delete(url);
+      throw error;
+    }
+  };
+  if (urls.length) prefetch(urls, { fetch: fetchOne }).catch(() => {});
+}
+
 applyTheme();
 if ('serviceWorker' in navigator) {
   registerWorker();
@@ -6162,6 +6275,7 @@ try {
   // Signed in even if the name did not come back; the menu then just says "Account".
   if (signedIn) account = loaded.user ?? (loaded.fromCopy ? null : (await api.me().catch(() => null))?.user) ?? {};
   store.onStorageChange((message) => {
+    fetchPictures();
     // A redraw while someone types an answer would swap the box under them, closing a phone's
     // keyboard or cutting a word being composed. The next check or answer draws the change.
     if (!typingAnswer()) render();
@@ -6169,7 +6283,10 @@ try {
   });
   applyTheme();
   render();
-  if (signedIn) loadReminders().then(refreshZone).catch(() => {});
+  if (signedIn) {
+    loadReminders().then(refreshZone).catch(() => {});
+    fetchPictures();
+  }
 } catch {
   offline = true;
   applyTheme();

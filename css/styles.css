@@ -636,6 +636,19 @@ kbd {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* On a deck's page: how much of its auto-play audio is kept for offline, and its buttons. */
+.audio-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.audio-line:empty {
+  display: none;
+}
 /* Folders: a heading that opens and closes over its decks' rows, above the loose decks. */
 /* The folder's menu is laid over the end of its heading, beside the <details>, not in it. */
 .deck-folder-wrap {

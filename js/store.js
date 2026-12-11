@@ -953,6 +953,8 @@ export function deleteDeck(id) {
 
 export const card = (id) => state.cards.find((c) => c.id === id);
 export const cardsIn = (deckId) => state.cards.filter((c) => c.deckId === deckId);
+/** Every card, in every deck. */
+export const allCards = () => state.cards;
 
 // A card on reserve (`reserved: true`) is kept out of study until it is pulled in.
 const reserveFlag = (reserved) => (reserved ? { reserved: true } : {});
