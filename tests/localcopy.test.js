@@ -53,7 +53,15 @@ test('generic items round-trip and remove', async () => {
   assert.equal(await getItem('pending:1'), null);
 });
 
-test('a backend that throws makes reads resolve to null', async () => {
+test('with no backend and no indexedDB it falls back to memory and round-trips', async () => {
+  assert.equal(globalThis.indexedDB, undefined);
+  useBackend(null);
+  await writeCopy(7, copyFor(7));
+  assert.deepEqual(await readCopy(7), copyFor(7));
+});
+
+test('a backend that throws makes reads resolve to null', async (t) => {
+  const warn = t.mock.method(console, 'warn', () => {});
   const broken = { get: async () => { throw new Error('refused'); }, set: async () => { throw new Error('refused'); }, remove: async () => { throw new Error('refused'); } };
   useBackend(broken);
   assert.equal(await readCopy(1), null);
@@ -64,4 +72,5 @@ test('a backend that throws makes reads resolve to null', async () => {
   await setLastUser(null);
   await setItem('x', 1);
   await removeItem('x');
+  assert.equal(warn.mock.callCount(), 1);
 });

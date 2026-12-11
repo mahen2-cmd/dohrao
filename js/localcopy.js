@@ -37,7 +37,15 @@ function indexedDbBackend() {
     opening ||= new Promise((resolve, reject) => {
       const request = globalThis.indexedDB.open(DB_NAME, 1);
       request.onupgradeneeded = () => request.result.createObjectStore(STORE);
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        const db = request.result;
+        // If the browser closes or upgrades the database under us, drop the handle so the
+        // next call opens a fresh one instead of failing forever.
+        const forget = () => { db.close(); opening = null; };
+        db.onversionchange = forget;
+        db.onclose = forget;
+        resolve(db);
+      };
       request.onerror = () => reject(request.error);
       request.onblocked = () => reject(new Error('blocked'));
     });
@@ -45,14 +53,25 @@ function indexedDbBackend() {
     opening.catch(() => { opening = null; });
     return opening;
   };
-  const run = async (mode, action) => {
+  // A write only counts once its transaction commits, so a quota error at commit is seen.
+  const write = async (action) => {
     const db = await open();
-    return promisify(action(db.transaction(STORE, mode).objectStore(STORE)));
+    const tx = db.transaction(STORE, 'readwrite');
+    const done = new Promise((resolve, reject) => {
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('aborted'));
+    });
+    action(tx.objectStore(STORE));
+    await done;
   };
   return {
-    get: async (key) => (await run('readonly', (store) => store.get(key))) ?? null,
-    set: async (key, value) => { await run('readwrite', (store) => store.put(value, key)); },
-    remove: async (key) => { await run('readwrite', (store) => store.delete(key)); },
+    get: async (key) => {
+      const db = await open();
+      return (await promisify(db.transaction(STORE, 'readonly').objectStore(STORE).get(key))) ?? null;
+    },
+    set: (key, value) => write((store) => store.put(value, key)),
+    remove: (key) => write((store) => store.delete(key)),
   };
 }
 
@@ -60,7 +79,7 @@ let backend = null;
 
 /** Swap the backend (tests). */
 export function useBackend(next) {
-  backend = next;
+  backend = next || null;
   warned = false;
 }
 
