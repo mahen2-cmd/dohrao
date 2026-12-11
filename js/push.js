@@ -25,6 +25,26 @@ export function registerWorker() {
   return registering;
 }
 
+/**
+ * The version of the app's files this page was served, as the worker that serves them reports it;
+ * null when no worker controls the page or it does not answer within `wait` ms.
+ */
+export function workerVersion(nav = navigator, wait = 3000) {
+  const worker = nav.serviceWorker?.controller;
+  if (!worker) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => done(null), wait);
+    function done(version) {
+      clearTimeout(timer);
+      channel.port1.close();
+      resolve(version);
+    }
+    channel.port1.onmessage = (event) => done(event.data?.version ?? null);
+    worker.postMessage({ type: 'version?' }, [channel.port2]);
+  });
+}
+
 /** Turn the server's base64url public key into the bytes the push service wants. */
 function keyBytes(publicKey) {
   const base64 = publicKey.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(publicKey.length / 4) * 4, '=');

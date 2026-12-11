@@ -13,7 +13,7 @@ import { answer as answerPractice, currentId, dropCard, practiceCards, startRoun
 import { FORECAST_FROM, MIN_DAYS, forecast } from './forecast.js';
 import { pileSeries } from './pile.js';
 import { recentStudy, rightShare } from './progress.js';
-import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe } from './push.js';
+import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe, workerVersion } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
 import { NEEDS_CONNECTION, chipText, isNetworkError, shouldRetryFirstAnswers } from './offline.js';
 import * as store from './store.js';
@@ -6147,7 +6147,14 @@ document.addEventListener('visibilitychange', () => {
 });
 
 applyTheme();
-if ('serviceWorker' in navigator) registerWorker();
+if ('serviceWorker' in navigator) {
+  registerWorker();
+  // Tell the worker which version of the app this page runs, so it keeps serving that version's
+  // files until a reload, even after a new version has downloaded.
+  workerVersion().then((version) => {
+    if (version) navigator.serviceWorker.controller?.postMessage({ type: 'hello', version });
+  });
+}
 try {
   // From the device's copy, the person is known at once; otherwise ask the server who this is.
   const loaded = await store.load();

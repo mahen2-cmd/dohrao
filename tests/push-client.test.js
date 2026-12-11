@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { pushState } from '../js/push.js';
+import { pushState, workerVersion } from '../js/push.js';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 Version/17.4 Mobile/15E148 Safari/604.1';
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36';
@@ -47,4 +47,22 @@ test('an old browser without a service worker is unsupported', () => {
 
 test('a desktop browser without push is unsupported', () => {
   assert.equal(pushState(fakes({ userAgent: FIREFOX, push: false })), 'unsupported');
+});
+
+test('workerVersion asks the controlling worker which version this page runs', async () => {
+  const seen = [];
+  const controller = {
+    postMessage(message, [port]) {
+      seen.push(message);
+      port.postMessage({ type: 'version', version: 'abc123' });
+    },
+  };
+  assert.equal(await workerVersion({ serviceWorker: { controller } }), 'abc123');
+  assert.deepEqual(seen, [{ type: 'version?' }]);
+});
+
+test('workerVersion is null without a controlling worker or an answer', async () => {
+  assert.equal(await workerVersion({ serviceWorker: { controller: null } }), null);
+  assert.equal(await workerVersion({}), null);
+  assert.equal(await workerVersion({ serviceWorker: { controller: { postMessage() {} } } }, 20), null);
 });
