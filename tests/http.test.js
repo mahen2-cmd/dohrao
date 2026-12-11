@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -859,4 +859,38 @@ test('on a shared phone, the earlier person logging out leaves the new owner sub
   await call(port, 'POST', 'api/logout', { cookie: a.cookie, body: { endpoint: SUB.endpoint } });
   assert.equal(subscribed(db, b.json.user.id, SUB.endpoint), true);
   assert.equal(subscribed(db, a.json.user.id, SUB.endpoint), false);
+});
+
+test('api/app-files lists the app\'s files and a version', async (t) => {
+  const { port } = await start(t);
+  const res = await call(port, 'GET', 'api/app-files');
+  assert.equal(res.status, 200);
+  assert.equal(res.headers['cache-control'], 'no-cache');
+  assert.match(res.json.version, /^[0-9a-f]{12}$/);
+  const files = res.json.files;
+  for (const name of ['', 'index.html', 'manifest.webmanifest', 'js/app.js', 'vendor/katex/katex.min.js']) {
+    assert.ok(files.includes(name), `lists ${JSON.stringify(name)}`);
+  }
+  assert.ok(!files.includes('sw.js'));
+  assert.ok(!files.some((name) => name.startsWith('data/') || name.startsWith('/')));
+});
+
+test('the app-files version changes when an app file changes', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'recall-root-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'js'));
+  await mkdir(join(root, 'data'));
+  await writeFile(join(root, 'index.html'), '<html>');
+  await writeFile(join(root, 'sw.js'), 'x');
+  await writeFile(join(root, 'js', 'a.js'), 'one');
+  await writeFile(join(root, 'js', '.hidden'), 'h');
+  await writeFile(join(root, 'data', 'secret.db'), 's');
+  const { port } = await start(t, { root });
+  const first = await call(port, 'GET', 'api/app-files');
+  assert.deepEqual(first.json.files, ['', 'index.html', 'js/a.js']);
+  const again = await call(port, 'GET', 'api/app-files');
+  assert.equal(again.json.version, first.json.version);
+  await writeFile(join(root, 'js', 'a.js'), 'changed!');
+  const second = await call(port, 'GET', 'api/app-files');
+  assert.notEqual(second.json.version, first.json.version);
 });

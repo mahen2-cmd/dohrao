@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { access, mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, rename, stat, writeFile } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -190,6 +190,34 @@ async function fileRoute(res, task) {
   }
 }
 
+/**
+ * The files the offline worker caches, as paths under the root (`''` is the page itself), and a
+ * version that changes whenever any of them does. Matches what staticFile serves, minus sw.js.
+ */
+async function appFiles(root) {
+  const files = ['', 'index.html', 'manifest.webmanifest'];
+  const sizes = new Map();
+  async function walk(dir) {
+    for (const entry of await readdir(join(root, dir), { withFileTypes: true })) {
+      if (entry.name.startsWith('.')) continue;
+      const rel = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) await walk(rel);
+      else if (entry.isFile()) files.push(rel);
+    }
+  }
+  for (const dir of ['js', 'css', 'vendor', 'icons']) await walk(dir).catch(() => {});
+  const lines = [];
+  const present = [];
+  for (const name of files) {
+    const info = name === '' ? null : await stat(join(root, name)).catch(() => null);
+    if (name !== '' && !info) continue;
+    present.push(name);
+    if (info) lines.push(`${name}:${info.size}:${info.mtimeMs}`);
+  }
+  const version = createHash('sha256').update(lines.sort().join('\n')).digest('hex').slice(0, 12);
+  return { version, files: present };
+}
+
 async function staticFile(path, req, res) {
   if (path === '/') path = '/index.html';
   // Only the app itself is served; the data folder is not reachable by URL. The file is
@@ -247,7 +275,7 @@ function clientIp(req) {
  * served through a proxy; `tts` replaces the speech engine and `translator` the Urdu
  * translation (tests use fakes).
  */
-export function createRecallServer({ dataDir, origin, tts, translator, ankiReader = readAnkiPackage, pushSend, ...rest }) {
+export function createRecallServer({ dataDir, origin, tts, translator, ankiReader = readAnkiPackage, pushSend, root = ROOT, ...rest }) {
   mkdirSync(dataDir, { recursive: true });
   const db = openDb(join(dataDir, 'recall.db'));
   // `sorter: null` means sorting is off; leaving the option out looks for a key (and the SDK).
@@ -578,6 +606,11 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     if (method === 'POST' && path === '/api/login') {
       const { username, password } = await readJson(req, MAX_FORM);
       return signIn(res, 200, await logIn(db, { username, password }));
+    }
+
+    // Public like the static files: the worker may fetch it before anyone has signed in.
+    if (method === 'GET' && path === '/api/app-files') {
+      return sendJson(res, 200, await appFiles(root), { 'Cache-Control': 'no-cache' });
     }
 
     const token = sessionToken(req);
