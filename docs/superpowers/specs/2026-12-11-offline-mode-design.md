@@ -82,8 +82,9 @@ The owner chose A: nearly all of the data saving for a small part of B's risk. A
 ### 2. The collection on the phone: IndexedDB
 
 - **The whole state is kept in IndexedDB.** It is kept under the user's id: the state as last loaded or saved, its fingerprint, the voice engine name, and the signed-in user (id, name, role). IndexedDB is used because `localStorage` is limited to about 5 MB, and the collection with its review log can be larger.
-- **Pending changes move from `localStorage` to IndexedDB.** On first load, existing `recall.pending.<userId>` entries are read, moved across and removed. A failed move leaves them in place.
-- **Saving the copy.** The copy is written after each load from the server, and the pending changes after each change, as now. Writes are atomic: one transaction per save.
+- **Pending changes stay in `localStorage` (changed in the plan).** They stay under `recall.pending.<userId>`, because `localStorage` writes are synchronous and so survive the page being closed at once, where an IndexedDB write still in its transaction may be lost. Only when `localStorage` refuses the write (full) do they go to IndexedDB under `pending:<userId>`; loading reads `localStorage` first and IndexedDB after it, and once `localStorage` takes them again the IndexedDB entry is removed. Pending changes are small next to the collection, so the 5 MB limit is rarely reached.
+- **The copy holds only what the server holds.** It is built from what the server last sent or took, never from changes not yet sent, which are kept apart as above. On opening, the copy is taken as the server's state and the pending changes are laid over it.
+- **Saving the copy.** The copy is written after each load from the server and, a second after the last save the server took, once a run of answers is done (at once if the page is closing). Writes are atomic: one transaction per save.
 - **Logging out removes this user's copy.** As now, the change is refused while unsent changes remain (`Error('unsaved')`).
 
 ### 3. Starting up

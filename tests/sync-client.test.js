@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { Rating } from '../js/fsrs.js';
 import * as store from '../js/store.js';
 import * as api from '../js/api.js';
+import { useBackend, memoryBackend } from '../js/localcopy.js';
 
 const T0 = new Date(2026, 0, 1, 9, 0, 0).getTime();
 
@@ -38,6 +39,7 @@ let storage;
 test.beforeEach(() => {
   storage = new MemoryStorage();
   Object.defineProperty(globalThis, 'localStorage', { value: storage, configurable: true, writable: true });
+  useBackend(memoryBackend());
 });
 test.after(() => {
   globalThis.fetch = realFetch;
@@ -71,7 +73,7 @@ test('load takes the state from the server, and saving sends only what changed',
   const calls = serve((url) => (url === 'api/state' ? json(200, view(), { 'X-Tts-Engine': 'Google' }) : json(200, { rejected: [] })));
   assert.deepEqual(await store.load(), { signedIn: true });
   assert.equal(store.cardsIn('d1').length, 2);
-  assert.deepEqual(store.storageInfo(), { available: true, ok: true, signedOut: false, voice: 'Google' });
+  assert.deepEqual(store.storageInfo(), { available: true, ok: true, signedOut: false, voice: 'Google', offline: false, waiting: 0 });
 
   // The defaults filled in on load are not sent back.
   await store.flush();

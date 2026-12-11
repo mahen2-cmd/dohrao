@@ -2,6 +2,7 @@
 
 import * as api from './api.js';
 import { overlay } from './overlay.js';
+import { readCopy, writeCopy, deleteCopy, lastUser, setLastUser, getItem, setItem, removeItem } from './localcopy.js';
 import { dayKey, streakOf } from './progress.js';
 import { DEFAULT_NEW_PER_DAY, queueOf } from './queue.js';
 import { readableTopicName, prefixGroup, resolveFilter, inFilter, effectiveTopic } from './topics.js';
@@ -57,30 +58,80 @@ let state = emptyState();
 // The state lives on the server, which keeps each user's own. It is loaded from `api/state`,
 // and each change sends `api/sync` only the decks, cards and figures that differ from what
 // the server last took, so a phone and a laptop used on the same day do not overwrite each
-// other's work. Until the server has them, those changes are also kept in the browser under
-// the user's id, so answers given with no signal survive the page being closed. Nothing else is
-// kept there, and logging out clears it.
+// other's work.
+//
+// The device keeps a copy of what the server holds (localcopy.js, in IndexedDB), with the
+// server's fingerprint of it, so the app opens at once with no signal and a check of an unchanged
+// collection costs a 304. Changes the server has not taken yet are kept apart from that copy, in
+// the browser's localStorage under the user's id (IndexedDB when localStorage is full), so answers
+// given with no signal survive the page being closed. Logging out clears both.
 
-const server = { available: false, ok: true, signedOut: false, voice: null };
+const server = { available: false, ok: true, signedOut: false, voice: null, offline: false };
 // What the server holds, as last loaded or saved.
 let snapshot = snapshotOf(emptyState());
+// The savedAt of what the server holds, kept with the device's copy.
+let snapshotSavedAt = 0;
+// The server's fingerprint of `snapshot`, or null when it is not known to match.
+let fingerprint = null;
 let userId = null;
+// Who is signed in, { id, name, role }, as kept with the device's copy.
+let user = null;
 let writing = false;
 // The save on its way, which resolves once it and any changes made meanwhile are sent or kept.
 let sending = Promise.resolve();
 let dirty = false;
 let retry = null;
 let notify = () => {};
+// The waiting count the listener was last told about.
+let told = 0;
 
-/** Whether the state came from the server and saves reach it, and the server's voice. */
-export const storageInfo = () => ({ ...server });
+// How long the background check waits for the server to answer, and for the collection to arrive.
+let checkTimeout = 8000;
+const BODY_TIMEOUT = 60_000;
+// While offline, the server is checked again this often.
+const OFFLINE_RETRY = 60_000;
+// The device's copy is written this long after a save, so a run of answers writes it once.
+let copyDelay = 1000;
+let offlineTimer = null;
+let copyTimer = null;
+// The background check on its way, if any.
+let checking = null;
+
+/** How long the background check waits for the server (tests). */
+export function setCheckTimeout(ms) {
+  checkTimeout = ms;
+}
+
+/** How long after a save the device's copy is written (tests). */
+export function setCopyDelay(ms) {
+  copyDelay = ms;
+}
 
 /**
- * Call `listener` whenever saving starts failing or recovers, the session ends, or the state is
- * reloaded from the server. A reload after refused changes passes the message to show.
+ * Whether the state came from the server and saves reach it, the server's voice, whether the
+ * server could not be reached, and how many changes are waiting to be sent.
+ */
+export const storageInfo = () => ({
+  ...server,
+  // Worked out only when read, as it compares the whole state.
+  get waiting() {
+    return waitingIn(unsent());
+  },
+});
+
+/**
+ * Call `listener` whenever saving starts failing or recovers, the app goes offline or back online,
+ * the number of changes waiting changes while offline, the session ends, or the state is reloaded
+ * from the server. A reload after refused changes passes the message to show.
  */
 export function onStorageChange(listener) {
   notify = listener;
+}
+
+/** Tell the listener, noting the waiting count it now knows. */
+function tell(message) {
+  told = waitingIn(unsent());
+  notify(message);
 }
 
 /**
@@ -131,6 +182,23 @@ export const diffState = (snap, s) => changesBetween(snap, snapshotOf(s), s.save
 /** What the server has not taken yet, or null. */
 const unsent = () => changesBetween(snapshot, snapshotOf(state), state.savedAt);
 
+/**
+ * How many changes `changes` holds, as the person would count them: each answer, and each deck,
+ * card or settings change that is not an answer's. Some change waiting always counts as one.
+ */
+function waitingIn(changes) {
+  if (!changes) return 0;
+  const answered = new Set((changes.reviews ?? []).map((r) => r.cardId));
+  const n =
+    (changes.reviews?.length ?? 0) +
+    (changes.cards ?? []).filter((c) => !answered.has(c.id)).length +
+    (changes.decks?.length ?? 0) +
+    (changes.deletedDecks?.length ?? 0) +
+    (changes.deletedCards?.length ?? 0) +
+    (changes.settings ? 1 : 0);
+  return Math.max(n, 1);
+}
+
 /** The ids of every deck and card a set of changes touches. */
 const idsOf = (changes) => [
   ...(changes.decks ?? []).map((d) => d.id),
@@ -141,32 +209,75 @@ const idsOf = (changes) => [
   ...(changes.deletedReviews ?? []),
 ];
 
-// ---- Changes not yet sent, kept in the browser
+// ---- Changes not yet sent, kept on the device
+// In localStorage, whose writes are synchronous and so survive the page being closed at once.
+// When it refuses (full), they go to IndexedDB under `pending:<userId>` instead.
 
 const pendingKey = () => `recall.pending.${userId}`;
+const pendingDbKey = () => `pending:${userId}`;
+// Whether this user's changes may be in IndexedDB, to be cleared once localStorage takes them.
+let pendingInDb = false;
 
-function readPending() {
+/** This user's unsent changes, from localStorage or else from IndexedDB, or null. */
+async function readPending() {
+  if (!userId) return null;
   try {
-    const raw = userId && globalThis.localStorage?.getItem(pendingKey());
-    return raw ? JSON.parse(raw) : null;
+    const raw = globalThis.localStorage?.getItem(pendingKey());
+    if (raw) {
+      const changes = JSON.parse(raw);
+      // IndexedDB only takes them when localStorage refuses, so any left there are older.
+      removeItem(pendingDbKey());
+      return changes;
+    }
   } catch {
-    return null;
+    // Unreadable; look in IndexedDB.
   }
+  const kept = await getItem(pendingDbKey());
+  if (kept) pendingInDb = true;
+  return kept;
 }
 
 function writePending(changes) {
+  if (!userId) return;
+  const storage = globalThis.localStorage;
   try {
-    const storage = globalThis.localStorage;
-    if (!storage || !userId) return;
+    if (!storage) throw new Error('no storage');
     if (changes) storage.setItem(pendingKey(), JSON.stringify(changes));
     else storage.removeItem(pendingKey());
+    if (pendingInDb) {
+      pendingInDb = false;
+      removeItem(pendingDbKey());
+    }
   } catch {
-    // Browser storage full or blocked; the changes still go to the server when it can be reached.
+    // Browser storage full or blocked: keep them in IndexedDB, and drop the older copy here.
+    try {
+      storage?.removeItem(pendingKey());
+    } catch {
+      // Nothing more to do; IndexedDB has the newer copy.
+    }
+    if (changes) {
+      pendingInDb = true;
+      setItem(pendingDbKey(), changes);
+    } else {
+      pendingInDb = false;
+      removeItem(pendingDbKey());
+    }
   }
 }
 
-/** Keep what the server has not taken yet, so closing the page does not lose it. */
-const keepPending = () => writePending(unsent());
+/**
+ * Keep what the server has not taken yet, so closing the page does not lose it. While offline or
+ * failing to save, a change in how many are waiting is told to the listener.
+ */
+function keepPending() {
+  const changes = unsent();
+  writePending(changes);
+  const n = waitingIn(changes);
+  if (n === told || (n && !server.offline && server.ok)) return;
+  told = n;
+  // After the change that called this has finished, not in the middle of it.
+  queueMicrotask(() => notify());
+}
 
 /**
  * Lay changes made here over the state, leaving out those to the ids in `skip`. Answer counts
@@ -177,22 +288,85 @@ const applyLocal = (changes, skip = new Set()) => overlay(state, changes, skip);
 /** Lay changes kept in the browser over the state, as loading does. */
 export const applyPending = (changes) => applyLocal(changes);
 
-// ---- Talking to the server
+// ---- The device's copy
 
-/** Fetch this user's state; null when signed out. Throws when the server cannot be reached. */
-async function fetchState() {
-  const res = await fetch('api/state', { cache: 'no-store' });
-  if (res.status === 401) return null;
-  if (!res.ok) throw new Error(`load failed: ${res.status}`);
-  server.voice = decodeURIComponent(res.headers.get('X-Tts-Engine') ?? '') || null;
-  return normalize(await res.json());
+/** What the server holds, as the device's copy keeps it: the snapshot, never unsent changes. */
+function copyData() {
+  return {
+    version: 1,
+    decks: [...snapshot.decks.values()].map((json) => JSON.parse(json)),
+    cards: [...snapshot.cards.values()].map((json) => JSON.parse(json)),
+    daily: JSON.parse(snapshot.daily),
+    log: JSON.parse(snapshot.log),
+    time: JSON.parse(snapshot.time),
+    settings: JSON.parse(snapshot.settings),
+    savedAt: snapshotSavedAt,
+  };
 }
 
-/** Take `data` as the state the server holds. */
-function useState(data) {
+/** Write the device's copy now, replacing one waiting to be written. */
+function writeCopyNow() {
+  clearTimeout(copyTimer);
+  copyTimer = null;
+  if (!userId || !user) return Promise.resolve();
+  return writeCopy(userId, { data: copyData(), fingerprint, voice: server.voice, user });
+}
+
+/** Write the device's copy shortly, once a run of saves has finished. */
+function copySoon() {
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(writeCopyNow, copyDelay);
+  copyTimer.unref?.();
+}
+
+// ---- Talking to the server
+
+class Timeout extends Error {
+  name = 'TimeoutError';
+}
+
+/**
+ * `api/state`, read: its status, the fingerprint from its ETag (Caddy's weak `W/"…-gzip"` form
+ * taken back to the plain one), the voice and, on a 200, the state. With a `timeout`, the server
+ * must answer within it, and the state must then arrive within BODY_TIMEOUT. Throws when the
+ * server cannot be reached in time.
+ */
+async function getState(headers = {}, timeout) {
+  const controller = new AbortController();
+  let timer;
+  const expire = (ms) =>
+    new Promise((_, reject) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        controller.abort();
+        reject(new Timeout('timed out'));
+      }, ms);
+      timer.unref?.();
+    });
+  const timed = (promise, ms) => (timeout == null ? promise : Promise.race([promise, expire(ms)]));
+  try {
+    const res = await timed(fetch('api/state', { cache: 'no-store', headers, signal: controller.signal }), timeout);
+    const tag = res.headers.get('ETag');
+    const engine = res.headers.get('X-Tts-Engine');
+    const got = {
+      status: res.status,
+      fingerprint: tag ? tag.trim().replace(/^W\//, '').replace(/-(gzip|zstd|br)"$/, '"').replace(/^"|"$/g, '') || null : null,
+      voice: engine == null ? undefined : decodeURIComponent(engine) || null,
+    };
+    if (res.ok) got.data = normalize(await timed(res.json(), BODY_TIMEOUT));
+    return got;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Take `data` as the state the server holds, with its fingerprint. */
+function useState(data, print = null) {
   state = data;
   // Taken after normalize, so the defaults it fills in are not sent back as changes.
   snapshot = snapshotOf(state);
+  snapshotSavedAt = data.savedAt ?? 0;
+  fingerprint = print;
 }
 
 /** Who is signed in, or null. */
@@ -205,20 +379,57 @@ async function whoAmI() {
   }
 }
 
-/**
- * Load the signed-in user's state from the server, then lay over it any changes this browser
- * made for the same user that never reached the server, and send them. Throws when the server
- * cannot be reached.
- */
-export async function load() {
-  const [user, data] = await Promise.all([whoAmI(), fetchState()]);
-  if (!user || !data) return { signedIn: false };
-  userId = user.id;
-  useState(data);
-  server.available = true;
+/** Forget any earlier session's timers and flags before loading. */
+function startOver() {
+  clearTimeout(offlineTimer);
+  clearTimeout(copyTimer);
+  copyTimer = null;
+  server.available = false;
   server.signedOut = false;
   server.ok = true;
-  const pending = readPending();
+  server.offline = false;
+  pendingInDb = false;
+  told = 0;
+}
+
+/**
+ * Open the signed-in user's state. With a copy on this device for the user last signed in, it
+ * opens from that at once, with the changes not yet sent laid over it, and checks the server in
+ * the background. Otherwise it loads the state from the server, lays over it any changes this
+ * device made for the same user that never reached the server, sends them and keeps a copy.
+ * Throws when there is no copy and the server cannot be reached.
+ */
+export async function load() {
+  startOver();
+  const last = await lastUser();
+  const copy = last?.id ? await readCopy(last.id) : null;
+  if (copy?.data) {
+    try {
+      userId = last.id;
+      user = copy.user ?? last;
+      useState(normalize(copy.data), copy.fingerprint ?? null);
+      server.voice = copy.voice ?? null;
+      server.available = true;
+      const pending = await readPending();
+      if (pending) applyLocal(pending);
+      checkServer();
+      return { signedIn: true, user, fromCopy: true };
+    } catch {
+      // A copy that cannot be read: load from the server instead.
+      startOver();
+    }
+  }
+  const [me, got] = await Promise.all([whoAmI(), getState()]);
+  if (!me || got.status === 401) return { signedIn: false };
+  if (!got.data) throw new Error(`load failed: ${got.status}`);
+  userId = me.id;
+  user = { id: me.id, name: me.name, role: me.role };
+  useState(got.data, got.fingerprint);
+  server.voice = got.voice ?? null;
+  server.available = true;
+  await writeCopyNow();
+  await setLastUser(user);
+  const pending = await readPending();
   if (pending) {
     applyLocal(pending);
     flush();
@@ -226,35 +437,117 @@ export async function load() {
   return { signedIn: true };
 }
 
+// The check found the state changed here meanwhile; it looks again once saving is done.
+const AGAIN = Symbol('again');
+
 /**
- * Take the state from the server again, as another device may have changed it, unless changes
- * made here are still on their way. Tells the listener when it did.
+ * Ask the server whether the device's copy is current: a 304 keeps it and sends what is waiting,
+ * a 200 takes the new state, lays the changes not yet sent over it and keeps it as the copy.
+ * With no answer in time the app is marked offline and the check is tried again later.
  */
-export async function refresh() {
-  if (!server.available || server.signedOut || writing || unsent()) return false;
+export function checkServer() {
+  return check().then(() => {});
+}
+
+/** The background check; resolves to whether it took a new state from the server. */
+function check() {
+  if (!server.available || server.signedOut || !userId) return Promise.resolve(false);
+  checking ??= (async () => {
+    try {
+      for (let i = 0; i < 3; i++) {
+        const result = await checkOnce();
+        if (result !== AGAIN) return result;
+        await sending;
+      }
+      return false;
+    } catch (error) {
+      // It runs in the background: a fault here must not go unhandled. The copy stays as it was.
+      console.error('Checking the server failed:', error?.message ?? error);
+      return false;
+    } finally {
+      checking = null;
+    }
+  })();
+  return checking;
+}
+
+async function checkOnce() {
+  clearTimeout(offlineTimer);
+  const who = userId;
   const before = snapshot;
-  let data;
+  let got;
+  let me;
   try {
-    data = await fetchState();
+    got = await getState(fingerprint ? { 'If-None-Match': `"${fingerprint}"` } : {}, checkTimeout);
+    // A new state must be this user's: another person may have logged in since (in another tab).
+    if (got.data) me = await whoAmI();
   } catch {
+    if (userId === who && server.available) {
+      setOffline(true);
+      offlineSoon();
+    }
     return false;
   }
-  if (!data) {
+  if (userId !== who || !server.available) return false;
+  if (got.status === 401 || (got.data && me?.id !== userId)) {
     signOut();
     return false;
   }
-  // Something was changed or saved while it loaded; that is newer than what came back.
-  if (writing || snapshot !== before || unsent()) return false;
-  useState(data);
-  notify();
+  if (got.status === 304) {
+    if (got.voice !== undefined && got.voice !== server.voice) {
+      server.voice = got.voice;
+      copySoon();
+    }
+    setOffline(false);
+    await flush();
+    return false;
+  }
+  if (!got.data) {
+    // The server answered but failed; try again later.
+    offlineSoon();
+    return false;
+  }
+  // Something was saved or is being saved meanwhile; that is newer than what came back.
+  if (writing || snapshot !== before) return AGAIN;
+  const later = unsent();
+  useState(got.data, got.fingerprint);
+  if (got.voice !== undefined) server.voice = got.voice;
+  if (later) applyLocal(later);
+  server.offline = false;
+  await writeCopyNow();
+  tell();
+  await flush();
   return true;
+}
+
+/** Check the server again in a while. */
+function offlineSoon() {
+  clearTimeout(offlineTimer);
+  offlineTimer = setTimeout(check, OFFLINE_RETRY);
+  offlineTimer.unref?.();
+}
+
+function setOffline(offline) {
+  if (!offline) clearTimeout(offlineTimer);
+  if (server.offline === offline) return;
+  server.offline = offline;
+  tell();
+}
+
+/**
+ * Take the state from the server again, as another device may have changed it, unless changes
+ * made here are still on their way. Usually a 304. Tells the listener when it did.
+ */
+export async function refresh() {
+  if (!server.available || server.signedOut || writing || unsent()) return false;
+  return check();
 }
 
 /**
  * Send what is left, waiting for a save already on its way, then log out and forget this user's
- * changes kept in the browser. Throws Error('unsaved'), staying signed in with those changes
- * kept, when the server has not taken them all, and Error('signed-out') when the session had
- * already ended. `endpoint` is this device's push endpoint, if it has one, so the server stops
+ * copy and the changes kept in the browser. Throws Error('unsaved'), staying signed in with those
+ * changes kept, when the server has not taken them all, and Error('signed-out') when the session
+ * had already ended. `endpoint` is this device's push endpoint, if it has one, so the server stops
  * sending it reminders.
  */
 export async function logOut(endpoint) {
@@ -264,20 +557,30 @@ export async function logOut(endpoint) {
   await api.logOut(endpoint);
   // Anything changed while logging out stays kept for this user's next login.
   keepPending();
+  const gone = userId;
+  startOver();
   userId = null;
-  server.available = false;
+  user = null;
   useState(emptyState());
+  await deleteCopy(gone);
+  await setLastUser(null);
 }
 
 function setOk(ok) {
   if (server.ok === ok) return;
   server.ok = ok;
-  notify();
+  tell();
 }
 
+/**
+ * The session has ended. The changes not yet sent stay kept for this user's next login, and
+ * opening the app again goes to the log-in page rather than this user's copy.
+ */
 function signOut() {
   server.signedOut = true;
-  notify();
+  keepPending();
+  setLastUser(null);
+  tell();
 }
 
 /**
@@ -286,20 +589,23 @@ function signOut() {
  * the state was reloaded.
  */
 async function reload(sent, refused) {
-  let data;
+  let got;
   try {
-    data = await fetchState();
+    got = await getState();
   } catch {
     return false;
   }
-  if (!data) {
+  if (got.status === 401) {
     signOut();
     return false;
   }
+  if (!got.data) return false;
   const later = changesBetween(sent, snapshotOf(state), state.savedAt);
-  useState(data);
+  useState(got.data, got.fingerprint);
+  if (got.voice !== undefined) server.voice = got.voice;
   if (later) applyLocal(later, refused);
-  notify('Some changes could not be saved');
+  copySoon();
+  tell('Some changes could not be saved');
   return true;
 }
 
@@ -334,12 +640,16 @@ async function send() {
       changes.reviews = changes.reviews.slice(0, REVIEWS_PER_SYNC);
       dirty = true;
     }
+    let reached = false;
     try {
       const res = await fetch('api/sync', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(changes),
+        // `base` lets the server say whether the copy here, with these changes, is now its own.
+        body: JSON.stringify(fingerprint ? { ...changes, base: fingerprint } : changes),
       });
+      reached = true;
+      setOffline(false);
       if (res.status === 401) {
         signOut();
         break;
@@ -347,10 +657,16 @@ async function send() {
       // Any other refusal of the whole request would only be refused again: start over.
       const refusedAll = res.status >= 400 && res.status < 500 && res.status !== 429;
       if (!res.ok && !refusedAll) throw new Error(`save failed: ${res.status}`);
-      const { rejected = [] } = refusedAll ? { rejected: idsOf(changes) } : await res.json();
+      const result = refusedAll ? { rejected: idsOf(changes) } : await res.json();
+      const { rejected = [] } = result;
+      // Without a fingerprint back, the server changed something or the copy was behind: the
+      // next check downloads the whole state.
+      fingerprint = refusedAll ? null : (result.fingerprint ?? null);
       if (!refusedAll) {
         snapshot = next;
+        snapshotSavedAt = changes.savedAt;
         forgetSentReviews();
+        copySoon();
       }
       setOk(true);
       if (refusedAll || rejected.length) {
@@ -361,8 +677,10 @@ async function send() {
         dirty = true;
       }
     } catch {
+      if (!reached) setOffline(true);
       setOk(false);
       retry = setTimeout(flush, 5000);
+      retry.unref?.();
       break;
     }
   } while (dirty && !server.signedOut);
@@ -380,6 +698,14 @@ function forgetSentReviews() {
   state.reviewsUndone = state.reviewsUndone.filter((id) => !snapshot.reviewsUndone.has(id));
   snapshot.reviews.clear();
   snapshot.reviewsUndone.clear();
+}
+
+// Back online, check at once; and a copy waiting to be written is written as the page goes.
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('online', () => checkServer());
+  window.addEventListener('pagehide', () => {
+    if (copyTimer) writeCopyNow();
+  });
 }
 
 function save() {
