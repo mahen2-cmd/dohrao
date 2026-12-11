@@ -15,6 +15,7 @@ import { pileSeries } from './pile.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
+import { NEEDS_CONNECTION, chipText, isNetworkError } from './offline.js';
 import * as store from './store.js';
 import { createStudyClock, formatStudyTime, isStudying, wordCount } from './studytime.js';
 import { effectiveTopic, filterLabel, inFilter, readableTopicName, resolveFilter, topicKeyFromFileName, topicLabel } from './topics.js';
@@ -181,6 +182,13 @@ function toast(message) {
   const el = h('div', { class: 'toast' }, message);
   toasts.append(el);
   setTimeout(() => el.remove(), 2600);
+}
+
+/** Say "This needs a connection." when `error` is a request that never reached the server. Returns whether it was. */
+function needsConnection(error) {
+  if (!isNetworkError(error)) return false;
+  toast(NEEDS_CONNECTION);
+  return true;
 }
 
 function formatInterval(ms) {
@@ -868,7 +876,7 @@ function fitSection(deck) {
       }
       reset.hidden = !hasWeights();
     } catch (error) {
-      result.textContent = FIT_ERRORS[error.message] ?? 'Fitting failed. Try again later.';
+      result.textContent = isNetworkError(error) ? NEEDS_CONNECTION : FIT_ERRORS[error.message] ?? 'Fitting failed. Try again later.';
     } finally {
       button.textContent = 'Fit to my answers';
       button.disabled = !ready();
@@ -923,7 +931,7 @@ function sideEditor(label, textarea) {
       for (const file of files.filter(isImage)) names.push(await uploadImage(file));
       if (names.length) insertAtCursor(textarea, names.map(imageToken).join('\n'));
     } catch (error) {
-      toast(error.message || 'Could not add that image.');
+      if (!needsConnection(error)) toast(error.message || 'Could not add that image.');
     }
   };
   const picker = h('input', {
@@ -1136,8 +1144,8 @@ async function removeDeck(deck) {
   let people;
   try {
     people = await recipientsOf(deck.id);
-  } catch {
-    toast('Could not check who has this deck. Try again when you are online.');
+  } catch (error) {
+    if (!needsConnection(error)) toast('Could not check who has this deck. Try again when you are online.');
     return;
   }
   const ok = await confirmDialog({
@@ -1299,7 +1307,7 @@ async function requestSort(deckId, { started = false } = {}) {
         await api.admin.sort(deckId);
       } catch (error) {
         if (error.message === 'no-sorter') sortingOff();
-        else toast('Could not start sorting. Try again in a moment.');
+        else if (!needsConnection(error)) toast('Could not start sorting. Try again in a moment.');
         return;
       }
     }
@@ -1357,7 +1365,7 @@ async function startProposal(deck) {
     openProposalDialog(deck, proposal);
   } catch (error) {
     if (error.message === 'no-sorter') sortingOff();
-    else toast('Could not make a proposal. Try again in a moment.');
+    else if (!needsConnection(error)) toast('Could not make a proposal. Try again in a moment.');
   } finally {
     proposing.delete(deck.id);
     render();
@@ -1431,7 +1439,7 @@ function openProposalDialog(deck, proposal) {
           } catch (error) {
             approve.disabled = false;
             if (error.message === 'no-sorter') sortingOff();
-            else note.textContent = 'Could not approve. Try again in a moment.';
+            else note.textContent = isNetworkError(error) ? NEEDS_CONNECTION : 'Could not approve. Try again in a moment.';
             return;
           }
           dialog.close();
@@ -1665,7 +1673,7 @@ function pickAnkiFile() {
             const data = await readAnkiFile(file, () => say(`The server is busy with another import. Trying again… ${where}`.trim()));
             results.push({ file: file.name, data });
           } catch (error) {
-            results.push({ file: file.name, error: error.message || 'Could not read that file.' });
+            results.push({ file: file.name, error: isNetworkError(error) ? NEEDS_CONNECTION : error.message || 'Could not read that file.' });
           }
         }
         status.remove();
@@ -1673,7 +1681,7 @@ function pickAnkiFile() {
         if (merged.failed.length === files.length) return toast(merged.failed[0].error);
         openAnkiDialog(files.length === 1 ? files[0].name : `${files.length} files`, merged);
       } catch (error) {
-        toast(error.message || 'Could not import those files.');
+        if (!needsConnection(error)) toast(error.message || 'Could not import those files.');
       } finally {
         status.remove();
         ankiReading = false;
@@ -1833,12 +1841,17 @@ function loadSampleDeck() {
 // ---- Views ----------------------------------------------------------------
 
 function storageChip() {
-  if (store.storageInfo().ok) return h('span', { class: 'save-chip', title: 'Your changes are saved' }, icon('check'), h('span', null, 'Saved'));
+  const info = store.storageInfo();
+  const { text, kind } = chipText(info);
+  if (kind === 'ok') return h('span', { class: 'save-chip', title: 'Your changes are saved' }, icon('check'), h('span', null, text));
+  if (kind === 'offline') {
+    return h('span', { class: 'save-chip offline', title: 'Dohrao cannot reach the server. Your changes are kept on this device and are sent when the connection is back.' }, icon('alert'), h('span', null, text));
+  }
   return h(
     'span',
     { class: 'save-chip error', title: 'Cannot reach Dohrao. Your changes are kept on this device and are sent when the connection is back.' },
     icon('alert'),
-    h('span', null, 'Not saved, retrying'),
+    h('span', null, text),
   );
 }
 
@@ -4486,18 +4499,27 @@ function studyTimePanel(s, today) {
 // first shown. Until it arrives, or if it can't be had, cards fall back to when they were added.
 let firstAnswered = null;
 let firstAnsweredAsked = false;
+// Set when that fetch failed for want of a connection; the chart then says so.
+let firstAnswersOffline = false;
 
 function loadFirstAnswers() {
-  if (firstAnsweredAsked) return;
+  if (firstAnsweredAsked && !(firstAnswersOffline && !store.storageInfo().offline)) return;
+  firstAnswersOffline = false;
   firstAnsweredAsked = true;
   api.firstAnswers()
     .then((answers) => (firstAnswered = answers ?? {}))
-    .catch(() => (firstAnswered = {}))
+    .catch((error) => {
+      firstAnswered = {};
+      if (isNetworkError(error)) firstAnswersOffline = true;
+    })
     .finally(() => route().view === 'stats' && render());
 }
 
 /** How many cards were in study at the end of each day, week or month of the period, oldest first. */
 function pilePanel(deck, decks, today) {
+  if (store.storageInfo().offline || firstAnswersOffline) {
+    return panel('Studying pile', NEEDS_CONNECTION, h('p', { class: 'panel-note' }, 'The chart comes back when Dohrao can reach the server.'));
+  }
   loadFirstAnswers();
   const { days, bin, span } = statsRange;
   const every = { 1: 7, 7: 4, 30: 3 }[bin];
@@ -5295,6 +5317,7 @@ async function turnOnReminders(data) {
 /** Say why turning reminders on or saving them failed. */
 function reminderError(error, fallback) {
   if (error.message === 'signed-out') return location.reload();
+  if (needsConnection(error)) return;
   if (error.message === 'no-worker') return toast("Reminders aren't available in this browser right now. Reload and try again.");
   toast(error.message === 'permission-denied' ? BLOCKED : fallback);
 }
@@ -5385,7 +5408,7 @@ async function openRemindersScreen() {
     await loadReminders();
   } catch (error) {
     if (error.message === 'signed-out') return location.reload();
-    remindersScreen.error = true;
+    remindersScreen.error = isNetworkError(error) ? 'network' : true;
   }
   if (route().view === 'reminders') render();
 }
@@ -5409,7 +5432,7 @@ function renderReminders() {
   const head = h('div', { class: 'page-head' }, h('h1', null, 'Reminders'));
   let body;
   if (remindersScreen.error) {
-    body = h('div', { class: 'empty' }, h('h2', null, 'Could not load this page'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: openRemindersScreen }, 'Try again')));
+    body = h('div', { class: 'empty' }, h('h2', null, remindersScreen.error === 'network' ? NEEDS_CONNECTION : 'Could not load this page'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: openRemindersScreen }, 'Try again')));
   } else if (!data) {
     body = h('p', { class: 'admin-empty' }, 'Loading…');
   } else {
@@ -5482,6 +5505,10 @@ function remindersForm(data) {
         await api.reminders.test(data.endpoint);
       } catch (error) {
         if (error.message === 'signed-out') return location.reload();
+        if (needsConnection(error)) {
+          test.disabled = false;
+          return;
+        }
         if (error.message === 'not-subscribed') {
           toast('This device is no longer subscribed. Turn reminders on again.');
           return openRemindersScreen();
@@ -5529,7 +5556,7 @@ async function loadAdmin() {
   } catch (error) {
     // The session ended, perhaps by resetting your own password: log in again.
     if (error.message === 'signed-out') return location.reload();
-    adminState.error = true;
+    adminState.error = isNetworkError(error) ? 'network' : true;
   }
   if (route().view === 'admin' && !document.querySelector('dialog[open]')) render();
 }
@@ -5539,8 +5566,8 @@ async function adminChange(change, done) {
   let result;
   try {
     result = await change();
-  } catch {
-    toast('Could not save that. Try again.');
+  } catch (error) {
+    if (!needsConnection(error)) toast('Could not save that. Try again.');
     return;
   }
   toast(typeof done === 'function' ? done(result) : done);
@@ -5839,7 +5866,7 @@ async function loadPerson(id) {
     personState.data = await api.admin.personProgress(id);
   } catch (error) {
     if (error.message === 'signed-out') return location.reload();
-    personState.error = true;
+    personState.error = isNetworkError(error) ? 'network' : true;
   }
   if (route().view === 'admin' && personState.id === id) render();
 }
@@ -5857,7 +5884,7 @@ function renderPerson(id) {
         topbar(),
         h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Progress')), back),
         personState.error
-          ? h('div', { class: 'empty' }, h('h2', null, 'Could not load this person'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => loadPerson(id) }, 'Try again')))
+          ? h('div', { class: 'empty' }, h('h2', null, personState.error === 'network' ? NEEDS_CONNECTION : 'Could not load this person'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => loadPerson(id) }, 'Try again')))
           : h('p', { class: 'admin-empty' }, 'Loading…'),
       ),
     );
@@ -5967,7 +5994,7 @@ function renderAdmin() {
   const body = d
     ? [progressSection(d), peopleSection(d), invitesSection(d), decksSection(d)]
     : adminState.error
-      ? h('div', { class: 'empty' }, h('h2', null, 'Could not load this page'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: loadAdmin }, 'Try again')))
+      ? h('div', { class: 'empty' }, h('h2', null, adminState.error === 'network' ? NEEDS_CONNECTION : 'Could not load this page'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: loadAdmin }, 'Try again')))
       : h('p', { class: 'admin-empty' }, 'Loading…');
   app.replaceChildren(
     h(
@@ -6116,9 +6143,11 @@ document.addEventListener('visibilitychange', () => {
 applyTheme();
 if ('serviceWorker' in navigator) registerWorker();
 try {
-  const [{ signedIn }, me] = await Promise.all([store.load(), api.me().catch(() => null)]);
+  // From the device's copy, the person is known at once; otherwise ask the server who this is.
+  const loaded = await store.load();
+  const { signedIn } = loaded;
   // Signed in even if the name did not come back; the menu then just says "Account".
-  if (signedIn) account = me?.user ?? {};
+  if (signedIn) account = loaded.user ?? (loaded.fromCopy ? null : (await api.me().catch(() => null))?.user) ?? {};
   store.onStorageChange((message) => {
     // A redraw while someone types an answer would swap the box under them, closing a phone's
     // keyboard or cutting a word being composed. The next check or answer draws the change.

@@ -231,6 +231,10 @@ label {
   width: 15px;
   height: 15px;
 }
+.save-chip.offline {
+  background: var(--surface-2);
+  color: var(--text);
+}
 .save-chip.error {
   background: var(--danger-soft);
   color: var(--danger);
@@ -3169,7 +3173,7 @@ table.upcoming {
   .study-top .count span {
     display: none;
   }
-  .save-chip:not(.error) {
+  .save-chip:not(.error):not(.offline) {
     display: none;
   }
   .save-chip {
