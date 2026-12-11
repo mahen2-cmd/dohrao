@@ -724,6 +724,58 @@ kbd {
 .deck-folder > .deck-list {
   margin: 10px 0 4px 22px;
 }
+/* Folders inside a folder step in like its decks, above them. */
+.deck-folder > .deck-folder-wrap {
+  margin-left: 22px;
+}
+.deck-folder > summary + .deck-folder-wrap {
+  margin-top: 10px;
+}
+/* Past four levels the indent stops growing. */
+.deck-folder-wrap.deep > .deck-folder > .deck-folder-wrap,
+.deck-folder-wrap.deep > .deck-folder > .deck-list {
+  margin-left: 0;
+}
+/* Where a folder can be moved to: the top level, then every folder as an indented tree. */
+.folder-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+}
+.folder-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 10px 8px calc(10px + var(--depth, 0) * 18px);
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font-weight: 500;
+  cursor: pointer;
+}
+.folder-choice > span:not(.icon) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.folder-choice:hover:not(:disabled) {
+  background: var(--hover);
+}
+.folder-choice .icon {
+  color: var(--muted);
+}
+.folder-choice:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+.folder-here {
+  margin-left: auto;
+  font-size: 13px;
+}
 .folder-empty {
   margin: 8px 0 4px 36px;
   color: var(--muted);
@@ -3812,6 +3864,12 @@ table.upcoming {
   .deck-folder > .deck-list {
     margin: 0 0 0 16px;
     border-top: 0;
+  }
+  .deck-folder > .deck-folder-wrap {
+    margin-left: 16px;
+  }
+  .deck-folder > summary + .deck-folder-wrap {
+    margin-top: 0;
   }
   .folder-empty {
     margin: 0;

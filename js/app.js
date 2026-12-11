@@ -7,7 +7,7 @@ import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
 import { mergeAnkiResults } from './ankibatch.js';
 import { naturalOrder, suggestFolderName } from './importfolder.js';
-import { folderTotals, pickRange, totalsLine } from './home.js';
+import { folderLabel, folderTotals, pickRange, subtreeDecks, totalsLine } from './home.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
 import { answer as answerPractice, currentId, dropCard, practiceCards, startRound, staysInRound } from './practice.js';
 import { FORECAST_FROM, MIN_DAYS, forecast } from './forecast.js';
@@ -127,6 +127,7 @@ const ICONS = {
   grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>',
   sigma: '<path d="M18 5H6l6 7-6 7h12"/>',
   more: '<path d="M6 12h.01M12 12h.01M18 12h.01"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5-9 9"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
@@ -2168,8 +2169,11 @@ function keepFolderOpen(id, open) {
   } catch {}
 }
 
-/** Ask for a folder's name. An empty name keeps the dialog open. Calls `onsave` with the folder. */
-function openFolderDialog({ folder, onsave, oncancel } = {}) {
+/**
+ * Ask for a folder's name: to rename `folder`, or to make a new one (inside `parentId` when
+ * given). An empty name keeps the dialog open. Calls `onsave` with the folder.
+ */
+function openFolderDialog({ folder, parentId = null, onsave, oncancel } = {}) {
   if (!folder && store.folders().length >= store.MAX_FOLDERS) {
     toast(`You have ${store.MAX_FOLDERS} folders, the most there can be. Delete one to make another.`);
     return oncancel?.();
@@ -2184,7 +2188,7 @@ function openFolderDialog({ folder, onsave, oncancel } = {}) {
         try {
           let result = folder;
           if (folder) store.renameFolder(folder.id, name.value);
-          else result = store.createFolder(name.value);
+          else result = store.createFolder(name.value, parentId);
           saved = true;
           dialog.close();
           onsave?.(result);
@@ -2203,27 +2207,70 @@ function openFolderDialog({ folder, onsave, oncancel } = {}) {
       h('button', { class: 'btn primary', type: 'submit' }, 'Save'),
     ),
   );
-  const dialog = modal(folder ? 'Rename folder' : 'New folder', form, { narrow: true, onclose: () => !saved && oncancel?.() });
+  const dialog = modal(folder ? 'Rename folder' : parentId ? 'New folder inside' : 'New folder', form, { narrow: true, onclose: () => !saved && oncancel?.() });
   name.focus();
   name.select();
 }
 
 async function removeFolder(folder) {
+  const up = store.folders().find((f) => f.id === store.folderParent(folder.id));
+  const where = up ? `move up to “${up.name}”` : 'go back to your list';
   const ok = await confirmDialog({
     title: `Delete “${folder.name}”?`,
-    message: 'The folder goes. Its decks stay, back in your list.',
+    message: `The folder goes. Its decks and folders ${where}.`,
     confirmLabel: 'Delete folder',
   });
   if (!ok) return;
-  store.deleteFolder(folder.id);
+  const moved = store.deleteFolder(folder.id);
   keepFolderOpen(folder.id, false);
-  toast(`Deleted “${folder.name}”. Its decks are back in your list.`);
+  const what = [moved.decks && plural(moved.decks, 'deck'), moved.folders && plural(moved.folders, 'folder')].filter(Boolean).join(' and ');
+  const many = moved.decks + moved.folders > 1;
+  toast(`Deleted “${folder.name}”.${what ? ` ${what} ${up ? `moved to “${up.name}”` : `${many ? 'are' : 'is'} back in your list`}.` : ''}`);
   render();
+}
+
+/** Ask where a folder goes: the top level or another folder, never itself or one inside it. */
+function openMoveFolderDialog(folder) {
+  const inside = store.folderInside(folder.id);
+  const here = store.folderParent(folder.id);
+  const moveTo = (target) => {
+    dialog.close();
+    if (!store.moveFolder(folder.id, target?.id ?? null)) return;
+    if (target) keepFolderOpen(target.id, true);
+    toast(target ? `Moved “${folder.name}” to “${target.name}”` : `Moved “${folder.name}” to the top level`);
+    render();
+  };
+  const choice = (label, target, depth) =>
+    h(
+      'button',
+      {
+        type: 'button',
+        class: 'folder-choice',
+        style: `--depth: ${Math.min(depth, 4)}`,
+        disabled: (target?.id ?? null) === here,
+        onclick: () => moveTo(target),
+      },
+      icon('folder'),
+      h('span', null, label),
+      (target?.id ?? null) === here && h('span', { class: 'folder-here' }, 'here'),
+    );
+  const dialog = modal(
+    `Move “${folder.name}”`,
+    h(
+      'div',
+      { class: 'folder-choices' },
+      choice('Top level', null, 0),
+      store.folderTree().filter(({ folder: f }) => !inside.has(f.id)).map(({ folder: f, depth }) => choice(f.name, f, depth + 1)),
+    ),
+    { narrow: true },
+  );
 }
 
 // The decks being dragged on the home page (desktop only): the picked ones when a picked deck is
 // dragged, otherwise just the one.
 let draggedDecks = null;
+// The folder being dragged on the home page (desktop only), by its heading.
+let draggedFolder = null;
 
 // Decks picked on the home page, by Ctrl/⌘-click or in Select mode, to move together. `anchor` is
 // the last deck toggled, where a Shift-click range starts; `hash` is the page they were picked on.
@@ -2234,14 +2281,15 @@ function endPicking() {
 }
 
 /**
- * The shown decks in the order the home page lists them: folders first, then loose decks. With
- * `onScreen`, only decks in open folders, as a Shift-click range takes what can be seen.
+ * The shown decks in the order the home page lists them: folders first, each folder's inner
+ * folders before its own decks, then loose decks. With `onScreen`, only decks whose folders
+ * are all open, as a Shift-click range takes what can be seen.
  */
 function pageOrder(onScreen = false) {
   const groups = store.homeGroups(store.decks());
   const open = openFolders();
-  const folders = onScreen ? groups.folders.filter((g) => open.has(g.folder.id)) : groups.folders;
-  return [...folders.flatMap((g) => g.decks), ...groups.loose].map((d) => d.id);
+  const walk = (nodes) => nodes.filter((n) => !onScreen || open.has(n.folder.id)).flatMap((n) => [...walk(n.folders), ...n.decks]);
+  return [...walk(groups.folders), ...groups.loose].map((d) => d.id);
 }
 
 /** The picked decks still shown (a sync may have hidden or deleted some), in page order. */
@@ -2272,9 +2320,15 @@ function toastMoved(count, folderId) {
   toast(folder ? `Moved ${plural(count, 'deck')} to ${folder.name}` : `Moved ${plural(count, 'deck')} out of their folders`);
 }
 
-/** Make `el` take dragged decks and file them in `folderId` (null: take them out of their folders). */
+/**
+ * Make `el` take dragged decks and file them in `folderId` (null: take them out of their
+ * folders), or take a dragged folder and put it there (null: at the top level).
+ */
 function deckDropTarget(el, folderId) {
-  const accepts = () => draggedDecks?.some((id) => store.folderOf(store.deck(id)) !== folderId);
+  const accepts = () =>
+    draggedFolder
+      ? store.folderParent(draggedFolder) !== folderId && !(folderId && store.folderInside(draggedFolder).has(folderId))
+      : draggedDecks?.some((id) => store.folderOf(store.deck(id)) !== folderId);
   el.addEventListener('dragover', (e) => {
     if (!accepts()) return;
     e.preventDefault();
@@ -2288,9 +2342,19 @@ function deckDropTarget(el, folderId) {
     el.classList.remove('drop-target');
     if (!accepts()) return;
     e.preventDefault();
-    dropDeck(folderId);
+    if (draggedFolder) dropFolder(folderId);
+    else dropDeck(folderId);
   });
   return el;
+}
+
+/** Put the dragged folder inside `folderId` (null: at the top level). */
+function dropFolder(folderId) {
+  const id = draggedFolder;
+  draggedFolder = null;
+  document.body.classList.remove('dragging-deck');
+  if (store.moveFolder(id, folderId) && folderId) keepFolderOpen(folderId, true);
+  render();
 }
 
 /**
@@ -2423,11 +2487,17 @@ function deckRow({ deck, c }) {
   );
 }
 
-/** A folder on the home page: a heading that opens and closes, with its decks' rows inside. */
-function folderSection(folder, rows, open) {
+/**
+ * A folder on the home page: a heading that opens and closes, with the folders inside it and
+ * then its own decks' rows. `node` is one of `store.homeGroups`' folders; `rowOf` gives a deck's
+ * row with its counts. The heading's figures add up every deck under it, at any depth.
+ */
+function folderSection(node, rowOf, open, depth = 0) {
+  const { folder } = node;
+  const rows = subtreeDecks(node).map(rowOf);
   const sum = (key) => rows.reduce((total, { c }) => total + c[key], 0);
   const due = sum('total');
-  const label = `${folder.name} · ${rows.length ? plural(rows.length, 'deck') : 'empty'}`;
+  const label = folderLabel(folder.name, node.folders.length, rows.length);
   const line = totalsLine(folderTotals(rows.map((row) => row.c)));
   const summary = h(
     'summary',
@@ -2443,25 +2513,61 @@ function folderSection(folder, rows, open) {
     rows.length > 0 && countPills({ new: sum('new'), learning: sum('learning'), review: sum('review') }),
     due > 0 && h('span', { class: 'folder-due phone-only' }, h('i', { class: 'dot' }), due.toLocaleString()),
   );
-  if (!isPhone()) deckDropTarget(summary, folder.id);
+  if (!isPhone()) {
+    deckDropTarget(summary, folder.id);
+    // On a desktop the heading can be dragged onto another folder, or out to the loose list.
+    Object.assign(summary, {
+      draggable: true,
+      ondragstart: (e) => {
+        draggedFolder = folder.id;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', folder.name);
+        document.body.classList.add('dragging-deck');
+      },
+      ondragend: () => {
+        draggedFolder = null;
+        document.body.classList.remove('dragging-deck');
+        for (const el of document.querySelectorAll('.drop-target')) el.classList.remove('drop-target');
+      },
+    });
+  }
   const section = h(
     'details',
     { class: 'deck-folder', open, ontoggle: () => keepFolderOpen(folder.id, section.open) },
     summary,
-    rows.length
-      ? h('ul', { class: 'deck-list', 'aria-label': folder.name }, rows.map(deckRow))
-      : h('p', { class: 'folder-empty' }, isPhone() ? 'No decks yet. File one from its Deck settings.' : 'No decks yet. Drag one here, or file it from its Deck settings.'),
+    node.folders.map((inner) => folderSection(inner, rowOf, openFolders().has(inner.folder.id), depth + 1)),
+    node.decks.length > 0 && h('ul', { class: 'deck-list', 'aria-label': folder.name }, node.decks.map((d) => deckRow(rowOf(d)))),
+    !node.decks.length && !node.folders.length &&
+      h('p', { class: 'folder-empty' }, isPhone() ? 'No decks yet. File one from its Deck settings.' : 'No decks yet. Drag one here, or file it from its Deck settings.'),
   );
   // The menu sits beside the folder, laid over the end of its heading, not inside the
   // <summary>: a button in a summary is nested interactive content.
   return h(
     'div',
-    { class: 'deck-folder-wrap' },
+    // Past four levels the indent stops growing, so deep folders never squeeze a phone.
+    { class: `deck-folder-wrap${depth >= 4 ? ' deep' : ''}` },
     section,
     h(
       'span',
       { class: 'folder-menu' },
       menu(`Folder ${folder.name}`, [
+        h(
+          'button',
+          {
+            type: 'button',
+            onclick: () =>
+              openFolderDialog({
+                parentId: folder.id,
+                onsave: () => {
+                  keepFolderOpen(folder.id, true);
+                  render();
+                },
+              }),
+          },
+          icon('plus'),
+          'New folder inside…',
+        ),
+        h('button', { type: 'button', onclick: () => openMoveFolderDialog(folder) }, icon('folder'), 'Move to…'),
         h('button', { type: 'button', onclick: () => openFolderDialog({ folder, onsave: render }) }, icon('edit'), 'Rename folder'),
         h('button', { type: 'button', class: 'danger', onclick: () => removeFolder(folder) }, icon('trash'), 'Delete folder'),
       ]),
@@ -2517,7 +2623,7 @@ function renderHome() {
   const counted = new Map(all.map((row) => [row.deck.id, row]));
   const rowsOf = (list) => list.map((d) => counted.get(d.id));
   const open = openFolders();
-  const folderSections = groups.folders.map(({ folder, decks: inside }) => folderSection(folder, rowsOf(inside), open.has(folder.id)));
+  const folderSections = groups.folders.map((node) => folderSection(node, (d) => counted.get(d.id), open.has(node.folder.id)));
   const loose = rowsOf(groups.loose);
   const hidden = groups.hidden;
   // With folders, the loose list is always drawn (if empty) so a deck can be dragged out to it.
