@@ -47,3 +47,27 @@ export function isEditing(el) {
 export function safeToReload({ view, dialogOpen, focused, sending }) {
   return view === '' && !dialogOpen && !isEditing(focused) && !sending;
 }
+
+/** How long a reload waits for the device's copy to be written. */
+export const COPY_WAIT = 2000;
+
+/** Resolves once `promise` settles or `ms` have passed, whichever is first; never rejects. */
+export function settledWithin(promise, ms) {
+  let timer;
+  const expire = new Promise((resolve) => {
+    timer = setTimeout(resolve, ms);
+  });
+  return Promise.race([Promise.resolve(promise).catch(() => {}), expire]).finally(() => clearTimeout(timer));
+}
+
+/**
+ * Reload into a new version once `written` (the device's copy being written) settles, waiting no
+ * longer than `ms` in case the device's store hangs, and only if it is still `safe()` then.
+ * Resolves to whether it reloaded.
+ */
+export async function reloadAfter(written, { safe, reload, ms = COPY_WAIT }) {
+  await settledWithin(written, ms);
+  if (!safe()) return false;
+  reload();
+  return true;
+}

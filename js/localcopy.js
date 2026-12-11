@@ -44,9 +44,19 @@ function indexedDbBackend() {
   let opening = null;
   // Set when an open outran openTimeout and is still not done: calls fail at once meanwhile.
   let stalled = false;
+  // The open's deadline, shared by every call waiting for it; null once it has opened.
+  let deadline = null;
   const open = () => {
     if (opening) return waitFor(opening);
     stalled = false;
+    let timer;
+    deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        stalled = true;
+        reject(new Error('IndexedDB did not open in time'));
+      }, openTimeout);
+    });
+    deadline.catch(() => {});
     opening = new Promise((resolve, reject) => {
       const request = globalThis.indexedDB.open(DB_NAME, 1);
       request.onupgradeneeded = () => request.result.createObjectStore(STORE);
@@ -58,25 +68,19 @@ function indexedDbBackend() {
         db.onversionchange = forget;
         db.onclose = forget;
         stalled = false;
+        deadline = null;
         resolve(db);
       };
       request.onerror = () => reject(request.error);
       request.onblocked = () => reject(new Error('blocked'));
     });
-    // Let a failed open be retried on the next call.
-    opening.catch(() => { opening = null; stalled = false; });
+    // The deadline goes once the open settles; a failed open may be retried on the next call.
+    opening.then(() => clearTimeout(timer), () => { clearTimeout(timer); opening = null; stalled = false; });
     return waitFor(opening);
   };
   const waitFor = (promise) => {
     if (stalled) return Promise.reject(new Error('IndexedDB did not open'));
-    let timer;
-    const expire = new Promise((_, reject) => {
-      timer = setTimeout(() => {
-        stalled = true;
-        reject(new Error('IndexedDB did not open in time'));
-      }, openTimeout);
-    });
-    return Promise.race([promise, expire]).finally(() => clearTimeout(timer));
+    return deadline ? Promise.race([promise, deadline]) : promise;
   };
   // A write only counts once its transaction commits, so a quota error at commit is seen.
   const write = async (action) => {

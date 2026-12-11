@@ -62,3 +62,35 @@ test('the iPhone hint names offline and reminders', async () => {
   const { IOS_HINT } = await import('../js/offline.js');
   assert.equal(IOS_HINT, "To use Dohrao offline and get reminders on iPhone, tap Share, then Add to Home Screen, and open Dohrao from there. You'll log in once more there.");
 });
+
+test('a reload waits for the copy to be written, but no longer than its limit', async () => {
+  const { reloadAfter } = await import('../js/offline.js');
+  let reloaded = 0;
+  const reload = () => reloaded++;
+  // A write that never finishes does not hold the reload back for good.
+  const started = Date.now();
+  assert.equal(await reloadAfter(new Promise(() => {}), { safe: () => true, reload, ms: 30 }), true);
+  assert.ok(Date.now() - started < 1000);
+  assert.equal(reloaded, 1);
+  // A write that fails still lets it reload.
+  assert.equal(await reloadAfter(Promise.reject(new Error('full')), { safe: () => true, reload, ms: 30 }), true);
+  assert.equal(reloaded, 2);
+  // A write that is done reloads at once.
+  let order = [];
+  await reloadAfter(Promise.resolve().then(() => order.push('written')), { safe: () => true, reload: () => order.push('reload'), ms: 1000 });
+  assert.deepEqual(order, ['written', 'reload']);
+});
+
+test('a reload no longer safe once the copy is written is left for the next safe moment', async () => {
+  const { reloadAfter } = await import('../js/offline.js');
+  let safe = true;
+  let reloaded = 0;
+  let finish;
+  const written = new Promise((resolve) => (finish = resolve));
+  const waiting = reloadAfter(written, { safe: () => safe, reload: () => reloaded++, ms: 1000 });
+  // Meanwhile a field is focused, or a dialog opened.
+  safe = false;
+  finish();
+  assert.equal(await waiting, false);
+  assert.equal(reloaded, 0);
+});

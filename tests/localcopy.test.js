@@ -116,3 +116,21 @@ test('an open that hangs counts as no copy, fails fast meanwhile, and is used on
   fake.finish();
   assert.deepEqual(await lastUser(), { id: 1 });
 });
+
+test('calls made while the open hangs share its deadline rather than each waiting it out', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  const fake = hangingIndexedDb(new Map([['lastUser', { id: 1 }]]));
+  globalThis.indexedDB = fake.indexedDB;
+  t.after(() => { delete globalThis.indexedDB; setOpenTimeout(3000); });
+  setOpenTimeout(300);
+  useBackend(null);
+  const started = Date.now();
+  const first = lastUser();
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  // A second call 200 ms in fails with the first at 300 ms, not 300 ms after it began.
+  assert.equal(await readCopy(1), null);
+  assert.ok(Date.now() - started < 450, `took ${Date.now() - started} ms`);
+  assert.equal(await first, null);
+  fake.finish();
+  assert.deepEqual(await lastUser(), { id: 1 });
+});

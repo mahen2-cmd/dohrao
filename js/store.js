@@ -75,9 +75,10 @@ let snapshotSavedAt = 0;
 // The server's fingerprint of `snapshot`, or null when it is not known to match.
 let fingerprint = null;
 // The snapshot the device's copy holds, as last written (its fingerprint is kept beside it there),
-// or null when no copy is known. The changes kept apart are measured from this, not from
-// `snapshot`, so changes the server has taken stay kept until a copy holding them is written:
-// otherwise a page closed before the copy is written would reopen an older copy without them.
+// or null when no copy is known to match the server's line of states. What the server took that
+// the copy lacks (`copied` to `snapshot`) is kept apart as `taken` until a copy holding it is
+// written: otherwise a page closed before the copy is written would reopen an older copy without
+// it. `taken` is only ever laid over that copy, never sent: the server already has it.
 let copied = null;
 // Copy writes started and the latest one done, so a slower earlier write never wins.
 let copyWrites = 0;
@@ -218,7 +219,11 @@ const idsOf = (changes) => [
   ...(changes.deletedReviews ?? []),
 ];
 
-// ---- Changes not yet sent, kept on the device
+// ---- Changes kept on the device
+// `{ unsent, taken, fingerprint }`: `unsent`, the changes the server has not taken, to be laid over
+// the state and sent; `taken`, what the server took that the device's copy lacks, laid over that
+// copy when it opens and never sent (resent, it would put back cards another device has changed
+// since), with `fingerprint`, the server's for the copy with `taken` laid over it.
 // In localStorage, whose writes are synchronous and so survive the page being closed at once.
 // When it refuses (full), they go to IndexedDB under `pending:<userId>` instead.
 
@@ -226,63 +231,75 @@ const pendingKey = () => `recall.pending.${userId}`;
 const pendingDbKey = () => `pending:${userId}`;
 // Whether this user's changes may be in IndexedDB, to be cleared once localStorage takes them.
 let pendingInDb = false;
+// Writes of the kept changes started, so one to IndexedDB that lands late clears nothing newer.
+let pendingWrites = 0;
 
-/** This user's unsent changes, from localStorage or else from IndexedDB, or null. */
+/** Kept changes as read: an older app kept only the unsent changes, as one plain object. */
+const keptOf = (kept) => (!kept ? null : 'unsent' in kept ? kept : { unsent: kept, taken: null, fingerprint: null });
+
+/** This user's kept changes, `{ unsent, taken, fingerprint }`, from localStorage or else from IndexedDB, or null. */
 async function readPending() {
   if (!userId) return null;
   try {
     const raw = globalThis.localStorage?.getItem(pendingKey());
     if (raw) {
-      const changes = JSON.parse(raw);
+      const kept = JSON.parse(raw);
       // IndexedDB only takes them when localStorage refuses, so any left there are older.
       removeItem(pendingDbKey());
-      return changes;
+      return keptOf(kept);
     }
   } catch {
     // Unreadable; look in IndexedDB.
   }
   const kept = await getItem(pendingDbKey());
   if (kept) pendingInDb = true;
-  return kept;
+  return keptOf(kept);
 }
 
-function writePending(changes) {
+function writePending(kept) {
   if (!userId) return;
   const storage = globalThis.localStorage;
+  const key = pendingKey();
+  const dbKey = pendingDbKey();
+  const n = ++pendingWrites;
   try {
     if (!storage) throw new Error('no storage');
-    if (changes) storage.setItem(pendingKey(), JSON.stringify(changes));
-    else storage.removeItem(pendingKey());
+    if (kept) storage.setItem(key, JSON.stringify(kept));
+    else storage.removeItem(key);
     if (pendingInDb) {
       pendingInDb = false;
-      removeItem(pendingDbKey());
+      removeItem(dbKey);
     }
   } catch {
-    // Browser storage full or blocked: keep them in IndexedDB, and drop the older copy here.
-    try {
-      storage?.removeItem(pendingKey());
-    } catch {
-      // Nothing more to do; IndexedDB has the newer copy.
-    }
-    if (changes) {
-      pendingInDb = true;
-      setItem(pendingDbKey(), changes);
-    } else {
+    // Browser storage full or blocked: keep them in IndexedDB. The older value here stays until
+    // IndexedDB holds the newer one, so there is never a moment with neither.
+    if (!kept) {
       pendingInDb = false;
-      removeItem(pendingDbKey());
+      removeItem(dbKey);
+      return;
     }
+    pendingInDb = true;
+    setItem(dbKey, kept).then((stored) => {
+      if (!stored || n !== pendingWrites) return;
+      try {
+        storage?.removeItem(key);
+      } catch {
+        // Not known to happen: localStorage refusing to remove. Its older value would be read first.
+      }
+    });
   }
 }
 
 /**
- * Keep what the server has not taken yet, so closing the page does not lose it. While offline or
- * failing to save, a change in how many are waiting is told to the listener.
+ * Keep what the server has not taken yet, so closing the page does not lose it, and what it took
+ * that the device's copy lacks. While offline or failing to save, a change in how many are
+ * waiting is told to the listener.
  */
 function keepPending() {
   const changes = unsent();
-  // Measured from the device's copy, which may be older than what the server holds. Sending a
-  // change the server already took again does no harm: it is put by id, counts keep the larger.
-  writePending(copied && copied !== snapshot ? changesBetween(copied, snapshotOf(state), state.savedAt) : changes);
+  // After the session ends the next open loads from the server, which has it all.
+  const taken = copied && copied !== snapshot && !server.signedOut ? changesBetween(copied, snapshot, snapshotSavedAt) : null;
+  writePending(changes || taken ? { unsent: changes, taken, fingerprint: taken ? fingerprint : null } : null);
   const n = waitingIn(changes);
   if (n === told || (n && !server.offline && server.ok)) return;
   told = n;
@@ -317,7 +334,9 @@ function copyData() {
 
 /**
  * Write the device's copy now, replacing one waiting to be written. Once it is stored, the changes
- * kept apart shrink to what it lacks.
+ * kept apart shrink to what it lacks. When the device refuses it (IndexedDB full), the old copy is
+ * deleted rather than kept with a `taken` that would grow with every sync: the next open loads
+ * from the server instead, until a copy is written again.
  */
 function writeCopyNow() {
   clearTimeout(copyTimer);
@@ -326,8 +345,16 @@ function writeCopyNow() {
   const who = userId;
   const written = snapshot;
   const n = ++copyWrites;
-  return writeCopy(userId, { data: copyData(), fingerprint, voice: server.voice, user }).then((stored) => {
-    if (!stored || userId !== who || n < copiedWrite) return;
+  return writeCopy(userId, { data: copyData(), fingerprint, voice: server.voice, user }).then(async (stored) => {
+    if (userId !== who || n < copiedWrite) return;
+    if (!stored) {
+      // A later write may still land; it decides.
+      if (n !== copyWrites) return;
+      copied = null;
+      keepPending();
+      await deleteCopy(who);
+      return;
+    }
     copiedWrite = n;
     copied = written;
     keepPending();
@@ -395,8 +422,12 @@ async function getState(headers = {}, timeout) {
   }
 }
 
-/** Take `data` as the state the server holds, with its fingerprint. */
+/**
+ * Take `data` as the state the server holds, with its fingerprint. The device's copy no longer
+ * matches it: `taken` is dropped (the server's data has it) until the copy is written again.
+ */
 function useState(data, print = null) {
+  copied = null;
   state = data;
   // Taken after normalize, so the defaults it fills in are not sent back as changes.
   snapshot = snapshotOf(state);
@@ -448,7 +479,16 @@ export async function load() {
       server.voice = copy.voice ?? null;
       server.available = true;
       const pending = await readPending();
-      if (pending) applyLocal(pending);
+      if (pending?.taken) {
+        // What the server took after the copy was written: part of what it holds, so laid over
+        // the snapshot as well as the state, and never sent again.
+        applyLocal(pending.taken);
+        snapshot = snapshotOf(state);
+        snapshotSavedAt = pending.taken.savedAt ?? snapshotSavedAt;
+        fingerprint = pending.fingerprint ?? null;
+        copySoon();
+      }
+      if (pending?.unsent) applyLocal(pending.unsent);
       checkServer();
       return { signedIn: true, user, fromCopy: true };
     } catch {
@@ -464,8 +504,9 @@ export async function load() {
   useState(got.data, got.fingerprint);
   server.voice = got.voice ?? null;
   server.available = true;
-  // Read before the copy is written, as writing it keeps again what it lacks.
-  const pending = await readPending();
+  // Read before the copy is written, as writing it keeps again what it lacks. What the server took
+  // is in its data already; only what it has not taken is laid over it.
+  const pending = (await readPending())?.unsent;
   if (pending) applyLocal(pending);
   await writeCopyNow();
   await setLastUser(user);

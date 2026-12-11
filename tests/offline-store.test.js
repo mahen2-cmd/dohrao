@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 
 import { Rating } from '../js/fsrs.js';
 import * as store from '../js/store.js';
-import { useBackend, memoryBackend, readCopy, writeCopy, lastUser, setLastUser, getItem, setOpenTimeout } from '../js/localcopy.js';
+import { useBackend, memoryBackend, readCopy, writeCopy, lastUser, setLastUser, getItem, setItem, setOpenTimeout } from '../js/localcopy.js';
+import { dayKey } from '../js/progress.js';
 
 const T0 = new Date(2026, 0, 1, 9, 0, 0).getTime();
 const ANA = { id: 'u1', name: 'Ana', role: 'user' };
@@ -190,7 +191,7 @@ test('a 401 in the background check shows signed out and keeps pending changes f
   await store.load();
   await store.checkServer();
   assert.equal(store.storageInfo().signedOut, true);
-  assert.equal(JSON.parse(storage.getItem('recall.pending.u1')).cards[0].front, 'offline edit');
+  assert.equal(JSON.parse(storage.getItem('recall.pending.u1')).unsent.cards[0].front, 'offline edit');
   assert.equal(syncs(calls).length, 0);
   // Opening the app again goes to the log-in page, not to this copy.
   assert.equal(await lastUser(), null);
@@ -284,7 +285,7 @@ test('pending changes go to the device copy store when browser storage is full',
   await settle();
   assert.deepEqual(full.keys(), []);
   const kept = await getItem('pending:u1');
-  assert.deepEqual(kept.cards.map((c) => c.id), ['c1']);
+  assert.deepEqual(kept.unsent.cards.map((c) => c.id), ['c1']);
 
   // Read back from there on the next load, and sent.
   online = true;
@@ -334,16 +335,150 @@ test('answers the server took stay kept until the copy holding them is written',
   await settle(60);
 });
 
-test('a copy the device refuses to store leaves the kept changes as they were', async () => {
-  const calls = serve((url) => (url === 'api/state' ? json(200, view(), { ETag: '"fp0"' }) : json(200, { rejected: [], fingerprint: 'fp1' })));
-  await store.load();
-  const memory = memoryBackend();
-  useBackend({ ...memory, set: async () => { throw new DOMException('full', 'QuotaExceededError'); } });
-  store.answerCard('c1', Rating.Good, T0);
-  await store.flush();
+/** The server answering checks with a 304 for `fp`, and syncs with `next` as the new fingerprint. */
+const unchangedSince = (fp, next) => (url) =>
+  url === 'api/state' ? new Response(null, { status: 304, headers: { ETag: `"${fp}"` } }) : json(200, { rejected: [], fingerprint: next });
+
+test('a reopen from an older copy lays what the server took over it and sends only what it did not take', async () => {
+  await keepCopy();
+  const a = await import('../js/store.js?split');
+  a.setCopyDelay(60_000);
+  let calls = serve(unchangedSince('fp0', 'fp1'));
+  await a.load();
+  await a.checkServer();
+  a.answerCard('c1', Rating.Good, T0);
+  await a.flush();
+  assert.equal(syncs(calls).length, 1);
+  // The next answer's sync never comes back, and the page is closed before the copy is written.
+  globalThis.fetch = () => new Promise(() => {});
+  a.answerCard('c2', Rating.Good, T0 + 1000);
+  const kept = JSON.parse(storage.getItem('recall.pending.u1'));
+  assert.deepEqual(kept.taken.cards.map((c) => c.id), ['c1']);
+  assert.equal(kept.taken.reviews, undefined);
+  assert.deepEqual(kept.unsent.cards.map((c) => c.id), ['c2']);
+  assert.deepEqual(kept.unsent.reviews.map((r) => r.cardId), ['c2']);
+  assert.equal(kept.fingerprint, 'fp1');
+
+  // Opened again with no signal: both answers show, each counted once.
+  offline();
+  const reopened = await import('../js/store.js?split-reopen');
+  reopened.setCopyDelay(60_000);
+  reopened.setCheckTimeout(30);
+  assert.equal((await reopened.load()).fromCopy, true);
+  assert.equal(reopened.card('c1').reps, 1);
+  assert.equal(reopened.card('c2').reps, 1);
+  assert.equal(reopened.recentDays(1, T0)[0].n, 2);
+  assert.equal(reopened.reviewLog().length, 1);
+  await settle(60);
+  assert.equal(reopened.storageInfo().waiting, 1);
+
+  // Back online: the copy with what was taken is the server's fp1, and only the unsent answer goes.
+  calls = serve(unchangedSince('fp1', 'fp2'));
+  await reopened.checkServer();
+  assert.equal(states(calls)[0].headers['If-None-Match'], '"fp1"');
+  assert.equal(syncs(calls).length, 1);
+  assert.deepEqual(syncs(calls)[0].body.cards.map((c) => c.id), ['c2']);
+  assert.deepEqual(syncs(calls)[0].body.reviews.map((r) => r.cardId), ['c2']);
+  assert.equal(syncs(calls)[0].body.daily[dayKey(T0)], 2);
+  assert.equal(reopened.recentDays(1, T0)[0].n, 2);
+  await reopened.writeCopySoonest();
+  assert.equal(storage.getItem('recall.pending.u1'), null);
+});
+
+test('what the server took is not resent over a newer change from another device', async () => {
+  await keepCopy();
+  const a = await import('../js/store.js?revert');
+  a.setCopyDelay(60_000);
+  let calls = serve(unchangedSince('fp0', 'fp1'));
+  await a.load();
+  await a.checkServer();
+  a.answerCard('c1', Rating.Good, T0);
+  await a.flush();
+  assert.equal(syncs(calls).length, 1);
+  const answered = a.card('c1');
+
+  // The page is closed before the copy is written. Later another device changes c1.
+  const fromB = view();
+  fromB.cards[0] = { ...answered, front: 'changed on B', reps: 2 };
+  calls = serve((url) => (url === 'api/state' ? json(200, fromB, { ETag: '"fp2"' }) : json(200, { rejected: [], fingerprint: 'fp3' })));
+  const reopened = await import('../js/store.js?revert-reopen');
+  reopened.setCopyDelay(0);
+  await reopened.load();
+  await reopened.checkServer();
+  assert.equal(syncs(calls).length, 0);
+  assert.equal(reopened.card('c1').front, 'changed on B');
+  assert.equal(reopened.card('c1').reps, 2);
+  await settle();
+  assert.equal(storage.getItem('recall.pending.u1'), null);
+  assert.equal((await readCopy('u1')).data.cards.find((c) => c.id === 'c1').front, 'changed on B');
+});
+
+test('a copy the device refuses to store is deleted, keeps nothing taken, and the next open loads from the server', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  const backend = memoryBackend();
+  useBackend(backend);
+  const a = await import('../js/store.js?copy-refused');
+  a.setCopyDelay(0);
+  let calls = serve((url) => (url === 'api/state' ? json(200, view(), { ETag: '"fp0"' }) : json(200, { rejected: [], fingerprint: 'fp1' })));
+  await a.load();
+  assert.ok(await readCopy('u1'));
+  useBackend({ ...backend, set: async () => { throw new DOMException('full', 'QuotaExceededError'); } });
+  a.answerCard('c1', Rating.Good, T0);
+  await a.flush();
   await settle();
   assert.equal(syncs(calls).length, 1);
-  assert.deepEqual(JSON.parse(storage.getItem('recall.pending.u1')).cards.map((c) => c.id), ['c1']);
+  assert.equal(storage.getItem('recall.pending.u1'), null);
+  assert.equal(await readCopy('u1'), null);
+  const took = a.card('c1');
+
+  // Later answers keep only what is unsent, however many syncs the copy misses.
+  globalThis.fetch = () => new Promise(() => {});
+  a.answerCard('c2', Rating.Good, T0 + 1000);
+  await settle();
+  const kept = JSON.parse(storage.getItem('recall.pending.u1'));
+  assert.equal(kept.taken, null);
+  assert.deepEqual(kept.unsent.cards.map((c) => c.id), ['c2']);
+
+  // The next open has no copy, so it loads from the server and sends the unsent answer.
+  useBackend(backend);
+  calls = serve((url) => (url === 'api/state' ? json(200, { ...view(), cards: [took, view().cards[1]] }, { ETag: '"fp1"' }) : json(200, { rejected: [], fingerprint: 'fp2' })));
+  const reopened = await import('../js/store.js?copy-refused-reopen');
+  assert.deepEqual(await reopened.load(), { signedIn: true });
+  assert.ok(calls.some((c) => c.url === 'api/me'));
+  await settle();
+  assert.deepEqual(syncs(calls).map((c) => c.body.cards.map((x) => x.id)), [['c2']]);
+});
+
+test('changes kept by an older app, a plain set of changes, are read as unsent', async () => {
+  await setItem('pending:u1', { cards: [{ ...view().cards[0], front: 'kept by an older app' }], savedAt: T0 });
+  const calls = serve((url) => (url === 'api/state' ? json(200, view(), { ETag: '"fp0"' }) : json(200, { rejected: [], fingerprint: 'fp1' })));
+  await store.load();
+  assert.equal(store.card('c1').front, 'kept by an older app');
+  await settle();
+  assert.deepEqual(syncs(calls)[0].body.cards.map((c) => `${c.id}:${c.front}`), ['c1:kept by an older app']);
+});
+
+test('when browser storage refuses, its older kept changes stay until IndexedDB has the newer ones', async () => {
+  const backend = memoryBackend();
+  let release;
+  const gate = new Promise((resolve) => (release = resolve));
+  useBackend({ ...backend, set: async (key, value) => { if (key.startsWith('pending:')) await gate; return backend.set(key, value); } });
+  const a = await import('../js/store.js?refused-storage');
+  a.setCopyDelay(0);
+  serve((url) => (url === 'api/state' ? json(200, view(), { ETag: '"fp0"' }) : new Promise(() => {})));
+  await a.load();
+  a.answerCard('c1', Rating.Good, T0);
+  const older = storage.getItem('recall.pending.u1');
+  assert.deepEqual(JSON.parse(older).unsent.cards.map((c) => c.id), ['c1']);
+
+  storage.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+  a.answerCard('c2', Rating.Good, T0 + 1000);
+  await settle();
+  assert.equal(storage.getItem('recall.pending.u1'), older);
+  release();
+  await settle();
+  assert.equal(storage.getItem('recall.pending.u1'), null);
+  assert.deepEqual((await backend.get('pending:u1')).unsent.cards.map((c) => c.id).sort(), ['c1', 'c2']);
 });
 
 test('a device store that never opens loads from the server instead of waiting', async (t) => {

@@ -15,7 +15,7 @@ import { pileSeries } from './pile.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe, workerVersion } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
-import { IOS_HINT, NEEDS_CONNECTION, chipText, isNetworkError, safeToReload, shouldRetryFirstAnswers } from './offline.js';
+import { IOS_HINT, NEEDS_CONNECTION, chipText, isNetworkError, reloadAfter, safeToReload, shouldRetryFirstAnswers } from './offline.js';
 import { mediaNames, mediaUrl, prefetch } from './offline-media.js';
 import { audioStatus, downloadAudio, ttsUrl } from './audio-download.js';
 import { deckClips, hasSpeech, sideSpeech, speaksSide, urduShown } from './speech-parts.js';
@@ -6121,19 +6121,28 @@ const STUDY_VIEWS = ['study', 'practice'];
 
 // Set when the worker has a new version of the app ready; the page switches to it at a safe moment.
 let updateReady = false;
+// Set while a reload waits for the device's copy to be written.
+let reloading = false;
 
-/** Reload into the new version once it is ready and nothing would be lost; true when reloading. */
-function reloadWhenSafe() {
-  if (!updateReady) return false;
-  const safe = safeToReload({
+const reloadIsSafe = () =>
+  safeToReload({
     view: route().view,
     dialogOpen: !!document.querySelector('dialog[open]'),
     focused: document.activeElement,
     sending: store.storageInfo().waiting > 0,
   });
-  // The device's copy is written first, so what the server took is not kept only in pending.
-  if (safe) store.writeCopySoonest().finally(() => location.reload());
-  return safe;
+
+/** Reload into the new version once it is ready and nothing would be lost; true when reloading. */
+function reloadWhenSafe() {
+  if (!updateReady || reloading || !reloadIsSafe()) return false;
+  reloading = true;
+  // The device's copy is written first (for 2 s at most), so what the server took is not kept
+  // only apart from it. Anything begun meanwhile is drawn as usual, and if it is no longer safe
+  // then, the update waits for the next safe moment.
+  reloadAfter(store.writeCopySoonest(), { safe: reloadIsSafe, reload: () => location.reload() }).then((reloaded) => {
+    if (!reloaded) reloading = false;
+  });
+  return true;
 }
 
 function render() {

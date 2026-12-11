@@ -173,8 +173,9 @@ test('changes not yet sent are kept in the browser under the user, until the ser
   await settle();
   assert.deepEqual(storage.keys(), ['recall.pending.u1']);
   const kept = JSON.parse(storage.getItem('recall.pending.u1'));
-  assert.deepEqual(kept.cards.map((c) => c.id), ['c1']);
-  assert.ok(kept.daily);
+  assert.deepEqual(kept.unsent.cards.map((c) => c.id), ['c1']);
+  assert.ok(kept.unsent.daily);
+  assert.equal(kept.taken, null);
 
   online = true;
   await store.flush();
@@ -240,7 +241,7 @@ test('logging out with answers the server has not taken keeps them and stays sig
   assert.equal(store.storageInfo().available, true);
   assert.equal(store.card('c1').reps, 1);
   const kept = JSON.parse(storage.getItem('recall.pending.u1'));
-  assert.deepEqual(kept.cards.map((c) => c.id), ['c1']);
+  assert.deepEqual(kept.unsent.cards.map((c) => c.id), ['c1']);
 
   // Once the server can be reached, logging out sends the answer first.
   online = true;
