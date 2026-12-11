@@ -985,13 +985,13 @@ export function renameFolder(id, name) {
 export function deleteFolder(id) {
   const up = folderParent(id);
   const moved = { decks: 0, folders: 0 };
-  for (const d of state.decks) {
-    if (folderOf(d) === id) {
-      if (up) d.folder = up;
-      else delete d.folder;
-      delete d.homeOrder; // it goes to the end of its new group
-      moved.decks++;
-    }
+  // The folder's decks keep their order among themselves, after the decks already there.
+  const movedDecks = byHomeOrder(state.decks.filter((d) => folderOf(d) === id));
+  for (const d of movedDecks) {
+    if (up) d.folder = up;
+    else delete d.folder;
+    delete d.homeOrder;
+    moved.decks++;
   }
   const kept = folders()
     .filter((f) => f.id !== id)
@@ -1002,6 +1002,12 @@ export function deleteFolder(id) {
       return up ? { ...rest, parent: up } : rest;
     });
   setSetting('folders', kept);
+  if (movedDecks.length) {
+    const groups = homeGroups(state.decks);
+    const group = up ? folderNode(groups, up)?.decks ?? [] : groups.loose;
+    const movedIds = new Set(movedDecks.map((d) => d.id));
+    reorderDecks([...group.filter((d) => !movedIds.has(d.id)), ...movedDecks].map((d) => d.id));
+  }
   return moved;
 }
 

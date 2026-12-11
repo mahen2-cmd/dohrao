@@ -38,7 +38,7 @@ Folders today are one level deep. The owner wants to group folders inside folder
 - **Reading is forgiving.** A `parent` that names a missing folder, or that would make a loop, counts as top level. A deck whose `folder` names a missing folder counts as loose, as today. So orphans left by an older copy's delete, or by two devices, still show.
 - `createFolder(name, parentId = null)` adds the folder at the end of the list. The 50-folder cap stays, and the 16 KB settings cap leaves plenty of room.
 - `moveFolder(id, parentId)` (null = top level) refuses a move into the folder itself or anything inside it. The folder goes to the end of its new parent's folders, because the list order is the display order among siblings.
-- `deleteFolder(id)` moves the folder's contents **up one level**. Its subfolders get the deleted folder's parent. Its decks get that parent as their folder, or become loose. Moved decks lose `homeOrder`, so they go to the end of their new group. It returns how many decks and folders moved, for the toast.
+- `deleteFolder(id)` moves the folder's contents **up one level**. Its subfolders get the deleted folder's parent. Its decks get that parent as their folder, or become loose. Moved decks go to the end of their new group, after the decks already there, keeping their own order. It returns how many decks and folders moved, for the toast.
 - `homeGroups` returns a tree. Each node is `{ folder, folders: [child nodes], decks }`, top-level nodes first, then `loose`, `hidden` and `shown` as today. Hidden decks still go only under Hidden.
 - `moveDecks` and `setDeckFolder` work for a folder at any depth.
 

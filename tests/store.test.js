@@ -1071,7 +1071,6 @@ test('deleteFolder moves contents up one level', () => {
   assert.deepEqual(store.deleteFolder(c1.id), { decks: 2, folders: 1 });
   assert.equal(parentOf(g.id), p.id);
   assert.equal(store.folderOf(store.deck(a.id)), p.id);
-  assert.equal('homeOrder' in store.deck(a.id), false);
   const node = store.folderNode(store.homeGroups(store.decks()), p.id);
   assert.deepEqual(node.decks.map((d) => d.id), [c.id, a.id, b.id]);
   assert.deepEqual(node.folders.map((n) => n.folder.id), [g.id]);
@@ -1080,6 +1079,19 @@ test('deleteFolder moves contents up one level', () => {
   for (const d of [a, b, c]) assert.equal(store.folderOf(store.deck(d.id)), null);
   assert.equal(store.decks().length, 3);
   assert.equal(store.decks().some(store.isHidden), false);
+});
+
+test('decks moved up by a delete go after the parent’s decks even when none was ordered', () => {
+  const { deck: a, p, c1 } = tree();
+  const b = store.createDeck({ name: 'B' });
+  store.setDeckFolder(a.id, c1.id);
+  store.setDeckFolder(b.id, p.id);
+  store.deleteFolder(c1.id);
+  assert.deepEqual(store.folderNode(store.homeGroups(store.decks()), p.id).decks.map((d) => d.id), [b.id, a.id]);
+  // Out of a top-level folder they go after the loose decks too.
+  const c = store.createDeck({ name: 'C' });
+  store.deleteFolder(p.id);
+  assert.deepEqual(store.homeGroups(store.decks()).loose.map((d) => d.id), [c.id, b.id, a.id]);
 });
 
 test('moveDecks files decks in a nested folder', () => {
@@ -1122,7 +1134,6 @@ test('deleting a folder puts its decks at the end of the loose list', () => {
   store.setDeckFolder(c.id, f.id);
   store.reorderDecks([c.id, a.id, b.id]);
   store.deleteFolder(f.id);
-  assert.equal(store.deck(c.id).homeOrder, undefined);
   assert.deepEqual(store.homeGroups(store.decks()).loose.map((x) => x.id), [a.id, b.id, c.id]);
 });
 
