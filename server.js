@@ -351,15 +351,19 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     const params = new URL(req.url, 'http://localhost').searchParams;
     const lang = params.get('lang');
     if (lang && !TTS_LANGS.includes(lang)) throw new HttpError(400, 'bad-request');
+    const text = params.get('text');
+    const save = params.get('save') !== '0';
+    let clip = null;
     if (params.get('download') === '1') {
       // A download for offline: saved clips come at once, new ones are made slowly, and
-      // neither counts against what playing may ask for.
-      if (!(await voice.saved(params.get('text'), lang)) && !limits.ttsMake.hit(user.id, Date.now())) {
+      // neither counts against what playing may ask for. A saved clip is served kept-only, so
+      // nothing is made without passing the limit.
+      if (await voice.saved(text, lang)) clip = await voice.speak(text, lang, { save, keptOnly: true });
+      if (!clip && !limits.ttsMake.hit(user.id, Date.now())) {
         return sendJson(res, 429, { error: 'rate-limited' }, { 'Retry-After': '3' });
       }
     } else if (!limits.tts.hit(user.id, Date.now())) throw new HttpError(429, 'rate-limited');
-    const save = params.get('save') !== '0';
-    const { body, type } = await voice.speak(params.get('text'), lang, { save });
+    const { body, type } = clip ?? (await voice.speak(text, lang, { save }));
     // Saved audio never changes, so phones can keep what they have played.
     const cache = save ? 'private, max-age=31536000, immutable' : 'no-store';
     res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cache }).end(body);

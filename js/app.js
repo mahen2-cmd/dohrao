@@ -429,6 +429,8 @@ let player = null;
 let speechToken = 0;
 let lastUtterance = null;
 let endPart = null; // ends the part being read, when speech is stopped
+// Notes shown once in this page's life.
+const noteShown = { audioNotDownloaded: false };
 
 const serverVoice = () => store.storageInfo().voice;
 const canSpeak = () => Boolean(serverVoice()) || 'speechSynthesis' in window;
@@ -500,7 +502,9 @@ async function speakPart(text, lang, rate, save, token) {
     if (isNetworkError(error) && error.name !== 'AbortError') {
       const voice = 'speechSynthesis' in window ? browserVoice(lang) : null;
       if (voice) return speakWithBrowser(text, lang, rate, voice);
-      toast('Audio not downloaded');
+      // A short note once, not a toast on every side.
+      if (!noteShown.audioNotDownloaded) toast('Audio not downloaded');
+      noteShown.audioNotDownloaded = true;
       return false;
     }
     // The browser refuses sound before the first click or key press; that is not an error.

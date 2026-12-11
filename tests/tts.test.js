@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createTts } from '../tts.js';
@@ -121,4 +122,34 @@ test('saved says whether a clip is already made, whatever its spacing', async (t
   assert.equal(await tts.saved('olá mundo', 'en-US'), false);
   assert.equal(await tts.saved('', 'pt-PT'), false);
   assert.equal(await tts.saved('olá', 'bad lang'), false);
+});
+
+test('a clip kept only by a fallback engine is not saved, and kept-only serving makes nothing', async (t) => {
+  const dataDir = await mkdtemp(join(tmpdir(), 'recall-tts-test-'));
+  const realFetch = globalThis.fetch;
+  t.after(async () => {
+    globalThis.fetch = realFetch;
+    await rm(dataDir, { recursive: true, force: true });
+  });
+  // Azure comes first; Google is the fallback.
+  await writeFile(join(dataDir, 'tts.json'), JSON.stringify({ azureKey: 'k', azureRegion: 'westeurope', voice: 'pt-PT-RaquelNeural' }));
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    return new Response(Buffer.from('fake mp3'), { status: 200, headers: { 'content-type': 'audio/mpeg' } });
+  };
+  const tts = createTts({ root: dataDir, dataDir });
+  const hash = createHash('sha256').update('olá').digest('hex').slice(0, 32);
+  await mkdir(join(dataDir, 'audio', 'google_pt-PT'), { recursive: true });
+  await writeFile(join(dataDir, 'audio', 'google_pt-PT', `${hash}.mp3`), 'fallback');
+  assert.equal(await tts.saved('olá', 'pt-PT'), false);
+  assert.equal(await tts.speak('olá', 'pt-PT', { keptOnly: true }), null);
+  assert.equal(calls, 0, 'nothing made');
+  // Once the first engine has it, saved and kept-only serving agree.
+  await tts.prepare('olá', 'pt-PT');
+  assert.equal(calls, 1);
+  assert.equal(await tts.saved('olá', 'pt-PT'), true);
+  const kept = await tts.speak('olá', 'pt-PT', { keptOnly: true });
+  assert.equal(kept.body.toString(), 'fake mp3');
+  assert.equal(calls, 1, 'still nothing more made');
 });

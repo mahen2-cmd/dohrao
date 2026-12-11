@@ -240,16 +240,20 @@ export function createTts({ root, dataDir }) {
   const clean = (raw) => String(raw ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
   const hashOf = (text) => createHash('sha256').update(text).digest('hex').slice(0, 32);
 
-  /** Whether the audio for `text` is already kept by any engine that can speak `lang`; makes nothing. */
-  async function saved(raw, lang) {
+  /**
+   * The file `generate` would return for `text` without making anything: the one kept by the
+   * engine it tries first. A clip kept only by a fallback engine does not count, as `generate`
+   * would ask the first engine to make it. Null when there is none.
+   */
+  async function keptFile(raw, lang) {
     const text = clean(raw);
-    if (!text || (lang && !/^[a-z]{2,3}(-[A-Z]{2})?$/.test(lang))) return false;
-    const hash = hashOf(text);
-    for (const { name } of await engines(lang || undefined)) {
-      if (await cached(join(audioDir, name.replace(/[^\w.-]/g, '_'), hash))) return true;
-    }
-    return false;
+    if (!text || (lang && !/^[a-z]{2,3}(-[A-Z]{2})?$/.test(lang))) return null;
+    const [first] = await engines(lang || undefined);
+    return first ? cached(join(audioDir, first.name.replace(/[^\w.-]/g, '_'), hashOf(text))) : null;
   }
+
+  /** Whether the audio for `text` would be served as it is kept, with nothing made. */
+  const saved = async (raw, lang) => Boolean(await keptFile(raw, lang));
 
   /**
    * Generate and cache the audio for `text` if it is not cached yet. Returns
@@ -271,9 +275,14 @@ export function createTts({ root, dataDir }) {
 
   /**
    * Audio for `text` as `{ body, type }`, generating it if needed. It is kept for next time
-   * unless `save` is false; audio kept before is still used either way.
+   * unless `save` is false; audio kept before is still used either way. With `keptOnly`, nothing
+   * is made: it is the kept audio `saved` speaks of, or null.
    */
-  async function speak(raw, lang, { save = true } = {}) {
+  async function speak(raw, lang, { save = true, keptOnly = false } = {}) {
+    if (keptOnly) {
+      const file = await keptFile(raw, lang);
+      return file ? { body: await readFile(file), type: TYPES[file.slice(-3)] } : null;
+    }
     if (save) {
       const { file } = await prepare(raw, lang);
       return { body: await readFile(file), type: TYPES[file.slice(-3)] };
