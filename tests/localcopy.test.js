@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  useBackend, memoryBackend, readCopy, writeCopy, deleteCopy, lastUser, setLastUser, getItem, setItem, removeItem,
+  useBackend, memoryBackend, readCopy, writeCopy, deleteCopy, lastUser, setLastUser, getItem, setItem, removeItem, setOpenTimeout,
 } from '../js/localcopy.js';
 
 const copyFor = (id) => ({
@@ -73,4 +73,46 @@ test('a backend that throws makes reads resolve to null', async (t) => {
   await setItem('x', 1);
   await removeItem('x');
   assert.equal(warn.mock.callCount(), 1);
+});
+
+/** An indexedDB whose open hangs until `finish()` is called, then holds `items`. */
+function hangingIndexedDb(items = new Map()) {
+  let request;
+  const later = (fn) => setTimeout(fn, 0);
+  const db = {
+    close() {},
+    transaction: () => ({
+      objectStore: () => ({
+        get(key) {
+          const r = {};
+          later(() => { r.result = items.get(key); r.onsuccess?.(); });
+          return r;
+        },
+      }),
+    }),
+  };
+  return {
+    indexedDB: { open: () => (request = {}) },
+    finish() { request.result = db; request.onsuccess(); },
+  };
+}
+
+test('an open that hangs counts as no copy, fails fast meanwhile, and is used once it opens', async (t) => {
+  const warn = t.mock.method(console, 'warn', () => {});
+  const fake = hangingIndexedDb(new Map([['lastUser', { id: 1 }]]));
+  globalThis.indexedDB = fake.indexedDB;
+  t.after(() => { delete globalThis.indexedDB; setOpenTimeout(3000); });
+  setOpenTimeout(300);
+  useBackend(null);
+  let started = Date.now();
+  assert.equal(await lastUser(), null);
+  assert.ok(Date.now() - started < 2000);
+  // Later calls do not wait the timeout again.
+  started = Date.now();
+  assert.equal(await readCopy(1), null);
+  assert.equal(await setItem('x', 1), false);
+  assert.ok(Date.now() - started < 200);
+  assert.equal(warn.mock.callCount(), 1);
+  fake.finish();
+  assert.deepEqual(await lastUser(), { id: 1 });
 });

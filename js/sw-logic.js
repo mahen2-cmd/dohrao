@@ -14,8 +14,8 @@
    * including audio downloaded for offline, which the page itself puts in the tts cache).
    */
   function kindOf(url, scope) {
+    if (!inScope(url, scope)) return 'network';
     var base = new URL(scope);
-    if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return 'network';
     var path = url.pathname.slice(base.pathname.length);
     if (path === '' || path === 'index.html' || path === 'manifest.webmanifest') return 'app';
     if (APP_DIRS.some(function (dir) { return path.startsWith(dir); })) return 'app';
@@ -23,6 +23,48 @@
     // A download for offline (download=1) is stored by the page under the played address.
     if (path === 'api/tts' && url.searchParams.get('save') !== '0' && !url.searchParams.has('download')) return 'tts';
     return 'network';
+  }
+
+  /** Whether `url` is the app's own: same origin, under the worker's scope. */
+  function inScope(url, scope) {
+    var base = new URL(scope);
+    return url.origin === base.origin && url.pathname.startsWith(base.pathname);
+  }
+
+  var CHECK_EVERY = 10 * 60 * 1000;
+
+  /**
+   * Whether to look for a new version now: on each launch, else when CHECK_EVERY has passed since
+   * `last`. Any request of the app's counts, so a Home Screen app resumed without a launch still looks.
+   */
+  function checkDue(launch, now, last) {
+    return launch || now - last >= CHECK_EVERY;
+  }
+
+  /**
+   * Cache first, for files that never change under the same address: the kept answer, else the
+   * network's, kept when whole. A cache that refuses is passed over, so the file still comes from
+   * the network. deps: { caches, fetch, request, cacheName, waitUntil }.
+   */
+  async function cacheFirst(deps) {
+    var cache = null;
+    try {
+      cache = await deps.caches.open(deps.cacheName);
+      var hit = await cache.match(deps.request, { ignoreVary: true });
+      if (hit) return hit;
+    } catch (e) {
+      cache = null;
+    }
+    var response = await deps.fetch(deps.request);
+    // Only a whole answer: a partial (206) one cannot be stored, and errors must be asked again.
+    if (cache && response.status === 200) {
+      try {
+        deps.waitUntil(cache.put(deps.request, response.clone()).catch(function () {}));
+      } catch (e) {
+        // Not kept this time; the answer still goes back.
+      }
+    }
+    return response;
   }
 
   function appCacheName(version) {
@@ -95,8 +137,11 @@
     MEDIA_CACHE: MEDIA_CACHE,
     TTS_CACHE: TTS_CACHE,
     META_CACHE: META_CACHE,
-    CHECK_EVERY: 10 * 60 * 1000,
+    CHECK_EVERY: CHECK_EVERY,
     kindOf: kindOf,
+    inScope: inScope,
+    checkDue: checkDue,
+    cacheFirst: cacheFirst,
     appCacheName: appCacheName,
     pickStale: pickStale,
     marker: marker,

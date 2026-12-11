@@ -328,7 +328,7 @@ Dohrao works without a connection once it has been opened online and you are log
 
 These need a connection: importing from Anki, adding pictures, AI sorting, the admin pages, the reminders settings, signing up and logging in, and the studying-pile chart in Statistics.
 
-Voice clips are saved as you hear them. To have a deck's audio ready offline, use **Download audio for offline** in its settings; it can take a while for a big deck.
+Voice clips are saved as you hear them. To have a deck's audio ready offline, use **Download audio for offline** on the deck's page, on the line that says how much of its audio is saved; it can take a while for a big deck.
 
 On an iPhone, use Safari's Share, then **Add to Home Screen**. Safari clears the saved data of sites you have not opened for about a week, but not of Home Screen apps, so Dohrao suggests this once you are logged in.
 

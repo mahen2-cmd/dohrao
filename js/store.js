@@ -62,9 +62,10 @@ let state = emptyState();
 //
 // The device keeps a copy of what the server holds (localcopy.js, in IndexedDB), with the
 // server's fingerprint of it, so the app opens at once with no signal and a check of an unchanged
-// collection costs a 304. Changes the server has not taken yet are kept apart from that copy, in
-// the browser's localStorage under the user's id (IndexedDB when localStorage is full), so answers
-// given with no signal survive the page being closed. Logging out clears both.
+// collection costs a 304. Changes that copy does not hold yet (those the server has not taken, and
+// those it took since the copy was last written) are kept apart from it, in the browser's
+// localStorage under the user's id (IndexedDB when localStorage is full), so answers given with no
+// signal survive the page being closed. Logging out clears both.
 
 const server = { available: false, ok: true, signedOut: false, voice: null, offline: false };
 // What the server holds, as last loaded or saved.
@@ -73,6 +74,14 @@ let snapshot = snapshotOf(emptyState());
 let snapshotSavedAt = 0;
 // The server's fingerprint of `snapshot`, or null when it is not known to match.
 let fingerprint = null;
+// The snapshot the device's copy holds, as last written (its fingerprint is kept beside it there),
+// or null when no copy is known. The changes kept apart are measured from this, not from
+// `snapshot`, so changes the server has taken stay kept until a copy holding them is written:
+// otherwise a page closed before the copy is written would reopen an older copy without them.
+let copied = null;
+// Copy writes started and the latest one done, so a slower earlier write never wins.
+let copyWrites = 0;
+let copiedWrite = 0;
 let userId = null;
 // Who is signed in, { id, name, role }, as kept with the device's copy.
 let user = null;
@@ -271,7 +280,9 @@ function writePending(changes) {
  */
 function keepPending() {
   const changes = unsent();
-  writePending(changes);
+  // Measured from the device's copy, which may be older than what the server holds. Sending a
+  // change the server already took again does no harm: it is put by id, counts keep the larger.
+  writePending(copied && copied !== snapshot ? changesBetween(copied, snapshotOf(state), state.savedAt) : changes);
   const n = waitingIn(changes);
   if (n === told || (n && !server.offline && server.ok)) return;
   told = n;
@@ -304,13 +315,27 @@ function copyData() {
   };
 }
 
-/** Write the device's copy now, replacing one waiting to be written. */
+/**
+ * Write the device's copy now, replacing one waiting to be written. Once it is stored, the changes
+ * kept apart shrink to what it lacks.
+ */
 function writeCopyNow() {
   clearTimeout(copyTimer);
   copyTimer = null;
   if (!userId || !user) return Promise.resolve();
-  return writeCopy(userId, { data: copyData(), fingerprint, voice: server.voice, user });
+  const who = userId;
+  const written = snapshot;
+  const n = ++copyWrites;
+  return writeCopy(userId, { data: copyData(), fingerprint, voice: server.voice, user }).then((stored) => {
+    if (!stored || userId !== who || n < copiedWrite) return;
+    copiedWrite = n;
+    copied = written;
+    keepPending();
+  });
 }
+
+/** Write the device's copy now if it is behind, as before the page reloads or is put away. */
+export const writeCopySoonest = () => (copyTimer || copied !== snapshot ? writeCopyNow() : Promise.resolve());
 
 /** Write the device's copy shortly, once a run of saves has finished. */
 function copySoon() {
@@ -400,6 +425,7 @@ function startOver() {
   server.offline = false;
   pendingInDb = false;
   told = 0;
+  copied = null;
 }
 
 /**
@@ -418,6 +444,7 @@ export async function load() {
       userId = last.id;
       user = copy.user ?? last;
       useState(normalize(copy.data), copy.fingerprint ?? null);
+      copied = snapshot;
       server.voice = copy.voice ?? null;
       server.available = true;
       const pending = await readPending();
@@ -437,13 +464,12 @@ export async function load() {
   useState(got.data, got.fingerprint);
   server.voice = got.voice ?? null;
   server.available = true;
+  // Read before the copy is written, as writing it keeps again what it lacks.
+  const pending = await readPending();
+  if (pending) applyLocal(pending);
   await writeCopyNow();
   await setLastUser(user);
-  const pending = await readPending();
-  if (pending) {
-    applyLocal(pending);
-    flush();
-  }
+  if (pending) flush();
   return { signedIn: true };
 }
 
@@ -565,7 +591,9 @@ export async function logOut(endpoint) {
   if (server.signedOut) throw new Error('signed-out');
   if (unsent()) throw new Error('unsaved');
   await api.logOut(endpoint);
-  // Anything changed while logging out stays kept for this user's next login.
+  // Anything changed while logging out stays kept for this user's next login, measured from what
+  // the server holds, as the copy is about to go.
+  copied = null;
   keepPending();
   const gone = userId;
   startOver();
@@ -710,11 +738,15 @@ function forgetSentReviews() {
   snapshot.reviewsUndone.clear();
 }
 
-// Back online, check at once; and a copy waiting to be written is written as the page goes.
+// Back online, check at once; and a copy that is behind is written as the page is put away or
+// goes. iOS can end a hidden Home Screen app without a pagehide, so hiding it is enough.
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.addEventListener('online', () => checkServer());
-  window.addEventListener('pagehide', () => {
-    if (copyTimer) writeCopyNow();
+  window.addEventListener('pagehide', () => writeCopySoonest());
+}
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') writeCopySoonest();
   });
 }
 

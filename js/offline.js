@@ -34,10 +34,16 @@ export function shouldRetryFirstAnswers({ offline, failedOffline, asked, sinceFa
 /** The iPhone card: Safari only keeps offline data and sends reminders for a Home Screen app. */
 export const IOS_HINT = "To use Dohrao offline and get reminders on iPhone, tap Share, then Add to Home Screen, and open Dohrao from there. You'll log in once more there.";
 
+/** Whether `el`, the focused element, takes typing: a field, a list or editable text. */
+export function isEditing(el) {
+  if (!el) return false;
+  return ['INPUT', 'TEXTAREA', 'SELECT'].includes(String(el.tagName).toUpperCase()) || el.isContentEditable === true;
+}
+
 /**
  * Whether the page may reload itself to switch to a new version: only on the home page, with no
- * dialog open, no answer being typed and no save on its way.
+ * dialog open, nothing being typed in the `focused` element and no save on its way.
  */
-export function safeToReload({ view, dialogOpen, typing, sending }) {
-  return view === '' && !dialogOpen && !typing && !sending;
+export function safeToReload({ view, dialogOpen, focused, sending }) {
+  return view === '' && !dialogOpen && !isEditing(focused) && !sending;
 }

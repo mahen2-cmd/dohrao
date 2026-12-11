@@ -22,6 +22,15 @@ export function memoryBackend() {
   };
 }
 
+// How long opening the database may take. WebKit can leave an open hanging for good; past this the
+// copy counts as missing, so the app loads from the server instead of a blank page.
+let openTimeout = 3000;
+
+/** How long opening the database may take (tests). */
+export function setOpenTimeout(ms) {
+  openTimeout = ms;
+}
+
 /** Turn an IndexedDB request into a promise. */
 function promisify(request) {
   return new Promise((resolve, reject) => {
@@ -33,8 +42,12 @@ function promisify(request) {
 /** The real backend: database `dohrao`, object store `kv`, one transaction per call. */
 function indexedDbBackend() {
   let opening = null;
+  // Set when an open outran openTimeout and is still not done: calls fail at once meanwhile.
+  let stalled = false;
   const open = () => {
-    opening ||= new Promise((resolve, reject) => {
+    if (opening) return waitFor(opening);
+    stalled = false;
+    opening = new Promise((resolve, reject) => {
       const request = globalThis.indexedDB.open(DB_NAME, 1);
       request.onupgradeneeded = () => request.result.createObjectStore(STORE);
       request.onsuccess = () => {
@@ -44,14 +57,26 @@ function indexedDbBackend() {
         const forget = () => { db.close(); opening = null; };
         db.onversionchange = forget;
         db.onclose = forget;
+        stalled = false;
         resolve(db);
       };
       request.onerror = () => reject(request.error);
       request.onblocked = () => reject(new Error('blocked'));
     });
     // Let a failed open be retried on the next call.
-    opening.catch(() => { opening = null; });
-    return opening;
+    opening.catch(() => { opening = null; stalled = false; });
+    return waitFor(opening);
+  };
+  const waitFor = (promise) => {
+    if (stalled) return Promise.reject(new Error('IndexedDB did not open'));
+    let timer;
+    const expire = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        stalled = true;
+        reject(new Error('IndexedDB did not open in time'));
+      }, openTimeout);
+    });
+    return Promise.race([promise, expire]).finally(() => clearTimeout(timer));
   };
   // A write only counts once its transaction commits, so a quota error at commit is seen.
   const write = async (action) => {
@@ -98,12 +123,14 @@ export async function getItem(key) {
   }
 }
 
-/** Store one value; quietly does nothing when the store refuses. */
+/** Store one value; resolves to whether it was stored, quietly doing nothing when the store refuses. */
 export async function setItem(key, value) {
   try {
     await current().set(key, value);
+    return true;
   } catch (error) {
     warnOnce(error);
+    return false;
   }
 }
 
@@ -119,7 +146,7 @@ export async function removeItem(key) {
 /** The saved copy for this person: { data, fingerprint, voice, user }, or null. */
 export const readCopy = (userId) => getItem(`copy:${userId}`);
 
-/** Save this person's copy, replacing any earlier one. */
+/** Save this person's copy, replacing any earlier one; resolves to whether it was stored. */
 export const writeCopy = (userId, copy) => setItem(`copy:${userId}`, copy);
 
 /** Forget this person's copy. */

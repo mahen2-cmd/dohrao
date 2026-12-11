@@ -6128,10 +6128,11 @@ function reloadWhenSafe() {
   const safe = safeToReload({
     view: route().view,
     dialogOpen: !!document.querySelector('dialog[open]'),
-    typing: typingAnswer(),
+    focused: document.activeElement,
     sending: store.storageInfo().waiting > 0,
   });
-  if (safe) location.reload();
+  // The device's copy is written first, so what the server took is not kept only in pending.
+  if (safe) store.writeCopySoonest().finally(() => location.reload());
   return safe;
 }
 

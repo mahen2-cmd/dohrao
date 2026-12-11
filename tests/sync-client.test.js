@@ -178,6 +178,9 @@ test('changes not yet sent are kept in the browser under the user, until the ser
 
   online = true;
   await store.flush();
+  // Kept until the device's copy holds what the server took.
+  assert.deepEqual(storage.keys(), ['recall.pending.u1']);
+  await store.writeCopySoonest();
   assert.deepEqual(storage.keys(), []);
 });
 
@@ -197,6 +200,7 @@ test("load lays the user's unsent changes over the server's state and sends them
   await settle();
   const [sent] = syncs(calls);
   assert.deepEqual(sent.body.cards.map((c) => `${c.id}:${c.front}`), ['c1:offline edit']);
+  await store.writeCopySoonest();
   assert.equal(storage.getItem('recall.pending.u1'), null);
   assert.ok(storage.getItem('recall.pending.u2'));
 });
@@ -345,6 +349,7 @@ test('a save the server will never take is dropped, not retried', async () => {
   assert.deepEqual(messages, ['Some changes could not be saved']);
   assert.equal(store.card('c1').front, 'um');
   assert.equal(store.storageInfo().ok, true);
+  await store.writeCopySoonest();
   assert.deepEqual(storage.keys(), []);
 
   // Later changes are saved as usual.

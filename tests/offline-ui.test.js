@@ -46,11 +46,15 @@ test('first answers: asked once, never offline, retried after a network failure'
 
 test('safeToReload is true only on the home page with nothing open, typed or sending', async () => {
   const { safeToReload } = await import('../js/offline.js');
-  const idle = { view: '', dialogOpen: false, typing: false, sending: false };
+  const idle = { view: '', dialogOpen: false, focused: { tagName: 'BODY', isContentEditable: false }, sending: false };
   assert.equal(safeToReload(idle), true);
+  assert.equal(safeToReload({ ...idle, focused: null }), true);
+  assert.equal(safeToReload({ ...idle, focused: { tagName: 'BUTTON', isContentEditable: false } }), true);
   for (const view of ['study', 'practice', 'deck', 'reminders', 'help']) assert.equal(safeToReload({ ...idle, view }), false, view);
   assert.equal(safeToReload({ ...idle, dialogOpen: true }), false);
-  assert.equal(safeToReload({ ...idle, typing: true }), false);
+  // A half-typed login, search or name on the home page would be lost.
+  for (const tagName of ['INPUT', 'TEXTAREA', 'SELECT', 'input']) assert.equal(safeToReload({ ...idle, focused: { tagName, isContentEditable: false } }), false, tagName);
+  assert.equal(safeToReload({ ...idle, focused: { tagName: 'DIV', isContentEditable: true } }), false);
   assert.equal(safeToReload({ ...idle, sending: true }), false);
 });
 

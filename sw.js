@@ -69,7 +69,7 @@ function update() {
 
 /** Check for a new version without holding up the answer: on each launch, else every 10 minutes. */
 function checkSoon(event, launch) {
-  if (!launch && Date.now() - lastCheck < logic.CHECK_EVERY) return;
+  if (!logic.checkDue(launch, Date.now(), lastCheck)) return;
   lastCheck = Date.now();
   event.waitUntil(update().catch(() => {}));
 }
@@ -103,19 +103,23 @@ async function appFile(event) {
 }
 
 /** Cache first, for files that never change under the same address. */
-async function kept(event, cacheName) {
-  const cache = await caches.open(cacheName);
-  const hit = await cache.match(event.request, { ignoreVary: true });
-  if (hit) return hit;
-  const response = await fetch(event.request);
-  // Only a whole answer: a partial (206) one cannot be stored, and errors must be asked again.
-  if (response.status === 200) event.waitUntil(cache.put(event.request, response.clone()).catch(() => {}));
-  return response;
+function kept(event, cacheName) {
+  return logic.cacheFirst({
+    caches,
+    fetch: (request) => fetch(request),
+    request: event.request,
+    cacheName,
+    waitUntil: (promise) => event.waitUntil(promise),
+  });
 }
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const kind = logic.kindOf(new URL(event.request.url), scope());
+  const url = new URL(event.request.url);
+  const kind = logic.kindOf(url, scope());
+  // A Home Screen app brought back from the background loads no page, so any request of the
+  // app's (its check of the server, a picture) is a chance to look for a new version.
+  if (kind !== 'app' && logic.inScope(url, scope())) checkSoon(event, false);
   if (kind === 'app') event.respondWith(appFile(event));
   else if (kind === 'media') event.respondWith(kept(event, logic.MEDIA_CACHE));
   else if (kind === 'tts') event.respondWith(kept(event, logic.TTS_CACHE));

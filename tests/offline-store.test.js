@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { Rating } from '../js/fsrs.js';
 import * as store from '../js/store.js';
-import { useBackend, memoryBackend, readCopy, writeCopy, lastUser, setLastUser, getItem } from '../js/localcopy.js';
+import { useBackend, memoryBackend, readCopy, writeCopy, lastUser, setLastUser, getItem, setOpenTimeout } from '../js/localcopy.js';
 
 const T0 = new Date(2026, 0, 1, 9, 0, 0).getTime();
 const ANA = { id: 'u1', name: 'Ana', role: 'user' };
@@ -118,6 +118,8 @@ test('a 304 keeps the copy and sends pending changes', async () => {
   assert.deepEqual(sent.body.cards.map((c) => `${c.id}:${c.front}`), ['c1:offline edit']);
   assert.equal(sent.body.base, 'fp0');
   assert.equal(store.card('c2').front, 'dois');
+  // Kept until the copy holding the sent edit is written.
+  await settle();
   assert.equal(storage.getItem('recall.pending.u1'), null);
 });
 
@@ -292,6 +294,69 @@ test('pending changes go to the device copy store when browser storage is full',
   assert.deepEqual(syncs(calls).at(-1).body.cards.map((c) => c.id), ['c1']);
   await settle();
   assert.equal(await getItem('pending:u1'), null);
+});
+
+test('answers the server took stay kept until the copy holding them is written', async () => {
+  await keepCopy();
+  const calls = serve((url) => (url === 'api/state' ? new Response(null, { status: 304, headers: { ETag: '"fp0"' } }) : json(200, { rejected: [], fingerprint: 'fp1' })));
+  store.setCopyDelay(60_000);
+  await store.load();
+  await store.checkServer();
+  store.answerCard('c1', Rating.Good, T0);
+  await store.flush();
+  assert.equal(syncs(calls).length, 1);
+  assert.equal(store.storageInfo().waiting, 0);
+  // The copy is not written yet, so the answer stays kept apart from it.
+  assert.ok(!(await readCopy('u1')).data.cards.find((c) => c.id === 'c1').reps);
+  assert.ok(storage.getItem('recall.pending.u1'));
+
+  // The page is closed before the copy is written, and opened again with no signal.
+  offline();
+  const reopened = await import('../js/store.js?synced');
+  reopened.setCopyDelay(0);
+  reopened.setCheckTimeout(30);
+  await reopened.load();
+  assert.equal(reopened.card('c1').reps, 1);
+  assert.equal(reopened.recentDays(1, T0)[0].n, 1);
+  assert.equal(reopened.nextCard('d1', T0 + 60_000)?.id, 'c2');
+  await settle(60);
+
+  // Once the copy catches up, the kept changes go and nothing is counted twice.
+  await store.writeCopySoonest();
+  assert.equal(storage.getItem('recall.pending.u1'), null);
+  assert.equal((await readCopy('u1')).data.cards.find((c) => c.id === 'c1').reps, 1);
+  const again = await import('../js/store.js?caught-up');
+  again.setCheckTimeout(30);
+  await again.load();
+  assert.equal(again.card('c1').reps, 1);
+  assert.equal(again.recentDays(1, T0)[0].n, 1);
+  assert.equal(again.reviewLog().length, 0);
+  await settle(60);
+});
+
+test('a copy the device refuses to store leaves the kept changes as they were', async () => {
+  const calls = serve((url) => (url === 'api/state' ? json(200, view(), { ETag: '"fp0"' }) : json(200, { rejected: [], fingerprint: 'fp1' })));
+  await store.load();
+  const memory = memoryBackend();
+  useBackend({ ...memory, set: async () => { throw new DOMException('full', 'QuotaExceededError'); } });
+  store.answerCard('c1', Rating.Good, T0);
+  await store.flush();
+  await settle();
+  assert.equal(syncs(calls).length, 1);
+  assert.deepEqual(JSON.parse(storage.getItem('recall.pending.u1')).cards.map((c) => c.id), ['c1']);
+});
+
+test('a device store that never opens loads from the server instead of waiting', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  globalThis.indexedDB = { open: () => ({}) };
+  t.after(() => { delete globalThis.indexedDB; setOpenTimeout(3000); });
+  setOpenTimeout(30);
+  useBackend(null);
+  serve((url) => (url === 'api/state' ? json(200, view(), { ETag: '"fp0"' }) : json(200, { rejected: [] })));
+  const started = Date.now();
+  assert.deepEqual(await store.load(), { signedIn: true });
+  assert.ok(Date.now() - started < 1000);
+  assert.equal(store.cardsIn('d1').length, 2);
 });
 
 // Last: the first store is left with a retry timer, which must not reach a later test.

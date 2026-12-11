@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const context = { self: {}, URL, Response, Promise, encodeURI };
 vm.createContext(context);
 vm.runInContext(readFileSync(new URL('../js/sw-logic.js', import.meta.url), 'utf8'), context);
-const { kindOf, appCacheName, pickStale, updateApp, MEDIA_CACHE, TTS_CACHE, META_CACHE } = context.self.swLogic;
+const { kindOf, appCacheName, pickStale, updateApp, inScope, checkDue, cacheFirst, CHECK_EVERY, MEDIA_CACHE, TTS_CACHE, META_CACHE } = context.self.swLogic;
 
 const SCOPE = 'https://dohrao.example/';
 const kind = (path, scope = SCOPE) => kindOf(new URL(path, scope), scope);
@@ -203,4 +203,76 @@ test('a deploy during the download is not stored as complete or made current', a
   await assert.rejects(updateApp({ caches, fetch: midDeploy, scope: SCOPE }));
   assert.equal(await current(caches), 'v1');
   assert.ok(!caches.stores.get('app-v2')?.has(`${SCOPE}__complete`));
+});
+
+test('any request of the app\'s is in scope; another origin or a path above it is not', () => {
+  assert.equal(inScope(new URL('api/state', SCOPE), SCOPE), true);
+  assert.equal(inScope(new URL('api/sync', SCOPE), SCOPE), true);
+  assert.equal(inScope(new URL('https://cdn.example/api/state'), SCOPE), false);
+  assert.equal(inScope(new URL('https://host.example/api/state'), 'https://host.example/recall/'), false);
+});
+
+test('a new version is looked for on each launch, else once in CHECK_EVERY', () => {
+  const last = 1_000_000;
+  assert.equal(checkDue(true, last + 1, last), true);
+  assert.equal(checkDue(false, last + 1, last), false);
+  assert.equal(checkDue(false, last + CHECK_EVERY - 1, last), false);
+  assert.equal(checkDue(false, last + CHECK_EVERY, last), true);
+  // A worker just started has checked never.
+  assert.equal(checkDue(false, Date.now(), 0), true);
+});
+
+/** A cache store for cacheFirst; `fail` makes open, match or put reject. */
+function oneCache({ fail = null, kept = new Map() } = {}) {
+  const cache = {
+    match: async (request) => { if (fail === 'match') throw new Error('match'); return kept.get(request.url ?? request) ?? undefined; },
+    put: async (request, response) => { if (fail === 'put') throw new Error('put'); kept.set(request.url ?? request, response); },
+  };
+  return { kept, caches: { open: async () => { if (fail === 'open') throw new Error('open'); return cache; } } };
+}
+
+function firstDeps(store, status = 200) {
+  const fetched = [];
+  const waited = [];
+  return {
+    fetched,
+    waited,
+    deps: {
+      caches: store.caches,
+      fetch: async (request) => { fetched.push(request); return new Response('net', { status }); },
+      request: 'https://dohrao.example/api/media/a.png',
+      cacheName: MEDIA_CACHE,
+      waitUntil: (promise) => waited.push(promise),
+    },
+  };
+}
+
+test('cacheFirst answers from the cache, else from the network and keeps a whole answer', async () => {
+  const store = oneCache();
+  const { deps, fetched, waited } = firstDeps(store);
+  assert.equal(await (await cacheFirst(deps)).text(), 'net');
+  await Promise.all(waited);
+  assert.equal(fetched.length, 1);
+  assert.ok(store.kept.has(deps.request));
+  assert.equal(await (await cacheFirst(deps)).text(), 'net');
+  assert.equal(fetched.length, 1);
+});
+
+test('cacheFirst does not keep a partial answer', async () => {
+  const store = oneCache();
+  const { deps, waited } = firstDeps(store, 206);
+  assert.equal((await cacheFirst(deps)).status, 206);
+  await Promise.all(waited);
+  assert.equal(store.kept.size, 0);
+});
+
+test('a cache that refuses still lets the file come from the network', async () => {
+  for (const fail of ['open', 'match', 'put']) {
+    const store = oneCache({ fail });
+    const { deps, fetched, waited } = firstDeps(store);
+    const response = await cacheFirst(deps);
+    await Promise.all(waited);
+    assert.equal(await response.text(), 'net', fail);
+    assert.equal(fetched.length, 1, fail);
+  }
 });
