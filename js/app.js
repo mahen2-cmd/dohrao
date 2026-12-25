@@ -6,6 +6,7 @@ import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
 import { mergeAnkiResults } from './ankibatch.js';
+import { deckCsv, exportFileName } from './exporter.js';
 import { naturalOrder, suggestFolderName } from './importfolder.js';
 import { folderLabel, folderTotals, pickRange, subtreeDecks, totalsLine } from './home.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
@@ -1938,10 +1939,47 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
 
 // ---- Backup ---------------------------------------------------------------
 
-function exportBackup() {
-  const url = URL.createObjectURL(new Blob([store.exportData()], { type: 'application/json' }));
-  h('a', { href: url, download: `recall-backup-${new Date().toISOString().slice(0, 10)}.json` }).click();
+/** Hand the browser a file to save. */
+function saveFile(blob, name) {
+  const url = URL.createObjectURL(blob);
+  h('a', { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportBackup() {
+  saveFile(new Blob([store.exportData()], { type: 'application/json' }), `recall-backup-${new Date().toISOString().slice(0, 10)}.json`);
+}
+
+// ---- Export a deck ----------------------------------------------------------
+
+function exportCsv(deck) {
+  const cards = store.cardsIn(deck.id);
+  saveFile(new Blob([deckCsv(deck, cards)], { type: 'text/csv' }), exportFileName(deck.name, 'csv'));
+  toast(`Exported ${plural(cards.length, 'card')} to CSV`);
+}
+
+let exportingAnki = false;
+
+/** Save a deck as an .apkg file, which the server makes from its own copy: changes here go up first. */
+async function exportAnki(deck) {
+  if (exportingAnki) return;
+  exportingAnki = true;
+  toast('Making the Anki file…');
+  try {
+    await store.flush();
+    const { offline, waiting } = store.storageInfo();
+    if (offline) return toast(NEEDS_CONNECTION);
+    if (waiting) throw new Error('Your last changes are not saved yet. Try again in a moment.');
+    const res = await fetch(`api/decks/${encodeURIComponent(deck.id)}/apkg`);
+    if (res.status === 429) throw new Error('You have exported many decks just now. Try again in a few minutes.');
+    if (!res.ok) throw new Error(res.status === 400 ? await res.text() : 'Could not make the Anki file. Try again.');
+    saveFile(await res.blob(), exportFileName(deck.name, 'apkg'));
+    toast(`Exported ${plural(store.cardsIn(deck.id).length, 'card')} to Anki`);
+  } catch (error) {
+    if (!needsConnection(error)) toast(error.message);
+  } finally {
+    exportingAnki = false;
+  }
 }
 
 function loadSampleDeck() {
@@ -3541,6 +3579,8 @@ function renderDeck(deck) {
             h('a', { href: `#/upcoming/${deck.id}` }, icon('calendar'), 'Upcoming cards'),
             h('a', { href: `#/stats/${deck.id}` }, icon('chart'), 'Statistics'),
             h('button', { type: 'button', title: 'Import cards from an Excel or CSV file', onclick: () => pickImportFile(deck) }, icon('upload'), 'Import from Excel'),
+            cards.length > 0 && h('button', { type: 'button', title: 'Save this deck as an Anki .apkg file, with its topics as tags', onclick: () => exportAnki(deck) }, icon('download'), 'Export to Anki (.apkg)'),
+            cards.length > 0 && h('button', { type: 'button', title: 'Save this deck as a CSV file, with its topics as tags', onclick: () => exportCsv(deck) }, icon('download'), 'Export to CSV'),
             (hasTopics || editable) && h('button', { type: 'button', title: 'See the deck\'s groups and topics', onclick: () => openTopicsDialog(deck) }, icon('check'), 'Topics…'),
             !phone && sortAction(deck),
             h('button', { type: 'button', onclick: () => openDeckDialog(deck) }, icon('edit'), 'Deck settings'),

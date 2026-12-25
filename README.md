@@ -336,11 +336,22 @@ To change the engine or voice, create `tts.json` in the data folder (`/var/lib/r
 
 Changes take effect on the next sentence played; no restart is needed.
 
+## Exporting a deck
+
+Open a deck and choose an export from its **⋯** menu. Everyone can export any deck they have, including one given to them, which comes out as their own copy of it: with the cards they added and the changes they made.
+
+- **Export to Anki (.apkg)** opens in Anki, and in Dohrao with **Import from Anki**. Maths and pictures go with the cards. Importing a newer export of the same deck into Anki updates the cards already there.
+- **Export to CSV** has the columns Front, Back and Tags, and opens in Excel. Maths is written as LaTeX, and a picture only as its name, `[image:…]`.
+
+Each card's topic becomes its tag, written as Anki writes them: `Verbs::Simple_future` for "Simple future" in the group "Verbs", or `Food` for a topic with no group. Unsorted cards have no tag. Importing the Anki file into Dohrao makes the same groups and topics again.
+
+Cards on reserve are included, after the others. Exports hold the cards only: every card is new in the file, without your progress or the deck's settings and audio.
+
 ## Offline
 
 Dohrao works without a connection once it has been opened online and you are logged in. The app's files are kept by a service worker, and your decks, cards, progress and the pictures on them are kept on the device in the browser's storage (IndexedDB). Cards are studied and answered offline as usual; answers wait on the device, even if the browser is closed, and are sent when the connection returns. The top bar shows whether you are online, offline or have changes still to send. A new version of the app is picked up at a safe moment, not in the middle of a card.
 
-These need a connection: importing from Anki, adding pictures, AI sorting, the admin pages, the reminders settings, signing up and logging in, and the studying-pile chart in Statistics.
+These need a connection: importing from and exporting to Anki, adding pictures, AI sorting, the admin pages, the reminders settings, signing up and logging in, and the studying-pile chart in Statistics.
 
 Voice clips are saved as you hear them. To have a deck's audio ready offline, use **Download audio for offline** on the deck's page, on the line that says how much of its audio is saved; it can take a while for a big deck.
 
@@ -382,6 +393,7 @@ js/content.js       finds the maths and images in a card's text, and the words t
 js/mathspeech.js    turns maths into words to read aloud
 js/counts.js        merges the day's answer counts from two devices
 js/importer.js      reads .xlsx and CSV files into rows, with their pictures
+js/exporter.js      writes a deck as CSV, with its topics as tags
 js/app.js           the interface
 server.js           serves the app and the API: sessions, sync, admin, images and speech
 server/db.js        the SQLite schema
@@ -391,6 +403,7 @@ server/fields.js    which deck and card fields are shared and which are each per
 server/admin.js     listing people, and giving decks and taking them back
 server/backup.js    the daily copy of the database
 anki.js             reads an Anki package into decks and cards, with their images
+ankiexport.js       writes a deck as an Anki package
 vendor/katex/       KaTeX 0.18.11, which typesets maths (MIT licence)
 vendor/mathlive/    MathLive 0.111.1, the equation editor, which uses KaTeX's fonts (MIT licence)
 tts.js              the voice engines and the audio cache

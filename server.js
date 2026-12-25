@@ -10,6 +10,7 @@ import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { readAnkiPackage } from './anki.js';
+import { writeAnkiPackage } from './ankiexport.js';
 import { IMAGE_TYPES, MEDIA_NAME, imageType } from './js/content.js';
 import { createTts } from './tts.js';
 import { openDb } from './server/db.js';
@@ -322,6 +323,8 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     ttsMake: createLimiter({ max: 1, windowMs: 3000 }),
     // Fitting FSRS is asked for now and then, a deck at a time.
     fit: createLimiter({ max: 20, windowMs: DAY }),
+    // Making an Anki package reads a whole deck and its pictures.
+    exportDeck: createLimiter({ max: 30, windowMs: 10 * 60 * 1000 }),
     // A test notification is a button press; this stops it being used to flood a phone.
     reminderTest: createLimiter({ max: 10, windowMs: HOUR }),
   };
@@ -367,6 +370,21 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     // Saved audio never changes, so phones can keep what they have played.
     const cache = save ? 'private, max-age=31536000, immutable' : 'no-store';
     res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cache }).end(body);
+  }
+
+  /** A deck as the person sees it, with their own cards and edits, as an Anki package. */
+  async function exportAnki(res, user, deckId) {
+    const kind = deckAccess(db, user.id, deckId);
+    if (kind !== 'own' && kind !== 'given') throw new HttpError(404, 'not-found');
+    if (!limits.exportDeck.hit(user.id, Date.now())) throw new HttpError(429, 'rate-limited');
+    const view = buildView(db, user.id, Date.now());
+    const deck = view.decks.find((d) => d.id === deckId);
+    const cards = view.cards.filter((c) => c.deckId === deckId);
+    return fileRoute(res, async () => {
+      const readImage = (name) => readFile(join(mediaDir, name)).catch(() => null);
+      const body = await writeAnkiPackage(deck, cards, { readImage });
+      res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }).end(body);
+    });
   }
 
   async function sync(req, res, user) {
@@ -655,6 +673,8 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     if (method === 'GET' && path.startsWith('/api/media/')) return image(mediaDir, path.slice('/api/media/'.length), res);
     const fitPath = /^\/api\/decks\/([^/]+)\/fit$/.exec(path);
     if (fitPath) return fit(req, res, user, fitPath[1]);
+    const exportPath = /^\/api\/decks\/([^/]+)\/apkg$/.exec(path);
+    if (method === 'GET' && exportPath) return exportAnki(res, user, exportPath[1]);
     if (path.startsWith('/api/admin/')) {
       if (user.role !== 'admin') throw new HttpError(403, 'forbidden');
       return admin(req, res, user, path);
