@@ -1,0 +1,71 @@
+{
+  "name": "Português C1",
+  "frontLang": "en-US",
+  "backLang": "pt-PT",
+  "groups": [
+    { "group": "Verbs and tenses", "topics": {
+      "simple_pluperfect": "Literary past: fora, tivera", "future_supposition": "Terá sido, teria sido",
+      "future_courtesy_orders": "Future for courtesy and orders", "compound_future_subjunctive": "Quando tiver feito",
+      "compound_gerund": "Tendo feito", "infinitive_past": "Ter feito, terem feito", "aspect_phrases": "Verb phrases" } },
+    { "group": "Complex sentences", "topics": {
+      "inverted_conditions": "Tivesse eu sabido", "concessive": "Por muito que, doa a quem doer",
+      "time_clauses": "Mal, à medida que, ao cabo de", "cause_result": "Cause and result",
+      "completives": "Resta saber se", "independent_subjunctive": "Que descanse em paz", "relatives": "Cujo, pelo qual, há quem" } },
+    { "group": "Style and emphasis", "topics": {
+      "rhetorical_questions": "Rhetorical questions", "exclamations": "Exclamations", "demonstratives_articles": "Tal, mesmo, um tal",
+      "emphasis": "Emphasis", "instructions_register": "Signs, labels and orders", "prepositions": "Prepositional phrases",
+      "verb_government": "Verbs with prepositions", "word_building": "Word building", "nominalisation": "Turning verbs into nouns" } },
+    { "group": "Managing a discussion", "topics": {
+      "opening_a_topic": "Opening a topic", "highlighting_points": "Highlighting", "examples_comparisons": "Examples and comparisons",
+      "rephrasing": "Rephrasing", "reporting_verbs": "Reporting what was said", "concluding": "Concluding",
+      "taking_the_floor": "Taking the floor", "objecting": "Objecting" } },
+    { "group": "Dealing with people", "topics": {
+      "formal_encounters": "Formal encounters", "thanks_apologies_wishes": "Thanks, apologies and wishes",
+      "requests_offers": "Requests and offers", "refusing_warning": "Refusing and warning" } },
+    { "group": "Opinions and knowledge", "topics": {
+      "opinions": "Opinions", "agreement": "Agreement", "certainty": "Certainty and likelihood", "knowledge": "Knowledge and memory",
+      "ability_obligation": "Ability and obligation", "wishes_plans": "Wishes and plans" } },
+    { "group": "Emotions", "topics": {
+      "joy_enthusiasm": "Joy and enthusiasm", "hope_admiration": "Hope and admiration", "sadness": "Sadness",
+      "annoyance": "Annoyance", "fear_nerves": "Fear and nerves", "surprise": "Surprise", "shame_regret": "Shame and regret" } },
+    { "group": "Precise words", "topics": {
+      "being_and_absence": "Being and absence", "position": "Position", "movement": "Movement", "time": "Time",
+      "duration_continuity": "Duration and continuity", "beginning_end_change": "Beginning, end and change", "quantity": "Quantity",
+      "shape_colour": "Shape and colour", "materials_finish": "Materials and finish", "moisture_temperature": "Moisture and temperature",
+      "senses": "Senses", "evaluation": "Judging quality", "feasibility": "Feasibility", "thinking": "Thinking", "expressing": "Ways of expressing" } },
+    { "group": "People and health", "topics": {
+      "identity_family": "Identity and family", "character": "Character", "appearance": "Appearance", "religion": "Religion",
+      "body": "Body", "symptoms": "Symptoms", "illness_care": "Illness and care", "hygiene_nutrition": "Hygiene and nutrition" } },
+    { "group": "Home and nature", "topics": {
+      "housing": "Housing", "furnishings": "Furnishings", "municipality": "Town and local government",
+      "farming_animals": "Farming, animals and plants", "geography_weather": "Geography and weather" } },
+    { "group": "Work, money and services", "topics": {
+      "education_research": "Education and research", "work": "Work", "banking": "Banking", "commerce": "Commerce", "clothing": "Clothing",
+      "police_law": "Police and law", "driving": "Driving", "travel": "Travel", "post_admin": "Post and paperwork" } },
+    { "group": "Culture and food", "topics": {
+      "literature": "Literature and press", "arts": "Arts", "sport_games": "Sport and games",
+      "food_ingredients": "Ingredients", "dishes_cooking": "Dishes and cooking" } },
+    { "group": "Society and ideas", "topics": {
+      "politics": "Politics", "society": "Society", "environment_science": "Environment and science", "language_literacy": "Language" } },
+    { "group": "Register and idiom", "topics": {
+      "formal_synonyms": "Formal synonyms", "academic_style": "Academic style", "press_style": "Press style",
+      "collocations": "Words that go together", "idioms_body": "Body idioms", "idioms_general": "Idioms",
+      "colloquial": "Colloquial Portuguese", "proverbs": "Proverbs", "false_friends": "False friends" } }
+  ],
+  "units": [
+    ["aspect_phrases", "verb_government", "formal_encounters", "joy_enthusiasm", "position", "identity_family", "colloquial"],
+    ["infinitive_past", "opening_a_topic", "requests_offers", "character", "housing", "movement", "false_friends"],
+    ["future_supposition", "press_style", "opinions", "furnishings", "work", "time", "annoyance"],
+    ["concessive", "examples_comparisons", "agreement", "body", "symptoms", "quantity", "idioms_body"],
+    ["time_clauses", "rephrasing", "thanks_apologies_wishes", "food_ingredients", "dishes_cooking", "senses", "hope_admiration"],
+    ["compound_future_subjunctive", "prepositions", "refusing_warning", "illness_care", "hygiene_nutrition", "evaluation", "sadness"],
+    ["cause_result", "highlighting_points", "certainty", "education_research", "academic_style", "thinking", "shape_colour"],
+    ["compound_gerund", "reporting_verbs", "knowledge", "driving", "travel", "duration_continuity", "fear_nerves", "collocations"],
+    ["relatives", "word_building", "ability_obligation", "banking", "commerce", "materials_finish", "idioms_general"],
+    ["completives", "nominalisation", "wishes_plans", "literature", "arts", "expressing", "surprise"],
+    ["inverted_conditions", "taking_the_floor", "politics", "society", "feasibility", "shame_regret", "sport_games"],
+    ["independent_subjunctive", "rhetorical_questions", "objecting", "police_law", "post_admin", "being_and_absence", "clothing"],
+    ["future_courtesy_orders", "instructions_register", "exclamations", "municipality", "farming_animals", "geography_weather", "moisture_temperature", "appearance"],
+    ["simple_pluperfect", "demonstratives_articles", "emphasis", "concluding", "formal_synonyms", "environment_science", "language_literacy", "beginning_end_change", "religion", "proverbs"]
+  ]
+}

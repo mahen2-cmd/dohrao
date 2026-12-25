@@ -12,6 +12,7 @@ import { copyDeck } from '../scripts/copy-deck.js';
 const NOW = 1_800_000_000_000;
 const B1 = fileURLToPath(new URL('../courses/portuguese-b1', import.meta.url));
 const B2 = fileURLToPath(new URL('../courses/portuguese-b2', import.meta.url));
+const C1 = fileURLToPath(new URL('../courses/portuguese-c1', import.meta.url));
 
 async function setup() {
   const db = openDb(':memory:');
@@ -29,7 +30,7 @@ test('interleave spreads each list over the whole and keeps its order', () => {
   assert.deepEqual(interleave([[1, 2, 3, 4], ['a', 'b']]), [1, 'a', 2, 3, 'b', 4]);
 });
 
-for (const [level, dir] of [['B1', B1], ['B2', B2]]) {
+for (const [level, dir] of [['B1', B1], ['B2', B2], ['C1', C1]]) {
   test(`every ${level} card is unique on both sides and can be typed`, () => {
     const { cards, frontLang, backLang } = readCourse(dir);
     const deck = { frontLang, backLang };
@@ -53,12 +54,18 @@ for (const [level, dir] of [['B1', B1], ['B2', B2]]) {
   });
 }
 
-test('the B2 course repeats no answer or front from B1', () => {
-  const b1 = readCourse(B1).cards;
-  const answers = new Set(b1.map((c) => normaliseAnswer(c.back)));
-  const fronts = new Set(b1.map((c) => c.front.toLowerCase()));
-  const repeats = readCourse(B2).cards.filter((c) => answers.has(normaliseAnswer(c.back)) || fronts.has(c.front.toLowerCase()));
-  assert.deepEqual(repeats, []);
+test('the B2 and C1 courses repeat no answer or front from the levels before', () => {
+  const answers = new Set();
+  const fronts = new Set();
+  for (const dir of [B1, B2, C1]) {
+    const { cards } = readCourse(dir);
+    const repeats = cards.filter((c) => answers.has(normaliseAnswer(c.back)) || fronts.has(c.front.toLowerCase()));
+    assert.deepEqual(repeats, [], dir);
+    for (const c of cards) {
+      answers.add(normaliseAnswer(c.back));
+      fronts.add(c.front.toLowerCase());
+    }
+  }
 });
 
 test('makes the deck with topics, and every card in the owner’s reserve', async () => {
