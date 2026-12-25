@@ -241,6 +241,29 @@ npm test                                   # everything should pass
 bash deploy/deploy.sh root@203.0.113.10
 ```
 
+**On Windows**, in PowerShell from the Recall folder, commit your changes and use this instead. It
+needs only Git and the `ssh` that comes with Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\deploy.ps1 root@203.0.113.10
+```
+
+It sends the last commit, and backs the database up on the server first, to
+`/var/lib/recall/backups/before-deploy-….db` (the newest five are kept).
+
+**From a new computer**, give it a key first. In PowerShell (press Enter at each question; if it
+says a key already exists, answer `n` and keep it):
+
+```powershell
+ssh-keygen -t ed25519
+Get-Content "$HOME\.ssh\id_ed25519.pub" | ssh root@203.0.113.10 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys"
+ssh root@203.0.113.10 hostname        # should print the server's name without asking for a password
+```
+
+The second line asks for the server's root password once. If the server takes no passwords, open
+its console on the hosting provider's website and add the line in `id_ed25519.pub` to
+`/root/.ssh/authorized_keys` there.
+
 The restart takes a couple of seconds. Anyone studying at that moment loses nothing: answers
 that could not be sent are kept in their browser and sent once the server is back.
 
