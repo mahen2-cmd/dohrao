@@ -1,24 +1,25 @@
-/* Lamplight: a warm ground, ink type and hairline rules, and one saffron accent for action and
-   focus, with dark text on it. State colours (blue new, coral learning, green due) appear only as
-   small dots beside figures. Card text is set in Source Serif 4, which sits well beside KaTeX's
-   maths. Lines and text in the accent's hue use --link, which is dark enough to read on paper. */
+/* Midnight ink: a deep navy ground (ivory paper in light), ivory or navy type, hairline rules
+   and one brass accent for action and focus, with near-black text on it. State colours (blue
+   new, coral learning, green due) appear only as small dots beside figures. Card text is set
+   in Source Serif 4, which sits well beside KaTeX's maths. Lines and text in the accent's hue
+   use --link, which is dark enough to read on paper. */
 :root {
-  --bg: #f8f5ee;
-  --surface: #fffdf8;
-  --surface-2: #efe9dd;
-  --hover: #f2ede2;
-  --border: #e7e0d2;
-  --border-strong: #cfc6b4;
-  --text: #1c1a15;
-  --muted: #686256;
-  --accent: #f3b53e;
-  --accent-hover: #eaa726;
-  --accent-edge: #d2931a;
-  --link: #8a5a00;
-  --accent-soft: #fbeecb;
-  --on-accent: #1e1503;
-  --glow: color-mix(in srgb, var(--accent) 20%, transparent);
-  --answer: #6f4a05;
+  --bg: #f6f2e8;
+  --surface: #fffdf7;
+  --surface-2: #ebe5d6;
+  --hover: #f0ebde;
+  --border: #e2dbc9;
+  --border-strong: #c8bfa9;
+  --text: #111a33;
+  --muted: #586078;
+  --accent: #e0b765;
+  --accent-hover: #d6a94f;
+  --accent-edge: #b98f38;
+  --link: #7a5708;
+  --accent-soft: #f6e9c8;
+  --on-accent: #1b1403;
+  --glow: color-mix(in srgb, var(--accent) 22%, transparent);
+  --answer: #5f4406;
   --new: #2f63d1;
   --new-soft: #e6edfb;
   --learning: #c4502a;
@@ -31,47 +32,47 @@
   --chart-learning: #d9663c;
   --chart-young: #2b9160;
   --chart-mature: #1f5a3c;
-  --shadow-sm: 0 1px 2px rgb(60 45 15 / 0.05), 0 4px 14px rgb(60 45 15 / 0.05);
-  --shadow-lg: 0 2px 6px rgb(40 30 10 / 0.07), 0 24px 60px rgb(40 30 10 / 0.2);
+  --shadow-sm: 0 1px 2px rgb(17 26 51 / 0.05), 0 4px 14px rgb(17 26 51 / 0.05);
+  --shadow-lg: 0 2px 6px rgb(17 26 51 / 0.08), 0 24px 60px rgb(17 26 51 / 0.2);
   --radius: 14px;
-  --radius-sm: 9px;
-  --radius-lg: 18px;
-  --font: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-card: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --radius-sm: 10px;
+  --radius-lg: 16px;
+  --font: 'Inter', 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-card: 'Fraunces', 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root[data-theme='dark'] {
-  --bg: #100f0d;
-  --surface: #191815;
-  --surface-2: #24221e;
-  --hover: #201e1a;
-  --border: #2b2925;
-  --border-strong: #423f38;
-  --text: #f2efe8;
-  --muted: #a7a297;
-  --accent: #f3b84a;
-  --accent-hover: #f8c869;
-  --accent-edge: #f3b84a;
-  --link: #f5c563;
-  --accent-soft: #2f2511;
-  --on-accent: #1e1503;
-  --glow: color-mix(in srgb, var(--accent) 9%, transparent);
-  --answer: #f4dba4;
+  --bg: #0b1020;
+  --surface: #121930;
+  --surface-2: #1a2340;
+  --hover: #161e38;
+  --border: #222c4a;
+  --border-strong: #36426a;
+  --text: #f1ecdf;
+  --muted: #a5adc4;
+  --accent: #e0b765;
+  --accent-hover: #ebc983;
+  --accent-edge: #e0b765;
+  --link: #ebc983;
+  --accent-soft: #2a2613;
+  --on-accent: #1b1403;
+  --glow: color-mix(in srgb, var(--accent) 8%, transparent);
+  --answer: #f3dfb0;
   --new: #7fb0ff;
   --new-soft: #17233d;
   --learning: #ff906b;
   --learning-soft: #3a2017;
   --review: #5fd19a;
   --review-soft: #14301f;
-  --danger: #f76b84;
-  --danger-soft: #3d1821;
+  --danger: #f7758a;
+  --danger-soft: #3a1826;
   --chart-new: #5b8cf0;
   --chart-learning: #ec835b;
   --chart-young: #46ad78;
   --chart-mature: #2f7a54;
   --shadow-sm: 0 1px 0 rgb(255 255 255 / 0.03) inset;
-  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.35), 0 24px 60px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.4), 0 24px 60px rgb(0 0 0 / 0.65);
 }
 
 *,
@@ -545,6 +546,8 @@ kbd {
 }
 .today-figures dd {
   margin: 0;
+  /* Large figures stand alone, so their digits keep their own widths. */
+  font-variant-numeric: proportional-nums;
   font-size: 30px;
   font-weight: 600;
   line-height: 1.1;

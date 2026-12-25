@@ -2,36 +2,36 @@
 name: Recall
 description: A calm, minimal spaced-repetition app where the card is the only object that matters.
 colors:
-  ground: "#f8f5ee"
-  surface: "#fffdf8"
-  surface-sunk: "#efe9dd"
-  hover-wash: "#f2ede2"
-  hairline: "#e7e0d2"
-  hairline-strong: "#cfc6b4"
-  ink: "#1c1a15"
-  muted-ink: "#686256"
-  saffron: "#f3b53e"
-  saffron-deep: "#eaa726"
-  saffron-edge: "#d2931a"
-  saffron-wash: "#fbeecb"
-  link: "#8a5a00"
-  on-accent: "#1e1503"
-  answer: "#6f4a05"
+  ground: "#f6f2e8"
+  surface: "#fffdf7"
+  surface-sunk: "#ebe5d6"
+  hover-wash: "#f0ebde"
+  hairline: "#e2dbc9"
+  hairline-strong: "#c8bfa9"
+  ink: "#111a33"
+  muted-ink: "#586078"
+  brass: "#e0b765"
+  brass-deep: "#d6a94f"
+  brass-edge: "#b98f38"
+  brass-wash: "#f6e9c8"
+  link: "#7a5708"
+  on-accent: "#1b1403"
+  answer: "#5f4406"
   state-new: "#2f63d1"
   state-learning: "#c4502a"
   state-due: "#1d7b4d"
   danger: "#c02a4b"
   danger-wash: "#fbe6eb"
-  ground-dark: "#100f0d"
-  surface-dark: "#191815"
-  hairline-dark: "#2b2925"
-  hairline-strong-dark: "#423f38"
-  ink-dark: "#f2efe8"
-  muted-ink-dark: "#a7a297"
-  saffron-dark: "#f3b84a"
-  saffron-lift-dark: "#f8c869"
-  link-dark: "#f5c563"
-  answer-dark: "#f4dba4"
+  ground-dark: "#0b1020"
+  surface-dark: "#121930"
+  hairline-dark: "#222c4a"
+  hairline-strong-dark: "#36426a"
+  ink-dark: "#f1ecdf"
+  muted-ink-dark: "#a5adc4"
+  brass-dark: "#e0b765"
+  brass-lift-dark: "#ebc983"
+  link-dark: "#ebc983"
+  answer-dark: "#f3dfb0"
   state-new-dark: "#7fb0ff"
   state-learning-dark: "#ff906b"
   state-due-dark: "#5fd19a"
@@ -201,7 +201,11 @@ components:
 
 ## Overview
 
-**Creative North Star: "Lamplight"** (2026-12-25, a recolouring and light restructuring of "Night Minimal")
+**Creative North Star: "Midnight ink"** (chosen 2026-12-25 from a gallery of twenty directions, replacing "Lamplight" the same day)
+
+Midnight ink keeps Lamplight's structure and changes its colour: a deep navy ground at night and ivory paper with navy ink by day, with one brass accent that carries near-black text. The link token is a pale brass at night and a deep brass on paper. Controls use a 10px radius, blocks and dialogs 14px, the home page's figures block 16px. Wherever a later section says saffron, read brass; wherever it describes a warm near-black ground, read deep navy. The interface is set in Inter and card text, with the home page's headline, in Fraunces; both are vendored in `vendor/fonts`. Fraunces has no Greek, so Source Serif 4 stays behind it in the stack for Greek letters, and Hanken Grotesk stays behind Inter. Wherever a later section names Hanken Grotesk or Source Serif 4 as the face in use, read Inter or Fraunces.
+
+**Earlier North Star: "Lamplight"** (2026-12-25, a recolouring and light restructuring of "Night Minimal")
 
 Lamplight keeps Night Minimal's layout, type and rules and changes its temperature. The ground is a warm near-black (warm paper in light), with a soft saffron glow falling from the top of every page. The one accent is saffron, with near-black text on it in both themes. Where the accent's hue is a line or text (links, focus rings, the current tab's rule, Good's outline, the part of the day above the headline) it uses the link token, which is a deep amber on paper and a pale saffron at night. The revealed answer is set in a warm tint of the same hue. Learning is coral, so it stays apart from the accent. The day's figures on the home page sit in one bordered surface block, the summary strip on Statistics and Upcoming is a row of tiles, a deck with cards waiting has a saffron-tinted Study button, and controls are a little rounder (9px, 14px for blocks and dialogs, 18px for the figures block). Wherever a later section says saffron, read saffron; wherever it says white text on the accent, read near-black.
 
