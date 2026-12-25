@@ -2,36 +2,39 @@
 name: Recall
 description: A calm, minimal spaced-repetition app where the card is the only object that matters.
 colors:
-  ground: "#f7f8f9"
-  surface: "#ffffff"
-  surface-sunk: "#eef0f2"
-  hover-wash: "#f0f2f4"
-  hairline: "#e4e6e9"
-  hairline-strong: "#cdd1d6"
-  ink: "#15171a"
-  muted-ink: "#5d636c"
-  cobalt: "#2b4fb7"
-  cobalt-deep: "#213f97"
-  cobalt-wash: "#e7ecfa"
-  link: "#2b4fb7"
-  on-accent: "#ffffff"
+  ground: "#f8f5ee"
+  surface: "#fffdf8"
+  surface-sunk: "#efe9dd"
+  hover-wash: "#f2ede2"
+  hairline: "#e7e0d2"
+  hairline-strong: "#cfc6b4"
+  ink: "#1c1a15"
+  muted-ink: "#686256"
+  saffron: "#f3b53e"
+  saffron-deep: "#eaa726"
+  saffron-edge: "#d2931a"
+  saffron-wash: "#fbeecb"
+  link: "#8a5a00"
+  on-accent: "#1e1503"
+  answer: "#6f4a05"
   state-new: "#2f63d1"
-  state-learning: "#ad620c"
+  state-learning: "#c4502a"
   state-due: "#1d7b4d"
-  danger: "#c3313c"
-  danger-wash: "#fbe8e9"
-  ground-dark: "#111315"
-  surface-dark: "#181a1d"
-  hairline-dark: "#26292e"
-  hairline-strong-dark: "#363a41"
-  ink-dark: "#e8e9eb"
-  muted-ink-dark: "#9ba1a9"
-  cobalt-dark: "#3e62d4"
-  cobalt-lift-dark: "#4b6fe0"
-  link-dark: "#93acff"
-  state-new-dark: "#7ea6ff"
-  state-learning-dark: "#e3a258"
-  state-due-dark: "#5dc78f"
+  danger: "#c02a4b"
+  danger-wash: "#fbe6eb"
+  ground-dark: "#100f0d"
+  surface-dark: "#191815"
+  hairline-dark: "#2b2925"
+  hairline-strong-dark: "#423f38"
+  ink-dark: "#f2efe8"
+  muted-ink-dark: "#a7a297"
+  saffron-dark: "#f3b84a"
+  saffron-lift-dark: "#f8c869"
+  link-dark: "#f5c563"
+  answer-dark: "#f4dba4"
+  state-new-dark: "#7fb0ff"
+  state-learning-dark: "#ff906b"
+  state-due-dark: "#5fd19a"
 typography:
   today-headline:
     fontFamily: "Source Serif 4, Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif"
@@ -126,13 +129,13 @@ components:
   button-hover:
     backgroundColor: "{colors.hover-wash}"
   button-primary:
-    backgroundColor: "{colors.cobalt}"
+    backgroundColor: "{colors.saffron}"
     textColor: "{colors.on-accent}"
     rounded: "{rounded.sm}"
     padding: "0 14px"
     height: "36px"
   button-primary-hover:
-    backgroundColor: "{colors.cobalt-deep}"
+    backgroundColor: "{colors.saffron-deep}"
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
@@ -140,7 +143,7 @@ components:
     padding: "0 14px"
     height: "36px"
   button-large:
-    backgroundColor: "{colors.cobalt}"
+    backgroundColor: "{colors.saffron}"
     textColor: "{colors.on-accent}"
     rounded: "{rounded.md}"
     padding: "0 26px"
@@ -198,21 +201,25 @@ components:
 
 ## Overview
 
-**Creative North Star: "Night Minimal"** (chosen 2026-10-29, replacing "Quiet Type on One Ground")
+**Creative North Star: "Lamplight"** (2026-12-25, a recolouring and light restructuring of "Night Minimal")
+
+Lamplight keeps Night Minimal's layout, type and rules and changes its temperature. The ground is a warm near-black (warm paper in light), with a soft saffron glow falling from the top of every page. The one accent is saffron, with near-black text on it in both themes. Where the accent's hue is a line or text (links, focus rings, the current tab's rule, Good's outline, the part of the day above the headline) it uses the link token, which is a deep amber on paper and a pale saffron at night. The revealed answer is set in a warm tint of the same hue. Learning is coral, so it stays apart from the accent. The day's figures on the home page sit in one bordered surface block, the summary strip on Statistics and Upcoming is a row of tiles, a deck with cards waiting has a saffron-tinted Study button, and controls are a little rounder (9px, 14px for blocks and dialogs, 18px for the figures block). Wherever a later section says saffron, read saffron; wherever it says white text on the accent, read near-black.
+
+**Earlier North Star: "Night Minimal"** (chosen 2026-10-29, replacing "Quiet Type on One Ground")
 
 Recall is built dark-first for evening study and is just as complete in light. The home page opens on the day itself: a large serif sentence saying what is left ("Five cards, then you're done."), one way in, and the day's figures beside it. Decks sit below as quiet blocks. The study screen keeps the card unboxed and large, with a segmented progress bar, the interval ruler and four rating buttons that lean toward Good, the answer Space gives. On a phone the main links move to a tab bar along the bottom and the rating buttons go two by two.
 
 What follows from "Quiet Type on One Ground" still holds unless a section says otherwise.
 
-The card is the only object that matters. Everything else in Recall is quiet type set on a single cool neutral ground: ink for what you read, a muted grey for what you can skip, and one deep cobalt for the thing you can press next. Structure comes from hairline rules, not boxes; lists are ruled rows, the day's figures are a ruled strip, and the card itself is unboxed words set large in a serif, centred, with nothing around them.
+The card is the only object that matters. Everything else in Recall is quiet type set on a single warm neutral ground: ink for what you read, a muted grey for what you can skip, and one deep saffron for the thing you can press next. Structure comes from hairline rules, not boxes; lists are ruled rows, the day's figures are a ruled strip, and the card itself is unboxed words set large in a serif, centred, with nothing around them.
 
-Density is calm, not sparse. A deck block carries its name, a meta line, three labelled dotted numerals and a Study button; a study screen is one thin header line, a 4px progress bar, the card, the interval ruler and four rating buttons. Both themes are first-class and share every rule; the dark theme is a near-black cool ground, not an inversion.
+Density is calm, not sparse. A deck block carries its name, a meta line, three labelled dotted numerals and a Study button; a study screen is one thin header line, a 4px progress bar, the card, the interval ruler and four rating buttons. Both themes are first-class and share every rule; the dark theme is a warm near-black ground, not an inversion.
 
 The one signature device is the interval ruler on the study screen: a hairline log-time axis from one minute to one year, with each answer's next review marked where it falls. It is the only place the interface draws a picture, and it exists to show the scheduler honestly. The old index-card skeuomorphism, themed worlds and coloured pill badges were rejected for this system.
 
 **Key Characteristics:**
-- One cool neutral ground per theme; no cream. Dark is the evening default; light is the same design.
-- A single cobalt accent for action and focus, with white text on it in both themes.
+- One warm neutral ground per theme. Dark is the evening default; light is the same design.
+- A single saffron accent for action and focus, with near-black text on it in both themes.
 - State is a 6px dot beside a tabular numeral, never a coloured badge.
 - Hairline rules divide; shadows appear only on things that float.
 - Interface in Hanken Grotesk; card text, and the home page's one headline, in Source Serif 4.
@@ -220,23 +227,23 @@ The one signature device is the interval ruler on the study screen: a hairline l
 
 ## Colors
 
-A cool, nearly colourless neutral scale with a single deep cobalt and three small Anki state hues.
+A warm, quiet neutral scale with a single deep saffron and three small Anki state hues.
 
 ### Primary
-- **Deep Cobalt** (cobalt): the only action colour. Primary buttons, the Study button of the deck that is due, the lit ruler mark, the caret, selection tint, checkbox accent and the focus border on inputs. In dark mode it lifts slightly (cobalt-dark) so it still reads on the near-black ground.
-- **Cobalt Deep** (cobalt-deep): hover state of primary buttons in light mode; in dark mode the hover lightens instead (cobalt-lift-dark).
-- **Cobalt Wash** (cobalt-wash): the 3px focus halo around inputs, selected card rows, active filters, editable maths on hover.
-- **White On-Accent** (on-accent): text on cobalt, in both themes.
-- **Link Tint** (link / link-dark): a separate token for text links, the hovered deck name and the 2px `:focus-visible` outline. In light mode it equals cobalt; in dark mode it is a pale periwinkle so link text and focus rings stay legible where the solid cobalt fill would not.
+- **Saffron** (saffron): the only action colour. Primary buttons, the Study button of the deck that is due, the lit ruler mark, the caret, selection tint, checkbox accent and the focus border on inputs. In dark mode it lifts slightly (saffron-dark) so it still reads on the near-black ground.
+- **Saffron Deep** (saffron-deep): hover state of primary buttons in light mode; in dark mode the hover lightens instead (saffron-lift-dark).
+- **Saffron Wash** (saffron-wash): the 3px focus halo around inputs, selected card rows, active filters, editable maths on hover.
+- **Ink On-Accent** (on-accent): near-black text on saffron, in both themes.
+- **Link Tint** (link / link-dark): a separate token for text links, the hovered deck name and the 2px `:focus-visible` outline. In light mode it is a deep amber and in dark mode a pale saffron, so link text and focus rings stay legible where the solid saffron fill would not.
 
 ### Secondary
-- **Anki State Hues** (state-new blue, state-learning ochre, state-due green): Anki's own state colours. Used only as the fill of a 6px dot beside a numeral or status word, as the bar colours of charts (separate `--chart-*` tokens), and as the done-screen tick. Each theme has its own tuned set.
+- **Anki State Hues** (state-new blue, state-learning coral, state-due green): Anki's own state colours. Used only as the fill of a 6px dot beside a numeral or status word, as the bar colours of charts (separate `--chart-*` tokens), and as the done-screen tick. Each theme has its own tuned set.
 
 ### Tertiary
 - **Signal Red** (danger / danger-wash): destructive buttons and menu items, the save-error chip, and hover on destructive icon buttons.
 
 ### Neutral
-- **Cool Ground** (ground / ground-dark): the page itself. The study screen and the card sit directly on it.
+- **Warm Ground** (ground / ground-dark): the page itself. The study screen and the card sit directly on it.
 - **Surface** (surface / surface-dark): fills of buttons, inputs, rating buttons, dialogs and menus; one step off the ground.
 - **Sunk Surface** (surface-sunk): track of the segmented control.
 - **Hover Wash** (hover-wash): row and button hover.
@@ -246,11 +253,11 @@ A cool, nearly colourless neutral scale with a single deep cobalt and three smal
 - **Muted Ink** (muted-ink / muted-ink-dark): meta lines, labels, unlit ruler rings, tick labels, icon buttons at rest.
 
 ### Named Rules
-**The One Cobalt Rule.** Cobalt means "press this" or "you are here". On the home screen the one filled button is "Start review", which opens the first deck with cards due; every deck's own Study button is the plain outlined button. On the study screen Good, the answer Space gives, is the one rating outlined in the link colour on a cobalt wash, and its ruler mark is ringed to match.
+**The One Saffron Rule.** Saffron means "press this" or "you are here". On the home screen the one filled button is "Start review", which opens the first deck with cards due; every deck's own Study button is the plain outlined button. On the study screen Good, the answer Space gives, is the one rating outlined in the link colour on a saffron wash, and its ruler mark is ringed to match.
 
 **The Dot Rule.** State colour appears only as a 6px round dot beside a tabular numeral or a status word. A zero count greys its dot (strong hairline) and its numeral (muted ink). Never tint a background, a pill or a whole row by state.
 
-**The Separate Link Rule.** Links and focus rings use the link token, never cobalt directly, so the dark theme can keep a solid cobalt fill under white text while links and focus stay pale and legible.
+**The Separate Link Rule.** Links and focus rings use the link token, never saffron directly, so the dark theme can keep a solid saffron fill under white text while links and focus stay pale and legible.
 
 ## Typography
 
@@ -263,7 +270,7 @@ A cool, nearly colourless neutral scale with a single deep cobalt and three smal
 - **Today Headline** (Source Serif 4, 400, clamp(38px, 5.4vw, 58px), 1.08, -0.02em): the home page's one sentence about the day. The only interface text set in the serif.
 - **Display Short** (Source Serif 4, 400, clamp(44px, 7vw, 80px), 1.1): a question side of 28 characters or fewer on one line, with no maths or images. Its short answer is clamp(30px, 4.4vw, 44px).
 - **Display** (Source Serif 4, 400, clamp(28px, 4.4vw, 44px), 1.25): any longer question side, centred and balanced.
-- **Card Answer** (Source Serif 4, 400, clamp(21px, 2.8vw, 28px), 1.45): the revealed answer, in the answer token: 82% ink mixed into the ground in light, pale periwinkle (#b9c9ff) in dark.
+- **Card Answer** (Source Serif 4, 400, clamp(21px, 2.8vw, 28px), 1.45): the revealed answer, in the answer token: deep amber (#6f4a05) in light, warm cream (#f4dba4) in dark.
 - **Card Inline** (Source Serif 4, 400, 16px, 1.45): card text in the card list (clamped to two lines), editor previews and import previews.
 - **Headline** (Hanken Grotesk, 650, 30px, 1.15, -0.025em): page titles. 26px under 640px. The done screen uses 28px.
 - **Figure** (600, 26px, -0.02em): the large numbers in the summary strip. 21px under 640px.
@@ -282,7 +289,7 @@ A cool, nearly colourless neutral scale with a single deep cobalt and three smal
 
 A single centred column, 1000px wide, with 32px side gutters and 96px of bottom room (16px gutters under 640px, with bottom room for the tab bar). The top bar is 64px tall (56px on phones) with a 1px hairline beneath it: wordmark, then text nav (Decks, Upcoming, Statistics) with a 2px ink underline on the current page, then a spacer and quiet icon buttons. Page heads sit 40px below the bar with 24px beneath; titles and their action buttons share one baseline row.
 
-The home page opens with the Today section, 52px below the bar: a two-column grid of the headline column and a 240px figures column, 48px apart. The headline column holds the part of the day ("Thursday evening", where the small hours before 4am still belong to the day before), the Today Headline, then a 52px "Start review" button with a muted line naming the deck it opens. The figures column is a stack of ruled figures: reviewed today; the last seven days as a strip of 22px squares (cobalt for days with reviews, sunk surface for none, today ringed in the link colour) above the streak; and the cards due tomorrow. Below it, a "Decks" heading with Import from Anki and New deck, then one block per deck: surface fill, 1px hairline, 14px radius, 10px apart, holding name and meta, the labelled counts, and the deck's action in a 240px column. Secondary deck actions stay invisible until hover or focus-within. Other lists (cards in a deck, upcoming days) stay ruled rows. The summary strip on the statistics and upcoming pages is a ruled band of equal columns divided by vertical hairlines.
+The home page opens with the Today section, 52px below the bar: a two-column grid of the headline column and a 240px figures column, 48px apart. The headline column holds the part of the day ("Thursday evening", where the small hours before 4am still belong to the day before), the Today Headline, then a 52px "Start review" button with a muted line naming the deck it opens. The figures column is a stack of ruled figures: reviewed today; the last seven days as a strip of 22px squares (saffron for days with reviews, sunk surface for none, today ringed in the link colour) above the streak; and the cards due tomorrow. Below it, a "Decks" heading with Import from Anki and New deck, then one block per deck: surface fill, 1px hairline, 14px radius, 10px apart, holding name and meta, the labelled counts, and the deck's action in a 240px column. Secondary deck actions stay invisible until hover or focus-within. Other lists (cards in a deck, upcoming days) stay ruled rows. The summary strip on the statistics and upcoming pages is a ruled band of equal columns divided by vertical hairlines.
 
 The study screen is a full-height column: header line (60px), 4px progress bar, the card centred in the remaining space, then the answer bar (ruler above a four-column rating grid with 10px gaps).
 
@@ -298,7 +305,7 @@ A deck's card list draws the first 200 matching cards, with a "Show 200 more" ro
 
 ## Elevation & Depth
 
-Flat by default. Depth is expressed by hairlines and by the surface/ground step, not by shadow. One shadow token exists, a soft two-layer lift, and it is reserved for things that float above the page: dialogs, menus, toasts and the chart tooltip. Dialogs also dim the page with a 40% cool-black backdrop.
+Flat by default. Depth is expressed by hairlines and by the surface/ground step, not by shadow. One shadow token exists, a soft two-layer lift, and it is reserved for things that float above the page: dialogs, menus, toasts and the chart tooltip. Dialogs also dim the page with a 40% black backdrop.
 
 ### Shadow Vocabulary
 - **Float** (`box-shadow: 0 2px 6px rgb(20 24 32 / 0.06), 0 24px 60px rgb(20 24 32 / 0.18)`; dark: `0 2px 6px rgb(0 0 0 / 0.3), 0 24px 60px rgb(0 0 0 / 0.55)`): dialogs, dropdown menus, toasts, chart tooltips.
@@ -320,7 +327,7 @@ Gently rounded controls on a square-ruled page. Buttons, inputs, chips, toasts a
 Plain and firm: a stroked rectangle that presses down a pixel.
 - **Shape:** gently rounded (7px), 36px tall (44px on touch screens), 14px side padding, weight 560.
 - **Default:** surface fill, strong-hairline stroke, ink text. Hover washes the fill and darkens the stroke toward ink.
-- **Primary:** cobalt fill and stroke, white text; hover goes to cobalt-deep (dark theme lifts lighter).
+- **Primary:** saffron fill and stroke, near-black text; hover goes to saffron-deep (dark theme lifts lighter).
 - **Ghost:** no fill or stroke until hover.
 - **Danger:** red fill, white text (near-black text in the dark theme).
 - **Large:** 48px, 26px padding, 16px text, 10px radius; the done screen's call to action.
@@ -344,7 +351,7 @@ Plain and firm: a stroked rectangle that presses down a pixel.
 
 ### Inputs / Fields
 - **Style:** surface fill, strong-hairline stroke, 7px radius, 8px 11px padding; 36px tall in toolbars. Labels sit above in 13px 600.
-- **Focus:** stroke turns cobalt with a 3px cobalt-wash halo; no outline.
+- **Focus:** stroke turns saffron with a 3px saffron-wash halo; no outline.
 - **Help text:** 12.5px muted below the field.
 
 ### Navigation
@@ -361,13 +368,13 @@ A 6px circular dot in the state hue, then the numeral in ink 650, then the label
 ### Rating Buttons
 - Four equal columns, 10px gap. Each is a hairline-stroked 12px rectangle at least 72px tall: rating word in 650, the interval in muted 13.5px beneath, keycap on the right. Hover darkens the stroke and washes the fill.
 - **Again:** its word is in the danger colour; nothing else about it changes.
-- **Good:** link-coloured stroke on a cobalt wash, with its word, interval and keycap in the link colour. Its keycap reads "Space", since Space and Enter answer Good; 3 still works, and the button's title says so.
+- **Good:** link-coloured stroke on a saffron wash, with its word, interval and keycap in the link colour. Its keycap reads "Space", since Space and Enter answer Good; 3 still works, and the button's title says so.
 - Under 640px they go two by two (see Layout), centre their content and drop the keycap.
 
 ### Interval Ruler (signature)
 A hairline log-time axis spanning the width of the rating row, from one minute to one year, with tick labels 1m, 1h, 1d, 1w, 1mo, 1y in 12px muted type below it.
 - **Marks:** each rating's next review is a 9px ring (1.5px muted stroke, ground fill) placed on the log scale. Marks are kept at least 4% of the axis apart, pushed right and then clamped back from the end, so four answers never collide.
-- **Lit mark:** hovering or focusing a rating button fills its mark with cobalt and adds a 3px soft cobalt ring (28% mix). At rest, Good's mark has a link-coloured ring to match its button.
+- **Lit mark:** hovering or focusing a rating button fills its mark with saffron and adds a 3px soft saffron ring (28% mix). At rest, Good's mark has a link-coloured ring to match its button.
 - **Touch:** under `hover: none` each mark shows its rating number (10.5px 600 muted) above it, and the ruler gains 14px top padding to hold them.
 - **Motion:** on reveal the marks travel out from "now" (the left end) to their positions over 0.7s on the house ease, staggered 40ms per mark; the ruler and rating row fade up 4px.
 - The ruler is `aria-hidden`; the intervals are stated in text on each button.
@@ -385,8 +392,8 @@ One ease, `cubic-bezier(0.16, 1, 0.3, 1)`, for rises (0.3 to 0.4s), reveals (0.2
 
 ### Do:
 - **Do** separate content with 1px hairlines (`--border`, `--border-strong` under column heads) and leave it on the ground.
-- **Do** show state as a 6px dot beside a tabular numeral, in Anki's blue, ochre and green.
-- **Do** fill exactly one action per view with cobalt and give it white text, in both themes ("Start review" on the home page).
+- **Do** show state as a 6px dot beside a tabular numeral, in Anki's blue, coral and green.
+- **Do** fill exactly one action per view with saffron and give it near-black text, in both themes ("Start review" on the home page).
 - **Do** use the link token for text links and the 2px `:focus-visible` outline.
 - **Do** set card content and the home page's Today Headline in Source Serif 4, and all other interface text in Hanken Grotesk.
 - **Do** keep secondary row actions hidden until hover or focus-within on wide screens, and visible on phones.
@@ -396,8 +403,8 @@ One ease, `cubic-bezier(0.16, 1, 0.3, 1)`, for rises (0.3 to 0.4s), reveals (0.2
 ### Don't:
 - **Don't** put content in bordered boxes other than the home page's deck blocks, and never give anything at rest a shadow; shadow is only for dialogs, menus, toasts and tooltips.
 - **Don't** use coloured pill badges or tinted backgrounds to show state.
-- **Don't** introduce a second accent hue or a cream or warm ground.
-- **Don't** use cobalt for links or focus rings directly; use the link token.
+- **Don't** introduce a second accent hue or a cool grey ground.
+- **Don't** use saffron for links or focus rings directly; use the link token.
 - **Don't** return to index-card skeuomorphism or any themed world.
 - **Don't** add uppercase tracked labels or kickers above headings; labels are sentence case.
 - **Don't** show ruler numbers on hover-capable screens; there the lit mark does the work.
