@@ -2380,6 +2380,15 @@ function openFolderDialog({ folder, parentId = null, onsave, oncancel } = {}) {
   name.select();
 }
 
+/** Make an empty folder at the top level of the home page, shown open so it says how to fill it. */
+const newFolder = () =>
+  openFolderDialog({
+    onsave: (made) => {
+      keepFolderOpen(made.id, true);
+      render();
+    },
+  });
+
 async function removeFolder(folder) {
   const up = store.folders().find((f) => f.id === store.folderParent(folder.id));
   const where = up ? `move up to “${up.name}”` : 'go back to your list';
@@ -2814,11 +2823,13 @@ function renderHome() {
             { class: 'actions' },
             h('button', { class: 'btn wide-only', type: 'button', title: 'Import decks from an Anki .apkg file', onclick: pickAnkiFile }, icon('upload'), 'Import from Anki'),
             !picking.on && h('button', { class: 'btn wide-only select-decks', type: 'button', title: 'Pick decks to move into a folder (or Ctrl/⌘-click a deck)', onclick: () => pickMode() }, icon('check'), 'Select'),
+            h('button', { class: 'btn wide-only', type: 'button', onclick: newFolder }, icon('folder'), 'New folder'),
             h('button', { class: 'btn wide-only', type: 'button', onclick: () => openDeckDialog() }, icon('plus'), 'New deck'),
             menu(
-              'New deck or import',
+              'New deck, folder or import',
               [
                 h('button', { type: 'button', onclick: () => openDeckDialog() }, icon('plus'), 'New deck'),
+                h('button', { type: 'button', onclick: newFolder }, icon('folder'), 'New folder'),
                 h('button', { type: 'button', onclick: pickAnkiFile }, icon('upload'), 'Import from Anki'),
                 h('button', { type: 'button', onclick: () => pickMode() }, icon('check'), 'Select decks'),
               ],
