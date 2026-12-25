@@ -1187,9 +1187,10 @@ export function addCards(deckId, pairs, now = Date.now(), { reserved = false, to
  * Add decks read from an Anki file by the server, with every card's schedule as it was.
  * Importing the same file again adds only the cards that are not here yet. With `reserved`,
  * the new cards go on their deck's reserve, in Anki's order; cards already being studied keep
- * their schedule. Returns how many cards were added; a `touched` Set collects the ids of the decks that got cards, and a `created` Set those of the decks it made.
+ * their schedule. With `topics`, cards go in the topics their Anki tags name (`tagTopic`), which are
+ * made, with their groups, where the deck has none of that name. Returns how many cards were added; a `touched` Set collects the ids of the decks that got cards, and a `created` Set those of the decks it made.
  */
-export function importAnkiDecks(imported, now = Date.now(), { reserved = false, touched, created } = {}) {
+export function importAnkiDecks(imported, now = Date.now(), { reserved = false, topics = true, touched, created } = {}) {
   const known = ankiCardIds();
   let added = 0;
   for (const { ankiId, name, settings, cards } of imported) {
@@ -1202,8 +1203,10 @@ export function importAnkiDecks(imported, now = Date.now(), { reserved = false, 
       state.decks.push(d);
       created?.add(d.id);
     }
-    for (const { history = [], ...c } of fresh) {
-      const card = { ...newSchedule(now), ...c, id: uid(), deckId: d.id, ...reserveFlag(reserved && c.state === State.New) };
+    const topicOf = topicPlacer(d, now);
+    for (const { history = [], tagTopic, ...c } of fresh) {
+      const place = topics && tagTopic ? { topic: topicOf(tagTopic), topicBy: 'file', topicAt: now } : {};
+      const card = { ...newSchedule(now), ...c, ...place, id: uid(), deckId: d.id, ...reserveFlag(reserved && c.state === State.New) };
       state.cards.push(card);
       // Anki's answers to the card join the review log.
       for (const h of history) {
@@ -1215,6 +1218,32 @@ export function importAnkiDecks(imported, now = Date.now(), { reserved = false, 
   }
   if (added) save();
   return added;
+}
+
+/**
+ * A function giving the id of a deck's topic for `{ group, name }`, making the topic and its group
+ * when the deck has none of that name (in any case). The caller saves.
+ */
+function topicPlacer(d, now) {
+  const key = (groupId, name) => `${groupId ?? ''}|${name.toLowerCase()}`;
+  const groups = new Map((d.groups ?? []).map((g) => [g.name.toLowerCase(), g.id]));
+  const topics = new Map((d.topics ?? []).map((t) => [key(t.groupId, t.name), t.id]));
+  return ({ group, name }) => {
+    let groupId = group ? groups.get(group.toLowerCase()) : null;
+    if (group && !groupId) {
+      groupId = uid();
+      (d.groups ??= []).push({ id: groupId, name: group });
+      groups.set(group.toLowerCase(), groupId);
+      d.topicsAt = now;
+    }
+    if (!topics.has(key(groupId, name))) {
+      const topic = { id: uid(), name, groupId, by: 'file' };
+      (d.topics ??= []).push(topic);
+      topics.set(key(groupId, name), topic.id);
+      d.topicsAt = now;
+    }
+    return topics.get(key(groupId, name));
+  };
 }
 
 /** Anki's ids of the cards already imported. */

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { zstdCompressSync } from 'node:zlib';
 
-import { htmlToText, readAnkiCollection, readAnkiPackage, renderCard } from '../anki.js';
+import { htmlToText, readAnkiCollection, readAnkiPackage, renderCard, topicFromTags } from '../anki.js';
 import { DAY, Rating, State, dayStart, daysElapsed, preview } from '../js/fsrs.js';
 import * as store from '../js/store.js';
 import { PNG, zip } from './zip.js';
@@ -390,6 +390,62 @@ test('an Anki import can put its new cards on reserve, in Anki’s order, leavin
   assert.deepEqual(store.counts(deck.id, NOW), { new: 0, learning: 2, review: 1, total: 3, newLeft: 14, tomorrow: { new: 0, learning: 0, review: 0, total: 0 }, cards: 8, reserve: 3 });
   assert.equal(store.pullFromReserve(deck.id, 1, NOW), 1);
   assert.equal(store.counts(deck.id, NOW).new, 1);
+});
+
+// ---- Tags to topics ---------------------------------------------------------
+
+test('a note’s tags name a group and a topic', () => {
+  assert.deepEqual(topicFromTags(' Verbs_and_tenses::Simple_future '), { group: 'Verbs and tenses', name: 'Simple future' });
+  assert.deepEqual(topicFromTags(' food '), { group: null, name: 'food' });
+  assert.deepEqual(topicFromTags('a::b::c'), { group: 'a', name: 'b: c' });
+  assert.deepEqual(topicFromTags('chapter1 leech Verbs::Ser'), { group: 'Verbs', name: 'Ser' }, 'a tag with a group comes first');
+  for (const none of ['', ' ', null, undefined, 'leech Marked', '::', '__']) assert.equal(topicFromTags(none), null);
+  assert.equal(topicFromTags('x'.repeat(200)).name.length, 60);
+});
+
+/** The older layout with `tags` on its notes, by card id. */
+const tagged = (tags) => altered(legacy(), `alter table notes add column tags text not null default '';
+  ${Object.entries(tags).map(([id, t]) => `update notes set tags = ' ${t} ' where id = ${id};`).join('')}`);
+const TAGS = { 1790000000001: 'Verbs::Ser', 1790000000002: 'verbs::ser', 1790000000005: 'Verbs::Ir', 1790000000006: 'food leech' };
+
+test('an Anki import puts cards in topics made from their tags', async () => {
+  store.reset();
+  const { decks } = await readAnkiCollection(tagged(TAGS), NOW);
+  store.importAnkiDecks(decks, NOW);
+  const [deck] = store.decks();
+  const [verbs] = deck.groups;
+  assert.deepEqual(deck.groups.map((g) => g.name), ['Verbs']);
+  assert.deepEqual(deck.topics.map((t) => [t.name, t.groupId]), [['Ser', verbs.id], ['Ir', verbs.id], ['food', null]]);
+  assert.equal(deck.topicsAt, NOW);
+  const cards = store.cardsIn(deck.id);
+  const topicOf = (front) => deck.topics.find((t) => t.id === cards.find((c) => c.front === front).topic)?.name;
+  assert.deepEqual(['Hello', 'Late', 'Second new', 'First new', 'Lapsed'].map(topicOf), ['Ser', 'Ser', 'Ir', 'food', undefined]);
+  assert.ok(cards.every((c) => !('tagTopic' in c)));
+  assert.equal(cards.find((c) => c.front === 'Hello').topicBy, 'file');
+
+  // Topping the deck up uses the topics it has.
+  store.deleteCard(cards.find((c) => c.front === 'Hello').id);
+  assert.equal(store.importAnkiDecks(decks, NOW + 1), 1);
+  assert.equal(store.deck(deck.id).topics.length, 3);
+  assert.equal(store.cardsIn(deck.id).find((c) => c.front === 'Hello').topic, deck.topics[0].id);
+});
+
+test('an Anki import can leave the tags out', async () => {
+  store.reset();
+  const { decks } = await readAnkiCollection(tagged(TAGS), NOW);
+  store.importAnkiDecks(decks, NOW, { topics: false });
+  const [deck] = store.decks();
+  assert.equal(deck.topics, undefined);
+  assert.ok(store.cardsIn(deck.id).every((c) => !('topic' in c) && !('tagTopic' in c)));
+});
+
+test('a deck takes at most 500 topics from its tags', async () => {
+  const bytes = altered(tagged({}), `with recursive n(i) as (select 1 union all select i + 1 from n where i < 600)
+    insert into notes (id, mid, flds, tags) select 1791000000000 + i, ${BASIC}, 'q' || i || char(31) || 'a', 'tag' || i from n;
+    insert into cards select id, id, ${DECK}, 0, 1791000000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '{}' from notes where id > 1791000000000;`);
+  const { decks } = await readAnkiCollection(bytes, NOW);
+  assert.equal(decks[0].cards.length, 608);
+  assert.equal(decks[0].cards.filter((c) => c.tagTopic).length, 500);
 });
 
 // ---- Hostile packages -------------------------------------------------------

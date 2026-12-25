@@ -237,6 +237,7 @@ A deck can be split into **topics**, and topics can sit in **groups** (Verbs, Gr
 - **Pull by topic.** **Pull in** can be limited to a group or a topic, so you can bring in 20 new verb cards and nothing else.
 - **See and change topics.** The deck's card list can be filtered by topic, shows each card's topic, and has **Move to topic…** for the cards you tick. Topics and groups can be renamed, moved, made and deleted. Deleting a topic makes its cards Unsorted.
 - **Topic files.** Importing a file named `new_cards_<topic>.csv` puts its cards in that topic, and makes the topic if it is new.
+- **Anki tags.** Importing from Anki puts cards in topics named by their tags (see [Importing from Anki](#importing-from-anki)).
 - **Automatic sorting, for the admin only.** New cards in a deck the admin owns are placed in the deck's topics by an AI model (Claude, through Anthropic's API), and **Sort now** does the unsorted ones on request. A deck with no topics yet is sorted in two steps: the model proposes groups and topics, you change them, and only then are cards placed. Cards you place by hand are never moved again. Studying never waits for sorting. Given decks and other people's decks are never sent anywhere.
 - **What leaves your server.** For the admin's decks, the text of each card's front and back, and the deck's group and topic names, are sent to Anthropic's API. Nothing else is: no answers, schedules or accounts. Sorting needs a key: set `ANTHROPIC_API_KEY`, or put `{"apiKey": "...", "model": "claude-opus-5-5"}` in `claude.json` in the data folder. With no key, sorting is off and the rest works as before.
 
@@ -286,6 +287,7 @@ Each Anki deck becomes a Recall deck, and each card arrives exactly where it was
 - **Review cards** keep their due day, interval and ease, so the cards due today in Anki are the cards due today in Recall, and the next interval is worked out from the same numbers.
 - **Learning and relearning cards** keep their step and the time they are next due.
 - **New cards** stay new, in Anki's order.
+- **Tags** become topics. A tag with two levels, such as `Verbs::Simple_future`, is a group and a topic ("Simple future" in "Verbs"); a plain tag is a topic with no group. A card has one topic, so its first tag with a group is used, or else its first tag. Anki's own `leech` and `marked` are ignored. Untick **Sort the cards into topics from their Anki tags** in the dialog to leave the cards unsorted.
 - **Deck options** come across too: new cards per day, the easy interval, whether FSRS is on, and with FSRS the desired retention, the deck's parameters and each card's memory state. FSRS-7 starts from that FSRS-6 memory state the first time a card is shown, and uses its own default parameters.
 
 Some things do not come across:

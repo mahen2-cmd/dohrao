@@ -1817,6 +1817,9 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
   const duplicates = store.ankiDuplicates(decks);
   const fresh = incoming.reduce((sum, deck) => sum + deck.cards.filter((card) => card.state === State.New).length, 0);
   const reserved = h('input', { type: 'checkbox' });
+  // Anki's tags become topics, unless this is unticked: some decks use tags for other things.
+  const fromTags = h('input', { type: 'checkbox', checked: true });
+  const tagTopics = incoming.reduce((sum, deck) => sum + new Set(deck.cards.filter((c) => c.tagTopic).map((c) => JSON.stringify(c.tagTopic))).size, 0);
 
   // The folder the decks this import makes are filed in. Several new decks default to a new
   // folder named after what their names share ("Decision Theory"); decks already here stay put.
@@ -1875,7 +1878,7 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
         if (submit.disabled) return;
         const touched = new Set();
         const created = new Set();
-        const added = store.importAnkiDecks(incoming, Date.now(), { reserved: reserved.checked, touched, created });
+        const added = store.importAnkiDecks(incoming, Date.now(), { reserved: reserved.checked, topics: fromTags.checked, touched, created });
         let folder = null;
         if (created.size && newDecks.length && folderChoice.value) {
           folder = making() ? store.createFolder(folderName.value) : store.folders().find((f) => f.id === folderChoice.value);
@@ -1921,6 +1924,7 @@ function openAnkiDialog(fileName, { decks, suspended, blank, sound, missingImage
         reserved,
         fresh === total ? 'Put these cards on reserve, to pull in when you want them' : `Put the ${plural(fresh, 'new card')} on reserve, to pull in when you want them`,
       ),
+    tagTopics > 0 && h('label', { class: 'check' }, fromTags, `Sort the cards into ${plural(tagTopics, 'topic')} from their Anki tags`),
     notes.map((note) => h('p', { class: 'import-summary' }, note)),
     h(
       'div',

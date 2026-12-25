@@ -310,6 +310,31 @@ export function renderCard(notetype, values, ord) {
   };
 }
 
+// ---- Topics -----------------------------------------------------------------
+
+// Tags Anki puts on notes itself, which say nothing about what a card is about.
+const OWN_TAGS = new Set(['leech', 'marked']);
+const MAX_TOPIC_NAME = 60;
+// The most topics one deck takes from its tags; cards past that come in without one.
+const MAX_TOPICS = 500;
+
+/**
+ * The topic a note's tags put its cards in, as `{ group, name }`, or null. Anki separates tags
+ * with spaces, so a tag writes its own as underscores. `Verbs::Simple_future` is the topic
+ * "Simple future" in the group "Verbs", and deeper levels stay in the topic's name; a tag with
+ * one level is a topic with no group. A card has one topic, so the first tag with a group is
+ * used, or else the first tag.
+ */
+export function topicFromTags(tags) {
+  const paths = String(tags ?? '').split(/\s+/)
+    .map((tag) => tag.split('::').map((part) => part.replace(/_+/g, ' ').trim()).filter(Boolean))
+    .filter((path) => path.length && !(path.length === 1 && OWN_TAGS.has(path[0].toLowerCase())));
+  const path = paths.find((p) => p.length > 1) ?? paths[0];
+  if (!path) return null;
+  const short = (name) => name.slice(0, MAX_TOPIC_NAME).trim();
+  return path.length > 1 ? { group: short(path[0]), name: short(path.slice(1).join(': ')) } : { group: null, name: short(path[0]) };
+}
+
 // ---- Schedule ---------------------------------------------------------------
 
 /**
@@ -452,11 +477,13 @@ function convert(all, now) {
   );
   // Each card is read with its note's text, so one long note shared by many cards would be held
   // many times over: the total is checked before anything is read.
-  const [size] = all('select count(*) as cards, sum(length(n.flds)) as chars from cards c join notes n on n.id = c.nid');
+  // Hand-made collections may have no tags.
+  const tags = all("select name from pragma_table_info('notes')").some((c) => c.name === 'tags') ? 'n.tags' : "''";
+  const [size] = all(`select count(*) as cards, sum(length(n.flds) + length(${tags})) as chars from cards c join notes n on n.id = c.nid`);
   if (size.cards > MAX_CARDS || (size.chars ?? 0) > MAX_TEXT) throw new Error(TOO_LARGE);
   const rows = all(
     `select c.id, c.did, c.ord, c.mod, c.type, c.queue, c.due, c.ivl, c.factor, c.reps, c.lapses,
-            c.left, c.odue, c.odid, c.data, n.mid, n.flds
+            c.left, c.odue, c.odid, c.data, n.mid, n.flds, ${tags} as tags
        from cards c join notes n on n.id = c.nid order by c.id`,
   );
 
@@ -468,6 +495,7 @@ function convert(all, now) {
     const options = withDefaults(deck.options);
     const { settings, custom } = deckSettings(options, fsrs);
     const cards = [];
+    const topics = new Set();
     for (const row of byDeck.get(deck.id) ?? []) {
       if (row.queue === -1) {
         result.suspended++;
@@ -482,10 +510,17 @@ function convert(all, now) {
       text += front.length + back.length;
       if (text > MAX_TEXT) throw new Error(TOO_LARGE);
       if (/\[sound:/i.test(row.flds)) result.sound = true;
+      let tagTopic = topicFromTags(row.tags);
+      if (tagTopic) {
+        const key = JSON.stringify(tagTopic);
+        if (topics.has(key) || topics.size < MAX_TOPICS) topics.add(key);
+        else tagTopic = null;
+      }
       cards.push({
         ankiId: row.id,
         front,
         back,
+        ...(tagTopic && { tagTopic }),
         // Anki numbers a card by the time it was made.
         created: row.id > 1e11 ? row.id : row.mod * 1000,
         updated: row.mod * 1000,
