@@ -1,6 +1,6 @@
 // Translates the Portuguese of cards on Urdu decks in the background, one card at a time, and
 // stores the Urdu on the card as shared content.
-import { needsUrdu, portugueseText } from '../js/urdu.js';
+import { learnedLang, needsUrdu, portugueseText } from '../js/urdu.js';
 
 const parse = (text) => (text ? JSON.parse(text) : {});
 
@@ -36,7 +36,7 @@ export function createUrduQueue({ db, translator, pauseMs = 300, now = Date.now,
     const before = read(id);
     if (!before || !needsUrdu(before.card, before.deck)) return false;
     const text = portugueseText(before.card, before.deck);
-    const { urdu, urduRoman } = await translator.toUrdu(text);
+    const { urdu, urduRoman } = await translator.toUrdu(text, learnedLang(before.deck));
     if (stopped) return false;
     // Someone may have changed the card while it was being translated; their change wins.
     const latest = read(id);

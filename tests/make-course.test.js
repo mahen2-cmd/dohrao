@@ -13,6 +13,7 @@ const NOW = 1_800_000_000_000;
 const B1 = fileURLToPath(new URL('../courses/portuguese-b1', import.meta.url));
 const B2 = fileURLToPath(new URL('../courses/portuguese-b2', import.meta.url));
 const C1 = fileURLToPath(new URL('../courses/portuguese-c1', import.meta.url));
+const GERMAN = ['a1', 'a2', 'b1', 'b2', 'c1'].map((level) => fileURLToPath(new URL(`../courses/german-${level}`, import.meta.url)));
 
 async function setup() {
   const db = openDb(':memory:');
@@ -30,8 +31,11 @@ test('interleave spreads each list over the whole and keeps its order', () => {
   assert.deepEqual(interleave([[1, 2, 3, 4], ['a', 'b']]), [1, 'a', 2, 3, 'b', 4]);
 });
 
-for (const [level, dir] of [['B1', B1], ['B2', B2], ['C1', C1]]) {
-  test(`every ${level} card is unique on both sides and can be typed`, () => {
+// The letters an answer may hold in each language, with digits and spaces: nothing the check would insist on.
+const TYPED = { 'pt-PT': /^[a-záàâãçéêíóôõúü0-9 ]+$/, 'de-DE': /^[a-zäöüßéèàêç ]+$/ };
+
+for (const dir of [B1, B2, C1, ...GERMAN]) {
+  test(`every ${readCourse(dir).name} card is unique on both sides and can be typed`, () => {
     const { cards, frontLang, backLang } = readCourse(dir);
     const deck = { frontLang, backLang };
     const fronts = new Set();
@@ -46,26 +50,41 @@ for (const [level, dir] of [['B1', B1], ['B2', B2], ['C1', C1]]) {
       answers.add(answer);
       assert.equal(front, front.trim());
       assert.equal(back, back.trim());
-      // Letters a Portuguese keyboard types, digits and spaces: nothing the check would insist on.
-      assert.match(answer, /^[a-záàâãçéêíóôõúü0-9 ]+$/, back);
+      assert.match(answer, TYPED[backLang], back);
       const expected = expectedAnswer(card, deck);
       assert.ok(expected && checkAnswer(back, expected), back);
     }
   });
 }
 
-test('the B2 and C1 courses repeat no answer or front from the levels before', () => {
-  const answers = new Set();
-  const fronts = new Set();
-  for (const dir of [B1, B2, C1]) {
-    const { cards } = readCourse(dir);
-    const repeats = cards.filter((c) => answers.has(normaliseAnswer(c.back)) || fronts.has(c.front.toLowerCase()));
-    assert.deepEqual(repeats, [], dir);
-    for (const c of cards) {
-      answers.add(normaliseAnswer(c.back));
-      fronts.add(c.front.toLowerCase());
+test('a course repeats no answer or front from the levels before it', () => {
+  for (const levels of [[B1, B2, C1], GERMAN]) {
+    const answers = new Set();
+    const fronts = new Set();
+    for (const dir of levels) {
+      const { cards } = readCourse(dir);
+      const repeats = cards.filter((c) => answers.has(normaliseAnswer(c.back)) || fronts.has(c.front.toLowerCase()));
+      assert.deepEqual(repeats, [], dir);
+      for (const c of cards) {
+        answers.add(normaliseAnswer(c.back));
+        fronts.add(c.front.toLowerCase());
+      }
     }
   }
+});
+
+test('the German courses are read in German and make a deck that is typed in German', async () => {
+  const { db } = await setup();
+  for (const dir of GERMAN) {
+    const course = readCourse(dir);
+    assert.deepEqual([course.frontLang, course.backLang], ['en-US', 'de-DE'], dir);
+  }
+  const { deckId } = make(db, { course: readCourse(GERMAN[0]) });
+  const { deckId: copyId } = copyDeck(db, { ownerUsername: 'admin', sourceName: 'Deutsch A1', writing: true, now: NOW + 1 });
+  assert.notEqual(copyId, deckId);
+  const deck = JSON.parse(db.prepare('SELECT data FROM decks WHERE id = ?').get(copyId).data);
+  const card = JSON.parse(db.prepare('SELECT data FROM cards WHERE deck_id = ? LIMIT 1').get(copyId).data);
+  assert.equal(expectedAnswer(card, deck).shown, card.back);
 });
 
 test('makes the deck with topics, and every card in the owner’s reserve', async () => {

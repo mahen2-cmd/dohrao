@@ -33,6 +33,27 @@ test('an ur-PK request picks the Urdu voice', async (t) => {
   assert.match(requests[0].body, /<voice name='ur-PK-UzmaNeural'>آپ کہاں رہتے ہیں؟<\/voice>/);
 });
 
+test('German is read by Google Translate, even where Azure has a key', async (t) => {
+  const dataDir = await mkdtemp(join(tmpdir(), 'recall-tts-test-'));
+  const realFetch = globalThis.fetch;
+  t.after(async () => {
+    globalThis.fetch = realFetch;
+    await rm(dataDir, { recursive: true, force: true });
+  });
+  await writeFile(join(dataDir, 'tts.json'), JSON.stringify({ azureKey: 'fake-key', azureRegion: 'westeurope' }));
+  const urls = [];
+  globalThis.fetch = async (url) => {
+    urls.push(new URL(url));
+    return new Response(Buffer.from('fake mp3'), { status: 200, headers: { 'content-type': 'audio/mpeg' } });
+  };
+  const tts = createTts({ root: dataDir, dataDir });
+  assert.equal((await tts.prepare('Schöne Grüße!', 'de-DE')).engine, 'google:de-DE');
+  assert.equal(urls.length, 1);
+  assert.equal(urls[0].hostname, 'translate.google.com');
+  assert.equal(urls[0].searchParams.get('tl'), 'de-DE');
+  assert.equal(urls[0].searchParams.get('q'), 'Schöne Grüße!');
+});
+
 test('at most four pieces of audio are made at once; cached audio does not wait', async (t) => {
   const dataDir = await mkdtemp(join(tmpdir(), 'recall-tts-test-'));
   const realFetch = globalThis.fetch;

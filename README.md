@@ -1,6 +1,6 @@
 # Recall
 
-A small, fast flashcard app with Anki's scheduling and a cleaner interface, hosted on one small server for a group of friends and family. Each person has their own account, decks and progress; the admin makes decks and gives them to people. Cards are read aloud: English on one side, European Portuguese on the other.
+A small, fast flashcard app with Anki's scheduling and a cleaner interface, hosted on one small server for a group of friends and family. Each person has their own account, decks and progress; the admin makes decks and gives them to people. Cards are read aloud: English on one side, European Portuguese or German on the other.
 
 ![The home page in dark mode: "Five cards, then you're done." in a large serif with a Start review button, today's figures and a seven-day streak strip beside it, and the decks below as blocks with their new, learning and due counts](docs/decks.png)
 
@@ -103,7 +103,7 @@ In all three, forgetting a review card sends it through one 10-minute relearning
 
 ### Writing decks
 
-On a writing deck every card is typed. The front shows the English (or the Urdu), you type the Portuguese in the box and press **Enter** or **Check**. The buttons under the box add accented letters: á à â ã ç é ê í ó ô õ ú. From any keyboard you can also type a mark straight after the letter, and the box swaps the pair for the accented letter: `a~` ã, `a'` á, `` a` `` à, `e^` ê, `c,` ç (and the same for o, i, u and capitals: `o~` õ, `o^` ô, `i'` í). Backspace straight after a swap gives back the letter and mark, for a real comma after a c. A "Typing accents" key lists every mark: beside the card on a wide screen, under the box on a narrower one, and left out on phones, where a long press on a letter gives its accents.
+On a writing deck every card is typed. The front shows the English (or the Urdu), you type the Portuguese in the box and press **Enter** or **Check**. The buttons under the box add accented letters: á à â ã ç é ê í ó ô õ ú. From any keyboard you can also type a mark straight after the letter, and the box swaps the pair for the accented letter: `a~` ã, `a'` á, `` a` `` à, `e^` ê, `c,` ç (and the same for o, i, u and capitals: `o~` õ, `o^` ô, `i'` í). Backspace straight after a swap gives back the letter and mark, for a real comma after a c. On a German deck the buttons are ä ö ü ß, and the mark is a double quote: `a"` ä, `o"` ö, `u"` ü, `s"` ß. A "Typing accents" key lists every mark: beside the card on a wide screen, under the box on a narrower one, and left out on phones, where a long press on a letter gives its accents.
 
 - **Right:** a green mark, then **Hard**, **Good** or **Easy**.
 - **Wrong, or left empty:** your answer with the mistakes marked, the right answer under it, and **Again** alone.
@@ -135,7 +135,14 @@ The same script with `--listening` makes one from a deck with English on the fro
 
 The syllabuses say what to teach; the cards' sentences and translations were written for this deck, not copied from them. Answers the Referencial already lists as words at A1 or A2 are left out. "You" is *tu* unless the front says (formal) or (plural), "I" is masculine, and brackets on the front hint at the word or structure wanted.
 
-`node scripts/make-course.js --data <dir> --username <owner> --course courses/portuguese-b1` (or `courses/portuguese-b2`, `courses/portuguese-c1`) makes the deck, with its topics, in the owner's reserve. Add `--skip-known "<deck>"`, as often as needed, to leave out answers already in another of the owner's decks, and `--dry-run` to see the counts first. `scripts/copy-deck.js` then makes its writing and reversed copies as for any deck.
+`courses/german-a1`, `german-a2`, `german-b1`, `german-b2` and `german-c1` are the same for German, from the first words to C1, English on the front and standard German of Germany on the back. No level repeats an answer from the ones before it. What they cover follows official sources:
+
+- A1 to B1: the Goethe-Institut's word lists for its [A1](https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf), [A2](https://www.goethe.de/pro/relaunch/prf/fr/Goethe-Zertifikat_A2_Wortliste.pdf) and [B1](https://www.goethe.de/pro/relaunch/prf/en/Goethe-Zertifikat_B1_Wortliste.pdf) exams, and the themes of the [Rahmencurriculum für Integrationskurse](https://www.goethe.de/resources/files/pdf209/rahmencurriculum-integrationskurs_20171.pdf) (Goethe-Institut for the German government);
+- B2 and C1: the Austrian Integration Fund's 2025 curricula for [B2](https://www.integrationsfonds.at/fileadmin/user_upload/B2_Rahmencurriculum_OEIF.pdf) and [C1](https://www.integrationsfonds.at/fileadmin/user_upload/C1_Rahmencurriculum_OEIF.pdf). These name themes, skills and, at C1, grammar, but no word list, so the words at these two levels were chosen for this deck.
+
+Here too only the scope comes from the sources, not their sentences. "You" is *du* unless the front says (formal) for *Sie* or (plural) for *ihr*.
+
+`node scripts/make-course.js --data <dir> --username <owner> --course courses/portuguese-b1` (or any other folder in `courses`) makes the deck, with its topics, in the owner's reserve. Add `--skip-known "<deck>"`, as often as needed, to leave out answers already in another of the owner's decks, and `--dry-run` to see the counts first. `scripts/copy-deck.js` then makes its writing and reversed copies as for any deck.
 
 ### On a phone
 
@@ -302,6 +309,7 @@ Each Anki deck becomes a Recall deck, and each card arrives exactly where it was
 - **New cards** stay new, in Anki's order.
 - **Tags** become topics. A tag with two levels, such as `Verbs::Simple_future`, is a group and a topic ("Simple future" in "Verbs"); a plain tag is a topic with no group. A card has one topic, so its first tag with a group is used, or else its first tag. Anki's own `leech` and `marked` are ignored. Untick **Sort the cards into topics from their Anki tags** in the dialog to leave the cards unsorted.
 - **Deck options** come across too: new cards per day, the easy interval, whether FSRS is on, and with FSRS the desired retention, the deck's parameters and each card's memory state. FSRS-7 starts from that FSRS-6 memory state the first time a card is shown, and uses its own default parameters.
+- **Languages**, when the card template has Anki's own speech tags: `{{tts de_DE:Back}}` makes German the back's language. Otherwise a new deck is English and Portuguese until you change it in its settings.
 
 Some things do not come across:
 
@@ -317,7 +325,7 @@ Importing the same file again adds only the cards that are not in Recall yet. It
 
 ## Voices
 
-The speaker reads each side of a card in the language set for it in the deck's settings: European Portuguese, or US or UK English. Several voice engines are supported, and the best one available is used automatically:
+The speaker reads each side of a card in the language set for it in the deck's settings: European Portuguese, German, or US or UK English. Several voice engines are supported, and the best one available is used automatically:
 
 | Engine | Needs | Notes |
 |---|---|---|
@@ -325,6 +333,8 @@ The speaker reads each side of a card in the language set for it in the deck's s
 | Google Translate | Nothing | The default, and first on the hosted server. Unofficial |
 | Microsoft Edge voices | `npm run setup-voice` | Unofficial |
 | Piper | `npm run setup-voice` | Fully offline; the fallback when nothing else is reachable. Portuguese only |
+
+German is always read by Google Translate, even where Azure has a key, so it has no voice when Google cannot be reached.
 
 The Google Translate and Edge engines use addresses those companies do not publish for this purpose, so either could stop working without notice. When one fails, the next engine takes over. If the Edge voice breaks, running `npm run setup-voice` again updates it.
 

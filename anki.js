@@ -296,6 +296,22 @@ function fillTemplate(template, fields, { ord, answer }) {
   });
 }
 
+// The languages Recall can read a side in, of those an Anki template may ask for.
+const SPOKEN = ['pt-PT', 'de-DE', 'en-US', 'en-GB'];
+
+/**
+ * The languages a template asks Anki to read its sides in, as `{ frontLang, backLang }`, from
+ * tags such as {{tts de_DE:Back}}. A side without one, or in a language Recall lacks, is left out.
+ */
+export function templateLangs({ front, back }) {
+  const langOf = (side) => {
+    const lang = /\{\{\s*tts\s+([a-z]{2})_([A-Z]{2})\b[^{}]*\}\}/.exec(side ?? '')?.slice(1).join('-');
+    return SPOKEN.includes(lang) ? lang : undefined;
+  };
+  const [frontLang, backLang] = [langOf(front), langOf(back)];
+  return { ...(frontLang && { frontLang }), ...(backLang && { backLang }) };
+}
+
 /** The plain-text front and back of the card made from `values` by template `ord`. */
 export function renderCard(notetype, values, ord) {
   const fields = new Map(notetype.fields.map((name, i) => [name, values[i] ?? '']));
@@ -507,6 +523,8 @@ function convert(all, now) {
         result.blank++;
         continue;
       }
+      // The deck is read in the languages its first card's template names.
+      if (!cards.length) Object.assign(settings, templateLangs(notetype.templates[row.ord] ?? notetype.templates[0] ?? {}));
       text += front.length + back.length;
       if (text > MAX_TEXT) throw new Error(TOO_LARGE);
       if (/\[sound:/i.test(row.flds)) result.sound = true;

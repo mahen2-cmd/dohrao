@@ -1,0 +1,77 @@
+{
+  "name": "Deutsch A1",
+  "frontLang": "en-US",
+  "backLang": "de-DE",
+  "groups": [
+    { "group": "First contact", "topics": {
+      "greetings": "Greetings and goodbyes",
+      "introductions": "Introducing yourself",
+      "countries_languages": "Countries and languages",
+      "polite_phrases": "Polite phrases",
+      "understanding": "Asking someone to repeat or explain" } },
+    { "group": "Numbers and time", "topics": {
+      "numbers": "Numbers",
+      "clock_time": "Telling the time",
+      "days_months": "Days, months and seasons",
+      "dates_when": "Dates and time words" } },
+    { "group": "Basic grammar", "topics": {
+      "present_regular": "Present tense: regular verbs",
+      "sein_haben": "Sein and haben",
+      "irregular_present": "Present tense: fährt, isst, liest",
+      "question_words": "Question words",
+      "yes_no_questions": "Yes or no questions, doch",
+      "plurals": "Plurals",
+      "accusative": "Accusative: den, einen",
+      "possessives": "Mein, dein, sein, ihr",
+      "negation": "Nicht and kein",
+      "modal_verbs": "Können, müssen, wollen, möchte",
+      "separable_verbs": "Separable verbs",
+      "imperatives": "Imperatives",
+      "object_pronouns": "Mich, dir, ihm, uns",
+      "prepositions_place": "Prepositions of place",
+      "word_order": "Word order and connectors",
+      "past_first_steps": "First past tense: war, hatte, habe gemacht" } },
+    { "group": "People and home", "topics": {
+      "family": "Family",
+      "people_descriptions": "Describing people",
+      "rooms_home": "Rooms and home",
+      "furniture_objects": "Furniture and objects",
+      "daily_routine": "Daily routine",
+      "colours_adjectives": "Colours and common adjectives" } },
+    { "group": "Food and shopping", "topics": {
+      "food": "Food",
+      "drinks": "Drinks",
+      "restaurant": "At the restaurant",
+      "shopping": "Shopping",
+      "prices_quantities": "Prices and quantities",
+      "clothes": "Clothes" } },
+    { "group": "Out and about", "topics": {
+      "transport": "Transport",
+      "directions": "Directions",
+      "travel_hotel": "Travel and hotel",
+      "weather_nature": "Weather and nature",
+      "city_places": "Places in town" } },
+    { "group": "Everyday life", "topics": {
+      "school_learning": "Learning and school",
+      "work_jobs": "Work and jobs",
+      "free_time": "Free time and hobbies",
+      "phone_internet": "Phone and internet",
+      "body_health": "Body and health",
+      "post_bank_offices": "Post, bank and offices",
+      "forms_signs": "Forms, signs and announcements",
+      "invitations_appointments": "Invitations and appointments",
+      "common_verbs": "Common verbs" } }
+  ],
+  "units": [
+    ["present_regular", "sein_haben", "family", "food", "school_learning"],
+    ["greetings", "numbers", "irregular_present", "transport", "work_jobs"],
+    ["question_words", "yes_no_questions", "people_descriptions", "drinks", "free_time"],
+    ["introductions", "clock_time", "plurals", "directions", "phone_internet"],
+    ["accusative", "possessives", "rooms_home", "restaurant"],
+    ["countries_languages", "negation", "modal_verbs", "furniture_objects", "shopping", "travel_hotel", "body_health"],
+    ["days_months", "separable_verbs", "post_bank_offices"],
+    ["polite_phrases", "imperatives", "object_pronouns", "daily_routine", "prices_quantities", "weather_nature", "forms_signs"],
+    ["dates_when", "prepositions_place", "invitations_appointments"],
+    ["understanding", "word_order", "past_first_steps", "colours_adjectives", "clothes", "city_places", "common_verbs"]
+  ]
+}

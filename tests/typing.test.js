@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { ACCENTS, ACCENT_MARKS, accentMark, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck, normaliseAnswer } from '../js/typing.js';
+import { ACCENTS, ACCENT_MARKS, accentMark, accentsFor, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck, normaliseAnswer } from '../js/typing.js';
 
 const deck = { frontLang: 'en-GB', backLang: 'pt-PT' };
 const expect = (back) => expectedAnswer({ front: 'x', back }, deck);
@@ -118,6 +118,30 @@ test('marks that make no Portuguese letter are left alone', () => {
   for (const v of ['b~', "x'", 'i^', 'u`', 'a,', '~', 'é~', '']) assert.equal(accentMark(v, v.length), null, v);
 });
 
-test('every accent button letter has a mark', () => {
-  for (const letter of ACCENTS) assert.ok(Object.values(ACCENT_MARKS).some((m) => Object.values(m).includes(letter)), letter);
+test('every accent button letter has a mark, in Portuguese and in German', () => {
+  for (const deck of [{ backLang: 'pt-PT' }, { backLang: 'de-DE' }]) {
+    const { letters, marks } = accentsFor(deck);
+    for (const letter of letters) assert.ok(Object.values(marks).some((m) => Object.values(m).includes(letter)), letter);
+  }
+});
+
+test('a German deck has its own letters and marks, also on a reversed copy', () => {
+  for (const deck of [{ frontLang: 'en-US', backLang: 'de-DE' }, { frontLang: 'de-DE', backLang: 'en-US' }]) {
+    const { letters, marks } = accentsFor(deck);
+    assert.deepEqual(letters, ['ä', 'ö', 'ü', 'ß']);
+    assert.deepEqual(accentMark('schoo"', 6, marks), { value: 'schoö', caret: 5 });
+    assert.deepEqual(accentMark('Stras"', 6, marks), { value: 'Straß', caret: 5 });
+    assert.deepEqual(accentMark('U"', 2, marks), { value: 'Ü', caret: 1 });
+    assert.equal(accentMark('a~', 2, marks), null);
+  }
+  assert.equal(accentsFor({ backLang: 'pt-PT' }).letters, ACCENTS);
+});
+
+test('a German writing deck asks for the German', () => {
+  const deck = { frontLang: 'en-US', backLang: 'de-DE' };
+  const card = { front: 'the street', back: 'die Straße' };
+  const expected = expectedAnswer(card, deck);
+  assert.equal(expected.shown, 'die Straße');
+  assert.ok(checkAnswer('Die Straße', expected));
+  assert.ok(!checkAnswer('die Strasse', expected));
 });

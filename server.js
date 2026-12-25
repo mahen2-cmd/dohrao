@@ -47,7 +47,7 @@ const MAX_SETTINGS = 16 * 1024;
 const IMAGES_PER_DAY = 300;
 const DAY = 24 * 60 * 60 * 1000;
 // The languages a card side can be read in; an empty one means the voice's own.
-const TTS_LANGS = ['pt-PT', 'pt-BR', 'en-US', 'en-GB', 'ur-PK'];
+const TTS_LANGS = ['pt-PT', 'pt-BR', 'de-DE', 'en-US', 'en-GB', 'ur-PK'];
 // Sign-up, login and admin forms are small; this keeps huge passwords from burning CPU.
 const MAX_FORM = 16 * 1024;
 // An Anki package carries its images, so it may be much larger.

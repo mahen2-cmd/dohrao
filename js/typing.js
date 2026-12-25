@@ -1,9 +1,9 @@
 // Typed answers on writing decks: what counts as right, where a wrong answer differs, and
 // which ratings each outcome allows. Pure, so the study screen and the tests share it.
 import { hasRichContent, speechText, splitMore } from './content.js';
-import { englishSide, portugueseSide } from './urdu.js';
+import { englishSide, learnedLang, portugueseSide } from './urdu.js';
 
-/** The accent buttons under the answer box, in order. */
+/** The accent buttons under the answer box on a Portuguese deck, in order. */
 export const ACCENTS = ['á', 'à', 'â', 'ã', 'ç', 'é', 'ê', 'í', 'ó', 'ô', 'õ', 'ú'];
 
 /**
@@ -18,16 +18,24 @@ export const ACCENT_MARKS = {
   ',': { c: 'ç' },
 };
 
+/** The same for a German deck: a" ä, o" ö, u" ü, s" ß. */
+export const GERMAN_ACCENTS = ['ä', 'ö', 'ü', 'ß'];
+export const GERMAN_MARKS = { '"': { a: 'ä', o: 'ö', u: 'ü', s: 'ß' } };
+
+/** A deck's accent buttons and the marks that type them. */
+export const accentsFor = (deck) =>
+  learnedLang(deck) === 'de' ? { letters: GERMAN_ACCENTS, marks: GERMAN_MARKS } : { letters: ACCENTS, marks: ACCENT_MARKS };
+
 /**
  * The text with the letter and mark just before `caret` made into one accented letter, and where
  * the caret then is; null when those two characters are not a letter and its mark.
  */
-export function accentMark(value, caret) {
+export function accentMark(value, caret, marks = ACCENT_MARKS) {
   if (caret < 2) return null;
   const letter = value[caret - 2];
-  const accented = ACCENT_MARKS[value[caret - 1]]?.[letter.toLowerCase()];
+  const accented = marks[value[caret - 1]]?.[letter.toLowerCase()];
   if (!accented) return null;
-  const replaced = letter === letter.toLowerCase() ? accented : accented.toUpperCase();
+  const replaced = letter === letter.toLowerCase() || accented === 'ß' ? accented : accented.toUpperCase();
   return { value: value.slice(0, caret - 2) + replaced + value.slice(caret), caret: caret - 1 };
 }
 

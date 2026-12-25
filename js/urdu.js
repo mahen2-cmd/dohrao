@@ -16,14 +16,22 @@ export const switchedFront = (row) => row.front ?? (row.urdu === 1 ? 'ur' : 'en'
 
 const SIDES = ['front', 'back'];
 
+/** The languages decks teach, beside the English. */
+const LEARNED = ['pt', 'de'];
+const baseLang = (lang) => String(lang ?? '').slice(0, 2);
+
 /**
- * The side of a card that holds Portuguese. A reversed copy swaps the sides. In a given deck the
+ * The side of a card that holds the language being learned: Portuguese, or German. A reversed copy swaps the sides. In a given deck the
  * owner's language decides: a person's own choice of voice does not move the words.
  */
 export function portugueseSide(card, deck) {
-  const backIsPortuguese = String(deck.original?.backLang ?? deck.backLang ?? '').startsWith('pt');
-  return backIsPortuguese !== Boolean(card.reversed) ? 'back' : 'front';
+  const backIsLearned = LEARNED.includes(baseLang(deck.original?.backLang ?? deck.backLang));
+  return backIsLearned !== Boolean(card.reversed) ? 'back' : 'front';
 }
+
+/** The language a deck teaches, as 'pt' or 'de'. Portuguese when neither side names one. */
+export const learnedLang = (deck) =>
+  [deck.original?.backLang ?? deck.backLang, deck.original?.frontLang ?? deck.frontLang].map(baseLang).find((lang) => LEARNED.includes(lang)) ?? 'pt';
 
 /** The side of a card that holds English: the other one. */
 export const englishSide = (card, deck) => SIDES[1 - SIDES.indexOf(portugueseSide(card, deck))];

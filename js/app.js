@@ -23,8 +23,8 @@ import { deckClips, hasSpeech, heardOnly, sideSpeech, speaksSide, urduShown } fr
 import * as store from './store.js';
 import { createStudyClock, formatStudyTime, isStudying, wordCount } from './studytime.js';
 import { effectiveTopic, filterLabel, inFilter, readableTopicName, resolveFilter, topicKeyFromFileName, topicLabel } from './topics.js';
-import { ACCENTS, ACCENT_MARKS, accentMark, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck } from './typing.js';
-import { canTranslateDecks, englishSide, frontShows, portugueseText } from './urdu.js';
+import { accentMark, accentsFor, allowedRatings, checkAnswer, diffAnswer, expectedAnswer, isWritingDeck } from './typing.js';
+import { canTranslateDecks, englishSide, frontShows, learnedLang, portugueseText } from './urdu.js';
 
 const app = document.getElementById('app');
 
@@ -437,6 +437,7 @@ async function uploadImage(blob) {
 
 const LANGUAGES = [
   ['pt-PT', 'Portuguese (Portugal)'],
+  ['de-DE', 'German'],
   ['en-US', 'English (US)'],
   ['en-GB', 'English (UK)'],
 ];
@@ -1003,7 +1004,7 @@ function openDeckDialog(deck) {
         h('label', { class: 'field' }, h('span', null, 'Front shows'), frontShowsSelect),
         h('label', { class: 'field' }, h('span', null, 'Urdu writing'), urduScript),
       ),
-      h('small', { class: 'field-note' }, 'Urdu comes from Google Translate. The back stays Portuguese.'),
+      h('small', { class: 'field-note' }, 'Urdu comes from Google Translate. The back stays as it is.'),
     ],
     deck && [
       h('label', { class: 'check', style: 'margin-top: 16px' }, hidden, 'Hide deck from the list'),
@@ -1222,7 +1223,7 @@ function urduEditor(card, deck, onKeydown) {
   }
   const stale =
     card.urduBy === 'manual' && Boolean(card.urdu) && card.urduOf !== portugueseText(card, deck)
-      ? h('small', { class: 'field-note urdu-note' }, 'The Portuguese has changed since this Urdu was written.')
+      ? h('small', { class: 'field-note urdu-note' }, 'The answer has changed since this Urdu was written.')
       : null;
   const fields = h(
     'div',
@@ -4483,14 +4484,17 @@ const typingAnswer = () => route().view === 'study' && document.activeElement?.c
 
 /** The answer box of a typed card, with the accent letters under it. Enter checks. */
 function answerBox(expected) {
+  const deck = store.deck(session.deckId);
+  const lang = learnedLang(deck);
+  const { letters, marks } = accentsFor(deck);
   let marked = null; // the last mark swapped for its accent, which Backspace can undo
   const box = h('input', {
-    class: 'typed-answer', type: 'text', lang: 'pt', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off',
+    class: 'typed-answer', type: 'text', lang, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off',
     'aria-label': 'Your answer', placeholder: 'Type the answer', value: session.typed,
     oninput: (e) => {
       marked = null;
       // A mark typed after its letter (a~, c,) becomes the accented letter.
-      const swap = e.inputType === 'insertText' && !e.isComposing && accentMark(box.value, box.selectionStart);
+      const swap = e.inputType === 'insertText' && !e.isComposing && accentMark(box.value, box.selectionStart, marks);
       if (swap) {
         marked = { before: box.value, after: swap.value, caret: swap.caret };
         box.value = swap.value;
@@ -4530,24 +4534,24 @@ function answerBox(expected) {
     'div',
     { class: 'accents', 'aria-label': 'Accented letters' },
     // pointerdown is stopped so the box keeps the keyboard (and a phone keeps it open).
-    ACCENTS.map((letter) => h('button', { type: 'button', tabindex: '-1', lang: 'pt', title: `Or type ${markFor(letter)}`, onpointerdown: (e) => e.preventDefault(), onclick: () => insert(letter) }, letter)),
+    letters.map((letter) => h('button', { type: 'button', tabindex: '-1', lang, title: `Or type ${markFor(letter, marks)}`, onpointerdown: (e) => e.preventDefault(), onclick: () => insert(letter) }, letter)),
   );
-  return h('div', { class: 'typed' }, box, accents, accentKey());
+  return h('div', { class: 'typed' }, box, accents, accentKey(letters, marks, lang));
 }
 
 /** The key to typing accents from a keyboard: each accented letter beside the letter and mark that make it. */
-const accentKey = () =>
+const accentKey = (letters, marks, lang) =>
   h(
     'aside',
     { class: 'accent-key', 'aria-label': 'Typing accents' },
     h('h2', null, 'Typing accents'),
     h('p', null, 'Type the letter, then the mark:'),
-    h('dl', null, ACCENTS.map((letter) => h('div', null, h('dt', null, h('kbd', null, markFor(letter))), h('span', { class: 'arrow', 'aria-hidden': 'true' }, '→'), h('dd', { lang: 'pt' }, letter)))),
+    h('dl', null, letters.map((letter) => h('div', null, h('dt', null, h('kbd', null, markFor(letter, marks))), h('span', { class: 'arrow', 'aria-hidden': 'true' }, '→'), h('dd', { lang }, letter)))),
   );
 
 /** The letter and mark that type an accented letter, such as "a~" for ã. */
-function markFor(accented) {
-  for (const [mark, letters] of Object.entries(ACCENT_MARKS)) {
+function markFor(accented, marks) {
+  for (const [mark, letters] of Object.entries(marks)) {
     const base = Object.keys(letters).find((l) => letters[l] === accented);
     if (base) return base + mark;
   }
@@ -4556,11 +4560,12 @@ function markFor(accented) {
 
 /** What was typed, marked right, or wrong with its mistakes highlighted. */
 function typedResult(expected) {
-  if (session.correct) return h('div', { class: 'typed-result right', lang: 'pt' }, icon('check'), h('span', null, session.typed.trim()));
+  const lang = learnedLang(store.deck(session.deckId));
+  if (session.correct) return h('div', { class: 'typed-result right', lang }, icon('check'), h('span', null, session.typed.trim()));
   const runs = diffAnswer(session.typed.trim(), expected);
   return h(
     'div',
-    { class: 'typed-result wrong', lang: 'pt' },
+    { class: 'typed-result wrong', lang },
     runs.length ? runs.map((r) => (r.ok ? r.text : h('mark', null, r.text))) : h('span', { class: 'none' }, 'No answer'),
   );
 }

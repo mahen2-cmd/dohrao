@@ -18,7 +18,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const DEFAULT_VOICE = 'pt-PT-RaquelNeural';
-// Voices for Azure and Edge in the other languages a card side can be read in.
+// Voices for Azure and Edge in the other languages a card side can be read in. German has none on
+// purpose: it is always read by Google Translate, even where Azure has a key.
 const VOICES = { 'en-US': 'en-US-JennyNeural', 'en-GB': 'en-GB-SoniaNeural', 'ur-PK': 'ur-PK-UzmaNeural' };
 const PIPER_LANG = 'pt-PT';
 const MAX_TEXT = 2000;

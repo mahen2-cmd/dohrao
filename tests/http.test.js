@@ -655,7 +655,7 @@ test('speech is only made in the languages the app reads', async (t) => {
   const tts = { ...fakeTts, speak: async (text, lang) => (spoken.push(lang), { body: Buffer.from('x'), type: 'audio/mpeg' }) };
   const { port, invite } = await start(t, { tts });
   const { cookie } = await signUp(port, invite);
-  for (const lang of ['pt-PT', 'pt-BR', 'en-US', 'en-GB', 'ur-PK']) {
+  for (const lang of ['pt-PT', 'pt-BR', 'de-DE', 'en-US', 'en-GB', 'ur-PK']) {
     assert.equal((await call(port, 'GET', `api/tts?text=hi&lang=${lang}`, { cookie })).status, 200, lang);
   }
   // No language means the voice's own, as before.
@@ -666,7 +666,7 @@ test('speech is only made in the languages the app reads', async (t) => {
     assert.equal(res.status, 400, lang);
     assert.deepEqual(res.json, { error: 'bad-request' });
   }
-  assert.deepEqual(spoken, ['pt-PT', 'pt-BR', 'en-US', 'en-GB', 'ur-PK', '', null]);
+  assert.deepEqual(spoken, ['pt-PT', 'pt-BR', 'de-DE', 'en-US', 'en-GB', 'ur-PK', '', null]);
 });
 
 test('each person may ask for 120 pieces of speech a minute', async (t) => {

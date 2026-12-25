@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { zstdCompressSync } from 'node:zlib';
 
-import { htmlToText, readAnkiCollection, readAnkiPackage, renderCard, topicFromTags } from '../anki.js';
+import { htmlToText, readAnkiCollection, readAnkiPackage, renderCard, templateLangs, topicFromTags } from '../anki.js';
 import { DAY, Rating, State, dayStart, daysElapsed, preview } from '../js/fsrs.js';
 import * as store from '../js/store.js';
 import { PNG, zip } from './zip.js';
@@ -171,7 +171,7 @@ function checkDeck({ decks, suspended, blank }) {
   assert.equal(blank, 0);
   const [deck] = decks;
   assert.equal(deck.name, 'Languages::Portuguese');
-  assert.deepEqual(deck.settings, { scheduler: 'fsrs', newPerDay: 15, retention: 0.9, easyInterval: 4 });
+  assert.deepEqual(deck.settings, { scheduler: 'fsrs', newPerDay: 15, retention: 0.9, easyInterval: 4, backLang: 'pt-PT' });
   assert.deepEqual(deck.custom, []);
   assert.equal(deck.cards.length, 8);
 
@@ -241,7 +241,7 @@ test('keeps FSRS, its parameters and each card’s memory state', async () => {
   const cards = [{ ...CARDS[0], data: JSON.stringify({ s: 12.5, d: 5.25, lrt }) }];
   const config = blob(pbFloats(1, [1, 10]), pbFloats(2, [10]), pbFloats(6, FSRS_PARAMS), pbVarint(9, 20), pbFloat(11, 2.1), [...tag(16, 0), 0x94, 0x9d, 0x02], pbFloat(37, 0.85));
   const { decks } = await readAnkiCollection(current({ fsrs: true, cards, config }), NOW);
-  assert.deepEqual(decks[0].settings, { scheduler: 'fsrs', newPerDay: 20, retention: 0.85, easyInterval: 0, fsrsParams: FSRS_PARAMS });
+  assert.deepEqual(decks[0].settings, { scheduler: 'fsrs', newPerDay: 20, retention: 0.85, easyInterval: 0, fsrsParams: FSRS_PARAMS, backLang: 'pt-PT' });
   assert.deepEqual(decks[0].custom, [], 'ease settings do not matter with FSRS');
   const [card] = decks[0].cards;
   assert.equal(card.stability, 12.5);
@@ -331,6 +331,13 @@ test('fills in templates: conditional sections, hints and reversed cards', () =>
   assert.deepEqual(renderCard(notetype, ['cão', 'dog', 'animal'], 0), { front: 'cão\n(animal)', back: 'dog' });
   assert.deepEqual(renderCard(notetype, ['cão', 'dog', ''], 0), { front: 'cão', back: 'dog (no note)' });
   assert.deepEqual(renderCard(notetype, ['cão', 'dog', ''], 1), { front: 'dog', back: 'cão' });
+});
+
+test("a deck is read in the languages its template's speech tags name", () => {
+  assert.deepEqual(templateLangs({ front: '{{Front}}', back: '{{FrontSide}}<hr>{{Back}}{{tts de_DE:Back}}' }), { backLang: 'de-DE' });
+  assert.deepEqual(templateLangs({ front: '{{Front}}{{tts en_GB voices=A,B speed=1.1:Front}}', back: '{{Back}}' }), { frontLang: 'en-GB' });
+  assert.deepEqual(templateLangs({ front: '{{Front}}', back: '{{Back}}' }), {});
+  assert.deepEqual(templateLangs({ front: '{{Front}}', back: '{{tts ja_JP:Back}}' }), {}, 'no voice for it here');
 });
 
 test('importing into Recall adds decks once and makes the cards due as in Anki', async () => {

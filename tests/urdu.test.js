@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { portugueseSide, englishSide, needsUrdu, frontShows, shownSide } from '../js/urdu.js';
+import { portugueseSide, englishSide, learnedLang, needsUrdu, frontShows, shownSide } from '../js/urdu.js';
 
 const deck = { urdu: true, frontLang: 'en-US', backLang: 'pt-PT' };
 const card = { front: 'Where do you live?', back: 'Onde moras?' };
@@ -8,6 +8,16 @@ test('Portuguese is the back, or the front of a reversed copy', () => {
   assert.equal(portugueseSide(card, deck), 'back');
   assert.equal(portugueseSide({ ...card, reversed: true }, deck), 'front');
   assert.equal(englishSide({ ...card, reversed: true }, deck), 'back');
+});
+test('a German deck works the same way', () => {
+  const german = { urdu: true, frontLang: 'en-US', backLang: 'de-DE' };
+  const wo = { front: 'Where do you live?', back: 'Wo wohnst du?' };
+  assert.equal(portugueseSide(wo, german), 'back');
+  assert.equal(englishSide(wo, german), 'front');
+  // A reversed copy swaps the deck's languages and marks its cards.
+  assert.equal(portugueseSide({ front: wo.back, back: wo.front, reversed: true }, { ...german, frontLang: 'de-DE', backLang: 'en-US' }), portugueseSide({ ...card, reversed: true }, { ...deck, frontLang: 'pt-PT', backLang: 'en-US' }));
+  assert.equal(learnedLang(german), 'de');
+  assert.equal(learnedLang(deck), 'pt');
 });
 test('needsUrdu', () => {
   assert.equal(needsUrdu(card, deck), true);

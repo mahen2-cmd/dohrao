@@ -24,6 +24,13 @@ test('toUrdu sends the Portuguese to the gtx endpoint', async () => {
   assert.equal(url.searchParams.get('q'), 'Onde moras?');
 });
 
+test('toUrdu can start from German', async () => {
+  let url;
+  const t = createTranslator({ fetch: async (u) => ((url = new URL(u)), { ok: true, json: async () => ONE }) });
+  await t.toUrdu('Wo wohnst du?', 'de');
+  assert.equal(url.searchParams.get('sl'), 'de');
+});
+
 test('toUrdu fails on a bad status', async () => {
   const t = createTranslator({ fetch: async () => ({ ok: false, status: 429 }) });
   await assert.rejects(t.toUrdu('Olá'), /google-429/);

@@ -1,4 +1,4 @@
-// Translation of a card's Portuguese into Urdu, through Google's public gtx endpoint.
+// Translation of a card's Portuguese (or German) into Urdu, through Google's public gtx endpoint.
 const ENDPOINT = 'https://translate.googleapis.com/translate_a/single';
 
 /** Reads Google's array response: the Urdu script and its romanisation. */
@@ -15,8 +15,8 @@ export function parseGoogle(json) {
 
 export function createTranslator({ fetch = globalThis.fetch, timeoutMs = 15000 } = {}) {
   return {
-    async toUrdu(text) {
-      const params = new URLSearchParams({ client: 'gtx', sl: 'pt', tl: 'ur', q: text });
+    async toUrdu(text, from = 'pt') {
+      const params = new URLSearchParams({ client: 'gtx', sl: from, tl: 'ur', q: text });
       params.append('dt', 't');
       params.append('dt', 'rm');
       const res = await fetch(`${ENDPOINT}?${params}`, { signal: AbortSignal.timeout(timeoutMs) });
