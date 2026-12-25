@@ -141,7 +141,8 @@ async function handle(db, r, m, now, send) {
   db.prepare(`UPDATE reminders SET ${MARK[m.kind]} = ? WHERE user_id = ?`).run(m.day.key, userId);
   if (now - m.at >= LATE_LIMIT * 60000) return;
   if (m.kind === 'followup' && r.first_pushed !== m.day.key) return;
-  const view = buildView(db, userId, now);
+  // Cards on reserve are never due.
+  const view = buildView(db, userId, now, { studied: true });
   if (view.daily[m.day.key] > 0) return;
   const due = dueTotal(view, m.day.start, m.day.end);
   if (due === 0) return;

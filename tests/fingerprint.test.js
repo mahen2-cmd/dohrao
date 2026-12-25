@@ -9,7 +9,7 @@ import { createRecallServer } from '../server.js';
 import { openDb } from '../server/db.js';
 import { createUser, createInvite } from '../server/auth.js';
 import { applyChanges, buildView } from '../server/sync.js';
-import { assignDeck, setUrduSwitch } from '../server/admin.js';
+import { assignDeck, unassignDeck, setUrduSwitch } from '../server/admin.js';
 import { fingerprintOf } from '../server/fingerprint.js';
 import { overlay } from '../js/overlay.js';
 import { dayKey } from '../js/progress.js';
@@ -145,7 +145,7 @@ test('a sync from a current copy returns the new fingerprint, equal to the next 
     fp = res.json.fingerprint;
     const fresh = await call(port, 'GET', 'api/state', { cookie });
     assert.equal(etagOf(fresh), fp, name);
-    assert.equal(fingerprintOf(copy, 'Fake'), fp, `${name}: the phone's copy equals the server's`);
+    assert.equal(fingerprintOf(copy, 'Fake'), fingerprintOf(fresh.json, 'Fake'), `${name}: the phone's copy equals the server's`);
     const again = await call(port, 'GET', 'api/state', { cookie, headers: { 'If-None-Match': `"${fp}"` } });
     assert.equal(again.status, 304, name);
   }
@@ -198,7 +198,7 @@ test('a sync to a given deck returns a fingerprint that matches the next api/sta
   assert.equal(res.json.fingerprint, etagOf(fresh));
   overlay(copy, changes);
   copy.savedAt = changes.savedAt;
-  assert.equal(fingerprintOf(copy, 'Fake'), etagOf(fresh));
+  assert.equal(fingerprintOf(copy, 'Fake'), fingerprintOf(fresh.json, 'Fake'));
 });
 
 test('a sync without base behaves as before', async (t) => {
@@ -210,8 +210,94 @@ test('a sync without base behaves as before', async (t) => {
   assert.deepEqual(odd.json, { rejected: [] });
 });
 
-test('the view the server fingerprints is the one api/state sends', async (t) => {
-  const { port, db, cookie, userId } = await ben(t);
-  const res = await call(port, 'GET', 'api/state', { cookie });
-  assert.equal(etagOf(res), fingerprintOf(buildView(db, userId, NOW), 'Fake'));
+/** Ben with two decks of his own and one given to him, part studied, with a card he added to it. */
+async function mixed(t) {
+  const b = await ben(t);
+  const { port, db, admin, cookie, userId } = b;
+  const given = { id: 'g1', name: 'Portuguese', created: NOW, frontLang: 'en-US', backLang: 'pt-PT' };
+  applyChanges(db, admin.id, { decks: [given], cards: [1, 2, 3].map((n) => ({ id: `g${n}c`, deckId: 'g1', front: `one ${n}`, back: `um "${n}"`, created: NOW + n, updated: NOW })) }, NOW);
+  assignDeck(db, { ownerId: admin.id, deckId: 'g1', userIds: [userId] }, NOW);
+  const changes = {
+    decks: [{ id: 'd2', name: 'French', created: NOW, frontLang: 'fr', backLang: 'en', saveAudio: false }],
+    cards: [
+      { id: 'c2', deckId: 'd2', front: 'oui\n"x"', back: 'sim ção', created: NOW, updated: NOW, reserved: true, order: 0 },
+      { id: 'c3', deckId: 'd2', front: 'non', back: 'no', created: NOW, updated: NOW, state: 2, due: NOW - DAY, reps: 1 },
+      { id: 'm1', deckId: 'g1', front: 'mine', back: 'meu', created: NOW, updated: NOW, mine: true },
+    ],
+    savedAt: NOW + 1,
+  };
+  assert.deepEqual((await call(port, 'POST', 'api/sync', { cookie, body: changes })).json.rejected, []);
+  return b;
+}
+
+const getParts = (b) => call(b.port, 'GET', 'api/state', { cookie: b.cookie, headers: { 'X-Parts': '1' } });
+const sendParts = (b, parts) => call(b.port, 'POST', 'api/state', { cookie: b.cookie, body: { parts } });
+
+test('api/state sends the view as the server builds it, and the studied view leaves out only the reserve', async (t) => {
+  const b = await mixed(t);
+  const res = await call(b.port, 'GET', 'api/state', { cookie: b.cookie });
+  const view = buildView(b.db, b.userId, NOW);
+  assert.deepEqual(res.json, JSON.parse(JSON.stringify(view)));
+  assert.equal(view.cards.length, 7);
+  const studied = buildView(b.db, b.userId, NOW, { studied: true });
+  assert.deepEqual(studied.cards, view.cards.filter((c) => !c.reserved));
+});
+
+test('a device that sends its marks gets only the cards of the decks that changed', async (t) => {
+  const b = await mixed(t);
+  const { json: all } = await getParts(b);
+  assert.deepEqual(Object.keys(all.parts).sort(), ['d1', 'd2', 'g1']);
+  const same = (await sendParts(b, all.parts)).json;
+  assert.deepEqual([same.keep.sort(), same.cards], [['d1', 'd2', 'g1'], []]);
+
+  const card2 = all.cards.find((c) => c.id === 'c2');
+  const steps = [
+    ['an answer', () => applyChanges(b.db, b.userId, { cards: [{ ...all.cards.find((c) => c.id === 'c3'), reps: 5 }] }, NOW), ['d2']],
+    ['a card moved', () => applyChanges(b.db, b.userId, { cards: [{ ...card2, deckId: 'd1' }] }, NOW), ['d1', 'd2']],
+    ['a card deleted', () => applyChanges(b.db, b.userId, { deletedCards: ['c1'] }, NOW), ['d1']],
+    ["the owner's edit of a given card", () => applyChanges(b.db, b.admin.id, { cards: [{ id: 'g1c', deckId: 'g1', front: 'new', back: 'novo', created: NOW, updated: NOW }] }, NOW), ['g1']],
+    ['a given card studied', () => applyChanges(b.db, b.userId, { cards: [{ ...all.cards.find((c) => c.id === 'g2c'), reserved: false }] }, NOW), ['g1']],
+    ['a setting of the deck', () => applyChanges(b.db, b.userId, { decks: [{ ...all.decks.find((d) => d.id === 'd2'), newPerDay: 3 }] }, NOW), ['d2']],
+    ['the deck taken away', () => unassignDeck(b.db, { ownerId: b.admin.id, deckId: 'g1', userIds: [b.userId] }), []],
+    ['settings', () => applyChanges(b.db, b.userId, { settings: { theme: 'dark' } }, NOW), []],
+  ];
+  let { parts } = all;
+  let etag = null;
+  for (const [name, act, changed] of steps) {
+    const before = (await getParts(b)).json;
+    act();
+    const res = await sendParts(b, parts);
+    const view = buildView(b.db, b.userId, NOW);
+    const { parts: marks, keep, ...rest } = res.json;
+    const kept = new Set(keep);
+    assert.deepEqual(view.decks.map((d) => d.id).filter((id) => !kept.has(id)), changed, name);
+    // The cards kept and the cards sent are together the whole view.
+    const cards = [...before.cards.filter((c) => kept.has(c.deckId)), ...res.json.cards];
+    const inOrder = (v) => ({ ...v, cards: [...v.cards].sort((x, y) => (x.id < y.id ? -1 : 1)) });
+    assert.deepEqual(inOrder({ ...rest, cards }), inOrder(JSON.parse(JSON.stringify(view))), name);
+    assert.notEqual(etagOf(res), etag, name);
+    parts = marks;
+    etag = etagOf(res);
+  }
+});
+
+test('a device with marks is told its copy is stale before anything is sent', async (t) => {
+  const b = await mixed(t);
+  const res = await call(b.port, 'GET', 'api/state', { cookie: b.cookie, headers: { 'X-Parts': 'have', 'If-None-Match': '"old"' } });
+  assert.deepEqual([res.status, res.json], [200, { stale: true }]);
+  const now = await call(b.port, 'GET', 'api/state', { cookie: b.cookie, headers: { 'X-Parts': 'have', 'If-None-Match': res.headers.etag } });
+  assert.equal(now.status, 304);
+  for (const parts of [undefined, null, 'x', []]) assert.equal((await sendParts(b, parts)).status, 400);
+});
+
+test('a sync gives the new marks of the decks it touched', async (t) => {
+  const b = await mixed(t);
+  const before = await getParts(b);
+  const c3 = before.json.cards.find((c) => c.id === 'c3');
+  const res = await call(b.port, 'POST', 'api/sync', { cookie: b.cookie, body: { cards: [{ ...c3, reps: 9 }], savedAt: NOW + 5, base: etagOf(before) } });
+  const after = await getParts(b);
+  assert.equal(res.json.fingerprint, etagOf(after));
+  assert.deepEqual(res.json.parts, { d2: after.json.parts.d2 });
+  assert.notEqual(after.json.parts.d2, before.json.parts.d2);
+  assert.deepEqual({ ...before.json.parts, ...res.json.parts }, after.json.parts);
 });

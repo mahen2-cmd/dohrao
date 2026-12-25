@@ -2,7 +2,8 @@
 
 import * as api from './api.js';
 import { overlay } from './overlay.js';
-import { readCopy, writeCopy, deleteCopy, lastUser, setLastUser, getItem, setItem, removeItem } from './localcopy.js';
+import { CardBook } from './cardbook.js';
+import { readHead, readCards, writeParts, deleteCopy, lastUser, setLastUser, getItem, setItem, removeItem } from './localcopy.js';
 import { dayKey, streakOf } from './progress.js';
 import { DEFAULT_NEW_PER_DAY, queueOf } from './queue.js';
 import { readableTopicName, prefixGroup, resolveFilter, inFilter, effectiveTopic } from './topics.js';
@@ -43,7 +44,8 @@ export const DECK_DEFAULTS = {
 // `reviews` holds the answers logged here since the state was loaded, one entry each, and
 // `reviewsUndone` the ids of those taken back by undo; the server keeps the full log.
 // `time` holds the active study time, time[day][deckId] in whole seconds.
-const emptyState = () => ({ version: 1, decks: [], cards: [], daily: {}, log: {}, time: {}, settings: {}, reviews: [], reviewsUndone: [] });
+// The cards are kept apart, in `book`.
+const emptyState = () => ({ version: 1, decks: [], daily: {}, log: {}, time: {}, settings: {}, reviews: [], reviewsUndone: [] });
 
 // The most an answer's time is counted as, as in Anki.
 export const MAX_DURATION = 60_000;
@@ -53,6 +55,7 @@ export const MAX_ACTIVE = 3_600_000;
 export const REVIEWS_PER_SYNC = 5_000;
 
 let state = emptyState();
+let book = new CardBook();
 
 // ---- Persistence ------------------------------------------------------------
 // The state lives on the server, which keeps each user's own. It is loaded from `api/state`,
@@ -68,8 +71,19 @@ let state = emptyState();
 // signal survive the page being closed. Logging out clears both.
 
 const server = { available: false, ok: true, signedOut: false, voice: null, offline: false };
-// What the server holds, as last loaded or saved.
+// What the server holds, as last loaded or saved, but for its cards: decks and figures as JSON.
 let snapshot = snapshotOf(emptyState());
+// The cards that may differ from what the server holds: id → the server's version as JSON, or null
+// when it has none. A card is noted here (`touch`) before anything changes it, so a save looks at
+// those alone and not at the whole collection. Every change to a card must go through `touch`,
+// `insert`, `discard` or `applyLocal`: one that does not is never sent.
+let touched = new Map();
+// Each deck as JSON, by id, or null once one may have changed.
+let decksJson = null;
+// The server's mark for each deck's cards, `{ deckId: mark }`, where the cards the server gave or
+// took are known to be what is held here; with them a changed collection comes down as the decks
+// that changed.
+let parts = {};
 // The savedAt of what the server holds, kept with the device's copy.
 let snapshotSavedAt = 0;
 // The server's fingerprint of `snapshot`, or null when it is not known to match.
@@ -80,6 +94,17 @@ let fingerprint = null;
 // written: otherwise a page closed before the copy is written would reopen an older copy without
 // it. `taken` is only ever laid over that copy, never sent: the server already has it.
 let copied = null;
+// Where the cards of the copy differ from the server's: `behind`, the cards the server took since,
+// and `stale`, the decks to be written again. Each has the number of the change that put it there,
+// so a write clears only what it held; `allStale` is the number of the change after which every
+// deck is to be written, or 0.
+let behind = new Map();
+let stale = new Map();
+let changeCount = 1;
+let allStale = 1;
+// The decks whose cards the copy holds, and the tag of its last write from here (see `writeParts`).
+let chunks = new Set();
+let copyTag;
 // Copy writes started and the latest one done, so a slower earlier write never wins.
 let copyWrites = 0;
 let copiedWrite = 0;
@@ -101,7 +126,7 @@ const BODY_TIMEOUT = 60_000;
 // While offline, the server is checked again this often.
 const OFFLINE_RETRY = 60_000;
 // The device's copy is written this long after a save, so a run of answers writes it once.
-let copyDelay = 1000;
+let copyDelay = 5000;
 let offlineTimer = null;
 let copyTimer = null;
 // The background check on its way, if any.
@@ -144,14 +169,18 @@ function tell(message) {
   notify(message);
 }
 
+function jsonById(list) {
+  return new Map(list.map((x) => [x.id, JSON.stringify(x)]));
+}
+
 /**
  * Each deck and card as JSON, by id, and the daily figures, log and settings as JSON,
  * so a later state can be compared with this one.
  */
 export function snapshotOf(s) {
   return {
-    decks: new Map(s.decks.map((d) => [d.id, JSON.stringify(d)])),
-    cards: new Map(s.cards.map((c) => [c.id, JSON.stringify(c)])),
+    decks: jsonById(s.decks),
+    cards: jsonById(s.cards ?? []),
     daily: JSON.stringify(s.daily),
     log: JSON.stringify(s.log),
     time: JSON.stringify(s.time ?? {}),
@@ -189,8 +218,73 @@ function changesBetween(before, after, savedAt) {
  */
 export const diffState = (snap, s) => changesBetween(snap, snapshotOf(s), s.savedAt);
 
+/** Note a card before it is changed, so the change is sent. */
+function touch(c) {
+  if (!touched.has(c.id)) touched.set(c.id, JSON.stringify(c));
+}
+
+/** Add a new card. */
+function insert(c) {
+  if (!touched.has(c.id)) touched.set(c.id, null);
+  book.add(c);
+}
+
+/** Take cards out. */
+function discard(cards) {
+  cards.forEach(touch);
+  book.remove(cards);
+}
+
+const jsonOf = (id) => {
+  const c = book.get(id);
+  return c ? JSON.stringify(c) : null;
+};
+
+/** The JSON a card had in `versions` (id → JSON or null), as a Map of those there are. */
+const existing = (versions) => new Map([...versions].filter(([, json]) => json !== null));
+
+/** The state as a snapshot, with only the cards named in `ids`. */
+function snapshotNow(ids = touched.keys()) {
+  decksJson ??= jsonById(state.decks);
+  const cards = new Map([...ids].map((id) => [id, jsonOf(id)]));
+  return { ...snapshotOf({ ...state, decks: [], cards: [] }), decks: decksJson, cards: existing(cards) };
+}
+
 /** What the server has not taken yet, or null. */
-const unsent = () => changesBetween(snapshot, snapshotOf(state), state.savedAt);
+const unsent = () => changesBetween({ ...snapshot, cards: existing(touched) }, snapshotNow(), state.savedAt);
+
+/** What the server took that the device's copy lacks, or null. */
+function takenSince() {
+  if (!copied || (copied === snapshot && !behind.size)) return null;
+  const cards = [];
+  const gone = [];
+  for (const id of behind.keys()) {
+    const json = touched.has(id) ? touched.get(id) : jsonOf(id);
+    if (json === null) gone.push(id);
+    else cards.push(JSON.parse(json));
+  }
+  const rest = changesBetween({ ...copied, cards: new Map() }, { ...snapshot, cards: new Map() }, snapshotSavedAt);
+  if (!rest && !cards.length && !gone.length) return null;
+  return { ...rest, ...(cards.length && { cards }), ...(gone.length && { deletedCards: gone }), savedAt: snapshotSavedAt };
+}
+
+/** The server has these cards now (id → JSON, or null for one it has not): the copy is behind by them. */
+function serverTook(versions) {
+  changeCount++;
+  for (const [id, json] of versions) {
+    const had = touched.get(id);
+    if (jsonOf(id) === json) touched.delete(id);
+    else touched.set(id, json);
+    if (had === json) continue;
+    behind.set(id, changeCount);
+    for (const text of [had, json]) {
+      if (!text) continue;
+      const { deckId } = JSON.parse(text);
+      stale.set(deckId, changeCount);
+      delete parts[deckId];
+    }
+  }
+}
 
 /**
  * How many changes `changes` holds, as the person would count them: each answer, and each deck,
@@ -298,7 +392,7 @@ function writePending(kept) {
 function keepPending() {
   const changes = unsent();
   // After the session ends the next open loads from the server, which has it all.
-  const taken = copied && copied !== snapshot && !server.signedOut ? changesBetween(copied, snapshot, snapshotSavedAt) : null;
+  const taken = server.signedOut ? null : takenSince();
   writePending(changes || taken ? { unsent: changes, taken, fingerprint: taken ? fingerprint : null } : null);
   const n = waitingIn(changes);
   if (n === told || (n && !server.offline && server.ok)) return;
@@ -311,19 +405,52 @@ function keepPending() {
  * Lay changes made here over the state, leaving out those to the ids in `skip`. Answer counts
  * are merged, keeping the larger count, as the server does.
  */
-const applyLocal = (changes, skip = new Set()) => overlay(state, changes, skip);
+function applyLocal(changes, skip = new Set()) {
+  const { cards = [], deletedCards = [], ...rest } = changes;
+  for (const id of changes.deletedDecks ?? []) if (!skip.has(id)) discard(book.inDeck(id));
+  discard(deletedCards.filter((id) => !skip.has(id)).map(card).filter(Boolean));
+  overlay(state, rest, skip);
+  decksJson = null;
+  for (const c of cards) {
+    if (skip.has(c.id)) continue;
+    const here = card(c.id);
+    if (here) {
+      touch(here);
+      become(here, c);
+    } else insert(c);
+  }
+}
+
+/** Turn a card into `next`. It stays the same object, as a page may be showing it. */
+function become(c, next) {
+  const from = c.deckId;
+  for (const key of Object.keys(c)) delete c[key];
+  Object.assign(c, next);
+  if (c.deckId !== from) book.moved(c, from);
+}
+
+/** Put every card back to the server's version. */
+function takeBack() {
+  for (const [id, json] of touched) {
+    const c = book.get(id);
+    if (json === null) {
+      if (c) book.remove([c]);
+    } else if (c) become(c, JSON.parse(json));
+    else book.add(JSON.parse(json));
+  }
+  touched.clear();
+}
 
 /** Lay changes kept in the browser over the state, as loading does. */
 export const applyPending = (changes) => applyLocal(changes);
 
 // ---- The device's copy
 
-/** What the server holds, as the device's copy keeps it: the snapshot, never unsent changes. */
+/** What the server holds but for its cards, as the device's copy keeps it: the snapshot, never unsent changes. */
 function copyData() {
   return {
     version: 1,
     decks: [...snapshot.decks.values()].map((json) => JSON.parse(json)),
-    cards: [...snapshot.cards.values()].map((json) => JSON.parse(json)),
     daily: JSON.parse(snapshot.daily),
     log: JSON.parse(snapshot.log),
     time: JSON.parse(snapshot.time),
@@ -332,11 +459,39 @@ function copyData() {
   };
 }
 
+/** The server's version of a deck's cards, given `cards`, those here: unsent changes taken back. */
+function serverCards(deckId, cards) {
+  const out = [];
+  const here = new Set();
+  const version = (id) => {
+    const c = JSON.parse(touched.get(id));
+    if (c?.deckId === deckId) out.push(c);
+  };
+  for (const c of cards) {
+    if (!touched.has(c.id)) out.push(c);
+    else {
+      here.add(c.id);
+      version(c.id);
+    }
+  }
+  // Those deleted here, moved to another deck or not among the cards given.
+  for (const id of touched.keys()) if (!here.has(id)) version(id);
+  return out;
+}
+
+/** The decks the server has cards in, as far as is known here. */
+function serverDecks() {
+  const ids = new Set(book.deckIds());
+  for (const json of touched.values()) if (json) ids.add(JSON.parse(json).deckId);
+  return [...ids].filter((id) => snapshot.decks.has(id));
+}
+
 /**
- * Write the device's copy now, replacing one waiting to be written. Once it is stored, the changes
- * kept apart shrink to what it lacks. When the device refuses it (IndexedDB full), the old copy is
- * deleted rather than kept with a `taken` that would grow with every sync: the next open loads
- * from the server instead, until a copy is written again.
+ * Write the device's copy now, replacing one waiting to be written: its head, and the cards of the
+ * decks that changed since the last write. Once it is stored, the changes kept apart shrink to what
+ * it lacks. When the device refuses it (IndexedDB full), the old copy is deleted rather than kept
+ * with a `taken` that would grow with every sync: the next open loads from the server instead,
+ * until a copy is written again.
  */
 function writeCopyNow() {
   clearTimeout(copyTimer);
@@ -344,19 +499,61 @@ function writeCopyNow() {
   if (!userId || !user) return Promise.resolve();
   const who = userId;
   const written = snapshot;
+  const upTo = changeCount;
   const n = ++copyWrites;
-  return writeCopy(userId, { data: copyData(), fingerprint, voice: server.voice, user }).then(async (stored) => {
+  const known = [];
+  const texts = new Map();
+  const studied = [];
+  const reserves = {};
+  for (const id of serverDecks()) {
+    if (allStale || stale.has(id)) {
+      const cards = serverCards(id, book.inDeck(id));
+      if (!cards.length) continue;
+      texts.set(id, JSON.stringify(cards));
+      const ready = cards.filter((c) => !c.reserved);
+      studied.push(...ready);
+      reserves[id] = cards.length - ready.length;
+    } else {
+      if (!chunks.has(id)) continue;
+      studied.push(...serverCards(id, book.studied(id)).filter((c) => !c.reserved));
+      reserves[id] = book.sizes(id).reserve;
+      // Unsent changes may have moved cards on or off the reserve here.
+      for (const [cardId, json] of touched) {
+        const c = book.get(cardId);
+        const was = JSON.parse(json);
+        if (c?.deckId === id && c.reserved) reserves[id]--;
+        if (was?.deckId === id && was.reserved) reserves[id]++;
+      }
+    }
+    known.push(id);
+  }
+  const gone = [...chunks].filter((id) => !known.includes(id));
+  const from = copyTag;
+  const tag = uid();
+  const head = { data: copyData(), fingerprint, parts: { ...parts }, voice: server.voice, user, chunks: known, studied: JSON.stringify(studied), reserves, tag };
+  chunks = new Set([...chunks, ...known]);
+  copyTag = tag;
+  return writeParts(who, head, texts, gone, from).then(async (stored) => {
     if (userId !== who || n < copiedWrite) return;
+    if (stored === 'changed') {
+      // Another tab wrote the copy since: which decks it holds is not known, so all are written.
+      allStale = changeCount;
+      copyTag = undefined;
+      return n === copyWrites ? writeCopyNow() : undefined;
+    }
     if (!stored) {
       // A later write may still land; it decides.
       if (n !== copyWrites) return;
-      copied = null;
+      forgetCopy();
       keepPending();
       await deleteCopy(who);
       return;
     }
     copiedWrite = n;
     copied = written;
+    if (n === copyWrites) chunks = new Set(known);
+    if (allStale <= upTo) allStale = 0;
+    for (const list of [behind, stale]) for (const [id, at] of list) if (at <= upTo) list.delete(id);
     keepPending();
   });
 }
@@ -393,7 +590,7 @@ function within(promise, ms) {
  * must answer within it, and the state must then arrive within BODY_TIMEOUT. Throws when the
  * server cannot be reached in time.
  */
-async function getState(headers = {}, timeout) {
+async function askState({ method, headers = {}, body } = {}, timeout) {
   const controller = new AbortController();
   let timer;
   const expire = (ms) =>
@@ -407,7 +604,7 @@ async function getState(headers = {}, timeout) {
     });
   const timed = (promise, ms) => (timeout == null ? promise : Promise.race([promise, expire(ms)]));
   try {
-    const res = await timed(fetch('api/state', { cache: 'no-store', headers, signal: controller.signal }), timeout);
+    const res = await timed(fetch('api/state', { method, cache: 'no-store', headers, body, signal: controller.signal }), timeout);
     const tag = res.headers.get('ETag');
     const engine = res.headers.get('X-Tts-Engine');
     const got = {
@@ -415,24 +612,101 @@ async function getState(headers = {}, timeout) {
       fingerprint: tag ? tag.trim().replace(/^W\//, '').replace(/-(gzip|zstd|br)"$/, '"').replace(/^"|"$/g, '') || null : null,
       voice: engine == null ? undefined : decodeURIComponent(engine) || null,
     };
-    if (res.ok) got.data = normalize(await timed(res.json(), BODY_TIMEOUT));
+    if (res.ok) {
+      const answer = await timed(res.json(), BODY_TIMEOUT);
+      got.stale = answer.stale === true;
+      got.parts = answer.parts ?? {};
+      got.keep = answer.keep ?? [];
+      if (!got.stale) got.data = normalize(answer);
+    }
     return got;
   } finally {
     clearTimeout(timer);
   }
 }
 
+/** The whole state from the server, as `askState` reads it. */
+const getState = (timeout) => askState({ headers: { 'X-Parts': '1' } }, timeout);
+
 /**
- * Take `data` as the state the server holds, with its fingerprint. The device's copy no longer
- * matches it: `taken` is dropped (the server's data has it) until the copy is written again.
+ * The state from the server if it is not the one held here (a 304 says it is). When the marks of
+ * the decks held are known, only the cards of the others come down, with `keep` naming the rest.
  */
-function useState(data, print = null) {
+async function getChanges(timeout) {
+  if (!Object.keys(parts).length) {
+    return askState({ headers: { 'X-Parts': '1', ...(fingerprint && { 'If-None-Match': `"${fingerprint}"` }) } }, timeout);
+  }
+  if (fingerprint) {
+    const got = await askState({ headers: { 'X-Parts': 'have', 'If-None-Match': `"${fingerprint}"` } }, timeout);
+    if (!got.stale) return got;
+  }
+  const got = await askState({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ parts }) }, timeout);
+  // An older server knows nothing of marks.
+  return got.status === 404 || got.status === 405 ? getState(timeout) : got;
+}
+
+/** Hold the device's copy as not there: the next write writes all of it. */
+function forgetCopy() {
   copied = null;
+  behind.clear();
+  stale.clear();
+  allStale = ++changeCount;
+  chunks = new Set();
+  copyTag = undefined;
+}
+
+/**
+ * Take what the server gave as the state it holds: `data`, with its `fingerprint` and `parts`, and
+ * the cards of the decks in `keep` as they are here, without unsent changes. The device's copy no
+ * longer matches it: `taken` is dropped (the server's data has it) until the copy is written again.
+ */
+function useState({ data: { cards, ...data }, fingerprint: print = null, parts: marks = {}, keep = [] }) {
+  copied = null;
+  behind.clear();
+  changeCount++;
+  if (keep.length) {
+    takeBack();
+    const kept = new Set(keep);
+    for (const id of book.deckIds()) {
+      if (kept.has(id)) continue;
+      book.forget(id);
+      stale.set(id, changeCount);
+    }
+    for (const c of cards) {
+      if (kept.has(c.deckId)) continue;
+      book.add(c);
+      stale.set(c.deckId, changeCount);
+    }
+  } else {
+    touched.clear();
+    book = new CardBook(cards);
+    allStale = changeCount;
+  }
   state = data;
+  parts = marks;
+  decksJson = null;
   // Taken after normalize, so the defaults it fills in are not sent back as changes.
-  snapshot = snapshotOf(state);
+  snapshot = { ...snapshotNow([]), cards: new Map() };
   snapshotSavedAt = data.savedAt ?? 0;
   fingerprint = print;
+}
+
+/** Take the device's copy, read as `head` and the texts of its decks' cards, as the state. */
+function useCopy(head, texts) {
+  if (head.chunks) {
+    const data = normalize({ ...head.data, cards: [] });
+    const ready = groupByDeck(JSON.parse(head.studied).map(complete));
+    useState({ data, fingerprint: head.fingerprint, parts: head.parts });
+    book = new CardBook([], complete);
+    const known = new Set(data.decks.map((d) => d.id));
+    head.chunks.forEach((id, i) => {
+      if (known.has(id)) book.addText(id, texts[i], ready.get(id) ?? [], head.reserves[id] ?? 0);
+    });
+    chunks = new Set(head.chunks);
+    copyTag = head.tag;
+    allStale = 0;
+  } else useState({ data: normalize(head.data), fingerprint: head.fingerprint });
+  copied = snapshot;
 }
 
 /** Who is signed in, or null. */
@@ -456,7 +730,7 @@ function startOver() {
   server.offline = false;
   pendingInDb = false;
   told = 0;
-  copied = null;
+  forgetCopy();
 }
 
 /**
@@ -469,13 +743,13 @@ function startOver() {
 export async function load() {
   startOver();
   const last = await lastUser();
-  const copy = last?.id ? await readCopy(last.id) : null;
+  const copy = last?.id ? await readHead(last.id) : null;
   if (copy?.data) {
     try {
+      const texts = copy.chunks ? await readCards(last.id, copy) : [];
       userId = last.id;
       user = copy.user ?? last;
-      useState(normalize(copy.data), copy.fingerprint ?? null);
-      copied = snapshot;
+      useCopy(copy, texts);
       server.voice = copy.voice ?? null;
       server.available = true;
       const pending = await readPending();
@@ -483,7 +757,8 @@ export async function load() {
         // What the server took after the copy was written: part of what it holds, so laid over
         // the snapshot as well as the state, and never sent again.
         applyLocal(pending.taken);
-        snapshot = snapshotOf(state);
+        snapshot = { ...snapshotNow([]), cards: new Map() };
+        serverTook(new Map([...touched.keys()].map((id) => [id, jsonOf(id)])));
         snapshotSavedAt = pending.taken.savedAt ?? snapshotSavedAt;
         fingerprint = pending.fingerprint ?? null;
         copySoon();
@@ -501,7 +776,7 @@ export async function load() {
   if (!got.data) throw new Error(`load failed: ${got.status}`);
   userId = me.id;
   user = { id: me.id, name: me.name, role: me.role };
-  useState(got.data, got.fingerprint);
+  useState(got);
   server.voice = got.voice ?? null;
   server.available = true;
   // Read before the copy is written, as writing it keeps again what it lacks. What the server took
@@ -555,7 +830,7 @@ async function checkOnce() {
   let got;
   let me;
   try {
-    got = await getState(fingerprint ? { 'If-None-Match': `"${fingerprint}"` } : {}, checkTimeout);
+    got = await getChanges(checkTimeout);
     // A new state must be this user's: another person may have logged in since (in another tab).
     if (got.data) me = await within(whoAmI(), checkTimeout);
   } catch {
@@ -587,7 +862,7 @@ async function checkOnce() {
   // Something was saved or is being saved meanwhile; that is newer than what came back.
   if (writing || snapshot !== before) return AGAIN;
   const later = unsent();
-  useState(got.data, got.fingerprint);
+  useState(got);
   if (got.voice !== undefined) server.voice = got.voice;
   if (later) applyLocal(later);
   server.offline = false;
@@ -640,7 +915,7 @@ export async function logOut(endpoint) {
   startOver();
   userId = null;
   user = null;
-  useState(emptyState());
+  useState({ data: { ...emptyState(), cards: [] } });
   await deleteCopy(gone);
   await setLastUser(null);
 }
@@ -664,10 +939,10 @@ function signOut() {
 
 /**
  * Some changes were refused: start again from what the server holds, then lay over it the
- * changes made since `sent` was sent, except those to the ids in `refused`. Returns whether
+ * changes made since `sent` was sent (with `sentCards`, the cards in it), except those to the ids in `refused`. Returns whether
  * the state was reloaded.
  */
-async function reload(sent, refused) {
+async function reload(sent, sentCards, refused) {
   let got;
   try {
     got = await getState();
@@ -679,8 +954,9 @@ async function reload(sent, refused) {
     return false;
   }
   if (!got.data) return false;
-  const later = changesBetween(sent, snapshotOf(state), state.savedAt);
-  useState(got.data, got.fingerprint);
+  const before = new Map([...touched, ...sentCards]);
+  const later = changesBetween({ ...sent, cards: existing(before) }, snapshotNow(before.keys()), state.savedAt);
+  useState(got);
   if (got.voice !== undefined) server.voice = got.voice;
   if (later) applyLocal(later, refused);
   copySoon();
@@ -710,8 +986,9 @@ async function send() {
   clearTimeout(retry);
   do {
     dirty = false;
-    const next = snapshotOf(state);
-    const changes = changesBetween(snapshot, next, state.savedAt);
+    const sentCards = new Map([...touched.keys()].map((id) => [id, jsonOf(id)]));
+    const next = snapshotNow();
+    const changes = changesBetween({ ...snapshot, cards: existing(touched) }, next, state.savedAt);
     if (!changes) break;
     // A long review log goes up a part at a time: entries left out stay unsent for the next round.
     if (changes.reviews?.length > REVIEWS_PER_SYNC) {
@@ -742,14 +1019,17 @@ async function send() {
       // next check downloads the whole state.
       fingerprint = refusedAll ? null : (result.fingerprint ?? null);
       if (!refusedAll) {
-        snapshot = next;
+        snapshot = { ...next, cards: new Map() };
         snapshotSavedAt = changes.savedAt;
+        serverTook(sentCards);
+        for (const id of changes.deletedDecks ?? []) delete parts[id];
+        for (const [id, mark] of Object.entries(result.parts ?? {})) if (mark) parts[id] = mark;
         forgetSentReviews();
         copySoon();
       }
       setOk(true);
       if (refusedAll || rejected.length) {
-        if (!(await reload(next, new Set(rejected)))) {
+        if (!(await reload(next, sentCards, new Set(rejected)))) {
           if (server.signedOut) break;
           throw new Error('reload failed');
         }
@@ -792,9 +1072,29 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
 }
 
 function save() {
+  decksJson = null;
+  saveCards();
+}
+
+/** Save a change to cards and figures alone, which leaves every deck as it was. */
+function saveCards() {
   state.savedAt = Date.now();
   keepPending();
   flush();
+}
+
+const CARD_KEYS = [...Object.keys(newSchedule(0)), 'front', 'back'];
+
+/** A card with every field it needs. */
+const complete = (c) => (CARD_KEYS.every((key) => key in c) ? c : { ...newSchedule(c.created ?? Date.now()), front: '', back: '', ...c });
+
+function groupByDeck(cards) {
+  const out = new Map();
+  for (const c of cards) {
+    if (!out.has(c.deckId)) out.set(c.deckId, []);
+    out.get(c.deckId).push(c);
+  }
+  return out;
 }
 
 function normalize(data) {
@@ -808,7 +1108,7 @@ function normalize(data) {
   const ids = new Set(decks.map((d) => d.id));
   const cards = data.cards
     .filter((c) => c && c.id && ids.has(c.deckId))
-    .map((c) => ({ ...newSchedule(c.created ?? Date.now()), front: '', back: '', ...c }));
+    .map(complete);
   return {
     ...emptyState(),
     savedAt: data.savedAt ?? 0,
@@ -1169,16 +1469,16 @@ export function folderNode(groups, id) {
 export function deleteDeck(id) {
   mustEdit(id);
   state.decks = state.decks.filter((d) => d.id !== id);
-  state.cards = state.cards.filter((c) => c.deckId !== id);
+  discard(book.inDeck(id));
   save();
 }
 
 // ---- Cards ----------------------------------------------------------------
 
-export const card = (id) => state.cards.find((c) => c.id === id);
-export const cardsIn = (deckId) => state.cards.filter((c) => c.deckId === deckId);
-/** Every card, in every deck. */
-export const allCards = () => state.cards;
+export const card = (id) => book.get(id);
+export const cardsIn = (deckId) => book.inDeck(deckId);
+/** The cards that may have `word` in them, in every deck. */
+export const cardsMentioning = (word) => book.mentioning(word);
 
 // A card on reserve (`reserved: true`) is kept out of study until it is pulled in.
 const reserveFlag = (reserved) => (reserved ? { reserved: true } : {});
@@ -1186,7 +1486,7 @@ const reserveFlag = (reserved) => (reserved ? { reserved: true } : {});
 /** Add a card to a deck. In a given deck it is the person's own: nobody else sees it. */
 export function addCard(deckId, front, back, now = Date.now(), { reserved = false } = {}) {
   const c = { id: uid(), deckId, front, back, created: now, updated: now, ...newSchedule(now), ...reserveFlag(reserved), ...mineFlag(deckId) };
-  state.cards.push(c);
+  insert(c);
   save();
   return c;
 }
@@ -1202,7 +1502,7 @@ export function addCards(deckId, pairs, now = Date.now(), { reserved = false, to
   pairs.forEach(([front, back], i) => {
     // Stagger creation times so the cards keep the order they had in the file.
     const created = now + i;
-    state.cards.push({ id: uid(), deckId, front, back, created, updated: created, ...newSchedule(now), ...reserveFlag(reserved), ...place, ...mineFlag(deckId) });
+    insert({ id: uid(), deckId, front, back, created, updated: created, ...newSchedule(now), ...reserveFlag(reserved), ...place, ...mineFlag(deckId) });
   });
   save();
   return pairs.length;
@@ -1232,7 +1532,7 @@ export function importAnkiDecks(imported, now = Date.now(), { reserved = false, 
     for (const { history = [], tagTopic, ...c } of fresh) {
       const place = topics && tagTopic ? { topic: topicOf(tagTopic), topicBy: 'file', topicAt: now } : {};
       const card = { ...newSchedule(now), ...c, ...place, id: uid(), deckId: d.id, ...reserveFlag(reserved && c.state === State.New) };
-      state.cards.push(card);
+      insert(card);
       // Anki's answers to the card join the review log.
       for (const h of history) {
         state.reviews.push({ id: uid(), cardId: card.id, deckId: d.id, scheduler: null, retention: null, ...h });
@@ -1272,7 +1572,7 @@ function topicPlacer(d, now) {
 }
 
 /** Anki's ids of the cards already imported. */
-export const ankiCardIds = () => new Set(state.cards.map((c) => c.ankiId).filter(Boolean));
+export const ankiCardIds = () => new Set(book.all().map((c) => c.ankiId).filter(Boolean));
 
 /** The incoming Anki decks an import would make here: those with new cards and no deck of yours yet. */
 export function newAnkiDecks(imported) {
@@ -1288,7 +1588,7 @@ export function newAnkiDecks(imported) {
  * ids is otherwise silently skipped.
  */
 export function ankiDuplicates(imported) {
-  const deckOf = new Map(state.cards.filter((c) => c.ankiId).map((c) => [c.ankiId, c.deckId]));
+  const deckOf = new Map(book.all().filter((c) => c.ankiId).map((c) => [c.ankiId, c.deckId]));
   const counts = new Map();
   for (const { cards } of imported) {
     for (const c of cards) {
@@ -1304,23 +1604,27 @@ export function updateCard(id, patch) {
   if (!cardEditable(c)) {
     // The owner's card in a given deck: only this person's copy of its sides changes, where it is.
     if (('deckId' in patch && patch.deckId !== c.deckId) || URDU_FIELDS.some((key) => key in patch)) mustEditCard(c);
+    touch(c);
     for (const [side, key] of Object.entries(OWN_SIDES)) {
       if (side in patch && patch[side] !== c[side]) c[key] = patch[side];
     }
     Object.assign(c, patch);
     if (!c.reserved) delete c.order;
-    save();
+    saveCards();
     return;
   }
-  const moved = patch.deckId && patch.deckId !== c.deckId;
+  const from = c.deckId;
+  const moved = patch.deckId && patch.deckId !== from;
+  touch(c);
   Object.assign(c, patch, { updated: Date.now() });
   if (moved) {
     delete c.mine;
     Object.assign(c, mineFlag(c.deckId));
+    book.moved(c, from);
   }
   // A place in the reserve does not outlast leaving it, or changing deck.
   if (!c.reserved || moved) delete c.order;
-  save();
+  saveCards();
 }
 
 // Once a reserve has been rearranged its cards carry their place in `order`. Cards added
@@ -1329,6 +1633,15 @@ const byReserveOrder = (a, b) => {
   const placed = (a.order ?? Infinity) - (b.order ?? Infinity);
   return placed || a.created - b.created;
 };
+
+/** Number cards by their place in `list`. */
+function number(list) {
+  list.forEach((c, i) => {
+    if (c.order === i) return;
+    touch(c);
+    c.order = i;
+  });
+}
 
 /** A deck's reserve in the order its cards are pulled in: as arranged, otherwise oldest first. */
 export const reserveIn = (deckId) => cardsIn(deckId).filter((c) => c.reserved).sort(byReserveOrder);
@@ -1346,9 +1659,7 @@ export function moveInReserve(deckId, ids, { before, after } = {}) {
   const rest = all.filter((c) => !moving.has(c.id));
   const anchor = rest.findIndex((c) => c.id === (before ?? after));
   rest.splice(anchor < 0 ? rest.length : anchor + (before ? 0 : 1), 0, ...moved);
-  rest.forEach((c, i) => {
-    c.order = i;
-  });
+  number(rest);
   save();
   return moved.length;
 }
@@ -1356,9 +1667,7 @@ export function moveInReserve(deckId, ids, { before, after } = {}) {
 /** Turn a deck's whole reserve around, so the last card is pulled in first. Returns how many cards it holds. */
 export function reverseReserve(deckId) {
   const all = reserveIn(deckId).reverse();
-  all.forEach((c, i) => {
-    c.order = i;
-  });
+  number(all);
   save();
   return all.length;
 }
@@ -1386,11 +1695,12 @@ export function pullCards(ids, now = Date.now()) {
 
 function pullIn(pulled, now) {
   pulled.forEach((c, i) => {
+    touch(c);
     delete c.reserved;
     delete c.order;
     c.pulled = now + i;
   });
-  if (pulled.length) save();
+  if (pulled.length) saveCards();
   return pulled.length;
 }
 
@@ -1402,6 +1712,7 @@ function pullIn(pulled, now) {
 export function returnToReserve(ids, now = Date.now()) {
   const back = ids.map(card).filter((c) => c && !c.reserved);
   for (const c of back) {
+    touch(c);
     if (c.state !== State.New) Object.assign(c, newSchedule(now));
     delete c.pulled;
     c.reserved = true;
@@ -1411,9 +1722,7 @@ export function returnToReserve(ids, now = Date.now()) {
   for (const deckId of new Set(back.map((c) => c.deckId))) {
     const all = reserveIn(deckId).filter((c) => !back.includes(c));
     all.push(...back.filter((c) => c.deckId === deckId));
-    all.forEach((c, i) => {
-      c.order = i;
-    });
+    number(all);
   }
   if (back.length) save();
   return back.length;
@@ -1427,8 +1736,8 @@ export function returnToReserve(ids, now = Date.now()) {
  */
 export function addReversed(ids, now = Date.now()) {
   const key = (deckId, front, back) => [deckId, front, back].map((text) => text.trim().toLowerCase()).join('\n');
-  const known = new Set(state.cards.map((c) => key(c.deckId, c.front, c.back)));
   const named = ids.map(card).filter(Boolean);
+  const known = new Set([...new Set(named.map((c) => c.deckId))].flatMap(cardsIn).map((c) => key(c.deckId, c.front, c.back)));
   const added = [];
   for (const c of named) {
     const copy = key(c.deckId, c.back, c.front);
@@ -1438,19 +1747,18 @@ export function addReversed(ids, now = Date.now()) {
     const created = now + added.length;
     added.push({ id: uid(), deckId: c.deckId, front: c.back, back: c.front, created, updated: created, ...newSchedule(now), reserved: true, ...(!c.reversed && { reversed: true }), ...mineFlag(c.deckId) });
   }
-  state.cards.push(...added);
+  added.forEach(insert);
   if (added.length) save();
   return added;
 }
 
 /** Delete several cards at once. Returns how many were deleted. */
 export function deleteCards(ids) {
-  for (const c of ids.map(card).filter(Boolean)) mustEditCard(c);
-  const doomed = new Set(ids);
-  const before = state.cards.length;
-  state.cards = state.cards.filter((c) => !doomed.has(c.id));
-  if (state.cards.length !== before) save();
-  return before - state.cards.length;
+  const doomed = [...new Set(ids.map(card).filter(Boolean))];
+  for (const c of doomed) mustEditCard(c);
+  discard(doomed);
+  if (doomed.length) save();
+  return doomed.length;
 }
 
 /** The group a card is listed under: 'reserve', 'new', 'learning', 'due' or 'later'. */
@@ -1510,8 +1818,10 @@ export function findCards(deckId, { text = '', groups = [], due = 'any', added =
 
 export function deleteCard(id) {
   const c = card(id);
-  if (c) mustEditCard(c);
-  state.cards = state.cards.filter((c) => c.id !== id);
+  if (c) {
+    mustEditCard(c);
+    discard([c]);
+  }
   save();
 }
 
@@ -1605,6 +1915,7 @@ export function deleteTopic(deckId, topicId, now = Date.now()) {
   d.deletedTopicIds = remember(d.deletedTopicIds, topicId);
   for (const c of cardsIn(deckId)) {
     if (c.topic !== topicId) continue;
+    touch(c);
     delete c.topic;
     delete c.topicBy;
     c.topicAt = now;
@@ -1620,6 +1931,7 @@ export function setCardsTopic(ids, topicId, now = Date.now()) {
   const cards = ids.map(card).filter(Boolean);
   for (const c of cards) mustEditCard(c);
   for (const c of cards) {
+    touch(c);
     if (topicId) c.topic = topicId;
     else delete c.topic;
     c.topicBy = 'manual';
@@ -1637,6 +1949,7 @@ export function clearCardTopic(id, now = Date.now()) {
   const c = card(id);
   if (!c) return;
   mustEditCard(c);
+  touch(c);
   delete c.topic;
   delete c.topicBy;
   c.topicAt = now;
@@ -1675,7 +1988,7 @@ const isLearning = (c) => c.state === State.Learning || c.state === State.Relear
 // The cards to study today. The new-card allowance is the deck's, whatever the `filter` (a study
 // filter, see `resolveFilter`): the filter picks which cards fill it, and none means all of them.
 function queue(deckId, now, filter) {
-  return queueOf(deck(deckId), cardsIn(deckId), dayStart(now), nextDayAt(now), filter);
+  return queueOf(deck(deckId), book.studied(deckId), dayStart(now), nextDayAt(now), filter);
 }
 
 /**
@@ -1687,15 +2000,15 @@ function queue(deckId, now, filter) {
 export function counts(deckId, now = Date.now(), filter) {
   const q = queue(deckId, now, filter);
   const n = { new: q.fresh.length, learning: q.learning.length, review: q.review.length };
-  const all = cardsIn(deckId);
+  const { cards, reserve } = book.sizes(deckId);
   const { start, ...tomorrow } = upcoming(deckId, 2, now)[1];
   return {
     ...n,
     total: n.new + n.learning + n.review,
     newLeft: q.allowance,
     tomorrow,
-    cards: all.length,
-    reserve: all.filter((c) => c.reserved).length,
+    cards,
+    reserve,
   };
 }
 
@@ -1717,7 +2030,7 @@ export function upcoming(deckId, days = 30, now = Date.now()) {
     out[0].new += q.fresh.length;
     out[0].learning += q.learning.length;
     out[0].review += q.review.length;
-    const studied = cardsIn(d.id).filter((c) => !c.reserved);
+    const studied = book.studied(d.id);
     let waiting = studied.filter((c) => c.state === State.New).length - q.fresh.length;
     for (const day of out.slice(1)) {
       const n = Math.min(d.newPerDay, waiting);
@@ -1800,6 +2113,7 @@ export function answerCard(id, rating, now = Date.now(), { count = true, duratio
   const before = { id: c.id };
   for (const key of SCHEDULE_KEYS) if (key in c) before[key] = structuredClone(c[key]);
   const options = schedulingOptions(c);
+  touch(c);
   const next = outcomes(c, now, options)[rating];
   const review = {
     id: uid(),
@@ -1833,7 +2147,7 @@ export function answerCard(id, rating, now = Date.now(), { count = true, duratio
     const byDeck = (state.time[dayKey(now)] ??= {});
     byDeck[c.deckId] = (byDeck[c.deckId] ?? 0) + seconds;
   }
-  save();
+  saveCards();
   return before;
 }
 
@@ -1843,7 +2157,7 @@ export function addStudyTime(deckId, ms, now = Date.now()) {
   if (seconds <= 0) return;
   const byDeck = (state.time[dayKey(now)] ??= {});
   byDeck[deckId] = (byDeck[deckId] ?? 0) + seconds;
-  save();
+  saveCards();
 }
 
 /** Put back a card's scheduling as `answerCard` handed it back, undoing the answer. False when the card is gone. */
@@ -1855,14 +2169,15 @@ export function restoreCard(copy) {
   }
   const c = card(copy.id);
   if (!c) {
-    if (copy.reviewId) save();
+    if (copy.reviewId) saveCards();
     return false;
   }
+  touch(c);
   for (const key of SCHEDULE_KEYS) {
     if (key in copy) c[key] = structuredClone(copy[key]);
     else delete c[key];
   }
-  save();
+  saveCards();
   return true;
 }
 
@@ -1900,7 +2215,7 @@ export function recentDays(n, now = Date.now()) {
  */
 export function statistics(deckId, days = 30, now = Date.now()) {
   const today = dayStart(now);
-  const mine = (deckId ? cardsIn(deckId) : state.cards).filter((c) => !c.reserved);
+  const mine = deckId ? book.studied(deckId) : state.decks.flatMap((d) => book.studied(d.id));
 
   const cards = { new: 0, learning: 0, young: 0, mature: 0 };
   const forecast = Array(days).fill(0);
@@ -1958,22 +2273,26 @@ export function statistics(deckId, days = 30, now = Date.now()) {
 }
 
 export const exportData = () => {
-  const { reviews, reviewsUndone, ...rest } = state;
-  return JSON.stringify(rest, null, 2);
+  const { version, decks, reviews, reviewsUndone, ...rest } = state;
+  return JSON.stringify({ version, decks, cards: book.all(), ...rest }, null, 2);
 };
 
 /** A copy of the whole state, review log included. */
-export const currentState = () => structuredClone(state);
+export const currentState = () => structuredClone({ ...state, cards: book.all() });
 
 /** The answers logged here that the server has not taken yet, oldest first. */
 export const reviewLog = () => state.reviews;
 
 export function importData(json) {
-  state = normalize(JSON.parse(json));
+  const { cards, ...data } = normalize(JSON.parse(json));
+  discard(book.all());
+  state = data;
+  cards.forEach(insert);
   save();
 }
 
 export function reset() {
+  discard(book.all());
   state = emptyState();
   save();
 }

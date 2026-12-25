@@ -22,13 +22,13 @@ const URDU_SCRIPTS = ['arabic', 'roman'];
 const MAX_FOLDER_ID = 100;
 // The most a card's sides, its content and a deck may take, and how many cards one person may
 // own. Real ones are far smaller: the longest side is under 1,000 characters, the largest card
-// about 1 KB, the largest deck 11 KB and the biggest account under 10,000 cards.
+// about 1 KB, the largest deck 11 KB and the biggest account about 100,000 cards.
 const MAX_SIDE = 20_000;
 const MAX_CARD = 64 * 1024;
 const MAX_DECK = 512 * 1024;
 const MAX_DECK_NAME = 300;
 const MAX_LANG = 35;
-export const MAX_CARDS = 100_000;
+export const MAX_CARDS = 500_000;
 export const MAX_DECKS = 1_000;
 // Progress fields the app reads, which must be finite numbers. Others (from a newer version
 // of the app) are kept as they come.
@@ -153,11 +153,17 @@ function givenDecks(db, userId) {
  * A deck's cards for one user: content plus their progress, new arrivals on their reserve. In a
  * given deck, the cards they added themselves are marked `mine`; nobody else's added cards show.
  */
-function cardsFor(db, userId, deckId, given) {
+function cardsFor(db, userId, deckId, given, studied = false) {
   const rows = db.prepare(`
     SELECT c.id, c.data, c.owner_id, p.data AS progress FROM cards c
-    LEFT JOIN progress p ON p.card_id = c.id AND p.user_id = ?
-    WHERE c.deck_id = ? AND (c.owner_id IS NULL OR c.owner_id = ?) ORDER BY c.rowid`).all(userId, deckId, userId);
+    ${studied ? '' : 'LEFT '}JOIN progress p ON p.card_id = c.id AND p.user_id = ?
+    WHERE c.deck_id = ? AND (c.owner_id IS NULL OR c.owner_id = ?)
+      ${studied ? "AND json_extract(p.data, '$.reserved') IS NOT 1" : ''} ORDER BY c.rowid`).all(userId, deckId, userId);
+  return cardsOf(rows, deckId, given);
+}
+
+/** Cards for one user from their rows: `{ id, data, owner_id, progress }`, in the deck's order. */
+function cardsOf(rows, deckId, given) {
   const cards = rows.map((r) => ({ id: r.id, deckId, ...parse(r.data), ...parse(r.progress), ...(r.owner_id !== null && { mine: true }) }));
   if (!given) return cards;
   // Sides of the owner's cards that the person changed in their copy show their text instead.
@@ -173,24 +179,75 @@ function cardsFor(db, userId, deckId, given) {
   return cards;
 }
 
-/** Everything one user sees: their decks, decks given to them, the cards in both, and their state. */
-export function buildView(db, userId, now) {
+/**
+ * Everything one user sees: their decks, decks given to them, the cards in both, and their state.
+ * With `studied`, the cards on reserve are left out, which is quick for a big collection.
+ */
+export function buildView(db, userId, now, { studied = false } = {}) {
+  return view(db, userId, {
+    cardsOf: (deckId, given) => cardsFor(db, userId, deckId, given, studied),
+  });
+}
+
+/**
+ * The part of the view a set of changes can alter: the decks they touch, the cards they name and
+ * the person's state. Taken before and after applying them, the two show whether the server did
+ * exactly what the device did. `changes` must have passed `validChanges`.
+ */
+export function touchedBy(db, userId, changes) {
+  const cardIds = new Set([...(changes.cards ?? []).map((c) => c?.id), ...(changes.deletedCards ?? [])].filter(validId));
+  const deckIds = new Set([...(changes.decks ?? []).map((d) => d?.id), ...(changes.cards ?? []).map((c) => c?.deckId), ...(changes.deletedDecks ?? [])].filter(validId));
+  const deckOf = db.prepare('SELECT deck_id FROM cards WHERE id = ?');
+  for (const id of cardIds) {
+    const row = deckOf.get(id);
+    if (row) deckIds.add(row.deck_id);
+  }
+  return { cardIds, deckIds };
+}
+
+/** The view of `userId` cut down to what `touchedBy` found. */
+export function partView(db, userId, { cardIds, deckIds }) {
+  const byDeck = new Map();
+  const one = db.prepare(`
+    SELECT c.rowid AS place, c.id, c.deck_id, c.data, c.owner_id, p.data AS progress FROM cards c
+    LEFT JOIN progress p ON p.card_id = c.id AND p.user_id = ?
+    WHERE c.id = ? AND (c.owner_id IS NULL OR c.owner_id = ?)`);
+  for (const id of cardIds) {
+    const row = one.get(userId, id, userId);
+    if (row) byDeck.set(row.deck_id, [...(byDeck.get(row.deck_id) ?? []), row]);
+  }
+  // Cards of a given deck with no progress yet are numbered after the rest, so there one card's
+  // change can move others: the whole deck is looked at.
+  const unmet = db.prepare(`SELECT 1 FROM cards c WHERE c.deck_id = ? AND (c.owner_id IS NULL OR c.owner_id = ?)
+    AND NOT EXISTS (SELECT 1 FROM progress p WHERE p.user_id = ? AND p.card_id = c.id) LIMIT 1`);
+  return view(db, userId, {
+    only: deckIds,
+    cardsOf: (deckId, given) => (given && unmet.get(deckId, userId, userId)
+      ? cardsFor(db, userId, deckId, true)
+      : cardsOf((byDeck.get(deckId) ?? []).sort((a, b) => a.place - b.place), deckId, given)),
+  });
+}
+
+/** The view, with each deck's cards as `cardsOf(deckId, given)` gives them; `only` names the decks to take, if not all. */
+function view(db, userId, { cardsOf, only }) {
   const prefsOf = (deckId) =>
     parse(db.prepare('SELECT data FROM deck_prefs WHERE user_id = ? AND deck_id = ?').get(userId, deckId)?.data);
   const decks = [];
   const cards = [];
   for (const d of ownDecks(db, userId)) {
+    if (only && !only.has(d.id)) continue;
     decks.push({ id: d.id, ...parse(d.data), ...prefsOf(d.id) });
-    for (const c of cardsFor(db, userId, d.id, false)) cards.push(c);
+    for (const c of cardsOf(d.id, false)) cards.push(c);
   }
   for (const d of givenDecks(db, userId)) {
+    if (only && !only.has(d.id)) continue;
     const shared = parse(d.data);
     const prefs = prefsOf(d.id);
     // `original` is the owner's side of what the person may set for themselves, to go back to.
     const given = { id: d.id, ...shared, ...prefs, ...prefs.custom, assigned: true, from: d.owner, original: pick(shared, DECK_CUSTOM) };
     if (d.urdu_at !== null) Object.assign(given, { urduSwitch: switchedFront(d), urduSwitchAt: d.urdu_at });
     decks.push(given);
-    for (const c of cardsFor(db, userId, d.id, true)) cards.push(c);
+    for (const c of cardsOf(d.id, true)) cards.push(c);
   }
   const s = db.prepare('SELECT daily, log, time, settings, saved_at FROM user_state WHERE user_id = ?').get(userId);
   return {
@@ -203,6 +260,34 @@ export function buildView(db, userId, now) {
     settings: parse(s?.settings),
     savedAt: s?.saved_at ?? 0,
   };
+}
+
+/**
+ * The view as JSON text, plus `extra` fields. `skip` names decks whose cards are left out. The
+ * stored JSON of a card in the person's own deck goes in as it is, which spares reading and
+ * writing tens of thousands of cards one by one.
+ */
+export function viewJson(db, userId, { skip = new Set(), extra = {} } = {}) {
+  const texts = [];
+  const rows = db.prepare(`
+    SELECT c.id, c.data, c.owner_id, p.data AS progress FROM cards c
+    LEFT JOIN progress p ON p.card_id = c.id AND p.user_id = ?
+    WHERE c.deck_id = ? AND (c.owner_id IS NULL OR c.owner_id = ?) ORDER BY c.rowid`);
+  const inner = (text) => (text && text.length > 2 ? `,${text.slice(1, -1)}` : '');
+  const { cards, ...rest } = view(db, userId, {
+    cardsOf: (deckId, given) => {
+      if (skip.has(deckId)) return [];
+      if (given) for (const c of cardsFor(db, userId, deckId, true)) texts.push(JSON.stringify(c));
+      else {
+        const deck = JSON.stringify(deckId);
+        for (const r of rows.iterate(userId, deckId, userId)) {
+          texts.push(`{"id":${JSON.stringify(r.id)},"deckId":${deck}${inner(r.data)}${inner(r.progress)}${r.owner_id !== null ? ',"mine":true' : ''}}`);
+        }
+      }
+      return [];
+    },
+  });
+  return `${JSON.stringify({ ...rest, ...extra }).slice(0, -1)},"cards":[${texts.join(',')}]}`;
 }
 
 /** 'own', 'given' (actively assigned to the user), 'other', or null when no such deck. */
