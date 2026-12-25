@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { openDb } from '../server/db.js';
 import { createUser } from '../server/auth.js';
-import { buildView, applyChanges, firstAnswers, reviewsOf } from '../server/sync.js';
+import { buildView, applyChanges, firstAnswers, reviewsOf, MAX_CARDS } from '../server/sync.js';
 import { newSchedule } from '../js/fsrs.js';
 import { setUrduSwitch, assignDeck, unassignDeck, ownedDecks } from '../server/admin.js';
 import { unsortedCards } from '../server/topics.js';
@@ -604,13 +604,13 @@ test('a deck name over 300 characters, or a shared deck over 512 KB, is rejected
   assert.deepEqual(buildView(db, ana.id, NOW).decks.map((d) => d.name), ['Spanish', 'n'.repeat(300)]);
 });
 
-test('an owner can hold 50,000 cards; a new card past that is rejected, edits are not', async () => {
+test('an owner can hold 100,000 cards; a new card past that is rejected, edits are not', async () => {
   const { db, ana, ben } = await seed();
   db.exec('BEGIN');
   const insert = db.prepare('INSERT INTO cards (id, deck_id, data) VALUES (?, ?, ?)');
-  for (let i = 0; i < 49_996; i++) insert.run(`m${i}`, 'd1', '{"front":"f","back":"b"}');
+  for (let i = 0; i < MAX_CARDS - 4; i++) insert.run(`m${i}`, 'd1', '{"front":"f","back":"b"}');
   db.exec('COMMIT');
-  // 49,999 cards now; one more fits, the next does not.
+  // One short of the limit now; one more fits, the next does not.
   const { rejected } = applyChanges(db, ana.id, { cards: [cardOf('n1'), cardOf('n2'), cardOf('c1', { front: 'edited' })] }, NOW);
   assert.deepEqual(rejected, ['n2']);
   assert.equal(buildView(db, ana.id, NOW).cards.find((c) => c.id === 'c1').front, 'edited');

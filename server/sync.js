@@ -28,7 +28,7 @@ const MAX_CARD = 64 * 1024;
 const MAX_DECK = 512 * 1024;
 const MAX_DECK_NAME = 300;
 const MAX_LANG = 35;
-export const MAX_CARDS = 50_000;
+export const MAX_CARDS = 100_000;
 export const MAX_DECKS = 1_000;
 // Progress fields the app reads, which must be finite numbers. Others (from a newer version
 // of the app) are kept as they come.
