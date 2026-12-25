@@ -1009,6 +1009,31 @@ export function moveFolder(id, parentId) {
   return true;
 }
 
+/**
+ * Put a folder just before or after the folder `besideId`, in whatever folder that one sits in
+ * (or the top level). Never beside a folder inside it. Returns whether it could.
+ */
+export function placeFolder(id, besideId, after) {
+  const folder = folderById(id);
+  if (!folder || !folderById(besideId) || folderInside(id).has(besideId)) return false;
+  const { parent, ...moved } = folder;
+  const up = folderParent(besideId);
+  if (up) moved.parent = up;
+  // The list is flat, in order among siblings, so a place beside one of them is enough.
+  const list = folders().filter((f) => f.id !== id);
+  list.splice(list.findIndex((f) => f.id === besideId) + (after ? 1 : 0), 0, moved);
+  setSetting('folders', list);
+  return true;
+}
+
+/** The folder just above (`step` -1) or below (1) a folder, among those it sits with, or undefined. */
+export function folderNeighbour(id, step) {
+  const up = folderParent(id);
+  const siblings = folders().filter((f) => folderParent(f.id) === up);
+  const at = siblings.findIndex((f) => f.id === id);
+  return at < 0 ? undefined : siblings[at + step];
+}
+
 export function renameFolder(id, name) {
   const trimmed = folderName(name);
   if (!folders().some((f) => f.id === id)) return;

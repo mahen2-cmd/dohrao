@@ -789,13 +789,15 @@ kbd {
   outline: 2px dashed var(--accent);
   outline-offset: 2px;
 }
-/* Where the deck being dragged will land: a line in the gap above or below the row. */
+/* Where the deck or folder being dragged will land: a line in the gap above or below. */
 .deck.drop-before,
 .deck.drop-after {
   position: relative;
 }
 .deck.drop-before::before,
-.deck.drop-after::after {
+.deck.drop-after::after,
+.deck-folder-wrap.drop-before::before,
+.deck-folder-wrap.drop-after::after {
   content: '';
   position: absolute;
   left: 0;
@@ -805,10 +807,12 @@ kbd {
   background: var(--accent);
   pointer-events: none;
 }
-.deck.drop-before::before {
+.deck.drop-before::before,
+.deck-folder-wrap.drop-before::before {
   top: -7px;
 }
-.deck.drop-after::after {
+.deck.drop-after::after,
+.deck-folder-wrap.drop-after::after {
   bottom: -7px;
 }
 .deck-list.loose.with-folders {

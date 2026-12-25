@@ -2499,12 +2499,13 @@ function toastMoved(count, folderId) {
 
 /**
  * Make `el` take dragged decks and file them in `folderId` (null: take them out of their
- * folders), or take a dragged folder and put it there (null: at the top level).
+ * folders). The loose list (null) also takes a dragged folder, to the top level; a folder's
+ * heading takes one through `folderDropTarget`.
  */
 function deckDropTarget(el, folderId) {
   const accepts = () =>
     draggedFolder
-      ? store.folderParent(draggedFolder) !== folderId && !(folderId && store.folderInside(draggedFolder).has(folderId))
+      ? folderId === null && store.folderParent(draggedFolder) !== null
       : draggedDecks?.some((id) => store.folderOf(store.deck(id)) !== folderId);
   el.addEventListener('dragover', (e) => {
     if (!accepts()) return;
@@ -2523,6 +2524,61 @@ function deckDropTarget(el, folderId) {
     else dropDeck(folderId);
   });
   return el;
+}
+
+/**
+ * Make a folder's heading take a dragged folder: near its top edge to go before this folder, near
+ * its bottom edge to go after it, and in between to go inside it. Beside a folder means in the
+ * same place as it, so a folder is also dragged out of a bigger one this way.
+ */
+function folderDropTarget(summary, folderId) {
+  const wrap = () => summary.closest('.deck-folder-wrap');
+  const spot = (e) => {
+    if (!draggedFolder || store.folderInside(draggedFolder).has(folderId)) return null;
+    const box = summary.getBoundingClientRect();
+    const y = (e.clientY - box.top) / box.height;
+    // One already inside this folder has nothing to gain from the middle.
+    if (y > 0.3 && y < 0.7 && store.folderParent(draggedFolder) !== folderId) return 'inside';
+    return y < 0.5 ? 'before' : 'after';
+  };
+  const mark = (where) => {
+    summary.classList.toggle('drop-target', where === 'inside');
+    wrap().classList.toggle('drop-before', where === 'before');
+    wrap().classList.toggle('drop-after', where === 'after');
+  };
+  summary.addEventListener('dragover', (e) => {
+    if (!draggedFolder) return;
+    const where = spot(e);
+    mark(where);
+    if (!where) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  });
+  summary.addEventListener('dragleave', (e) => {
+    if (draggedFolder && !summary.contains(e.relatedTarget)) mark(null);
+  });
+  summary.addEventListener('drop', (e) => {
+    const where = spot(e);
+    if (!where) return;
+    e.preventDefault();
+    mark(null);
+    if (where === 'inside') return dropFolder(folderId);
+    const id = draggedFolder;
+    draggedFolder = null;
+    document.body.classList.remove('dragging-deck');
+    store.placeFolder(id, folderId, where === 'after');
+    render();
+  });
+}
+
+/** Move a folder one place up (`step` -1) or down (1) among those it sits with, from its menu. */
+function shiftFolder(folder, step) {
+  const beside = store.folderNeighbour(folder.id, step);
+  if (!beside) return;
+  store.placeFolder(folder.id, beside.id, step > 0);
+  render();
+  // The page is drawn again; the keyboard stays on this folder's menu.
+  app.querySelector(`[data-folder="${CSS.escape(folder.id)}"] > .folder-menu summary`)?.focus();
 }
 
 /** Put the dragged folder inside `folderId` (null: at the top level). */
@@ -2692,19 +2748,22 @@ function folderSection(node, rowOf, open, depth = 0) {
   );
   if (!isPhone()) {
     deckDropTarget(summary, folder.id);
-    // On a desktop the heading can be dragged onto another folder, or out to the loose list.
+    folderDropTarget(summary, folder.id);
+    // On a desktop the heading can be dragged onto or beside another folder, or out to the loose list.
     Object.assign(summary, {
       draggable: true,
       ondragstart: (e) => {
         draggedFolder = folder.id;
         e.dataTransfer.effectAllowed = 'move';
         e.dataTransfer.setData('text/plain', folder.name);
-        document.body.classList.add('dragging-deck');
+        // Opens the empty loose list to take it, which a folder already at the top level has no use for.
+        if (store.folderParent(folder.id)) document.body.classList.add('dragging-deck');
       },
       ondragend: () => {
         draggedFolder = null;
         document.body.classList.remove('dragging-deck');
         for (const el of document.querySelectorAll('.drop-target')) el.classList.remove('drop-target');
+        for (const el of document.querySelectorAll('.deck-folder-wrap.drop-before, .deck-folder-wrap.drop-after')) el.classList.remove('drop-before', 'drop-after');
       },
     });
   }
@@ -2722,7 +2781,7 @@ function folderSection(node, rowOf, open, depth = 0) {
   return h(
     'div',
     // Past four levels the indent stops growing, so deep folders never squeeze a phone.
-    { class: `deck-folder-wrap${depth >= 4 ? ' deep' : ''}` },
+    { class: `deck-folder-wrap${depth >= 4 ? ' deep' : ''}`, 'data-folder': folder.id },
     section,
     h(
       'span',
@@ -2744,6 +2803,8 @@ function folderSection(node, rowOf, open, depth = 0) {
           icon('plus'),
           'New folder inside…',
         ),
+        store.folderNeighbour(folder.id, -1) && h('button', { type: 'button', onclick: () => shiftFolder(folder, -1) }, icon('up'), 'Move up'),
+        store.folderNeighbour(folder.id, 1) && h('button', { type: 'button', onclick: () => shiftFolder(folder, 1) }, icon('down'), 'Move down'),
         h('button', { type: 'button', onclick: () => openMoveFolderDialog(folder) }, icon('folder'), 'Move to…'),
         h('button', { type: 'button', onclick: () => openFolderDialog({ folder, onsave: render }) }, icon('edit'), 'Rename folder'),
         account?.role === 'admin' && h('button', { type: 'button', onclick: () => openGiveFolderDialog(folder) }, icon('share'), 'Give to…'),

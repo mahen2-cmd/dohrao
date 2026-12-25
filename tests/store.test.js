@@ -1128,6 +1128,38 @@ test('moveFolder refuses itself and its descendants', () => {
   assert.deepEqual(treeIds(), [[p.id, 0], [c1.id, 1], [q.id, 2], [g.id, 2]]);
 });
 
+test('placeFolder puts a folder beside another, out of a bigger one or into it', () => {
+  const { p, c1, g, q } = tree();
+  assert.equal(store.placeFolder(q.id, p.id, false), true); // reordered at the top level
+  assert.deepEqual(store.homeGroups([]).folders.map((n) => n.folder.id), [q.id, p.id]);
+  assert.equal(store.placeFolder(g.id, p.id, false), true); // dragged out, between the two
+  assert.deepEqual(treeIds(), [[q.id, 0], [g.id, 0], [p.id, 0], [c1.id, 1]]);
+  assert.equal('parent' in store.folders().find((f) => f.id === g.id), false);
+  assert.equal(store.placeFolder(q.id, c1.id, true), true); // in beside c1, just after it
+  assert.equal(parentOf(q.id), p.id);
+  assert.equal(store.folderNeighbour(c1.id, 1).id, q.id);
+});
+
+test('placeFolder refuses itself, its descendants and folders that are gone', () => {
+  const { p, c1, g } = tree();
+  const before = store.folders();
+  for (const [id, beside] of [[p.id, p.id], [p.id, c1.id], [p.id, g.id], ['gone', p.id], [p.id, 'gone']]) {
+    assert.equal(store.placeFolder(id, beside, true), false);
+  }
+  assert.deepEqual(store.folders(), before);
+});
+
+test('folderNeighbour looks only among the folders it sits with', () => {
+  const { p, c1, g, q } = tree();
+  assert.equal(store.folderNeighbour(p.id, 1).id, q.id);
+  assert.equal(store.folderNeighbour(p.id, -1), undefined);
+  assert.equal(store.folderNeighbour(q.id, 1), undefined);
+  assert.equal(store.folderNeighbour(g.id, -1), undefined);
+  assert.equal(store.folderNeighbour('gone', 1), undefined);
+  store.placeFolder(p.id, q.id, true); // a parent keeps what is in it
+  assert.equal(parentOf(c1.id), p.id);
+});
+
 test('deleteFolder moves contents up one level', () => {
   const { deck: a, p, c1, g } = tree();
   const b = store.createDeck({ name: 'B' });
