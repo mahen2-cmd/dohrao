@@ -298,3 +298,21 @@ test("only the admin's decks are translated; a user's deck with Urdu on is left 
   assert.equal(stored(db, 'a1').urdu, 'ur:Olá');
   assert.equal(stored(db, 'e1c').urdu, undefined);
 });
+
+test('given the cards that changed, only those are looked at, until the deck is due a whole scan', async () => {
+  const { db, ana } = await seed();
+  const translator = fakeTranslator();
+  let clock = NOW;
+  const queue = queueFor(db, translator, { now: () => clock });
+  // The first scan is of the whole deck, whatever changed.
+  queue.scanDeck('d1', ['c1']);
+  assert.deepEqual(await queue.idle(), { translated: 2, failed: 0 });
+  applyChanges(db, ana.id, { cards: [cardOf('c4', 'd1', 'Sim'), cardOf('c5', 'd1', 'Um')] }, NOW);
+  queue.scanDeck('d1', ['c4', 'c3', 'gone']);
+  assert.deepEqual(await queue.idle(), { translated: 1, failed: 0 });
+  assert.equal(translator.sent.at(-1), 'Sim');
+  clock += 10 * MINUTE;
+  queue.scanDeck('d1', []);
+  assert.deepEqual(await queue.idle(), { translated: 1, failed: 0 });
+  assert.equal(translator.sent.at(-1), 'Um');
+});

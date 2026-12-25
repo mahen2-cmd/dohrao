@@ -6,7 +6,8 @@ import { mergeCounts } from './counts.js';
  * Lay changes over `state` in place, leaving out those to the ids in `skip`. Decks and cards are
  * put or deleted (deleting a deck drops its cards), answer counts are merged keeping the larger
  * count, as the server does, and settings are replaced. Reviews are appended too, but only when
- * the state keeps review lists; the server's view of a person has none.
+ * the state keeps review lists; the server's view of a person has none. A state without a list of
+ * cards (the app's store keeps them apart) has its cards left alone.
  */
 export function overlay(state, changes, skip = new Set()) {
   const put = (list, items) => {
@@ -21,9 +22,11 @@ export function overlay(state, changes, skip = new Set()) {
   const deletedDecks = gone(changes.deletedDecks);
   const deletedCards = gone(changes.deletedCards);
   state.decks = state.decks.filter((d) => !deletedDecks.has(d.id));
-  state.cards = state.cards.filter((c) => !deletedCards.has(c.id) && !deletedDecks.has(c.deckId));
   put(state.decks, changes.decks);
-  put(state.cards, changes.cards);
+  if (state.cards) {
+    state.cards = state.cards.filter((c) => !deletedCards.has(c.id) && !deletedDecks.has(c.deckId));
+    put(state.cards, changes.cards);
+  }
   if (changes.daily) state.daily = mergeCounts(state.daily, changes.daily);
   if (changes.log) state.log = mergeCounts(state.log, changes.log);
   if (changes.time) state.time = mergeCounts(state.time, changes.time);

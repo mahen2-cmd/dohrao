@@ -1,6 +1,8 @@
 // SQLite store: opens the database and creates the schema if missing.
 import { DatabaseSync } from 'node:sqlite';
 
+import { REVS_SCHEMA } from './revs.js';
+
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
@@ -130,5 +132,6 @@ export function openDb(file) {
   addAssignmentUrduColumns(db);
   addStudyTimeColumn(db);
   addCardOwnerColumn(db);
+  db.exec(REVS_SCHEMA);
   return db;
 }

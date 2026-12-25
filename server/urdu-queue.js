@@ -11,6 +11,8 @@ const LONGEST_RETRY_MS = 6 * 60 * MINUTE;
 /** After this many failures in a row, nothing is sent for PAUSE_MS. */
 const FAILURES_BEFORE_PAUSE = 3;
 const PAUSE_MS = 10 * MINUTE;
+// A deck whose cards change is looked through whole this often; between, only the cards that changed.
+const SCAN_EVERY_MS = 10 * MINUTE;
 
 export function createUrduQueue({ db, translator, pauseMs = 300, now = Date.now, log = console.error }) {
   const pending = []; // { id, urduAt } in the order they were queued
@@ -98,8 +100,15 @@ export function createUrduQueue({ db, translator, pauseMs = 300, now = Date.now,
     });
   }
 
-  /** Queue the deck's cards that need Urdu and aren't queued already. */
-  function scanDeck(deckId) {
+  // When each deck was last scanned whole.
+  const scanned = new Map();
+
+  /**
+   * Queue the deck's cards that need Urdu and aren't queued already. With `cardIds`, the only cards
+   * that changed, just those are looked at, unless the deck has not been scanned whole for a while
+   * (cards that failed earlier may be due another try).
+   */
+  function scanDeck(deckId, cardIds) {
     if (stopped) return;
     // Only the admin's decks are translated, and only their own cards, not those people added for
     // themselves, so another user can't drive Google traffic.
@@ -107,7 +116,13 @@ export function createUrduQueue({ db, translator, pauseMs = 300, now = Date.now,
     if (deckRow?.role !== 'admin') return;
     const deck = parse(deckRow.data);
     if (!deck.urdu) return;
-    for (const row of db.prepare('SELECT id, data FROM cards WHERE deck_id = ? AND owner_id IS NULL ORDER BY rowid').all(deckId)) {
+    const some = cardIds && now() - (scanned.get(deckId) ?? -Infinity) < SCAN_EVERY_MS;
+    if (!some) scanned.set(deckId, now());
+    const one = db.prepare('SELECT id, data FROM cards WHERE id = ? AND deck_id = ? AND owner_id IS NULL');
+    const rows = some
+      ? cardIds.map((id) => one.get(id, deckId)).filter(Boolean)
+      : db.prepare('SELECT id, data FROM cards WHERE deck_id = ? AND owner_id IS NULL ORDER BY rowid').all(deckId);
+    for (const row of rows) {
       const card = parse(row.data);
       if (queued.has(row.id) || !needsUrdu(card, deck)) continue;
       if (now() < (retries.get(row.id)?.at ?? 0)) continue; // failed lately: wait for its retry time

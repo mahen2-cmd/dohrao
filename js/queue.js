@@ -38,11 +38,12 @@ export function queueOf(deck, cards, today, tomorrow, filter) {
  * `view` is `{ decks, cards }`, as the store exports it.
  */
 export function dueTotal(view, today, tomorrow) {
+  const cards = new Map(view.decks.map((d) => [d.id, []]));
+  for (const c of view.cards) cards.get(c.deckId)?.push(c);
   let total = 0;
   for (const deck of view.decks) {
     if (deck.hidden === true) continue;
-    const cards = view.cards.filter((c) => c.deckId === deck.id);
-    const q = queueOf(deck, cards, today, tomorrow);
+    const q = queueOf(deck, cards.get(deck.id), today, tomorrow);
     total += q.fresh.length + q.learning.length + q.review.length;
   }
   return total;

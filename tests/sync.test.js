@@ -604,12 +604,10 @@ test('a deck name over 300 characters, or a shared deck over 512 KB, is rejected
   assert.deepEqual(buildView(db, ana.id, NOW).decks.map((d) => d.name), ['Spanish', 'n'.repeat(300)]);
 });
 
-test('an owner can hold 100,000 cards; a new card past that is rejected, edits are not', async () => {
+test('an owner can hold 500,000 cards; a new card past that is rejected, edits are not', async () => {
   const { db, ana, ben } = await seed();
-  db.exec('BEGIN');
-  const insert = db.prepare('INSERT INTO cards (id, deck_id, data) VALUES (?, ?, ?)');
-  for (let i = 0; i < MAX_CARDS - 4; i++) insert.run(`m${i}`, 'd1', '{"front":"f","back":"b"}');
-  db.exec('COMMIT');
+  db.prepare(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < ?)
+    INSERT INTO cards (id, deck_id, data) SELECT 'm' || i, 'd1', '{"front":"f","back":"b"}' FROM n`).run(MAX_CARDS - 4);
   // One short of the limit now; one more fits, the next does not.
   const { rejected } = applyChanges(db, ana.id, { cards: [cardOf('n1'), cardOf('n2'), cardOf('c1', { front: 'edited' })] }, NOW);
   assert.deepEqual(rejected, ['n2']);

@@ -2768,14 +2768,27 @@ function folderSection(node, rowOf, open, depth = 0) {
       },
     });
   }
-  const section = h(
-    'details',
-    { class: 'deck-folder', open, ontoggle: () => keepFolderOpen(folder.id, section.open) },
-    summary,
-    node.folders.map((inner) => folderSection(inner, rowOf, openFolders().has(inner.folder.id), depth + 1)),
+  // What a closed folder holds is drawn only once it is opened: with many decks, that is most of the page.
+  let drawn = open;
+  const inside = () => [
+    ...node.folders.map((inner) => folderSection(inner, rowOf, openFolders().has(inner.folder.id), depth + 1)),
     node.decks.length > 0 && h('ul', { class: 'deck-list', 'aria-label': folder.name }, node.decks.map((d) => deckRow(rowOf(d)))),
     !node.decks.length && !node.folders.length &&
       h('p', { class: 'folder-empty' }, isPhone() ? 'No decks yet. File one from its Deck settings.' : 'No decks yet. Drag one here, or file it from its Deck settings.'),
+  ];
+  const section = h(
+    'details',
+    {
+      class: 'deck-folder',
+      open,
+      ontoggle: () => {
+        if (section.open && !drawn) section.append(...inside().filter(Boolean));
+        drawn ||= section.open;
+        keepFolderOpen(folder.id, section.open);
+      },
+    },
+    summary,
+    open && inside(),
   );
   // The menu sits beside the folder, laid over the end of its heading, not inside the
   // <summary>: a button in a summary is nested interactive content.
@@ -6715,7 +6728,7 @@ const picturesAsked = new Set();
 /** Fetch, in the background, each card picture not asked for yet, so the worker keeps it for offline. */
 function fetchPictures() {
   if (store.storageInfo().offline) return;
-  const urls = mediaNames(store.allCards()).filter((url) => !picturesAsked.has(url));
+  const urls = mediaNames(store.cardsMentioning('[image:')).filter((url) => !picturesAsked.has(url));
   for (const url of urls) picturesAsked.add(url);
   const fetchOne = async (url) => {
     try {

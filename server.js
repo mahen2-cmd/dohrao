@@ -18,7 +18,8 @@ import {
   AuthError, signUp, logIn, createSession, userForSession, endSession, setPassword,
   createInvite, listInvites, revokeInvite, createLimiter,
 } from './server/auth.js';
-import { buildView, applyChanges, firstAnswers, access as deckAccess } from './server/sync.js';
+import { buildView, viewJson, touchedBy, partView, applyChanges, firstAnswers, access as deckAccess } from './server/sync.js';
+import { marksOf } from './server/revs.js';
 import { fingerprintOf } from './server/fingerprint.js';
 import { overlay } from './js/overlay.js';
 import { FIT_MIN_ANSWERS, runFit, usableReviews } from './server/fit.js';
@@ -41,6 +42,8 @@ const ROOT = fileURLToPath(new URL('.', import.meta.url));
 // What is stored is bounded by the per-card, per-deck and per-owner limits in server/sync.js;
 // this cap stays generous because a refused body makes the app drop every change in it.
 const MAX_BODY = 100 * 1024 * 1024;
+// A device's marks: up to about 150 bytes for each of a person's decks.
+const MAX_PARTS = 1024 * 1024;
 // The app's settings are a few bytes.
 const MAX_SETTINGS = 16 * 1024;
 // Images one person may upload a day.
@@ -393,35 +396,57 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     if (!validChanges(changes)) throw new HttpError(400, 'bad-request');
     // A phone that names the fingerprint its copy had gets the new one back, but only when the
     // server can tell the phone's copy now equals its own: the copy was current, nothing was
-    // refused, and the changes laid over the old view give exactly the new one.
+    // refused, and the changes laid over the old view give exactly the new one. Only the part of
+    // the view the changes touch is built and compared, however big the collection.
     const engine = typeof base === 'string' ? await voice.engine().catch(() => '') : null;
     const now = Date.now();
-    const before = engine === null ? null : buildView(db, user.id, now);
+    const current = engine !== null && marksOf(db, user.id, engine).fingerprint === base;
+    const touched = current && touchedBy(db, user.id, changes);
+    const expected = current && partView(db, user.id, touched);
     const result = applyChanges(db, user.id, changes, now);
-    if (before && result.rejected.length === 0 && fingerprintOf(before, engine) === base) {
-      const expected = structuredClone(before);
+    if (current && result.rejected.length === 0) {
       overlay(expected, changes);
       if (changes.savedAt !== undefined) expected.savedAt = changes.savedAt;
-      const after = fingerprintOf(buildView(db, user.id, now), engine);
-      if (fingerprintOf(expected, engine) === after) result.fingerprint = after;
+      if (fingerprintOf(expected, engine) === fingerprintOf(partView(db, user.id, touched), engine)) {
+        const { fingerprint, parts } = marksOf(db, user.id, engine);
+        result.fingerprint = fingerprint;
+        // The new marks of the decks touched; null for one that is gone.
+        result.parts = Object.fromEntries([...touched.deckIds].map((id) => [id, parts[id] ?? null]));
+      }
     }
     const deckIds = new Set([...(changes.cards ?? []).map((c) => c.deckId), ...(changes.decks ?? []).map((d) => d.id)]);
     // The changes are saved by now; a fault in the Urdu scan must not report them as unsaved.
     try {
-      for (const id of deckIds) if (typeof id === 'string') urduQueue.scanDeck(id);
+      const changed = new Set((changes.decks ?? []).map((d) => d.id));
+      for (const id of deckIds) {
+        if (typeof id !== 'string') continue;
+        const cardIds = (changes.cards ?? []).filter((c) => c.deckId === id && typeof c.id === 'string').map((c) => c.id);
+        urduQueue.scanDeck(id, changed.has(id) ? undefined : cardIds);
+      }
     } catch (error) {
       console.error('Urdu scan failed after a sync:', error?.message ?? error);
     }
     sendJson(res, 200, result);
   }
 
+  /**
+   * The person's collection, or a 304 when the device's copy is current. A device that says it
+   * keeps marks (`X-Parts`) gets each deck's mark with it (`parts`). One that has marks already
+   * (`X-Parts: have`) is only told its copy is stale, and asks again by POST with those marks, to
+   * be sent the cards of the decks that changed; `keep` names the decks whose cards did not.
+   */
   async function state(req, res, user) {
+    const have = req.method === 'POST' ? (await readJson(req, MAX_PARTS)).parts : null;
+    if (req.method === 'POST' && (!have || typeof have !== 'object' || Array.isArray(have))) throw new HttpError(400, 'bad-request');
     const engine = await voice.engine().catch(() => '');
-    const view = buildView(db, user.id, Date.now());
-    const etag = `"${fingerprintOf(view, engine)}"`;
-    const headers = { ETag: etag, 'X-Tts-Engine': encodeURIComponent(engine) };
-    if (etagMatches(req.headers['if-none-match'], etag)) return res.writeHead(304, { 'Cache-Control': 'no-store', ...headers }).end();
-    sendJson(res, 200, view, headers);
+    const { fingerprint, parts } = marksOf(db, user.id, engine);
+    const etag = `"${fingerprint}"`;
+    const headers = { 'Cache-Control': 'no-store', ETag: etag, 'X-Tts-Engine': encodeURIComponent(engine) };
+    if (!have && etagMatches(req.headers['if-none-match'], etag)) return res.writeHead(304, headers).end();
+    if (!have && req.headers['x-parts'] === 'have') return sendJson(res, 200, { stale: true }, headers);
+    const keep = have ? Object.keys(parts).filter((id) => Object.hasOwn(have, id) && have[id] === parts[id]) : [];
+    const extra = { ...(req.headers['x-parts'] || have ? { parts } : {}), ...(have ? { keep } : {}) };
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', ...headers }).end(viewJson(db, user.id, { skip: new Set(keep), extra }));
   }
 
   /** Sort a deck in the background; a failure is logged and ends the job. */
@@ -674,7 +699,7 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     }
     if (path.startsWith('/api/reminders')) return reminders(req, res, user, path);
     if (method === 'GET' && path === '/api/me') return sendJson(res, 200, { user });
-    if (method === 'GET' && path === '/api/state') return state(req, res, user);
+    if ((method === 'GET' || method === 'POST') && path === '/api/state') return state(req, res, user);
     if (method === 'GET' && path === '/api/first-answers') return sendJson(res, 200, firstAnswers(db, user.id));
     if (method === 'POST' && path === '/api/sync') return sync(req, res, user);
     if (method === 'GET' && path === '/api/tts') return speech(req, res, user);
