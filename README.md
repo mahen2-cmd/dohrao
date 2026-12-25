@@ -128,9 +128,11 @@ The same script with `--listening` makes one from a deck with English on the fro
 - [Referencial Camões PLE](https://www.instituto-camoes.pt/activity/centro-virtual/referencial-camoes-ple) (Camões, I.P., 2017), its B1 lists of functions, grammar and notions;
 - [O Utilizador Independente no País de Acolhimento](https://dge.mec.pt/sites/default/files/Basico/Documentos/referencial_independente.pdf) (Agência Nacional para a Qualificação, 2009), its B1 and B2 themes and grammar.
 
-The syllabuses say what to teach; the cards' sentences and translations were written for this deck, not copied from them. Words the Referencial already lists at A1 or A2 are left out. "You" is *tu* unless the front says (formal) or (plural), "I" is masculine, and brackets on the front hint at the word or structure wanted.
+`courses/portuguese-b2` carries on from it, in 14 groups, following the B2 lists of the same two syllabuses. It repeats no answer from the B1 course.
 
-`node scripts/make-course.js --data <dir> --username <owner> --course courses/portuguese-b1` makes the deck, with its topics, in the owner's reserve. Add `--skip-known "<deck>"`, as often as needed, to leave out answers already in another of the owner's decks, and `--dry-run` to see the counts first. `scripts/copy-deck.js` then makes its writing and reversed copies as for any deck.
+The syllabuses say what to teach; the cards' sentences and translations were written for this deck, not copied from them. Answers the Referencial already lists as words at A1 or A2 are left out. "You" is *tu* unless the front says (formal) or (plural), "I" is masculine, and brackets on the front hint at the word or structure wanted.
+
+`node scripts/make-course.js --data <dir> --username <owner> --course courses/portuguese-b1` (or `courses/portuguese-b2`) makes the deck, with its topics, in the owner's reserve. Add `--skip-known "<deck>"`, as often as needed, to leave out answers already in another of the owner's decks, and `--dry-run` to see the counts first. `scripts/copy-deck.js` then makes its writing and reversed copies as for any deck.
 
 ### On a phone
 

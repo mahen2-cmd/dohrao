@@ -11,6 +11,7 @@ import { copyDeck } from '../scripts/copy-deck.js';
 
 const NOW = 1_800_000_000_000;
 const B1 = fileURLToPath(new URL('../courses/portuguese-b1', import.meta.url));
+const B2 = fileURLToPath(new URL('../courses/portuguese-b2', import.meta.url));
 
 async function setup() {
   const db = openDb(':memory:');
@@ -28,26 +29,36 @@ test('interleave spreads each list over the whole and keeps its order', () => {
   assert.deepEqual(interleave([[1, 2, 3, 4], ['a', 'b']]), [1, 'a', 2, 3, 'b', 4]);
 });
 
-test('every B1 card is unique on both sides and can be typed', () => {
-  const { cards, frontLang, backLang } = readCourse(B1);
-  const deck = { frontLang, backLang };
-  const fronts = new Set();
-  const answers = new Set();
-  for (const card of cards) {
-    const { front, back } = card;
-    const front_ = front.toLowerCase();
-    const answer = normaliseAnswer(back);
-    assert.ok(!fronts.has(front_), `front twice: ${front}`);
-    assert.ok(!answers.has(answer), `answer twice: ${back}`);
-    fronts.add(front_);
-    answers.add(answer);
-    assert.equal(front, front.trim());
-    assert.equal(back, back.trim());
-    // Letters a Portuguese keyboard types, digits and spaces: nothing the check would insist on.
-    assert.match(answer, /^[a-záàâãçéêíóôõúü0-9 ]+$/, back);
-    const expected = expectedAnswer(card, deck);
-    assert.ok(expected && checkAnswer(back, expected), back);
-  }
+for (const [level, dir] of [['B1', B1], ['B2', B2]]) {
+  test(`every ${level} card is unique on both sides and can be typed`, () => {
+    const { cards, frontLang, backLang } = readCourse(dir);
+    const deck = { frontLang, backLang };
+    const fronts = new Set();
+    const answers = new Set();
+    for (const card of cards) {
+      const { front, back } = card;
+      const front_ = front.toLowerCase();
+      const answer = normaliseAnswer(back);
+      assert.ok(!fronts.has(front_), `front twice: ${front}`);
+      assert.ok(!answers.has(answer), `answer twice: ${back}`);
+      fronts.add(front_);
+      answers.add(answer);
+      assert.equal(front, front.trim());
+      assert.equal(back, back.trim());
+      // Letters a Portuguese keyboard types, digits and spaces: nothing the check would insist on.
+      assert.match(answer, /^[a-záàâãçéêíóôõúü0-9 ]+$/, back);
+      const expected = expectedAnswer(card, deck);
+      assert.ok(expected && checkAnswer(back, expected), back);
+    }
+  });
+}
+
+test('the B2 course repeats no answer or front from B1', () => {
+  const b1 = readCourse(B1).cards;
+  const answers = new Set(b1.map((c) => normaliseAnswer(c.back)));
+  const fronts = new Set(b1.map((c) => c.front.toLowerCase()));
+  const repeats = readCourse(B2).cards.filter((c) => answers.has(normaliseAnswer(c.back)) || fronts.has(c.front.toLowerCase()));
+  assert.deepEqual(repeats, []);
 });
 
 test('makes the deck with topics, and every card in the owner’s reserve', async () => {

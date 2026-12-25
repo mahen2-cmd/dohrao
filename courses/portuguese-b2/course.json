@@ -1,0 +1,82 @@
+{
+  "name": "Português B2",
+  "frontLang": "en-US",
+  "backLang": "pt-PT",
+  "groups": [
+    { "group": "Verbs and tenses", "topics": {
+      "compound_conditional": "Teria feito", "future_perfect": "Terei feito, deve ter feito", "gerund": "Gerund",
+      "compound_infinitive": "Ter feito", "infinitive_personal": "Personal infinitive", "verb_phrases": "Verb phrases",
+      "passives": "Passives with ser, estar and se" } },
+    { "group": "Subjunctive", "topics": {
+      "imperfect_subj_past": "Queria que fosses", "perfect_subjunctive": "Tenha feito, tivesse feito",
+      "concessions": "Mesmo que, por mais que", "conditions": "Caso, desde que, a não ser que",
+      "future_subj": "Future subjunctive", "unreal_wishes": "Quem me dera, como se" } },
+    { "group": "Building sentences", "topics": {
+      "contracted_pronouns": "Mo, to, lho", "mesoclisis": "Dir-lhe-ei and pronoun order",
+      "advanced_relatives": "Cujo, o qual, o que", "reported_speech": "Reported speech",
+      "noun_clauses": "O facto de, a ideia de que", "emphasis_order": "Emphasis and word order",
+      "indefinites": "Qualquer, ambos, nenhum", "quantity_agreement": "Fractions and quantities",
+      "verbs_prepositions": "Verbs with prepositions", "nouns_adjs_prepositions": "Nouns and adjectives with prepositions",
+      "diminutives": "Diminutives and superlatives" } },
+    { "group": "Linking and arguing", "topics": {
+      "connectors_contrast": "Contrast", "connectors_cause_purpose": "Cause, result and purpose",
+      "introducing_topics": "Introducing and changing topic", "clarifying_rewording": "Clarifying and rewording",
+      "arguing_points": "Arguing a point", "agreeing_with_reservations": "Agreeing and disagreeing",
+      "summing_up": "Summing up" } },
+    { "group": "Conversation", "topics": {
+      "formal_courtesy": "Formal courtesy", "polite_requests": "Polite requests", "offers_suggestions": "Offers and suggestions",
+      "advice_threats": "Advice and warnings", "promises_certainty": "Promises and certainty",
+      "permission_obligation": "Permission and obligation", "remembering_knowing": "Remembering and knowing",
+      "desires_intentions": "Desires and intentions", "likes_dislikes": "Likes and dislikes", "praise_blame": "Praise and blame" } },
+    { "group": "Feelings", "topics": {
+      "joy_pride": "Joy and pride", "relief_hope": "Relief and hope", "sadness_disappointment": "Sadness and disappointment",
+      "anger_irritation": "Anger and irritation", "fear_worry": "Fear and worry", "surprise_strangeness": "Surprise",
+      "resignation_regret": "Resignation and regret" } },
+    { "group": "Precise words", "topics": {
+      "place_movement": "Place and movement", "time_points": "Points in time", "duration_frequency": "Duration and frequency",
+      "start_change_end": "Start, change, end", "existence_availability": "Existence and availability",
+      "quantity_degree": "Amount and degree", "shape_size": "Shape and size", "materials_condition": "Materials and condition",
+      "senses": "Senses", "quality_value": "Quality and value", "success_ability": "Success and ability",
+      "importance_normality": "Importance and normality", "speech_verbs": "Ways of speaking" } },
+    { "group": "People and health", "topics": {
+      "life_stages": "Life stages", "character": "Character", "body": "Body", "symptoms_illness": "Symptoms and illness",
+      "medical_care": "Medical care", "hygiene_looks": "Hygiene and looks" } },
+    { "group": "Home and nature", "topics": {
+      "housing": "Housing", "household": "Household", "city_countryside": "City and countryside",
+      "landscape_weather": "Landscape and weather", "animals_plants": "Animals and plants",
+      "environment_climate": "Environment and climate" } },
+    { "group": "Work, study and services", "topics": {
+      "studies": "Studies", "employment": "Employment", "workplace": "Workplace", "money_bank": "Money and bank",
+      "shopping_consumer": "Shopping and consumers", "clothes": "Clothes", "crime_justice": "Crime and justice" } },
+    { "group": "Free time, food and travel", "topics": {
+      "leisure_games": "Leisure and games", "performing_arts": "Performing arts", "sport": "Sport",
+      "literature_press": "Literature and press", "media_digital": "Digital media",
+      "transport_driving": "Transport and driving", "holidays": "Holidays",
+      "nutrition_ingredients": "Nutrition and ingredients", "eating_cooking": "Eating and cooking" } },
+    { "group": "Society and ideas", "topics": {
+      "politics_democracy": "Politics and democracy", "economy": "Economy", "social_issues": "Social issues",
+      "science_progress": "Science and progress", "religion_culture_language": "Religion, culture and language" } },
+    { "group": "Formal Portuguese", "topics": {
+      "formal_letters": "Formal letters and emails", "complaints_negotiation": "Complaints and negotiation",
+      "data_reports": "Data and reports", "news_language": "Language of the news" } },
+    { "group": "Natural Portuguese", "topics": {
+      "spoken_portuguese": "Everyday spoken Portuguese", "idioms_body": "Body idioms", "idioms_everyday": "Everyday idioms",
+      "proverbs": "Proverbs", "collocations": "Words that go together" } }
+  ],
+  "units": [
+    ["verb_phrases", "verbs_prepositions", "polite_requests", "joy_pride", "place_movement", "life_stages", "spoken_portuguese", "leisure_games"],
+    ["imperfect_subj_past", "offers_suggestions", "time_points", "character", "housing", "anger_irritation", "collocations"],
+    ["passives", "connectors_contrast", "duration_frequency", "household", "studies", "likes_dislikes", "quality_value"],
+    ["future_subj", "connectors_cause_purpose", "advice_threats", "body", "symptoms_illness", "start_change_end", "eating_cooking"],
+    ["gerund", "introducing_topics", "relief_hope", "medical_care", "shopping_consumer", "clothes", "materials_condition"],
+    ["perfect_subjunctive", "nouns_adjs_prepositions", "sadness_disappointment", "employment", "workplace", "success_ability", "sport"],
+    ["infinitive_personal", "indefinites", "clarifying_rewording", "city_countryside", "landscape_weather", "senses", "remembering_knowing"],
+    ["conditions", "reported_speech", "promises_certainty", "transport_driving", "holidays", "speech_verbs", "fear_worry", "idioms_body"],
+    ["concessions", "contracted_pronouns", "agreeing_with_reservations", "money_bank", "quantity_degree", "animals_plants", "nutrition_ingredients"],
+    ["compound_infinitive", "advanced_relatives", "desires_intentions", "literature_press", "performing_arts", "surprise_strangeness", "importance_normality"],
+    ["compound_conditional", "quantity_agreement", "praise_blame", "media_digital", "science_progress", "existence_availability", "resignation_regret"],
+    ["unreal_wishes", "noun_clauses", "arguing_points", "politics_democracy", "economy", "data_reports", "idioms_everyday"],
+    ["future_perfect", "emphasis_order", "permission_obligation", "crime_justice", "social_issues", "news_language", "diminutives", "hygiene_looks"],
+    ["mesoclisis", "formal_courtesy", "formal_letters", "complaints_negotiation", "summing_up", "environment_climate", "religion_culture_language", "shape_size", "proverbs"]
+  ]
+}
