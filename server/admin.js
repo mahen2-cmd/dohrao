@@ -16,7 +16,7 @@ export function ownedDecks(db, ownerId) {
   const recipients = db.prepare(`
     SELECT a.user_id, u.name, a.active, a.urdu, a.urdu_at, a.front FROM assignments a JOIN users u ON u.id = a.user_id
     WHERE a.deck_id = ? ORDER BY a.assigned, u.name`);
-  const count = db.prepare('SELECT COUNT(*) AS n FROM cards WHERE deck_id = ?');
+  const count = db.prepare('SELECT COUNT(*) AS n FROM cards WHERE deck_id = ? AND owner_id IS NULL');
   return db.prepare('SELECT id, data FROM decks WHERE owner_id = ? ORDER BY rowid').all(ownerId).map((d) => ({
     id: d.id,
     name: parse(d.data).name,
@@ -34,7 +34,7 @@ function ownerOrder(db, ownerId, deckId) {
   const rows = db.prepare(`
     SELECT c.id, c.data, p.data AS progress FROM cards c
     LEFT JOIN progress p ON p.card_id = c.id AND p.user_id = ?
-    WHERE c.deck_id = ? ORDER BY c.rowid`).all(ownerId, deckId)
+    WHERE c.deck_id = ? AND c.owner_id IS NULL ORDER BY c.rowid`).all(ownerId, deckId)
     .map((r) => ({ id: r.id, created: parse(r.data).created ?? 0, ...parse(r.progress) }));
   const studied = rows.filter((c) => !c.reserved).sort((a, b) => a.created - b.created);
   const reserve = rows.filter((c) => c.reserved).sort(

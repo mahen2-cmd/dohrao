@@ -5,7 +5,8 @@ import { openDb } from '../server/db.js';
 import { createUser } from '../server/auth.js';
 import { buildView, applyChanges, firstAnswers, reviewsOf } from '../server/sync.js';
 import { newSchedule } from '../js/fsrs.js';
-import { setUrduSwitch } from '../server/admin.js';
+import { setUrduSwitch, assignDeck, unassignDeck, ownedDecks } from '../server/admin.js';
+import { unsortedCards } from '../server/topics.js';
 import { frontShows } from '../js/urdu.js';
 
 const NOW = 1_700_000_000_000;
@@ -776,4 +777,103 @@ test("each card's first answer, for the person who gave it", async () => {
   applyChanges(db, ben.id, { reviews: [entry('r4', { at: NOW + 1 })] }, NOW);
   assert.deepEqual(firstAnswers(db, ana.id), { c1: NOW + 3, c2: NOW + 7 });
   assert.deepEqual(firstAnswers(db, ben.id), { c1: NOW + 1 });
+});
+
+const cardFor = (db, user, id) => buildView(db, user.id, NOW).cards.find((c) => c.id === id);
+
+test("a person's name, languages and audio for a given deck are theirs alone", async () => {
+  const { db, ana, ben } = await seed();
+  const cal = await createUser(db, { username: 'cal', name: 'Cal', password: 'password-cal' }, NOW);
+  give(db, 'd1', ben.id);
+  give(db, 'd1', cal.id);
+  const others = () => [buildView(db, ana.id, NOW), buildView(db, cal.id, NOW)];
+  const before = others();
+  const deckFor = () => buildView(db, ben.id, NOW).decks[0];
+  const custom = { name: 'Mine', backLang: 'pt-BR', saveAudio: true };
+  assert.deepEqual(applyChanges(db, ben.id, { decks: [{ ...deckFor(), ...custom, custom }] }, NOW), { rejected: [] });
+  assert.equal(deckFor().name, 'Mine');
+  assert.equal(deckFor().backLang, 'pt-BR');
+  assert.equal(deckFor().saveAudio, true);
+  assert.deepEqual(deckFor().original, { name: 'Spanish', frontLang: 'es', backLang: 'en', saveAudio: false });
+  assert.deepEqual(others(), before);
+
+  // What Ben has not set follows Ana's changes; what he has does not.
+  applyChanges(db, ana.id, { decks: [deckOf({ name: 'Renamed', frontLang: 'fr' })] }, NOW);
+  assert.equal(deckFor().name, 'Mine');
+  assert.equal(deckFor().frontLang, 'fr');
+
+  const { custom: _, ...reset } = deckFor();
+  applyChanges(db, ben.id, { decks: [reset] }, NOW);
+  assert.equal(deckFor().name, 'Renamed');
+});
+
+test('custom settings of the wrong kind are refused, and never kept on an own deck', async () => {
+  const { db, ana, ben } = await seed();
+  give(db, 'd1', ben.id);
+  const deck = buildView(db, ben.id, NOW).decks[0];
+  for (const custom of [{ topics: [] }, { name: '' }, { name: 5 }, { saveAudio: 'yes' }, { backLang: 'x'.repeat(100) }, []]) {
+    assert.deepEqual(applyChanges(db, ben.id, { decks: [{ ...deck, custom }] }, NOW), { rejected: ['d1'] }, JSON.stringify(custom));
+  }
+  applyChanges(db, ana.id, { decks: [deckOf({ custom: { name: 'x' } })] }, NOW);
+  assert.equal('custom' in buildView(db, ana.id, NOW).decks[0], false);
+});
+
+test('a card added to a given deck reaches nobody else, the owner included', async () => {
+  const { db, ana, ben } = await seed();
+  const cal = await createUser(db, { username: 'cal', name: 'Cal', password: 'password-cal' }, NOW);
+  give(db, 'd1', ben.id);
+  give(db, 'd1', cal.id);
+  const others = () => [buildView(db, ana.id, NOW), buildView(db, cal.id, NOW), ownedDecks(db, ana.id), unsortedCards(db, 'd1')];
+  const before = others();
+  assert.deepEqual(applyChanges(db, ben.id, { cards: [cardOf('b1', { mine: true, front: 'ola' })] }, NOW), { rejected: [] });
+  assert.equal(cardFor(db, ben, 'b1').mine, true);
+  assert.equal(cardFor(db, ben, 'c1').mine, undefined);
+  assert.deepEqual(others(), before);
+
+  // Neither the owner nor anyone else can change, study, move or delete it, even knowing its id.
+  for (const user of [ana, cal]) {
+    assert.deepEqual(applyChanges(db, user.id, { cards: [cardOf('b1', { mine: true, front: 'hacked' })] }, NOW), { rejected: ['b1'] });
+    assert.deepEqual(applyChanges(db, user.id, { deletedCards: ['b1'] }, NOW), { rejected: ['b1'] });
+  }
+  assert.equal(cardFor(db, ben, 'b1').front, 'ola');
+
+  applyChanges(db, ben.id, { cards: [{ ...cardFor(db, ben, 'b1'), front: 'oi', due: NOW + 5 }] }, NOW);
+  assert.equal(cardFor(db, ben, 'b1').front, 'oi');
+  assert.equal(cardFor(db, ben, 'b1').due, NOW + 5);
+  assert.deepEqual(applyChanges(db, ben.id, { deletedCards: ['b1'] }, NOW), { rejected: [] });
+  assert.equal(cardFor(db, ben, 'b1'), undefined);
+});
+
+test('a card moves between an own deck and a given one without reaching the owner', async () => {
+  const { db, ana, ben } = await seed();
+  give(db, 'd1', ben.id);
+  applyChanges(db, ben.id, { decks: [deckOf({ id: 'b' })], cards: [cardOf('b1', { deckId: 'b' })] }, NOW);
+  assert.deepEqual(applyChanges(db, ben.id, { cards: [cardOf('b1', { mine: true })] }, NOW), { rejected: [] });
+  assert.equal(cardFor(db, ben, 'b1').deckId, 'd1');
+  assert.equal(cardFor(db, ana, 'b1'), undefined);
+  assert.deepEqual(applyChanges(db, ben.id, { cards: [cardOf('b1', { deckId: 'b' })] }, NOW), { rejected: [] });
+  assert.equal(cardFor(db, ben, 'b1').deckId, 'b');
+  assert.equal(cardFor(db, ben, 'b1').mine, undefined);
+});
+
+test('added cards are kept when the deck is taken back, and when its owner deletes it', async () => {
+  const { db, ana, ben } = await seed();
+  assignDeck(db, { ownerId: ana.id, deckId: 'd1', userIds: [ben.id] }, NOW);
+  const custom = { name: 'Mine' };
+  const deck = buildView(db, ben.id, NOW).decks[0];
+  applyChanges(db, ben.id, { decks: [{ ...deck, ...custom, custom, newPerDay: 7 }], cards: [cardOf('b1', { mine: true, reps: 4 })] }, NOW);
+  unassignDeck(db, { ownerId: ana.id, deckId: 'd1', userIds: [ben.id] });
+  assert.equal(cardFor(db, ben, 'b1'), undefined);
+  assignDeck(db, { ownerId: ana.id, deckId: 'd1', userIds: [ben.id] }, NOW);
+  assert.equal(cardFor(db, ben, 'b1').reps, 4);
+
+  assert.deepEqual(applyChanges(db, ana.id, { deletedDecks: ['d1'] }, NOW), { rejected: [] });
+  const view = buildView(db, ben.id, NOW);
+  assert.equal(view.decks.length, 1);
+  assert.equal(view.decks[0].name, 'Mine');
+  assert.equal(view.decks[0].frontLang, 'es');
+  assert.equal(view.decks[0].newPerDay, 7);
+  assert.equal('assigned' in view.decks[0], false);
+  assert.deepEqual(view.cards.map((c) => [c.id, c.deckId, c.reps, c.mine]), [['b1', view.decks[0].id, 4, undefined]]);
+  assert.deepEqual(buildView(db, ana.id, NOW).decks, []);
 });

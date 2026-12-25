@@ -513,7 +513,7 @@ test('daily and log are sent only when they change', () => {
   assert.deepEqual(store.diffState(snapshot, current()).settings, { theme: 'dark' });
 });
 
-test("a given deck's content cannot be edited, but it can be studied and its reserve used", () => {
+test("a given deck's own cards cannot be edited, but it can be studied and its reserve used", () => {
   store.importData(JSON.stringify({
     decks: [{ id: 'given', name: 'Words', assigned: true, from: 'Ana', newPerDay: 20 }],
     cards: ['one', 'two', 'three'].map((front, i) => ({ id: `g${i}`, deckId: 'given', front, back: '-', created: T0 + i, reserved: true, order: i })),
@@ -523,23 +523,17 @@ test("a given deck's content cannot be edited, but it can be studied and its res
   assert.equal(store.editable(own.id), true);
 
   const readOnly = { message: 'read-only deck' };
-  assert.throws(() => store.addCard('given', 'q', 'a', T0), readOnly);
-  assert.throws(() => store.addCards('given', [['q', 'a']], T0), readOnly);
   assert.throws(() => store.updateCard('g0', { front: 'changed' }), readOnly);
   assert.throws(() => store.updateCard('g0', { deckId: own.id }), readOnly);
   assert.throws(() => store.deleteCard('g0'), readOnly);
   assert.throws(() => store.deleteCards(['g0']), readOnly);
-  assert.throws(() => store.addReversed(['g0'], T0), readOnly);
   assert.throws(() => store.deleteDeck('given'), readOnly);
-  for (const key of DECK_SHARED) assert.throws(() => store.updateDeck('given', { [key]: 'x' }), readOnly);
+  const settable = ['name', 'frontLang', 'backLang', 'saveAudio'];
+  for (const key of DECK_SHARED.filter((k) => !settable.includes(k))) assert.throws(() => store.updateDeck('given', { [key]: 'x' }), readOnly);
   assert.throws(() => store.updateDeck('given', { writing: false }), readOnly);
   assert.equal(store.card('g0').front, 'one');
   assert.equal(store.cardsIn('given').length, 3);
   assert.equal(store.decks().length, 2);
-
-  // Moving one of your own cards into a given deck is refused too.
-  const mine = store.addCard(own.id, 'q', 'a', T0);
-  assert.throws(() => store.updateCard(mine.id, { deckId: 'given' }), readOnly);
 
   // Personal settings, the reserve and study all still work.
   store.updateDeck('given', { newPerDay: 5, speak: 'front' });
@@ -641,6 +635,44 @@ test('clearing a moved card\'s topic leaves it sortable and stamps the time', ()
   assert.equal(store.unsortedCount(other.id), 1);
 });
 
+test("a given deck's name, languages and audio can be changed for this person alone", () => {
+  const original = { name: 'Words', frontLang: 'en-US', backLang: 'pt-PT', saveAudio: true };
+  store.importData(JSON.stringify({ decks: [{ id: 'given', ...original, original, assigned: true, from: 'Ana' }], cards: [] }));
+  // The settings form sends every field; only those that differ become the person's own.
+  store.updateDeck('given', { ...original, name: 'My words', backLang: 'pt-BR', newPerDay: 3 });
+  assert.equal(store.deck('given').name, 'My words');
+  assert.equal(store.deck('given').backLang, 'pt-BR');
+  assert.deepEqual(store.deck('given').custom, { name: 'My words', backLang: 'pt-BR' });
+  store.updateDeck('given', original);
+  assert.equal('custom' in store.deck('given'), false);
+  assert.deepEqual(store.deck('given').original, original);
+});
+
+test('cards added to a given deck are the person’s own to change', () => {
+  store.importData(JSON.stringify({
+    decks: [{ id: 'given', name: 'Words', assigned: true, from: 'Ana' }],
+    cards: [{ id: 'g0', deckId: 'given', front: 'q', back: 'a', created: T0 }],
+  }));
+  const own = store.createDeck({ name: 'Mine' });
+  const added = store.addCard('given', 'mine', 'meu', T0);
+  assert.equal(added.mine, true);
+  assert.equal(store.cardEditable(added), true);
+  assert.equal(store.cardEditable(store.card('g0')), false);
+  store.updateCard(added.id, { front: 'changed' });
+  assert.equal(store.card(added.id).front, 'changed');
+  assert.equal(store.addReversed(['g0'], T0)[0].mine, true);
+
+  // Moving a card between a deck of theirs and a given one changes whose deck it is in, not whose it is.
+  store.updateCard(added.id, { deckId: own.id });
+  assert.equal('mine' in store.card(added.id), false);
+  store.updateCard(added.id, { deckId: 'given' });
+  assert.equal(store.card(added.id).mine, true);
+
+  // One of the owner's among them refuses the whole deletion.
+  assert.throws(() => store.deleteCards([added.id, 'g0']), { message: 'read-only deck' });
+  assert.equal(store.deleteCards([added.id]), 1);
+});
+
 test('topic edits on a given deck are refused', () => {
   store.importData(JSON.stringify({
     decks: [{ id: 'given', name: 'Words', assigned: true, from: 'Ana', newPerDay: 20, groups: [{ id: 'g1', name: 'G' }], topics: [{ id: 't1', key: 'a_b', name: 'B', groupId: null, by: 'file' }] }],
@@ -656,7 +688,15 @@ test('topic edits on a given deck are refused', () => {
   assert.throws(() => store.moveTopic('given', 't1', null, T0), readOnly);
   assert.throws(() => store.deleteTopic('given', 't1', T0), readOnly);
   assert.throws(() => store.setCardsTopic(['g0'], 't1', T0), readOnly);
-  assert.throws(() => store.addCards('given', [['q', 'a']], T0, { topicKey: 'a_b' }), readOnly);
+
+  // A topic file fills a topic the deck has, and makes no new one.
+  store.addCards('given', [['q1', 'a1']], T0, { topicKey: 'a_b' });
+  store.addCards('given', [['q2', 'a2']], T0, { topicKey: 'new_key' });
+  const [known, unknown] = ['q1', 'q2'].map((front) => store.cardsIn('given').find((c) => c.front === front));
+  assert.equal(known.topic, 't1');
+  assert.equal('topic' in unknown, false);
+  assert.equal(store.deck('given').topics.length, 1);
+  assert.equal(store.setCardsTopic([unknown.id], 't1', T0), 1);
 });
 
 test('topic edits never touch scheduling fields', () => {

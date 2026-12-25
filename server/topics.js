@@ -1,5 +1,6 @@
 // Jobs that put a deck's cards into topics: sorting with the AI service, proposing topics,
-// and approving a proposal. Scheduling data (progress rows) is never touched here.
+// and approving a proposal. Only the deck's own cards take part: cards other people added to it
+// for themselves are never read here, so never sent anywhere. Scheduling data (progress rows) is never touched here.
 import { randomUUID } from 'node:crypto';
 import { addTombstone } from './fields.js';
 import { effectiveTopic } from '../js/topics.js';
@@ -20,7 +21,7 @@ const saveDeck = (db, deckId, deck) =>
 /** Cards with no topic (see `effectiveTopic`) that nobody placed by hand, in the deck's order. */
 export function unsortedCards(db, deckId) {
   const deck = deckData(db, deckId);
-  return db.prepare('SELECT id, data FROM cards WHERE deck_id = ? ORDER BY rowid').all(deckId)
+  return db.prepare('SELECT id, data FROM cards WHERE deck_id = ? AND owner_id IS NULL ORDER BY rowid').all(deckId)
     .map((r) => ({ id: r.id, ...parse(r.data) }))
     .filter((c) => !effectiveTopic(deck, c) && c.topicBy !== 'manual')
     .map((c) => ({ id: c.id, front: c.front ?? '', back: c.back ?? '' }));
@@ -62,7 +63,7 @@ async function groupLooseTopics(db, sorter, deckId, now) {
 export async function sortDeck(db, sorter, deckId, now, { batch = 100 } = {}) {
   await groupLooseTopics(db, sorter, deckId, now);
   const pending = unsortedCards(db, deckId);
-  const read = db.prepare('SELECT data FROM cards WHERE id = ? AND deck_id = ?');
+  const read = db.prepare('SELECT data FROM cards WHERE id = ? AND deck_id = ? AND owner_id IS NULL');
   const write = db.prepare('UPDATE cards SET data = ? WHERE id = ?');
   let sorted = 0;
   let created = 0;
@@ -118,7 +119,7 @@ export async function sortDeck(db, sorter, deckId, now, { batch = 100 } = {}) {
 
 /** Ask for groups and topics for the deck from up to 300 cards, and keep the answer. */
 export async function proposeForDeck(db, sorter, deckId, now) {
-  const rows = db.prepare('SELECT id, data FROM cards WHERE deck_id = ? ORDER BY rowid').all(deckId);
+  const rows = db.prepare('SELECT id, data FROM cards WHERE deck_id = ? AND owner_id IS NULL ORDER BY rowid').all(deckId);
   const picks = rows.length <= PROPOSE_MAX
     ? rows
     : Array.from({ length: PROPOSE_MAX }, (_, i) => rows[Math.floor((i * rows.length) / PROPOSE_MAX)]);
@@ -162,7 +163,7 @@ export function approveProposal(db, deckId, { groups, topics }, now) {
   try {
     saveDeck(db, deckId, deck);
     const write = db.prepare('UPDATE cards SET data = ? WHERE id = ?');
-    for (const r of db.prepare('SELECT id, data FROM cards WHERE deck_id = ?').all(deckId)) {
+    for (const r of db.prepare('SELECT id, data FROM cards WHERE deck_id = ? AND owner_id IS NULL').all(deckId)) {
       const { topic, topicBy, ...card } = parse(r.data);
       if (!topic || live.has(topic) || topicBy === 'manual') continue;
       write.run(JSON.stringify({ ...card, topicAt: now }), r.id);

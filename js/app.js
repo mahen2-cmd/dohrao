@@ -92,9 +92,14 @@ function h(tag, attrs, ...children) {
     else if (key in el) el[key] = value;
     else el.setAttribute(key, value === true ? '' : value);
   }
-  el.append(...children.flat(Infinity).filter((c) => c != null && c !== false));
+  el.append(...shownChildren(children));
   return el;
 }
+
+const shownChildren = (children) => children.flat(Infinity).filter((c) => c != null && c !== false);
+
+/** Replace what `el` holds, taking children as `h` does; replaceChildren alone writes `false` and lists out as words. */
+const fill = (el, ...children) => el.replaceChildren(...shownChildren(children));
 
 const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -651,7 +656,8 @@ async function drawAudioLine(el, deck) {
     ? 'Paused: the voice service is busy. Press Download to carry on.'
     : `Audio saved for offline: ${saved.toLocaleString()} of ${total.toLocaleString()} sides` +
       (result?.failed ? ` (${result.failed.toLocaleString()} failed)` : '');
-  el.replaceChildren(
+  fill(
+    el,
     h('span', null, text),
     saved < total && button('Download audio for offline', () => startAudioDownload(deck)),
     saved > 0 && button('Remove offline audio', () => removeOfflineAudio(deck)),
@@ -739,8 +745,8 @@ function confirmDialog({ title, message, confirmLabel = 'Delete' }) {
 const deckFrom = (deck) => deck.assigned && h('span', { class: 'deck-from' }, `From ${deck.from}`);
 
 /**
- * Create a deck, or change one's settings. A deck given by the admin shows only the settings
- * that are the user's own; its name and languages are the owner's.
+ * Create a deck, or change one's settings. On a deck given by the admin every setting is the
+ * person's own, and changes nothing for its owner or anyone else.
  */
 function openDeckDialog(deck) {
   const defaults = deck ?? store.DECK_DEFAULTS;
@@ -815,12 +821,10 @@ function openDeckDialog(deck) {
           retention: Number(retention.value) / 100,
           easyInterval: Number(easyInterval.value),
           ...(canSpeak() && { speak: speakSide.value, speechRate: Number(speechRate.value) }),
-          ...(own && {
-            name: name.value.trim(),
-            ...(canSpeak() && { frontLang: frontLang.value, backLang: backLang.value }),
-            ...(serverVoice() && { saveAudio: saveAudio.checked }),
-            ...(canTranslateDecks(account) && { urdu: urdu.checked }),
-          }),
+          name: name.value.trim(),
+          ...(canSpeak() && { frontLang: frontLang.value, backLang: backLang.value }),
+          ...(serverVoice() && { saveAudio: saveAudio.checked }),
+          ...(own && canTranslateDecks(account) && { urdu: urdu.checked }),
           ...(deck?.urdu && {
             urduScript: urduScript.value,
             // Only a choice the person made: saving the dialog unchanged must not outrank a later admin switch.
@@ -832,7 +836,7 @@ function openDeckDialog(deck) {
             }),
           }),
         };
-        if (own && !values.name) return name.focus();
+        if (!values.name) return name.focus();
         if (deck) {
           store.updateDeck(deck.id, values);
           if (hidden.checked !== store.isHidden(deck)) {
@@ -844,7 +848,8 @@ function openDeckDialog(deck) {
         dialog.close();
       },
     },
-    own && h('label', { class: 'field' }, h('span', null, 'Name'), name),
+    !own && h('small', { class: 'field-note', style: 'margin: 0 0 14px' }, `These settings are yours. Changing them does not change ${deck.from}’s deck.`),
+    h('label', { class: 'field' }, h('span', null, 'Name'), name),
     h(
       'div',
       { class: 'field-row' },
@@ -867,15 +872,14 @@ function openDeckDialog(deck) {
         h('label', { class: 'field' }, h('span', null, 'Auto-play audio'), speakSide),
         h('label', { class: 'field' }, h('span', null, 'Speaking speed'), speechRate),
       ),
-      own &&
-        h(
-          'div',
-          { class: 'field-row' },
-          h('label', { class: 'field' }, h('span', null, 'Front language'), frontLang),
-          h('label', { class: 'field' }, h('span', null, 'Back language'), backLang),
-        ),
+      h(
+        'div',
+        { class: 'field-row' },
+        h('label', { class: 'field' }, h('span', null, 'Front language'), frontLang),
+        h('label', { class: 'field' }, h('span', null, 'Back language'), backLang),
+      ),
       h('small', { class: 'field-note' }, 'Auto-play reads a side aloud when it appears, in that side’s language. You can always play either side with its speaker button. Maths is read out in words, in English; images are skipped.'),
-      own && serverVoice() && [
+      serverVoice() && [
         h('label', { class: 'check', style: 'margin-top: 12px' }, saveAudio, 'Keep the audio made for this deck'),
         h('small', { class: 'field-note' }, 'Turn this off for decks that are mostly maths: audio is then made each time it plays instead of being kept, and “npm run cache-voice” leaves the deck out.'),
       ],
@@ -904,7 +908,7 @@ function openDeckDialog(deck) {
     ),
   );
   const dialog = modal(deck ? 'Deck settings' : 'New deck', form, { narrow: true, onclose: render });
-  (own ? name : newPerDay).focus();
+  name.focus();
 }
 
 const FIT_ERRORS = {
@@ -1146,13 +1150,13 @@ function urduEditor(card, deck, onKeydown) {
 }
 
 function openCardDialog({ card, deckId }) {
-  if (!store.editable(card?.deckId ?? deckId)) return;
+  if (card && !store.cardEditable(card)) return;
   const front = h('textarea', { required: true, value: card?.front ?? '', placeholder: 'Question or prompt' });
   const back = h('textarea', { required: true, value: card?.back ?? '', placeholder: 'Answer' });
   const deckSelect = h(
     'select',
     null,
-    store.decks().filter((d) => store.editable(d.id)).map((d) => h('option', { value: d.id, selected: d.id === (card?.deckId ?? deckId) }, d.name)),
+    store.decks().map((d) => h('option', { value: d.id, selected: d.id === (card?.deckId ?? deckId) }, d.name)),
   );
   // Only a card that has never been studied can wait on the reserve.
   const reserved = h('input', { type: 'checkbox', checked: Boolean(card?.reserved) });
@@ -1162,10 +1166,14 @@ function openCardDialog({ card, deckId }) {
   const currentTopic = (deck) => (card && deck && card.deckId === deck.id ? effectiveTopic(deck, card) : '');
   const topicSelect = h('select', { 'aria-label': 'Topic' });
   const topicField = h('label', { class: 'field' }, h('span', null, 'Topic'), topicSelect);
+  const privateNote = h('small', { class: 'field-note', style: 'margin: -6px 0 14px' });
   const fillTopics = () => {
     const d = store.deck(deckSelect.value);
     topicSelect.replaceChildren(...topicChoices(d, currentTopic(d)).flat(Infinity).filter(Boolean));
     topicField.hidden = !(d?.topics ?? []).length;
+    // A card added to a given deck does not reach its owner's deck or anyone else's copy.
+    privateNote.hidden = !d?.assigned;
+    privateNote.textContent = d?.assigned ? `This card goes in your copy only. ${d.from}’s deck stays as it is.` : '';
   };
   deckSelect.addEventListener('change', fillTopics);
   fillTopics();
@@ -1221,6 +1229,7 @@ function openCardDialog({ card, deckId }) {
     urdu?.side === 'back' && urdu.fields,
     h('small', { class: 'field-note', style: 'margin: -6px 0 14px' }, 'Paste or drop images into a side. Press Maths to write an equation, or click one in the preview to change it. Maths can also be typed as LaTeX: \\( x^2 \\) within a line, \\[ x^2 \\] on its own line.'),
     h('label', { class: 'field' }, h('span', null, 'Deck'), deckSelect),
+    privateNote,
     topicField,
     canReserve && h('label', { class: 'check' }, reserved, 'Keep on reserve, out of study until pulled in'),
     h(
@@ -1254,7 +1263,7 @@ async function removeDeck(deck) {
   const ok = await confirmDialog({
     title: `Delete “${deck.name}”?`,
     message: people
-      ? `${people === 1 ? '1 person has' : `${people.toLocaleString()} people have`} this deck. Deleting it removes it and their progress.`
+      ? `${people === 1 ? '1 person has' : `${people.toLocaleString()} people have`} this deck. Deleting it removes it and their progress. Cards they added themselves are kept, in a deck of their own.`
       : n
         ? `This deck and its ${plural(n, 'card')} will be permanently deleted.`
         : 'This deck will be permanently deleted.',
@@ -1497,8 +1506,9 @@ function openProposalDialog(deck, proposal) {
       iconButton('trash', 'Delete topic', () => (topics.splice(topics.indexOf(t), 1), draw()), 'danger'),
     );
   function draw() {
-    box.replaceChildren(
-      ...groups.map((g) =>
+    fill(
+      box,
+      groups.map((g) =>
         h(
           'div',
           { class: 'topic-group' },
@@ -1645,7 +1655,9 @@ function openImportDialog(deck, fileName, rows, toReserve = false) {
   const skipExisting = h('input', { type: 'checkbox', checked: true, onchange: () => update() });
   const reserved = h('input', { type: 'checkbox', checked: toReserve });
   // A file named like a topic file puts all its cards in that topic.
-  const topicKey = topicKeyFromFileName(fileName);
+  // A given deck's topics are its owner's, so there only a topic it already has counts.
+  const named = topicKeyFromFileName(fileName);
+  const topicKey = store.editable(deck.id) || (deck.topics ?? []).some((t) => t.key === named) ? named : null;
   const preview = h('div', { class: 'import-preview' });
   const summary = h('p', { class: 'import-summary' });
   const submit = h('button', { class: 'btn primary', type: 'submit' });
@@ -2957,7 +2969,8 @@ function openTopicsDialog(deck) {
     const topics = deck.topics ?? [];
     const loose = topics.filter((t) => !groups.some((g) => g.id === t.groupId));
     const unsorted = store.cardsIn(deck.id).filter((c) => !effectiveTopic(deck, c)).length;
-    box.replaceChildren(
+    fill(
+      box,
       !editable && h('p', { class: 'pick-note' }, `${deck.from ? `${deck.from} sets` : 'The owner sets'} this deck's topics. You can see them here, but not change them.`),
       !topics.length && !groups.length && h('p', { class: 'pick-note' }, editable ? 'This deck has no topics yet. Add one below, then move cards into it.' : 'This deck has no topics.'),
       groups.map((g) =>
@@ -3008,7 +3021,7 @@ function reserveBar(deck, n) {
     n > 1 && ['Pull all', hasTopics ? 'Pull all' : `Pull all ${n.toLocaleString()}`, null, () => pull(n), null],
     // Only a phone needs it: wider, the Reserve tab and the reserve column list the reserve in order already.
     n > 1 && isPhone() && ['Choose cards', 'Choose cards', 'check', reorder, 'List the reserve in the order it is pulled in, to tick cards to pull in or to rearrange it'],
-    store.editable(deck.id) && ['Import to reserve', 'Import to reserve', 'upload', () => pickImportFile(deck, true), 'Import cards from a CSV or Excel file straight into the reserve'],
+    ['Import to reserve', 'Import to reserve', 'upload', () => pickImportFile(deck, true), 'Import cards from a CSV or Excel file straight into the reserve'],
   ].filter(Boolean);
   return h(
     'form',
@@ -3041,7 +3054,7 @@ function reserveBar(deck, n) {
  * each row numbered by its place in the queue with the cards Pull in would take tinted
  * (`column.preview()`), and the ticked cards' actions handed to `column.onDraw` for its foot.
  */
-function cardList(deck, view, { filters, filtering, editable, hasTopics, now, column = null }) {
+function cardList(deck, view, { filters, filtering, hasTopics, now, column = null }) {
   const cards = store.cardsIn(deck.id);
   const list = h('div', { class: 'deck-cards' });
   const shown = h('span', { class: 'count' });
@@ -3063,6 +3076,8 @@ function cardList(deck, view, { filters, filtering, editable, hasTopics, now, co
     // beside another list, a list keeps that list's ticks.
     pruneTicks(selected, matches, isTabbedDeck() ? 'all' : view, store.card);
     const mine = new Set(ownTicks(selected, matches, view));
+    // Deleting and filing need every ticked card to be the person's to change.
+    const changeable = matches.every((card) => !mine.has(card.id) || store.cardEditable(card));
     const pick = (ids, on) => {
       for (const id of ids) on ? selected.add(id) : selected.delete(id);
       drawList();
@@ -3191,8 +3206,8 @@ function cardList(deck, view, { filters, filtering, editable, hasTopics, now, co
               icon('play'),
               'Practise these',
             ),
-            editable && [
-              hasTopics &&
+            [
+              changeable && hasTopics &&
                 h('button', { class: 'btn', type: 'button', title: 'Put the ticked cards in a topic, or take them out of one', 'data-short': 'Topic', onclick: () => openMoveToTopic(deck, [...mine]) }, h('span', { class: 'phone-only' }, icon('check')), 'Move to topic…'),
               h(
                 'button',
@@ -3200,7 +3215,7 @@ function cardList(deck, view, { filters, filtering, editable, hasTopics, now, co
                 icon('swap'),
                 'Add reversed',
               ),
-              h('button', { class: 'btn danger', type: 'button', 'data-short': 'Delete', onclick: () => removeCards([...mine]) }, icon('trash'), `Delete ${plural(mine.size, 'card')}`),
+              changeable && h('button', { class: 'btn danger', type: 'button', 'data-short': 'Delete', onclick: () => removeCards([...mine]) }, icon('trash'), `Delete ${plural(mine.size, 'card')}`),
             ],
             ),
           mine.size > 0 && h('button', { class: 'btn ghost bulk-cancel', type: 'button', onclick: () => pick([...mine], false) }, 'Cancel'),
@@ -3208,6 +3223,7 @@ function cardList(deck, view, { filters, filtering, editable, hasTopics, now, co
         ),
         matches.slice(0, limit).map((card) => {
           const status = cardStatus(card, now);
+          const editable = store.cardEditable(card);
           const sortable = line.length > 1 && card.reserved;
           // Dropping on the lower half of a row puts the cards after it.
           const below = (e) => {
@@ -3255,7 +3271,7 @@ function cardList(deck, view, { filters, filtering, editable, hasTopics, now, co
               h('input', { type: 'checkbox', 'aria-label': 'Select card', checked: selected.has(card.id), onchange: (e) => pick([card.id], e.target.checked) }),
             ),
             column && h('span', { class: 'place' }, preview.place.get(card.id)?.toLocaleString()),
-            h('div', { class: 'text' }, sideFace(card, deck, 'front')),
+            h('div', { class: 'text' }, sideFace(card, deck, 'front'), card.mine && h('span', { class: 'mine-mark', title: `You added this card. It is not in ${deck.from}’s deck.` }, 'Yours')),
             h('div', { class: 'text back-text' }, sideFace(card, deck, 'back')),
             !column && hasTopics && h('div', { class: 'topic-name' }, topicLabel(deck, card)),
             !column && statusMark(status, status.label, 'due'),
@@ -3298,7 +3314,7 @@ function cardList(deck, view, { filters, filtering, editable, hasTopics, now, co
 
 function renderDeck(deck) {
   const now = Date.now();
-  // A deck given by the admin is studied here, but its cards are changed only by its owner.
+  // A given deck's own cards and topics are changed only by its owner; anyone can add cards of their own.
   const editable = store.editable(deck.id);
   const c = store.counts(deck.id, now, deck.studyFilter);
   const cards = store.cardsIn(deck.id);
@@ -3387,9 +3403,9 @@ function renderDeck(deck) {
     ),
   ];
 
-  const options = { filters, filtering, editable, hasTopics, now };
+  const options = { filters, filtering, hasTopics, now };
   // Up to 1099px one list fills the chosen tab; wider, the reserve and the studying cards sit side by side.
-  const reserveCol = !tabbed && reserveColumn(deck, editable, options);
+  const reserveCol = !tabbed && reserveColumn(deck, options);
   const lists = tabbed ? [cardList(deck, deckTab === 'reserve' ? 'reserve' : 'cards', options)] : [reserveCol.list, cardList(deck, 'cards', options)].filter(Boolean);
   if (tabbed) {
     lists[0].el.id = 'deck-cards';
@@ -3433,17 +3449,13 @@ function renderDeck(deck) {
       'div',
       { class: 'empty' },
       h('h2', null, 'No cards yet'),
-      editable
-        ? [
-            h('p', null, 'Add a question on the front and its answer on the back, or import a list from an Excel file.'),
-            h(
-              'div',
-              { class: 'row' },
-              h('button', { class: 'btn primary', type: 'button', onclick: () => openCardDialog({ deckId: deck.id }) }, icon('plus'), 'Add card'),
-              h('button', { class: 'btn', type: 'button', onclick: () => pickImportFile(deck) }, icon('upload'), 'Import from Excel'),
-            ),
-          ]
-        : h('p', null, `Cards appear here when ${deck.from} adds them.`),
+      h('p', null, editable ? 'Add a question on the front and its answer on the back, or import a list from an Excel file.' : `Cards appear here when ${deck.from} adds them. You can also add your own, which go in your copy only.`),
+      h(
+        'div',
+        { class: 'row' },
+        h('button', { class: 'btn primary', type: 'button', onclick: () => openCardDialog({ deckId: deck.id }) }, icon('plus'), 'Add card'),
+        h('button', { class: 'btn', type: 'button', onclick: () => pickImportFile(deck) }, icon('upload'), 'Import from Excel'),
+      ),
     );
   } else if (phone) {
     content = [
@@ -3520,11 +3532,11 @@ function renderDeck(deck) {
         h(
           'div',
           { class: 'actions' },
-          editable && h('button', { class: 'btn wide-only', type: 'button', onclick: () => openCardDialog({ deckId: deck.id }) }, icon('plus'), 'Add card'),
+          h('button', { class: 'btn wide-only', type: 'button', onclick: () => openCardDialog({ deckId: deck.id }) }, icon('plus'), 'Add card'),
           menu('More for this deck', [
             h('a', { href: `#/upcoming/${deck.id}` }, icon('calendar'), 'Upcoming cards'),
             h('a', { href: `#/stats/${deck.id}` }, icon('chart'), 'Statistics'),
-            editable && h('button', { type: 'button', title: 'Import cards from an Excel or CSV file', onclick: () => pickImportFile(deck) }, icon('upload'), 'Import from Excel'),
+            h('button', { type: 'button', title: 'Import cards from an Excel or CSV file', onclick: () => pickImportFile(deck) }, icon('upload'), 'Import from Excel'),
             (hasTopics || editable) && h('button', { type: 'button', title: 'See the deck\'s groups and topics', onclick: () => openTopicsDialog(deck) }, icon('check'), 'Topics…'),
             !phone && sortAction(deck),
             h('button', { type: 'button', onclick: () => openDeckDialog(deck) }, icon('edit'), 'Deck settings'),
@@ -3542,7 +3554,7 @@ function renderDeck(deck) {
       audioLine(deck),
       cards.length > 0 && tabbed && deckTab === 'topics' && topicsTab(deck, editable),
       content,
-      deckDock(deck, c, editable),
+      deckDock(deck, c),
     ),
   );
 }
@@ -3552,7 +3564,7 @@ function renderDeck(deck) {
  * with Pull in at its foot and the cards it would take tinted. Returns the column and its list
  * (null when the reserve is empty).
  */
-function reserveColumn(deck, editable, options) {
+function reserveColumn(deck, options) {
   const hasTopics = (deck.topics ?? []).length > 0;
   const topics = reserveTopic ? [reserveTopic] : [];
   // What Pull in takes from, asked afresh each time: dragging a card changes the order.
@@ -3585,7 +3597,7 @@ function reserveColumn(deck, editable, options) {
         icon('swap'),
         'Reverse order',
       ),
-    editable && h('button', { type: 'button', title: 'Import cards from a CSV or Excel file straight into the reserve', onclick: () => pickImportFile(deck, true) }, icon('upload'), 'Import to reserve'),
+    h('button', { type: 'button', title: 'Import cards from a CSV or Excel file straight into the reserve', onclick: () => pickImportFile(deck, true) }, icon('upload'), 'Import to reserve'),
   ].filter(Boolean);
   const head = h(
     'div',
@@ -3607,7 +3619,7 @@ function reserveColumn(deck, editable, options) {
           { class: 'reserve-box reserve-empty' },
           h('b', null, 'Nothing on reserve'),
           h('p', null, 'Cards on reserve are kept out of study until you pull them in.'),
-          editable && h('button', { class: 'btn', type: 'button', onclick: () => pickImportFile(deck, true) }, icon('upload'), 'Import to reserve'),
+          h('button', { class: 'btn', type: 'button', onclick: () => pickImportFile(deck, true) }, icon('upload'), 'Import to reserve'),
         ),
       ),
     };
@@ -3667,6 +3679,7 @@ function reserveColumn(deck, editable, options) {
       return;
     }
     const moveButton = (label, title, onclick, glyph) => h('button', { class: 'btn', type: 'button', title, onclick }, glyph && icon(glyph), label);
+    const changeable = ticked.every((id) => store.cardEditable(store.card(id)));
     foot.replaceChildren(
       h('div', { class: 'foot-row' }, h('b', null, `${ticked.length.toLocaleString()} selected`), h('button', { class: 'btn ghost', type: 'button', onclick: untick }, 'Cancel')),
       h(
@@ -3694,10 +3707,10 @@ function reserveColumn(deck, editable, options) {
           moveButton('To bottom', 'Move to the end of the reserve, to be pulled in last', toBottom),
         ],
         h('button', { class: 'btn', type: 'button', title: 'Practise just the ticked cards; nothing is scheduled', onclick: () => practisePicked(deck, ticked) }, icon('play'), 'Practise these'),
-        editable && [
-          hasTopics && h('button', { class: 'btn', type: 'button', title: 'Put the ticked cards in a topic, or take them out of one', onclick: () => openMoveToTopic(deck, ticked) }, 'Move to topic…'),
+        [
+          changeable && hasTopics && h('button', { class: 'btn', type: 'button', title: 'Put the ticked cards in a topic, or take them out of one', onclick: () => openMoveToTopic(deck, ticked) }, 'Move to topic…'),
           h('button', { class: 'btn', type: 'button', title: 'Add a copy of each ticked card with its front and back swapped, on the reserve', onclick: () => addReversedCards(ticked) }, icon('swap'), 'Add reversed'),
-          h('button', { class: 'btn danger', type: 'button', onclick: () => removeCards(ticked) }, icon('trash'), 'Delete'),
+          changeable && h('button', { class: 'btn danger', type: 'button', onclick: () => removeCards(ticked) }, icon('trash'), 'Delete'),
         ],
       ),
     );
@@ -3835,7 +3848,7 @@ function topicsTab(deck, editable) {
 }
 
 /** On a phone: Add card and Study, docked at the bottom, with what Study will study above them. */
-function deckDock(deck, c, editable) {
+function deckDock(deck, c) {
   const topics = (deck.topics ?? []).length > 0;
   return h(
     'div',
@@ -3844,7 +3857,7 @@ function deckDock(deck, c, editable) {
     h(
       'div',
       { class: 'dock-row' },
-      editable && h('button', { class: 'btn dock-add', type: 'button', title: 'Add card', 'aria-label': 'Add card', onclick: () => openCardDialog({ deckId: deck.id }) }, icon('plus')),
+      h('button', { class: 'btn dock-add', type: 'button', title: 'Add card', 'aria-label': 'Add card', onclick: () => openCardDialog({ deckId: deck.id }) }, icon('plus')),
       canPractise(deck) && practiceLink(deck, 'btn lg'),
       c.total > 0
         ? h('a', { class: 'btn primary lg', href: `#/study/${deck.id}` }, icon('play'), `Study ${c.total.toLocaleString()}`)
@@ -4085,7 +4098,7 @@ function attachSwipe(card, options, now, allowed = allowedRatings(null)) {
 
 /** On a phone, the study card's tools in a sheet: edit, listen again, delete. Null when there are none. */
 function cardOptions(card, deck, revealed = session.revealed) {
-  const editable = store.editable(deck.id);
+  const editable = store.cardEditable(card);
   const side = revealed ? 'back' : 'front';
   const items = [
     editable && h('button', { type: 'button', onclick: () => openCardDialog({ card }) }, icon('edit'), 'Edit card'),
@@ -4117,7 +4130,7 @@ function renderStudy(deck) {
       card && statusMark(cardStatus(card, now), card.state === State.Review ? 'Review' : cardStatus(card, now).label, 'state'),
       countPills(c),
       session.undo.size > 0 && iconButton('undo', 'Undo last answer (Ctrl+Z)', undoAnswer, 'undo'),
-      card && store.editable(deck.id) && h('div', { class: 'tools' }, iconButton('edit', 'Edit card (E)', () => openCardDialog({ card })), iconButton('trash', 'Delete card', () => removeCard(card), 'danger')),
+      card && store.cardEditable(card) && h('div', { class: 'tools' }, iconButton('edit', 'Edit card (E)', () => openCardDialog({ card })), iconButton('trash', 'Delete card', () => removeCard(card), 'danger')),
       // On a phone: where you are in the session, and the card's tools in a sheet.
       card && h('span', { class: 'study-count phone-only' }, `${(session.done + 1).toLocaleString()} of ${total.toLocaleString()}`),
       card && cardOptions(card, deck),
@@ -4432,7 +4445,7 @@ function renderPractice(deck) {
   if (card) clock.setWords(cardWords(card, practice.revealed));
   const filtered = resolveFilter(deck, deck.studyFilter) !== null;
   const label = filterLabel(deck, deck.studyFilter);
-  const editable = store.editable(deck.id);
+  const editable = store.cardEditable(card);
 
   const top = [
     h(
@@ -4534,7 +4547,7 @@ function practiceKey(e) {
     answerPracticeCard(e.key === '3');
   } else if (e.key.toLowerCase() === 'r' && canSpeak()) {
     speakSideOf(card, deck, deck.speak === 'front' || !practice.revealed ? 'front' : 'back');
-  } else if (e.key.toLowerCase() === 'e' && store.editable(deck.id)) {
+  } else if (e.key.toLowerCase() === 'e' && store.cardEditable(card)) {
     e.preventDefault();
     openCardDialog({ card });
   }
@@ -6357,7 +6370,7 @@ document.addEventListener('keydown', (e) => {
     const deck = store.deck(card.deckId);
     const side = deck.speak === 'front' || !session.revealed ? 'front' : 'back';
     speakSideOf(card, deck, side);
-  } else if (e.key.toLowerCase() === 'e' && store.editable(session.deckId)) {
+  } else if (e.key.toLowerCase() === 'e' && store.cardEditable(store.card(session.cardId))) {
     e.preventDefault();
     openCardDialog({ card: store.card(session.cardId) });
   }

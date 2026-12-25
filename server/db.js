@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS deck_prefs (
 CREATE TABLE IF NOT EXISTS cards (
   id TEXT PRIMARY KEY,
   deck_id TEXT NOT NULL REFERENCES decks(id) ON DELETE CASCADE,
-  data TEXT NOT NULL
+  data TEXT NOT NULL,
+  owner_id TEXT REFERENCES users(id) ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS progress (
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -110,6 +111,15 @@ function addStudyTimeColumn(db) {
   if (!have.includes('time')) db.exec("ALTER TABLE user_state ADD COLUMN time TEXT NOT NULL DEFAULT '{}'");
 }
 
+/**
+ * Whose a card is, when that is not the deck's owner: a card someone added to a deck given to
+ * them, which only they see. NULL for the deck's own cards. Older databases lack the column.
+ */
+function addCardOwnerColumn(db) {
+  const have = db.prepare('PRAGMA table_info(cards)').all().map((c) => c.name);
+  if (!have.includes('owner_id')) db.exec('ALTER TABLE cards ADD COLUMN owner_id TEXT REFERENCES users(id) ON DELETE CASCADE');
+}
+
 /** Open (or create) the database at `file`; use ':memory:' in tests. */
 export function openDb(file) {
   const db = new DatabaseSync(file);
@@ -119,5 +129,6 @@ export function openDb(file) {
   db.exec(SCHEMA);
   addAssignmentUrduColumns(db);
   addStudyTimeColumn(db);
+  addCardOwnerColumn(db);
   return db;
 }

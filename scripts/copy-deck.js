@@ -33,7 +33,7 @@ export function copyDeck(db, { ownerUsername, sourceName, name, writing = false,
   const ownerId = db.prepare('SELECT owner_id FROM decks WHERE id = ?').get(source.id).owner_id;
   const taken = db.prepare('SELECT data FROM decks WHERE owner_id = ?').all(ownerId).some((d) => JSON.parse(d.data).name === name);
   if (taken) throw new Error(`A deck named "${name}" already exists`);
-  const cards = db.prepare('SELECT data FROM cards WHERE deck_id = ? ORDER BY rowid').all(source.id)
+  const cards = db.prepare('SELECT data FROM cards WHERE deck_id = ? AND owner_id IS NULL ORDER BY rowid').all(source.id)
     .map((row) => pick(JSON.parse(row.data), CARD_COPIED))
     .map((card) => (reversed ? { ...card, front: card.back, back: card.front } : card))
     .sort((a, b) => (a.created ?? 0) - (b.created ?? 0));

@@ -845,15 +845,28 @@ export const decks = () => state.decks;
 export const deck = (id) => state.decks.find((d) => d.id === id);
 
 // A deck given by the admin (`assigned: true`, from its owner `from`) is studied like any other,
-// but its name, languages and cards are the owner's. These deck fields come from the owner, as
-// listed in server/fields.js.
+// but its cards and these deck fields are the owner's, as listed in server/fields.js.
 const SHARED_DECK_KEYS = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing', 'speakDefault'];
 
-/** Whether a deck's name and cards can be changed here: not for a deck given by the admin. */
+// Of those, a person may set these for themselves on a given deck. Their choices are kept in the
+// deck's `custom`; `original` holds the owner's, which a field they have not set follows.
+const CUSTOM_DECK_KEYS = ['name', 'frontLang', 'backLang', 'saveAudio'];
+
+/** Whether a deck is the person's own to change for everyone: not one given by the admin. */
 export const editable = (deckId) => !deck(deckId)?.assigned;
+
+/** Whether a card's sides can be changed: it is in a deck of theirs, or they added it (`mine`) to a given one. */
+export const cardEditable = (c) => Boolean(c) && (c.mine === true || editable(c.deckId));
+
+// A card someone adds to a given deck is theirs alone, and says so.
+const mineFlag = (deckId) => (editable(deckId) ? {} : { mine: true });
 
 function mustEdit(deckId) {
   if (!editable(deckId)) throw new Error('read-only deck');
+}
+
+function mustEditCard(c) {
+  if (!cardEditable(c)) throw new Error('read-only deck');
 }
 
 export function createDeck({ name, ...options }) {
@@ -863,9 +876,26 @@ export function createDeck({ name, ...options }) {
   return d;
 }
 
+/**
+ * Change a deck's settings. On a given deck, its name, languages and audio choice change for this
+ * person alone; one set back to the owner's follows the owner's again.
+ */
 export function updateDeck(id, patch) {
-  if (SHARED_DECK_KEYS.some((key) => key in patch)) mustEdit(id);
-  Object.assign(deck(id), patch);
+  const d = deck(id);
+  const own = editable(id);
+  if (SHARED_DECK_KEYS.some((key) => key in patch && (own || !CUSTOM_DECK_KEYS.includes(key)))) mustEdit(id);
+  if (!own) {
+    const original = { ...DECK_DEFAULTS, ...d.original };
+    const custom = { ...d.custom };
+    for (const key of CUSTOM_DECK_KEYS) {
+      if (!(key in patch) || patch[key] === d[key]) continue;
+      if (patch[key] === original[key]) delete custom[key];
+      else custom[key] = patch[key];
+    }
+    if (Object.keys(custom).length) d.custom = custom;
+    else delete d.custom;
+  }
+  Object.assign(d, patch);
   save();
 }
 
@@ -1121,9 +1151,9 @@ export const allCards = () => state.cards;
 // A card on reserve (`reserved: true`) is kept out of study until it is pulled in.
 const reserveFlag = (reserved) => (reserved ? { reserved: true } : {});
 
+/** Add a card to a deck. In a given deck it is the person's own: nobody else sees it. */
 export function addCard(deckId, front, back, now = Date.now(), { reserved = false } = {}) {
-  mustEdit(deckId);
-  const c = { id: uid(), deckId, front, back, created: now, updated: now, ...newSchedule(now), ...reserveFlag(reserved) };
+  const c = { id: uid(), deckId, front, back, created: now, updated: now, ...newSchedule(now), ...reserveFlag(reserved), ...mineFlag(deckId) };
   state.cards.push(c);
   save();
   return c;
@@ -1131,15 +1161,16 @@ export function addCard(deckId, front, back, now = Date.now(), { reserved = fals
 
 /**
  * Add many cards at once from `[front, back]` pairs. Returns how many were added. With `topicKey`
- * (from a topic file's name), every card is placed in that topic, which is made if it is new.
+ * (from a topic file's name), every card is placed in that topic, which is made if it is new. A
+ * given deck's topics are its owner's, so there only a topic it already has is used.
  */
 export function addCards(deckId, pairs, now = Date.now(), { reserved = false, topicKey } = {}) {
-  mustEdit(deckId);
-  const place = topicKey ? { topic: ensureTopic(deckId, topicKey, now).id, topicBy: 'file', topicAt: now } : {};
+  const topic = topicKey && (editable(deckId) ? ensureTopic(deckId, topicKey, now) : (deck(deckId).topics ?? []).find((t) => t.key === topicKey));
+  const place = topic ? { topic: topic.id, topicBy: 'file', topicAt: now } : {};
   pairs.forEach(([front, back], i) => {
     // Stagger creation times so the cards keep the order they had in the file.
     const created = now + i;
-    state.cards.push({ id: uid(), deckId, front, back, created, updated: created, ...newSchedule(now), ...reserveFlag(reserved), ...place });
+    state.cards.push({ id: uid(), deckId, front, back, created, updated: created, ...newSchedule(now), ...reserveFlag(reserved), ...place, ...mineFlag(deckId) });
   });
   save();
   return pairs.length;
@@ -1209,12 +1240,13 @@ export function ankiDuplicates(imported) {
 
 export function updateCard(id, patch) {
   const c = card(id);
-  if (['front', 'back', 'deckId', ...URDU_FIELDS].some((key) => key in patch)) {
-    mustEdit(c.deckId);
-    if (patch.deckId) mustEdit(patch.deckId);
-  }
+  if (['front', 'back', 'deckId', ...URDU_FIELDS].some((key) => key in patch)) mustEditCard(c);
   const moved = patch.deckId && patch.deckId !== c.deckId;
   Object.assign(c, patch, { updated: Date.now() });
+  if (moved) {
+    delete c.mine;
+    Object.assign(c, mineFlag(c.deckId));
+  }
   // A place in the reserve does not outlast leaving it, or changing deck.
   if (!c.reserved || moved) delete c.order;
   save();
@@ -1319,13 +1351,13 @@ export function returnToReserve(ids, now = Date.now()) {
 /**
  * Add a reversed copy of each card named, its back as the front, to the end of its deck's
  * reserve. A copy is marked `reversed`, so each side is still read in its own language.
- * Cards whose reverse is already in their deck are skipped. Returns the cards added.
+ * Cards whose reverse is already in their deck are skipped. In a given deck the copies are the
+ * person's own. Returns the cards added.
  */
 export function addReversed(ids, now = Date.now()) {
   const key = (deckId, front, back) => [deckId, front, back].map((text) => text.trim().toLowerCase()).join('\n');
   const known = new Set(state.cards.map((c) => key(c.deckId, c.front, c.back)));
   const named = ids.map(card).filter(Boolean);
-  for (const c of named) mustEdit(c.deckId);
   const added = [];
   for (const c of named) {
     const copy = key(c.deckId, c.back, c.front);
@@ -1333,7 +1365,7 @@ export function addReversed(ids, now = Date.now()) {
     known.add(copy);
     // Stagger creation times so the copies keep the order of their originals.
     const created = now + added.length;
-    added.push({ id: uid(), deckId: c.deckId, front: c.back, back: c.front, created, updated: created, ...newSchedule(now), reserved: true, ...(!c.reversed && { reversed: true }) });
+    added.push({ id: uid(), deckId: c.deckId, front: c.back, back: c.front, created, updated: created, ...newSchedule(now), reserved: true, ...(!c.reversed && { reversed: true }), ...mineFlag(c.deckId) });
   }
   state.cards.push(...added);
   if (added.length) save();
@@ -1342,7 +1374,7 @@ export function addReversed(ids, now = Date.now()) {
 
 /** Delete several cards at once. Returns how many were deleted. */
 export function deleteCards(ids) {
-  for (const c of ids.map(card).filter(Boolean)) mustEdit(c.deckId);
+  for (const c of ids.map(card).filter(Boolean)) mustEditCard(c);
   const doomed = new Set(ids);
   const before = state.cards.length;
   state.cards = state.cards.filter((c) => !doomed.has(c.id));
@@ -1407,14 +1439,15 @@ export function findCards(deckId, { text = '', groups = [], due = 'any', added =
 
 export function deleteCard(id) {
   const c = card(id);
-  if (c) mustEdit(c.deckId);
+  if (c) mustEditCard(c);
   state.cards = state.cards.filter((c) => c.id !== id);
   save();
 }
 
 // ---- Topics ---------------------------------------------------------------
 // A deck's cards sit in topics, and topics sit in groups (or on their own). Both are the owner's
-// content, so none of this can change in a given deck. None of it touches a card's schedule.
+// content, so in a given deck none of this can change but where the person's own added cards sit.
+// None of it touches a card's schedule.
 
 // Stamp a change to the deck's groups or topics, and save.
 function touchTopics(d, now) {
@@ -1514,7 +1547,7 @@ export function deleteTopic(deckId, topicId, now = Date.now()) {
  */
 export function setCardsTopic(ids, topicId, now = Date.now()) {
   const cards = ids.map(card).filter(Boolean);
-  for (const c of cards) mustEdit(c.deckId);
+  for (const c of cards) mustEditCard(c);
   for (const c of cards) {
     if (topicId) c.topic = topicId;
     else delete c.topic;
@@ -1532,7 +1565,7 @@ export function setCardsTopic(ids, topicId, now = Date.now()) {
 export function clearCardTopic(id, now = Date.now()) {
   const c = card(id);
   if (!c) return;
-  mustEdit(c.deckId);
+  mustEditCard(c);
   delete c.topic;
   delete c.topicBy;
   c.topicAt = now;

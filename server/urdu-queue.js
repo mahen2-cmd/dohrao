@@ -27,7 +27,7 @@ export function createUrduQueue({ db, translator, pauseMs = 300, now = Date.now,
 
   /** The card and its deck as stored now, or null when the card is gone. */
   function read(id) {
-    const row = db.prepare('SELECT c.data AS card, d.data AS deck FROM cards c JOIN decks d ON d.id = c.deck_id WHERE c.id = ?').get(id);
+    const row = db.prepare('SELECT c.data AS card, d.data AS deck FROM cards c JOIN decks d ON d.id = c.deck_id WHERE c.id = ? AND c.owner_id IS NULL').get(id);
     return row ? { card: parse(row.card), deck: parse(row.deck) } : null;
   }
 
@@ -101,12 +101,13 @@ export function createUrduQueue({ db, translator, pauseMs = 300, now = Date.now,
   /** Queue the deck's cards that need Urdu and aren't queued already. */
   function scanDeck(deckId) {
     if (stopped) return;
-    // Only the admin's decks are translated, so another user can't drive Google traffic.
+    // Only the admin's decks are translated, and only their own cards, not those people added for
+    // themselves, so another user can't drive Google traffic.
     const deckRow = db.prepare(`SELECT d.data, u.role FROM decks d JOIN users u ON u.id = d.owner_id WHERE d.id = ?`).get(deckId);
     if (deckRow?.role !== 'admin') return;
     const deck = parse(deckRow.data);
     if (!deck.urdu) return;
-    for (const row of db.prepare('SELECT id, data FROM cards WHERE deck_id = ? ORDER BY rowid').all(deckId)) {
+    for (const row of db.prepare('SELECT id, data FROM cards WHERE deck_id = ? AND owner_id IS NULL ORDER BY rowid').all(deckId)) {
       const card = parse(row.data);
       if (queued.has(row.id) || !needsUrdu(card, deck)) continue;
       if (now() < (retries.get(row.id)?.at ?? 0)) continue; // failed lately: wait for its retry time

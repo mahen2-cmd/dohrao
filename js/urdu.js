@@ -16,9 +16,12 @@ export const switchedFront = (row) => row.front ?? (row.urdu === 1 ? 'ur' : 'en'
 
 const SIDES = ['front', 'back'];
 
-/** The side of a card that holds Portuguese. A reversed copy swaps the sides. */
+/**
+ * The side of a card that holds Portuguese. A reversed copy swaps the sides. In a given deck the
+ * owner's language decides: a person's own choice of voice does not move the words.
+ */
 export function portugueseSide(card, deck) {
-  const backIsPortuguese = String(deck.backLang ?? '').startsWith('pt');
+  const backIsPortuguese = String(deck.original?.backLang ?? deck.backLang ?? '').startsWith('pt');
   return backIsPortuguese !== Boolean(card.reversed) ? 'back' : 'front';
 }
 

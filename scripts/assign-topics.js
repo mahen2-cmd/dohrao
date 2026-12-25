@@ -117,7 +117,7 @@ export function assignTopics(db, { ownerUsername, deckName, files, groups, now =
 
   const counts = { matched: 0, ambiguous: 0, unmatched: 0 };
   const updates = [];
-  for (const row of db.prepare('SELECT id, data FROM cards WHERE deck_id = ?').all(deckRow.id)) {
+  for (const row of db.prepare('SELECT id, data FROM cards WHERE deck_id = ? AND owner_id IS NULL').all(deckRow.id)) {
     const card = JSON.parse(row.data);
     if (card.topic) continue;
     const keys = keysByPair.get(pairKey(card.front, card.back));

@@ -26,7 +26,7 @@ export async function translateDeck(db, { deckName, translator, pauseMs, log }) 
   if (!row) throw new Error(`No deck named "${deckName}"`);
   const deck = JSON.parse(row.data);
   if (!deck.urdu) throw new Error('Switch on Translate the front into Urdu first');
-  const alreadyDone = db.prepare('SELECT data FROM cards WHERE deck_id = ?').all(row.id)
+  const alreadyDone = db.prepare('SELECT data FROM cards WHERE deck_id = ? AND owner_id IS NULL').all(row.id)
     .map((c) => JSON.parse(c.data))
     .filter((card) => card.urdu && !needsUrdu(card, deck)).length;
   const queue = createUrduQueue({ db, translator, pauseMs, log });

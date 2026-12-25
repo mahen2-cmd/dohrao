@@ -1330,6 +1330,14 @@ kbd {
 .card-row.read-only {
   cursor: default;
 }
+/* On a card the person added to a deck given to them. */
+.mine-mark {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+}
 .card-row.selected {
   background: var(--accent-soft);
 }

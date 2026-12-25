@@ -68,6 +68,7 @@ export const HELP = {
         text: [
           'Cards on the reserve are kept out of study until you pull them in.',
           'A deck someone gives you starts on your reserve, so at first it says Nothing due. Open the deck, choose how many cards to pull in, and press Pull in. They become New cards. Pull in more whenever you are ready.',
+          'You can change any setting of a deck someone gives you, its name and languages too, and add cards of your own. Only your copy changes.',
         ],
       },
       {
@@ -131,6 +132,7 @@ export const HELP = {
         text: [
           'ریزرو پر رکھے کارڈ پڑھائی میں شامل نہیں ہوتے، جب تک آپ انہیں خود نہ لائیں۔',
           'کسی کا دیا ہوا ڈیک شروع میں آپ کے ریزرو پر ہوتا ہے، اس لیے پہلے اس پر Nothing due لکھا آتا ہے۔ ڈیک کھولیں، چنیں کہ کتنے کارڈ لانے ہیں، اور Pull in دبائیں۔ یہ New کارڈ بن جائیں گے۔ جب بھی تیار ہوں، اور لے آئیں۔',
+          'دیے ہوئے ڈیک کی ہر سیٹنگ آپ بدل سکتے ہیں، اس کا نام اور زبانیں بھی، اور اپنے کارڈ بھی شامل کر سکتے ہیں۔ صرف آپ کی کاپی بدلتی ہے۔',
         ],
       },
       {
@@ -194,6 +196,7 @@ export const HELP = {
         text: [
           'Reserve par rakhe cards parhai mein shamil nahin hote, jab tak aap unhein khud na layein.',
           'Kisi ka diya hua deck shuru mein aap ke reserve par hota hai, is liye pehle us par Nothing due likha aata hai. Deck kholein, chunein ke kitne cards lane hain, aur Pull in dabayein. Yeh New cards ban jayenge. Jab bhi tayyar hon, aur le aayein.',
+          'Diye hue deck ki har setting aap badal sakte hain, us ka naam aur zabanein bhi, aur apne cards bhi shamil kar sakte hain. Sirf aap ki copy badalti hai.',
         ],
       },
       {

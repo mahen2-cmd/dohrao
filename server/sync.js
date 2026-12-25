@@ -1,11 +1,14 @@
 // Each user's view of the store, and applying their changes under ownership rules.
-import { DECK_SHARED, CARD_CONTENT, split, mergeTopics, mergeDeckTopics } from './fields.js';
+import { randomUUID } from 'node:crypto';
+import { DECK_SHARED, DECK_CUSTOM, CARD_CONTENT, split, mergeTopics, mergeDeckTopics } from './fields.js';
 import { newSchedule } from '../js/fsrs.js';
 import { FRONTS, URDU_FIELDS, switchedFront } from '../js/urdu.js';
 import { cleanCounts, mergeCounts } from '../js/counts.js';
 
 // Keys the view adds to given decks; never stored.
-const VIEW_ONLY = ['assigned', 'from', 'urduSwitch', 'urduSwitchAt'];
+const VIEW_ONLY = ['assigned', 'from', 'original', 'urduSwitch', 'urduSwitchAt'];
+
+const pick = (obj, keys) => Object.fromEntries(keys.filter((key) => obj[key] !== undefined).map((key) => [key, obj[key]]));
 
 const parse = (text) => (text ? JSON.parse(text) : {});
 const bytes = (value) => Buffer.byteLength(JSON.stringify(value));
@@ -24,6 +27,7 @@ const MAX_SIDE = 20_000;
 const MAX_CARD = 64 * 1024;
 const MAX_DECK = 512 * 1024;
 const MAX_DECK_NAME = 300;
+const MAX_LANG = 35;
 export const MAX_CARDS = 50_000;
 export const MAX_DECKS = 1_000;
 // Progress fields the app reads, which must be finite numbers. Others (from a newer version
@@ -51,12 +55,24 @@ function validContent(c) {
 /** Whether a deck's shared fields fit the limits. */
 const validShared = (d) => (typeof d.name !== 'string' || d.name.length <= MAX_DECK_NAME) && bytes(d) <= MAX_DECK;
 
+/** Whether someone's own version of a given deck's name, languages and audio choice is one the app makes. */
+function validCustom(c) {
+  if (typeof c !== 'object' || c === null || Array.isArray(c)) return false;
+  return Object.entries(c).every(([key, value]) => {
+    if (!DECK_CUSTOM.includes(key)) return false;
+    if (key === 'saveAudio') return typeof value === 'boolean';
+    if (key === 'name') return typeof value === 'string' && value.trim() !== '' && value.length <= MAX_DECK_NAME;
+    return typeof value === 'string' && value.length <= MAX_LANG;
+  });
+}
+
 /** Whether one person's prefs for a deck hold choices the app has, at a sensible size. */
 function validPrefs(p) {
   if (has(p, 'frontShows') && !FRONTS.includes(p.frontShows)) return false;
   if (has(p, 'urduScript') && !URDU_SCRIPTS.includes(p.urduScript)) return false;
   if (has(p, 'folder') && !(typeof p.folder === 'string' && p.folder.length <= MAX_FOLDER_ID)) return false;
   if (has(p, 'homeOrder') && !Number.isFinite(p.homeOrder)) return false;
+  if (has(p, 'custom') && !validCustom(p.custom)) return false;
   return bytes(p) <= MAX_PREFS;
 }
 const validId = (id) => typeof id === 'string' && id.length >= 1 && id.length <= 100;
@@ -95,15 +111,12 @@ function validReview(r) {
 function applyReview(db, userId, r, room) {
   if (!validReview(r) || room.reviews-- <= 0) return false;
   room.insertReview ??= db.prepare('INSERT OR IGNORE INTO reviews (id, user_id, card_id, at, data) VALUES (?, ?, ?, ?, ?)');
-  room.deckOf ??= new Map();
-  room.accessTo ??= new Map();
-  if (!room.deckOf.has(r.cardId)) room.deckOf.set(r.cardId, deckOfCard(db, r.cardId));
-  const deckId = room.deckOf.get(r.cardId);
-  if (deckId === undefined) return true;
-  if (!room.accessTo.has(deckId)) room.accessTo.set(deckId, access(db, userId, deckId));
-  const kind = room.accessTo.get(deckId);
-  if (kind !== 'own' && kind !== 'given') return false;
-  room.insertReview.run(r.id, userId, r.cardId, r.at, JSON.stringify({ ...r, deckId }));
+  room.cardOf ??= new Map();
+  if (!room.cardOf.has(r.cardId)) room.cardOf.set(r.cardId, cardAccess(db, userId, r.cardId));
+  const card = room.cardOf.get(r.cardId);
+  if (!card) return true;
+  if (card.kind === 'other') return false;
+  room.insertReview.run(r.id, userId, r.cardId, r.at, JSON.stringify({ ...r, deckId: card.deckId }));
   return true;
 }
 
@@ -130,13 +143,16 @@ function givenDecks(db, userId) {
     ORDER BY a.assigned, d.rowid`).all(userId, userId);
 }
 
-/** A deck's cards for one user: content plus their progress, new arrivals on their reserve. */
+/**
+ * A deck's cards for one user: content plus their progress, new arrivals on their reserve. In a
+ * given deck, the cards they added themselves are marked `mine`; nobody else's added cards show.
+ */
 function cardsFor(db, userId, deckId, given) {
   const rows = db.prepare(`
-    SELECT c.id, c.data, p.data AS progress FROM cards c
+    SELECT c.id, c.data, c.owner_id, p.data AS progress FROM cards c
     LEFT JOIN progress p ON p.card_id = c.id AND p.user_id = ?
-    WHERE c.deck_id = ? ORDER BY c.rowid`).all(userId, deckId);
-  const cards = rows.map((r) => ({ id: r.id, deckId, ...parse(r.data), ...parse(r.progress) }));
+    WHERE c.deck_id = ? AND (c.owner_id IS NULL OR c.owner_id = ?) ORDER BY c.rowid`).all(userId, deckId, userId);
+  const cards = rows.map((r) => ({ id: r.id, deckId, ...parse(r.data), ...parse(r.progress), ...(r.owner_id !== null && { mine: true }) }));
   if (!given) return cards;
   const orders = rows.filter((r) => r.progress).map((r) => parse(r.progress).order).filter(Number.isFinite);
   // A loop, not Math.max(...orders): spreading a big deck's cards into a call overflows the stack.
@@ -157,7 +173,10 @@ export function buildView(db, userId, now) {
     for (const c of cardsFor(db, userId, d.id, false)) cards.push(c);
   }
   for (const d of givenDecks(db, userId)) {
-    const given = { id: d.id, ...parse(d.data), ...prefsOf(d.id), assigned: true, from: d.owner };
+    const shared = parse(d.data);
+    const prefs = prefsOf(d.id);
+    // `original` is the owner's side of what the person may set for themselves, to go back to.
+    const given = { id: d.id, ...shared, ...prefs, ...prefs.custom, assigned: true, from: d.owner, original: pick(shared, DECK_CUSTOM) };
     if (d.urdu_at !== null) Object.assign(given, { urduSwitch: switchedFront(d), urduSwitchAt: d.urdu_at });
     decks.push(given);
     for (const c of cardsFor(db, userId, d.id, true)) cards.push(c);
@@ -184,10 +203,46 @@ export function access(db, userId, deckId) {
   return a ? 'given' : 'other';
 }
 
+/** How many cards are the user's own: those of their decks, and those they added to given decks. */
 const ownedCards = (db, userId) =>
-  db.prepare('SELECT count(*) AS n FROM cards c JOIN decks d ON d.id = c.deck_id WHERE d.owner_id = ?').get(userId).n;
+  db.prepare(`SELECT count(*) AS n FROM cards c JOIN decks d ON d.id = c.deck_id
+    WHERE coalesce(c.owner_id, d.owner_id) = ?`).get(userId).n;
 
-const deckOfCard = (db, cardId) => db.prepare('SELECT deck_id FROM cards WHERE id = ?').get(cardId)?.deck_id;
+/**
+ * What a card is to the user: `{ deckId, kind }`, or null when there is no such card. `kind` is
+ * 'own' (a card of their own deck), 'mine' (one they added to a deck given to them), 'given' (the
+ * owner's card in a given deck) or 'other'. Another person's added card is 'other' even to the
+ * deck's owner.
+ */
+function cardAccess(db, userId, cardId) {
+  const c = db.prepare('SELECT deck_id, owner_id FROM cards WHERE id = ?').get(cardId);
+  if (!c) return null;
+  const kind = access(db, userId, c.deck_id);
+  if (c.owner_id === null) return { deckId: c.deck_id, kind };
+  return { deckId: c.deck_id, kind: c.owner_id === userId && kind === 'given' ? 'mine' : 'other' };
+}
+
+const mayChange = (kind) => kind === 'own' || kind === 'mine';
+
+/**
+ * Before a deck goes, move the cards other people added to it into a new deck of their own, with
+ * their progress and their settings, so a deck's owner never deletes someone else's work.
+ */
+function keepAddedCards(db, deckId, now) {
+  const people = db.prepare('SELECT DISTINCT owner_id AS id FROM cards WHERE deck_id = ? AND owner_id IS NOT NULL').all(deckId);
+  if (!people.length) return;
+  const shared = parse(db.prepare('SELECT data FROM decks WHERE id = ?').get(deckId).data);
+  for (const { id: userId } of people) {
+    const stored = db.prepare('SELECT data FROM deck_prefs WHERE user_id = ? AND deck_id = ?').get(userId, deckId);
+    // The study filter names topics, which go with the old deck.
+    const { custom, studyFilter, ...prefs } = parse(stored?.data);
+    const newId = randomUUID();
+    const deck = { ...pick(shared, [...DECK_CUSTOM, 'writing', 'speakDefault']), ...custom, created: now };
+    db.prepare('INSERT INTO decks (id, owner_id, data) VALUES (?, ?, ?)').run(newId, userId, JSON.stringify(deck));
+    savePrefs(db, userId, newId, prefs);
+    db.prepare('UPDATE cards SET deck_id = ?, owner_id = NULL WHERE deck_id = ? AND owner_id = ?').run(newId, deckId, userId);
+  }
+}
 
 function savePrefs(db, userId, deckId, prefs) {
   db.prepare(`INSERT INTO deck_prefs (user_id, deck_id, data) VALUES (?, ?, ?)
@@ -204,8 +259,10 @@ function applyDeck(db, userId, deck, now, room) {
   const clean = { ...deck };
   for (const key of VIEW_ONLY) delete clean[key];
   const [shared, prefs] = split(clean, DECK_SHARED);
-  if (!validPrefs(prefs)) return false;
   const kind = access(db, userId, deck.id);
+  // Only a given deck has an owner's version to differ from.
+  if (kind !== 'given') delete prefs.custom;
+  if (!validPrefs(prefs)) return false;
   if (kind === 'other') return false;
   if ((kind === null || kind === 'own') && !validShared(shared)) return false;
   // A given deck that no longer exists was deleted by its owner; a device still showing it must
@@ -237,21 +294,25 @@ function applyDeck(db, userId, deck, now, room) {
  * `room.left` is how many more cards the user may own; it is counted once per sync and goes
  * down with each card added.
  */
-function applyCard(db, userId, card, now, room) {
+function applyCard(db, userId, { mine, ...card }, now, room) {
   if (!validId(card.deckId)) return false;
   const [content, progress] = split(card, CARD_CONTENT);
   if (!validProgress(progress)) return false;
-  const current = deckOfCard(db, card.id);
+  const current = cardAccess(db, userId, card.id);
   const target = access(db, userId, card.deckId);
-  if (current === undefined) {
-    if (target !== 'own' || !validContent(content)) return false;
+  if (target !== 'own' && target !== 'given') return false;
+  // In a deck given to them, a card they add or move there is theirs alone.
+  const cardOwner = target === 'given' ? userId : null;
+  if (!current) {
+    // One in a given deck must say it is their own: without that it is the owner's card, deleted
+    // since, and a device still showing it must not bring it back.
+    if ((target === 'given' && mine !== true) || !validContent(content)) return false;
     room.left ??= MAX_CARDS - ownedCards(db, userId);
     if (room.left <= 0) return false;
     room.left--;
-    db.prepare('INSERT INTO cards (id, deck_id, data) VALUES (?, ?, ?)').run(card.id, card.deckId, JSON.stringify(content));
+    db.prepare('INSERT INTO cards (id, deck_id, data, owner_id) VALUES (?, ?, ?, ?)').run(card.id, card.deckId, JSON.stringify(content), cardOwner);
   } else {
-    const from = access(db, userId, current);
-    if (from === 'own' && target === 'own') {
+    if (mayChange(current.kind)) {
       if (!validContent(content)) return false;
       const stored = parse(db.prepare('SELECT data FROM cards WHERE id = ?').get(card.id).data);
       // Only the sorter writes 'ai', and it never moves a manual card, so a hand placement
@@ -265,8 +326,8 @@ function applyCard(db, userId, card, now, room) {
         ? { ...topicMerged, urduAt: now } : topicMerged;
       // The server writes the Urdu itself, so an older device never wipes or overwrites it.
       const merged = mergeTopics(stored, urduStamped, URDU_FIELDS, 'urduAt');
-      db.prepare('UPDATE cards SET deck_id = ?, data = ? WHERE id = ?').run(card.deckId, JSON.stringify(merged), card.id);
-    } else if (!(from === 'given' && current === card.deckId)) {
+      db.prepare('UPDATE cards SET deck_id = ?, data = ?, owner_id = ? WHERE id = ?').run(card.deckId, JSON.stringify(merged), cardOwner, card.id);
+    } else if (!(current.kind === 'given' && current.deckId === card.deckId)) {
       return false;
     }
   }
@@ -290,8 +351,9 @@ function applyState(db, userId, changes, now) {
 }
 
 /**
- * Apply one user's changes in a single transaction. Content changes are allowed only on
- * decks they own; on decks given to them only their own prefs and progress are saved.
+ * Apply one user's changes in a single transaction. Shared content changes only on decks they
+ * own. On decks given to them, their own prefs and progress are saved, and so are cards they add,
+ * which reach nobody else's copy.
  * Returns the ids that were refused.
  */
 export function applyChanges(db, userId, changes, now) {
@@ -305,9 +367,9 @@ export function applyChanges(db, userId, changes, now) {
   db.exec('BEGIN');
   try {
     each(changes.deletedCards, (_, id) => {
-      const deckId = deckOfCard(db, id);
-      if (deckId === undefined) return true; // already gone
-      if (access(db, userId, deckId) !== 'own') return false;
+      const card = cardAccess(db, userId, id);
+      if (!card) return true; // already gone
+      if (!mayChange(card.kind)) return false;
       db.prepare('DELETE FROM cards WHERE id = ?').run(id);
       return true;
     });
@@ -315,6 +377,7 @@ export function applyChanges(db, userId, changes, now) {
       const kind = access(db, userId, id);
       if (kind === null) return true; // already gone
       if (kind !== 'own') return false;
+      keepAddedCards(db, id, now);
       db.prepare('DELETE FROM decks WHERE id = ?').run(id);
       return true;
     });

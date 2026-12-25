@@ -3,6 +3,12 @@
 /** Deck fields every user sees; the rest of a deck's fields are personal. */
 export const DECK_SHARED = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing', 'speakDefault'];
 
+/**
+ * Shared deck fields a person may set for themselves on a deck given to them. What they chose is
+ * kept in their own prefs under `custom`; a field they have not set follows the owner's.
+ */
+export const DECK_CUSTOM = ['name', 'frontLang', 'backLang', 'saveAudio'];
+
 /** Card fields that are content; the rest (due, state, ...) are progress. */
 export const CARD_CONTENT = ['front', 'back', 'created', 'updated', 'ankiId', 'reversed', 'topic', 'topicBy', 'topicAt', 'urdu', 'urduRoman', 'urduOf', 'urduBy', 'urduAt'];
 
