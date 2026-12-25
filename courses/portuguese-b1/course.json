@@ -1,0 +1,69 @@
+{
+  "name": "Português B1",
+  "frontLang": "en-US",
+  "backLang": "pt-PT",
+  "groups": [
+    { "group": "Verbs and tenses", "topics": {
+      "present_perfect": "Tenho feito", "past_perfect": "Tinha feito", "future_simple": "Simple future",
+      "conditional": "Conditional", "personal_infinitive": "Personal infinitive",
+      "passive_participles": "Passive and participles", "verb_phrases": "Verb phrases" } },
+    { "group": "Subjunctive", "topics": {
+      "subj_present_forms": "Talvez and oxalá", "subj_wishes_feelings": "Wishes and feelings",
+      "subj_doubt_judgement": "Doubt and judgement", "subj_conjunctions": "Embora, para que, caso…",
+      "future_subjunctive": "Future subjunctive", "imperfect_subjunctive": "Imperfect subjunctive",
+      "if_sentences": "If… sentences" } },
+    { "group": "Building sentences", "topics": {
+      "object_pronouns": "Object pronouns", "relative_clauses": "Relative clauses", "reported_speech": "Reported speech",
+      "linking_contrast": "Linking: contrast", "linking_cause_result": "Linking: cause and result",
+      "comparing_quantity": "Comparing and quantity", "verbs_with_prepositions": "Verbs with prepositions",
+      "place_and_direction": "Place and direction", "impersonal_and_exclaiming": "Se, and exclaiming" } },
+    { "group": "Conversation", "topics": {
+      "social_courtesies": "Social courtesies", "opinions": "Opinions", "agreeing_disagreeing": "Agreeing and disagreeing",
+      "asking_offering": "Asking, offering, inviting", "advice_warnings": "Advice and warnings",
+      "rules_permission": "Rules and permission", "positive_feelings": "Good feelings", "negative_feelings": "Bad feelings",
+      "certainty_guesses": "Certainty and guesses", "organising_ideas": "Organising ideas",
+      "managing_conversation": "Managing a conversation" } },
+    { "group": "People and health", "topics": {
+      "identity_family": "Identity and family", "character_appearance": "Character and appearance", "body": "Body",
+      "illness_treatment": "Illness and treatment", "health_services": "Health services",
+      "hygiene_wellbeing": "Hygiene and wellbeing" } },
+    { "group": "Home and nature", "topics": {
+      "housing": "Housing", "home_objects": "Home objects", "chores_repairs": "Chores and repairs",
+      "city_country": "City and country", "geography_weather": "Geography and weather", "environment": "Environment",
+      "animals_plants": "Animals and plants" } },
+    { "group": "Work and services", "topics": {
+      "working_life": "Working life", "job_hunting": "Job hunting", "education": "Education", "shopping": "Shopping",
+      "clothes": "Clothes", "cooking": "Cooking", "food_eating_out": "Food and eating out", "bank_post": "Bank and post",
+      "police_emergencies": "Police and emergencies" } },
+    { "group": "Free time and travel", "topics": {
+      "travelling": "Travelling", "driving": "Driving", "accommodation": "Accommodation", "sport_games": "Sport and games",
+      "culture_arts": "Culture and arts", "hobbies": "Hobbies", "media_news": "Media and news",
+      "books_stories": "Books and stories", "technology": "Technology" } },
+    { "group": "Society", "topics": {
+      "portugal_history_politics": "Portugal: history and politics", "rights_citizenship": "Rights and citizenship",
+      "society_issues": "Social issues", "traditions_religion": "Traditions and religion",
+      "plans_dreams": "Plans and dreams" } },
+    { "group": "Useful words", "topics": {
+      "when_and_how_long": "When and how long", "how_often_how": "How and how often",
+      "describing_things": "Describing things", "evaluating_things": "Judging things",
+      "useful_verbs_1": "Useful verbs A–I", "useful_verbs_2": "Useful verbs I–W", "idioms_proverbs": "Idioms and proverbs" } },
+    { "group": "Bridge to B2", "topics": {
+      "bridge_unreal_past": "Unreal past", "bridge_complex_sentences": "Complex sentences",
+      "bridge_arguing_formally": "Arguing and formal writing" } }
+  ],
+  "units": [
+    ["present_perfect", "verb_phrases", "social_courtesies", "identity_family", "character_appearance", "when_and_how_long"],
+    ["past_perfect", "object_pronouns", "managing_conversation", "housing", "home_objects", "how_often_how"],
+    ["passive_participles", "verbs_with_prepositions", "asking_offering", "chores_repairs", "shopping", "clothes", "useful_verbs_1"],
+    ["personal_infinitive", "linking_cause_result", "advice_warnings", "body", "illness_treatment", "health_services", "hygiene_wellbeing"],
+    ["subj_present_forms", "certainty_guesses", "place_and_direction", "city_country", "geography_weather", "describing_things"],
+    ["subj_wishes_feelings", "positive_feelings", "negative_feelings", "cooking", "food_eating_out", "useful_verbs_2"],
+    ["subj_doubt_judgement", "opinions", "agreeing_disagreeing", "working_life", "job_hunting", "evaluating_things"],
+    ["subj_conjunctions", "linking_contrast", "rules_permission", "education", "environment", "animals_plants"],
+    ["future_simple", "future_subjunctive", "travelling", "driving", "accommodation", "comparing_quantity"],
+    ["conditional", "relative_clauses", "sport_games", "culture_arts", "hobbies", "bank_post"],
+    ["reported_speech", "impersonal_and_exclaiming", "media_news", "books_stories", "technology", "police_emergencies"],
+    ["imperfect_subjunctive", "if_sentences", "organising_ideas", "portugal_history_politics", "rights_citizenship", "society_issues", "traditions_religion", "plans_dreams"],
+    ["bridge_unreal_past", "bridge_complex_sentences", "bridge_arguing_formally", "idioms_proverbs"]
+  ]
+}

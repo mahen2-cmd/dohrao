@@ -113,6 +113,17 @@ Capitals, punctuation and extra spaces don't count; accents and articles do, so 
 
 The same script with `--reversed` copies a deck with each card's front and back swapped, so Português A1 (English front) gives "Português A1 – Reversed" with the Portuguese on the front. The deck's languages swap with the sides, so each side is still read in its own language, and the Urdu stays with the English, now on the back. It is studied like any deck: Show answer, then rate. A reversed copy starts everyone's auto-play on the **front**, so the Portuguese is read as each card appears; each person can still change it in the deck's settings.
 
+### Courses
+
+`courses/portuguese-b1` is a B1 European Portuguese deck for people who have finished A1 and A2: English on the front, Portuguese on the back, in 11 groups of topics, ending with a "Bridge to B2" group. What it covers follows two official Portuguese syllabuses:
+
+- [Referencial Camões PLE](https://www.instituto-camoes.pt/activity/centro-virtual/referencial-camoes-ple) (Camões, I.P., 2017), its B1 lists of functions, grammar and notions;
+- [O Utilizador Independente no País de Acolhimento](https://dge.mec.pt/sites/default/files/Basico/Documentos/referencial_independente.pdf) (Agência Nacional para a Qualificação, 2009), its B1 and B2 themes and grammar.
+
+The syllabuses say what to teach; the cards' sentences and translations were written for this deck, not copied from them. Words the Referencial already lists at A1 or A2 are left out. "You" is *tu* unless the front says (formal) or (plural), "I" is masculine, and brackets on the front hint at the word or structure wanted.
+
+`node scripts/make-course.js --data <dir> --username <owner> --course courses/portuguese-b1` makes the deck, with its topics, in the owner's reserve. Add `--skip-known "<deck>"`, as often as needed, to leave out answers already in another of the owner's decks, and `--dry-run` to see the counts first. `scripts/copy-deck.js` then makes its writing and reversed copies as for any deck.
+
 ### On a phone
 
 - **Tap the card** to show the answer, or press **Show answer** at the bottom.

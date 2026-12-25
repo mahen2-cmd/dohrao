@@ -18,7 +18,7 @@ const normalise = (s) => String(s ?? '').replace(/<[^>]*>/g, ' ').toLowerCase().
 const pairKey = (a, b) => `${normalise(a)}|${normalise(b)}`;
 
 /** Comma-separated text into rows of cells; quoted cells may hold commas, newlines and "" quotes. */
-function parseCsv(text) {
+export function parseCsv(text) {
   text = text.replace(/^﻿/, '');
   const rows = [];
   let row = [];
