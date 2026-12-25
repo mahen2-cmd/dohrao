@@ -4769,15 +4769,13 @@ table.upcoming {
 }
 
 /* ---- Pile forecast (admin) ---------------------------------------------- */
-/* One hue for the pile and its forecast, a context gray for the fitted line; checked with the
-   dataviz palette validator against both surfaces. */
+/* One hue for the pile and its forecast; checked with the dataviz palette validator against both
+   surfaces. */
 .forecast {
   --fc-line: #2b4fb7;
-  --fc-fit: #5d636c;
 }
 :root[data-theme='dark'] .forecast {
   --fc-line: #7b98f5;
-  --fc-fit: #6b7079;
 }
 .admin-tag {
   margin-left: 8px;
@@ -4788,6 +4786,28 @@ table.upcoming {
   font-size: 11px;
   font-weight: 600;
   vertical-align: 2px;
+}
+.forecast-months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 2px 0 16px;
+}
+.forecast-months dt {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.forecast-months dd {
+  margin: 2px 0 0;
+}
+.forecast-months b {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+}
+.forecast-months span {
+  font-size: 12.5px;
+  color: var(--muted);
 }
 .forecast-legend {
   display: flex;
@@ -4807,9 +4827,6 @@ table.upcoming {
   width: 22px;
   height: 0;
   border-top: 2px solid var(--fc-line);
-}
-.forecast-key.fit i {
-  border-top: 1.5px solid var(--fc-fit);
 }
 .forecast-key.ahead i {
   border-top-style: dashed;
@@ -4849,11 +4866,6 @@ table.upcoming {
 .fc-band {
   fill: color-mix(in srgb, var(--fc-line) 14%, transparent);
   stroke: none;
-}
-.fc-fit {
-  fill: none;
-  stroke: var(--fc-fit);
-  stroke-width: 1.5;
 }
 .fc-ahead {
   fill: none;
