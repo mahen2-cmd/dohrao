@@ -248,7 +248,7 @@ function keepAddedCards(db, deckId, now) {
     // The study filter names topics, which go with the old deck.
     const { custom, studyFilter, ...prefs } = parse(stored?.data);
     const newId = randomUUID();
-    const deck = { ...pick(shared, [...DECK_CUSTOM, 'writing', 'speakDefault']), ...custom, created: now };
+    const deck = { ...pick(shared, [...DECK_CUSTOM, 'writing', 'listening', 'speakDefault']), ...custom, created: now };
     db.prepare('INSERT INTO decks (id, owner_id, data) VALUES (?, ?, ?)').run(newId, userId, JSON.stringify(deck));
     savePrefs(db, userId, newId, prefs);
     db.prepare('UPDATE cards SET deck_id = ?, owner_id = NULL WHERE deck_id = ? AND owner_id = ?').run(newId, deckId, userId);

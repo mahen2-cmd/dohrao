@@ -1728,6 +1728,22 @@ details.more > div {
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
+/* The front of a listening deck's card: a sound in place of text. */
+.listen-once {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  color: var(--muted);
+}
+.listen-once > .icon svg {
+  width: 56px;
+  height: 56px;
+}
+.listen-once p {
+  margin: 0;
+}
+
 .speak:hover {
   background: var(--hover);
   color: var(--link);

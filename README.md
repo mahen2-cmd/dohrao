@@ -113,6 +113,14 @@ Capitals, punctuation and extra spaces don't count; accents and articles do, so 
 
 The same script with `--reversed` copies a deck with each card's front and back swapped, so Português A1 (English front) gives "Português A1 – Reversed" with the Portuguese on the front. The deck's languages swap with the sides, so each side is still read in its own language, and the Urdu stays with the English, now on the back. It is studied like any deck: Show answer, then rate. A reversed copy starts everyone's auto-play on the **front**, so the Portuguese is read as each card appears; each person can still change it in the deck's settings.
 
+### Listening decks
+
+A listening deck trains your ear. Each card is only a sound: the Portuguese is read once as the card appears, its text is not shown, and there is no button to hear it again. Work out what it means, press Show answer to see the English, and rate yourself. Showing the answer early doesn't cut the sound short, and a card that comes back later is read once again. If the sound could not play, for example because the browser blocks sound until you touch the page, a **Play the sound** button appears.
+
+The front is read whatever the deck's auto-play setting. Practice mode works the same way. The text can still be seen on the deck's page and when editing a card.
+
+The same script with `--listening` makes one from a deck with English on the front, swapping the sides as `--reversed` does: `node scripts/copy-deck.js --data <dir> --username <owner> --deck "Português A1" --listening` gives "Português A1 – Listening".
+
 ### Courses
 
 `courses/portuguese-b1` is a B1 European Portuguese deck for people who have finished A1 and A2: English on the front, Portuguese on the back, in 11 groups of topics, ending with a "Bridge to B2" group. What it covers follows two official Portuguese syllabuses:

@@ -846,7 +846,7 @@ export const deck = (id) => state.decks.find((d) => d.id === id);
 
 // A deck given by the admin (`assigned: true`, from its owner `from`) is studied like any other,
 // but its cards and these deck fields are the owner's, as listed in server/fields.js.
-const SHARED_DECK_KEYS = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing', 'speakDefault'];
+const SHARED_DECK_KEYS = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing', 'listening', 'speakDefault'];
 
 // Of those, a person may set these for themselves on a given deck. Their choices are kept in the
 // deck's `custom`; `original` holds the owner's, which a field they have not set follows.

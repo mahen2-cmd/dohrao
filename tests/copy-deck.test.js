@@ -189,3 +189,21 @@ test('the CLI names a reversed copy', async () => {
   assert.equal(out.status, 0, out.stderr);
   assert.match(out.stdout, /Would copy 3 cards into "Português A1 – Reversed"/);
 });
+
+test('a listening copy is reversed, and its front is heard, not shown', async () => {
+  const { db } = await setup();
+  const { deckId } = run(db, { writing: false, listening: true, name: 'Português A1 – Listening' });
+  const deck = JSON.parse(db.prepare('SELECT data FROM decks WHERE id = ?').get(deckId).data);
+  assert.equal(deck.listening, true);
+  assert.equal(deck.speakDefault, 'front');
+  assert.deepEqual([deck.frontLang, deck.backLang], ['pt-PT', 'en-US']);
+  const cards = db.prepare('SELECT data FROM cards WHERE deck_id = ?').all(deckId).map((r) => JSON.parse(r.data));
+  assert.deepEqual(cards.map((c) => [c.front, c.back]), [['Olá.', 'Hello'], ['Bom dia.', 'Good morning'], ['Adeus.', 'Goodbye']]);
+});
+
+test('the CLI names a listening copy, and refuses one that is typed', async () => {
+  const { out } = await cliIn(['--listening', '--dry-run']);
+  assert.equal(out.status, 0, out.stderr);
+  assert.match(out.stdout, /Would copy 3 cards into "Português A1 – Listening"/);
+  assert.equal((await cliIn(['--listening', '--writing', '--dry-run'])).out.status, 2);
+});

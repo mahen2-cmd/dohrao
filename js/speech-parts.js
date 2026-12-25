@@ -36,15 +36,22 @@ export function sideSpeech(card, deck, side) {
 /** Whether one side of a card has any words to read aloud. */
 export const hasSpeech = (card, deck, side) => sideSpeech(card, deck, side).some(({ text }) => text.trim() !== '');
 
-/** Whether auto-play reads this side of the card. */
-export const speaksSide = (card, deck, side) => deck.speak === deckSide(card, side) || deck.speak === 'both';
+/**
+ * Whether a card's front is only heard, not shown: on a listening deck, for a front with words to
+ * read. A reversed card there has the deck's other side on its front, so it is shown as usual.
+ */
+export const heardOnly = (card, deck) => deck.listening === true && !card.reversed && hasSpeech(card, deck, 'front');
+
+/** Whether auto-play reads this side of the card. A front that is only heard is always read. */
+export const speaksSide = (card, deck, side) =>
+  deck.speak === deckSide(card, side) || deck.speak === 'both' || (side === 'front' && heardOnly(card, deck));
 
 /**
  * The clips auto-play reads for `cards` (the deck's, the reserve included), as `{ text, lang }`
  * once each. None when the deck keeps no audio or reads nothing aloud.
  */
 export function deckClips(deck, cards) {
-  if (deck.saveAudio === false || deck.speak === 'none') return [];
+  if (deck.saveAudio === false || (deck.speak === 'none' && !deck.listening)) return [];
   const clips = new Map();
   for (const card of cards) {
     for (const side of ['front', 'back']) {

@@ -1,7 +1,7 @@
 // Which fields are shared content and which are per-user progress.
 
 /** Deck fields every user sees; the rest of a deck's fields are personal. */
-export const DECK_SHARED = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing', 'speakDefault'];
+export const DECK_SHARED = ['name', 'created', 'ankiId', 'frontLang', 'backLang', 'saveAudio', 'groups', 'urdu', 'topics', 'topicsAt', 'deletedGroupIds', 'deletedTopicIds', 'writing', 'listening', 'speakDefault'];
 
 /**
  * Shared deck fields a person may set for themselves on a deck given to them. What they chose is

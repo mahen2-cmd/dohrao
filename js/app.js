@@ -19,7 +19,7 @@ import { DEFAULT_MINUTE } from './reminders.js';
 import { IOS_HINT, NEEDS_CONNECTION, chipText, isNetworkError, reloadAfter, safeToReload, shouldRetryFirstAnswers } from './offline.js';
 import { mediaNames, mediaUrl, prefetch } from './offline-media.js';
 import { audioStatus, downloadAudio, ttsUrl } from './audio-download.js';
-import { deckClips, hasSpeech, sideSpeech, speaksSide, urduShown } from './speech-parts.js';
+import { deckClips, hasSpeech, heardOnly, sideSpeech, speaksSide, urduShown } from './speech-parts.js';
 import * as store from './store.js';
 import { createStudyClock, formatStudyTime, isStudying, wordCount } from './studytime.js';
 import { effectiveTopic, filterLabel, inFilter, readableTopicName, resolveFilter, topicKeyFromFileName, topicLabel } from './topics.js';
@@ -461,15 +461,20 @@ function stopSpeaking() {
 
 /**
  * Read `parts` (`{ text, lang }`) aloud, each starting when the one before has ended.
- * With `save` false, the server makes the audio without keeping it.
+ * With `save` false, the server makes the audio without keeping it. Resolves to true once all of
+ * it has been read, false when it could not be, and undefined when it was stopped.
  */
 async function speak(parts, rate = 1, save = true) {
   stopSpeaking();
   const token = speechToken;
   for (const { text, lang } of parts) {
     if (!text.trim()) continue;
-    if (token !== speechToken || !(await speakPart(text, lang, rate, save, token))) return;
+    if (token !== speechToken) return undefined;
+    const read = await speakPart(text, lang, rate, save, token);
+    if (token !== speechToken) return undefined;
+    if (!read) return false;
   }
+  return true;
 }
 
 /** The phone's own voice for `lang`, or null when it has none. */
@@ -554,6 +559,61 @@ const speakButton = (card, deck, side) =>
   canSpeak() &&
   hasSpeech(card, deck, side) &&
   h('button', { class: 'speak', type: 'button', title: `Listen to the ${side} (R)`, 'aria-label': `Listen to the ${side}`, onclick: () => speakSideOf(card, deck, side) }, icon('speaker'));
+
+// The front of a listening deck's card is a sound in place of its text, played once each time the
+// card comes up. `failed` is when it could not play (a browser refuses sound on a page nobody has
+// touched yet), and only then is there a button to play it.
+let heard = { cardId: null, failed: false };
+
+const isHeardOnly = (card, deck) => canSpeak() && heardOnly(card, deck);
+
+async function playOnce(card, deck) {
+  const mine = (heard = { cardId: card.id, failed: false });
+  redrawListenFace(card, deck);
+  const read = await speakSideOf(card, deck, 'front');
+  if (heard !== mine) return;
+  mine.failed = read === false;
+  redrawListenFace(card, deck);
+}
+
+const redrawListenFace = (card, deck) => app.querySelector('.listen-once')?.replaceWith(listenFace(card, deck));
+
+const listenFace = (card, deck) =>
+  h(
+    'div',
+    { class: 'listen-once' },
+    heard.cardId === card.id && heard.failed
+      ? h('button', { class: 'btn', type: 'button', title: 'Play the sound (R)', onclick: (e) => {
+          e.stopPropagation(); // the button is redrawn as it plays, and a tap on the card would show the answer
+          playOnce(card, deck);
+        } }, icon('speaker'), 'Play the sound')
+      : [icon('speaker'), h('p', null, 'Listen')],
+  );
+
+/** The front of the card being studied: its text and speaker button, or only a sound. */
+const questionFace = (card, deck) =>
+  isHeardOnly(card, deck)
+    ? listenFace(card, deck)
+    : [h('div', { class: `face question ${isShortSide(card, deck, 'front') ? 'short' : ''}` }, sideFace(card, deck, 'front', true)), speakButton(card, deck, 'front')];
+
+/** Read the side of the card being studied that has just appeared, if its deck does. */
+function speakAppeared(card, deck, revealed) {
+  const side = revealed ? 'back' : 'front';
+  if (!revealed && isHeardOnly(card, deck)) playOnce(card, deck);
+  else if (speaksSide(card, deck, side)) speakSideOf(card, deck, side);
+  // A sound that plays once is not cut short by showing the answer.
+  else if (!(revealed && isHeardOnly(card, deck) && heard.cardId === card.id)) stopSpeaking();
+}
+
+/** R while studying: the side the deck reads aloud, or else whichever side appeared last. */
+function replay(card, deck, revealed) {
+  if (isHeardOnly(card, deck)) {
+    if (heard.cardId === card.id && heard.failed) playOnce(card, deck);
+    else if (revealed) speakSideOf(card, deck, 'back');
+    return;
+  }
+  speakSideOf(card, deck, deck.speak === 'front' || !revealed ? 'front' : 'back');
+}
 
 // ---- Audio for offline ----------------------------------------------------
 // A deck's auto-play audio can be downloaded on its page. The clips go in the service worker's
@@ -864,6 +924,7 @@ function openDeckDialog(deck) {
       h('label', { class: 'field' }, h('span', null, 'FSRS retention (%)'), retention),
     ),
     deck?.writing && h('small', { class: 'field-note' }, 'Writing deck: every card is typed.'),
+    deck?.listening && h('small', { class: 'field-note' }, 'Listening deck: the front is a sound that plays once, and its text is not shown.'),
     h('small', { class: 'field-note' }, 'SM-2 grows each interval by the card\u2019s ease, as Anki does out of the box. FSRS-6 matches Anki with FSRS switched on. FSRS-7 is the newest model, and also learns from answers given minutes apart. You can switch at any time.'),
     deck && fitSection(deck),
     canSpeak() && [
@@ -4146,7 +4207,7 @@ function cardOptions(card, deck, revealed = session.revealed) {
   const side = revealed ? 'back' : 'front';
   const items = [
     h('button', { type: 'button', onclick: () => openCardDialog({ card }) }, icon('edit'), 'Edit card'),
-    canSpeak() && hasSpeech(card, deck, side) && h('button', { type: 'button', onclick: () => speakSideOf(card, deck, side) }, icon('speaker'), 'Listen again'),
+    canSpeak() && hasSpeech(card, deck, side) && !(side === 'front' && isHeardOnly(card, deck)) && h('button', { type: 'button', onclick: () => speakSideOf(card, deck, side) }, icon('speaker'), 'Listen again'),
     editable && h('button', { type: 'button', class: 'danger', onclick: () => removeCard(card) }, icon('trash'), 'Delete card'),
   ].filter(Boolean);
   return items.length > 0 && menu('Card options', items, 'more', 'phone-only');
@@ -4229,9 +4290,7 @@ function renderStudy(deck) {
   const shown = `${card.id}:${session.revealed}`;
   if (session.spoken !== shown) {
     session.spoken = shown;
-    const side = session.revealed ? 'back' : 'front';
-    if (speaksSide(card, deck, side)) speakSideOf(card, deck, side);
-    else stopSpeaking();
+    speakAppeared(card, deck, session.revealed);
     if (!session.revealed && speaksSide(card, deck, 'back')) prepareSideSpeech(card, deck, 'back');
   }
 
@@ -4243,8 +4302,7 @@ function renderStudy(deck) {
       h(
         'div',
         { class: 'flashcard' },
-        h('div', { class: `face question ${isShortSide(card, deck, 'front') ? 'short' : ''}` }, sideFace(card, deck, 'front', true)),
-        speakButton(card, deck, 'front'),
+        questionFace(card, deck),
         expected && !session.revealed && answerBox(expected),
         expected && session.revealed && typedResult(expected),
         session.revealed && [h('hr'), h('div', { class: `face answer ${isShortSide(card, deck, 'back') ? 'short' : ''}` }, sideFace(card, deck, 'back', true)), speakButton(card, deck, 'back')],
@@ -4531,9 +4589,7 @@ function renderPractice(deck) {
   const shown = `${card.id}:${practice.revealed}`;
   if (practice.spoken !== shown) {
     practice.spoken = shown;
-    const side = practice.revealed ? 'back' : 'front';
-    if (speaksSide(card, deck, side)) speakSideOf(card, deck, side);
-    else stopSpeaking();
+    speakAppeared(card, deck, practice.revealed);
     if (!practice.revealed && speaksSide(card, deck, 'back')) prepareSideSpeech(card, deck, 'back');
   }
 
@@ -4545,8 +4601,7 @@ function renderPractice(deck) {
       h(
         'div',
         { class: 'flashcard' },
-        h('div', { class: `face question ${isShortSide(card, deck, 'front') ? 'short' : ''}` }, sideFace(card, deck, 'front', true)),
-        speakButton(card, deck, 'front'),
+        questionFace(card, deck),
         practice.revealed && [h('hr'), h('div', { class: `face answer ${isShortSide(card, deck, 'back') ? 'short' : ''}` }, sideFace(card, deck, 'back', true)), speakButton(card, deck, 'back')],
       ),
       h(
@@ -4590,7 +4645,7 @@ function practiceKey(e) {
   } else if (practice.revealed && (e.key === '1' || e.key === '3')) {
     answerPracticeCard(e.key === '3');
   } else if (e.key.toLowerCase() === 'r' && canSpeak()) {
-    speakSideOf(card, deck, deck.speak === 'front' || !practice.revealed ? 'front' : 'back');
+    replay(card, deck, practice.revealed);
   } else if (e.key.toLowerCase() === 'e') {
     e.preventDefault();
     openCardDialog({ card });
@@ -6409,11 +6464,8 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     rate(Number(e.key));
   } else if (e.key.toLowerCase() === 'r' && canSpeak()) {
-    // Replay: the side this deck reads aloud, or else whichever side appeared last.
     const card = store.card(session.cardId);
-    const deck = store.deck(card.deckId);
-    const side = deck.speak === 'front' || !session.revealed ? 'front' : 'back';
-    speakSideOf(card, deck, side);
+    replay(card, store.deck(card.deckId), session.revealed);
   } else if (e.key.toLowerCase() === 'e') {
     e.preventDefault();
     openCardDialog({ card: store.card(session.cardId) });
