@@ -11,7 +11,7 @@ import { naturalOrder, suggestFolderName } from './importfolder.js';
 import { folderLabel, folderTotals, pickRange, subtreeDecks, totalsLine } from './home.js';
 import { HEAT_WEEKS, PHONE_QUERY, canSwipeFrom, classifySwipe, inTab, isRevealTap, swipeLeaning, tabFilters } from './phone.js';
 import { answer as answerPractice, currentId, dropCard, practiceCards, startRound, staysInRound } from './practice.js';
-import { FORECAST_FROM, MIN_DAYS, forecast } from './forecast.js';
+import { FORECAST_FROM, MIN_DAYS, RANGE, forecast } from './forecast.js';
 import { pileSeries } from './pile.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe, workerVersion } from './push.js';
@@ -5037,9 +5037,13 @@ function svg(tag, attrs = {}, ...children) {
 
 const whole = (n) => Math.round(n).toLocaleString();
 
+// The forecast always says where the pile will be in one and in two months, whatever the period.
+const FORECAST_MONTHS = [1, 2];
+
 /**
- * Admin only: a straight-line forecast of the Studying pile, fitted on the pile's size at the end
- * of each day since FORECAST_FROM and carried to the end of the chosen period (see forecast.js).
+ * Admin only: a forecast of the Studying pile, learnt from the cards taken in on each day since
+ * FORECAST_FROM and carried to the end of the chosen period, or two months if that is longer (see
+ * forecast.js).
  */
 function pileForecastPanel(deck, decks, today) {
   loadFirstAnswers();
@@ -5048,28 +5052,33 @@ function pileForecastPanel(deck, decks, today) {
   const days = [];
   for (let d = start; d <= today; d = addDays(d, 1)) days.push(d);
   const ends = days.map((d) => Math.min(addDays(d, 1).getTime() - 1, Date.now()));
-  const ys = pileSeries(cards, firstAnswered ?? {}, ends);
+  // With the pile as the first day began, so what that day added is known.
+  const all = pileSeries(cards, firstAnswered ?? {}, [FORECAST_FROM - 1, ...ends]);
+  const ys = all.slice(1);
   const reserve = cards.filter((c) => c.reserved).length;
   const now = ys.at(-1) ?? 0;
-  const result = firstAnswered && forecast(ys, { days: statsRange.days, cap: now + reserve });
+  const inMonths = FORECAST_MONTHS.map((n) => {
+    const day = new Date(today);
+    day.setMonth(day.getMonth() + n, 1);
+    // The same date, or the month's last where it has no such date.
+    day.setDate(Math.min(new Date(today).getDate(), new Date(day.getFullYear(), day.getMonth() + 1, 0).getDate()));
+    return { n, day, ahead: Math.round((day - today) / DAY) };
+  });
+  const result = firstAnswered && forecast(all, { days: Math.max(statsRange.days, inMonths.at(-1).ahead), cap: now + reserve });
   const title = 'Pile forecast';
   if (firstAnswered === null) return panel(title, 'Loading…');
   if (!result) {
-    return panel(title, ys.length < MIN_DAYS
-      ? `The forecast needs at least ${MIN_DAYS} days of data since ${shortDate.format(start)}; there ${ys.length === 1 ? 'is 1' : `are ${ys.length}`} so far.`
-      : `The pile hasn't changed since ${shortDate.format(start)}, so there is no trend to forecast.`);
+    return panel(title, days.length <= MIN_DAYS
+      ? `The forecast needs ${MIN_DAYS} whole days of data since ${shortDate.format(start)}.`
+      : `No cards joined the pile from ${shortDate.format(start)} to yesterday, so there is no pace to forecast from.`);
   }
-  const { fit, points, runsOut } = result;
-  const last = points.at(-1);
-  const lastDay = addDays(today, points.length);
+  const { pace, points, runsOut, misses } = result;
   const sub = [
-    `${fit.slope >= 0 ? 'Growing' : 'Shrinking'} by about ${Math.abs(fit.slope).toFixed(1)} cards a day (R² ${fit.r2.toFixed(2)}).`,
-    runsOut === null
-      ? `Forecast: about ${whole(last.y)} cards by ${yearDate.format(lastDay)}, likely between ${whole(last.lo)} and ${whole(last.hi)}.`
-      : `At this rate all ${reserve.toLocaleString()} cards in your reserve are in study by about ${yearDate.format(addDays(today, runsOut + 1))} (${whole(last.y)} cards in all).`,
+    `${plural(now, 'card')} in study now, and about ${pace.toFixed(1)} more a day at your recent pace.`,
+    runsOut !== null && `All ${reserve.toLocaleString()} cards in your reserve would be in study by about ${yearDate.format(addDays(today, runsOut + 1))}.`,
   ].filter(Boolean).join(' ');
   const host = h('div', { class: 'forecast-chart' });
-  const draw = () => drawForecast(host, { ys, days, fit, points, today });
+  const draw = () => drawForecast(host, { ys, days, points, today });
   // Drawn at the width it gets, and again when that changes.
   const resized = new ResizeObserver(() => (host.isConnected ? draw() : resized.disconnect()));
   resized.observe(host);
@@ -5078,9 +5087,22 @@ function pileForecastPanel(deck, decks, today) {
     'section',
     { class: 'panel forecast' },
     h('div', { class: 'panel-head' }, h('h2', null, title, h('span', { class: 'admin-tag' }, 'Admin')), h('p', null, sub)),
-    h('div', { class: 'forecast-legend' }, key('actual', 'Your pile'), key('fit', 'Fitted line'), key('ahead', 'Forecast'), key('band', 'Likely range (95%)')),
+    h('dl', { class: 'forecast-months' }, inMonths.map(({ n, day, ahead }) => {
+      const p = points[ahead - 1];
+      return h(
+        'div',
+        null,
+        h('dt', null, `${n === 1 ? 'In a month' : 'In two months'}, ${shortDate.format(day)}`),
+        h('dd', null, h('b', null, `about ${whole(p.y)} cards`), h('span', null, `likely ${whole(p.lo)} to ${whole(p.hi)}`)),
+      );
+    })),
+    h('div', { class: 'forecast-legend' }, key('actual', 'Your pile'), key('ahead', 'Forecast'), key('band', `Likely range (${RANGE * 100}%)`)),
     host,
-    h('p', { class: 'panel-note' }, `A straight line fitted by least squares to the pile at the end of each day since ${shortDate.format(start)} (${ys.length} days), carried forward to the end of the period. The shaded range is where 95% of days should fall if the trend holds. It never goes past the cards in your reserve.`),
+    h('p', { class: 'panel-note' }, [
+      `Learnt from the cards you took in on each day since ${shortDate.format(start)}. It weighs up models that look back over different stretches and let your pace slow down by different amounts, trusting most those that would have been right about your past. The range plays the future out 1,000 times with weeks like the ones you have had, busy and empty.`,
+      misses && `Tested on your own past, ${misses.h} days ahead, it was off by ${plural(Math.round(misses.miss), 'card')} on average; a straight line through the same days was off by ${whole(misses.line)}.`,
+      'Changing how many cards you pull in changes the outcome.',
+    ].filter(Boolean).join(' ')),
     dataTable('Pile forecast', ['Day', 'Cards', 'Low', 'High'], [
       ...days.map((d, i) => [longDate.format(d), ys[i], '', '']),
       ...points.map((p, i) => [longDate.format(addDays(today, i + 1)), whole(p.y), whole(p.lo), whole(p.hi)]),
@@ -5089,7 +5111,7 @@ function pileForecastPanel(deck, decks, today) {
 }
 
 /** Draw the forecast chart into `host`, as wide as it is. */
-function drawForecast(host, { ys, days, fit, points, today }) {
+function drawForecast(host, { ys, days, points, today }) {
   const width = host.clientWidth;
   if (!width) return;
   const height = isPhone() ? 220 : 280;
@@ -5115,7 +5137,6 @@ function drawForecast(host, { ys, days, fit, points, today }) {
 
   const ahead = points.map((p, i) => [x(n + i), p]);
   const band = `${path([[x(n - 1), y(ys[n - 1])], ...ahead.map(([px, p]) => [px, y(p.hi)])])}${ahead.map(([px, p]) => `L${px.toFixed(1)},${y(p.lo).toFixed(1)}`).reverse().join('')}L${x(n - 1).toFixed(1)},${y(ys[n - 1]).toFixed(1)}Z`;
-  const fitted = path([[x(0), y(fit.intercept)], [x(n - 1), y(fit.intercept + fit.slope * (n - 1))]]);
   const forward = path([[x(n - 1), y(ys[n - 1])], ...ahead.map(([px, p]) => [px, y(p.y)])]);
   const actual = path(ys.map((v, i) => [x(i), y(v)]));
   const todayX = x(n - 1);
@@ -5129,7 +5150,6 @@ function drawForecast(host, { ys, days, fit, points, today }) {
     svg('path', { class: 'fc-band', d: band }),
     svg('line', { class: 'fc-today', x1: todayX, x2: todayX, y1: m.top, y2: height - m.bottom }),
     svg('text', { class: 'fc-label fc-today-label', x: todayX, y: height - 8, 'text-anchor': 'middle' }, 'Today'),
-    svg('path', { class: 'fc-fit', d: fitted }),
     svg('path', { class: 'fc-ahead', d: forward }),
     svg('path', { class: 'fc-actual', d: actual }),
     (width - m.left - m.right) / (total - 1) >= 10 && ys.map((v, i) => svg('circle', { class: 'fc-dot', cx: x(i), cy: y(v), r: 3.5 })),
@@ -5150,7 +5170,7 @@ function drawForecast(host, { ys, days, fit, points, today }) {
     spot.setAttribute('visibility', 'visible');
     const p = points[i - n];
     const label = i < n
-      ? `${longDate.format(dateOf(i))} · fitted ${whole(fit.intercept + fit.slope * i)}`
+      ? longDate.format(dateOf(i))
       : `${longDate.format(dateOf(i))} · forecast, likely ${whole(p.lo)}–${whole(p.hi)}`;
     tip.replaceChildren(h('b', null, `${whole(v)} cards`), h('span', null, label));
     tip.hidden = false;

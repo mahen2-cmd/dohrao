@@ -1,73 +1,92 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { FORECAST_FROM, MIN_DAYS, fitLine, forecast, pastMisses } from '../js/forecast.js';
 
-import { FORECAST_FROM, MIN_DAYS, fitLine, forecast, tQuantile } from '../js/forecast.js';
+const near = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
+/** The pile before the first day and after each, from what each day added; today adds none so far. */
+const pileOf = (added, start = 100) => {
+  let sum = start;
+  return [start, ...added.map((n) => (sum += n)), sum];
+};
+const steady = (days, n) => Array(days).fill(n);
+// Weeks of bursts and gaps, as real piles grow.
+const bursts = Array.from({ length: 8 }, () => [30, 0, 20, 0, 0, 13, 0]).flat();
 
-const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
-
-test('the data starts on 17 November 2026 and needs a week of it', () => {
-  assert.equal(new Date(FORECAST_FROM).toDateString(), new Date(2026, 10, 17).toDateString());
-  assert.equal(MIN_DAYS, 7);
+test('the forecast learns from 26 October 2026', () => {
+  assert.equal(new Date(FORECAST_FROM).toDateString(), 'Mon Oct 26 2026');
 });
 
-test('a straight line is fitted exactly', () => {
-  const f = fitLine([1, 3, 5, 7, 9, 11, 13]);
-  close(f.slope, 2);
-  close(f.intercept, 1);
-  close(f.r2, 1);
-  close(f.s, 0);
-  assert.equal(f.n, 7);
+test('fitLine finds a line exactly', () => {
+  const { slope, end } = fitLine([3, 5, 7, 9]);
+  near(slope, 2);
+  near(end, 9);
 });
 
-test('a noisy line: least squares by hand', () => {
-  // x 0..4, y 2 4 5 4 5: x̄ 2, ȳ 4, Sxy 6, Sxx 10, slope 0.6, intercept 2.8,
-  // residuals -0.8 0.6 1 -0.6 -0.2, SSE 2.4, SST 6, R² 0.6, s √(2.4/3).
-  const f = fitLine([2, 4, 5, 4, 5]);
-  close(f.slope, 0.6);
-  close(f.intercept, 2.8);
-  close(f.r2, 0.6);
-  close(f.s, Math.sqrt(0.8));
+test('a steady pace is carried on', () => {
+  const { pace, points, misses } = forecast(pileOf(steady(60, 5)), { days: 30, cap: 1e6 });
+  near(pace, 5, 0.3);
+  assert.equal(points.length, 30);
+  // Models that slow down were wrong about this past, so they have little say.
+  near(points[29].y, 400 + 150, 25);
+  assert.ok(misses.miss < 25);
 });
 
-test('t quantiles for the 95% interval', () => {
-  close(tQuantile(5), 2.571, 1e-3);
-  close(tQuantile(21), 2.080, 1e-3);
-  close(tQuantile(200), 1.972, 5e-3);
+test('a pace that has been slowing is not carried on in a straight line', () => {
+  const ys = pileOf(Array.from({ length: 60 }, (_, i) => Math.round(30 * 0.96 ** i)));
+  const now = ys.at(-1);
+  const { points, misses } = forecast(ys, { days: 60, cap: 1e6 });
+  const fit = fitLine(ys.slice(0, -1));
+  assert.ok(points[59].y - now < (fit.slope * 60) / 3, 'well under the line');
+  assert.ok(misses.miss < misses.line / 3, `${misses.miss} against ${misses.line}`);
 });
 
-test('the forecast continues the line with a widening 95% range', () => {
-  const ys = [2, 4, 5, 4, 5, 7, 8, 8, 10];
-  const f = fitLine(ys);
-  const out = forecast(ys, { days: 5, cap: 1000 });
-  assert.equal(out.points.length, 5);
-  out.points.forEach((p, i) => {
-    close(p.y, f.intercept + f.slope * (ys.length + i));
-    assert.ok(p.lo < p.y && p.y < p.hi);
-  });
-  const width = (p) => p.hi - p.lo;
-  assert.ok(width(out.points[4]) > width(out.points[0]));
-  // Interval by the formula at the first forecast day.
-  const x = ys.length;
-  const xbar = (ys.length - 1) / 2;
-  const sxx = ys.reduce((s, _, i) => s + (i - xbar) ** 2, 0);
-  close(out.points[0].hi - out.points[0].y, tQuantile(ys.length - 2) * f.s * Math.sqrt(1 + 1 / ys.length + (x - xbar) ** 2 / sxx));
-  assert.equal(out.runsOut, null);
+test('the range holds the forecast, widens and never falls below today', () => {
+  const ys = pileOf(bursts);
+  const { points } = forecast(ys, { days: 60, cap: 1e6 });
+  for (const [i, p] of points.entries()) {
+    assert.ok(p.lo <= p.y && p.y <= p.hi, `day ${i + 1}`);
+    assert.ok(p.lo >= ys.at(-1));
+    if (i) assert.ok(p.y >= points[i - 1].y);
+  }
+  assert.ok(points[59].hi - points[59].lo > points[6].hi - points[6].lo);
 });
 
-test('the forecast stops at the cards there are and says when they run out', () => {
-  const ys = [0, 10, 20, 30, 40, 50, 60];
-  const out = forecast(ys, { days: 10, cap: 95 });
-  assert.equal(out.runsOut, 3);                 // 70, 80, 90, then 100 ≥ 95 on the 4th day ahead (index 3)
-  assert.ok(out.points.every((p) => p.y <= 95 && p.hi <= 95));
-  assert.equal(out.points[9].y, 95);
+test('the same data gives the same forecast, and a longer one starts the same', () => {
+  const ys = pileOf(bursts);
+  const short = forecast(ys, { days: 30, cap: 1e6 });
+  assert.deepEqual(forecast(ys, { days: 30, cap: 1e6 }), short);
+  assert.deepEqual(forecast(ys, { days: 90, cap: 1e6 }).points.slice(0, 30), short.points);
 });
 
-test('the forecast never drops below today', () => {
-  const out = forecast([50, 48, 47, 45, 44, 42, 40], { days: 3, cap: 1000 });
-  assert.ok(out.points.every((p) => p.y >= 40 && p.lo >= 40));
+test('today, not over yet, moves the start but not the pace', () => {
+  const ys = pileOf(bursts);
+  const later = [...ys.slice(0, -1), ys.at(-1) + 50];
+  const a = forecast(ys, { days: 10, cap: 1e6 });
+  const b = forecast(later, { days: 10, cap: 1e6 });
+  assert.equal(a.pace, b.pace);
+  near(b.points[9].y - a.points[9].y, 50);
 });
 
-test('too few days, or no change at all, gives no forecast', () => {
-  assert.equal(forecast([1, 2, 3, 4, 5, 6], { days: 3, cap: 100 }), null);
-  assert.equal(forecast([5, 5, 5, 5, 5, 5, 5], { days: 3, cap: 100 }), null);
+test('it stops at the cards there are and says when', () => {
+  const ys = pileOf(steady(60, 5));
+  const { points, runsOut } = forecast(ys, { days: 30, cap: ys.at(-1) + 50 });
+  assert.ok(runsOut >= 9 && runsOut <= 12, `ran out on ${runsOut}`);
+  assert.ok(points.every((p) => p.hi <= ys.at(-1) + 50));
+  assert.equal(forecast(ys, { days: 30, cap: 1e6 }).runsOut, null);
+});
+
+test('past misses use nothing later than the day they were made on', () => {
+  const calm = steady(40, 5);
+  const before = pastMisses(pileOf(calm).slice(0, -1), 7);
+  // One more day only adds one more guess to judge; every earlier one must stay as it was.
+  const after = pastMisses(pileOf([...calm, 500]).slice(0, -1), 7);
+  assert.equal(after.n, before.n + 1);
+  near(after.miss * after.n - before.miss * before.n, 495, 5);
+});
+
+test('too few days, or no cards added, give no forecast', () => {
+  assert.equal(forecast(pileOf(steady(MIN_DAYS - 1, 5)), { days: 30, cap: 1e6 }), null);
+  assert.ok(forecast(pileOf(steady(MIN_DAYS, 5)), { days: 30, cap: 1e6 }));
+  assert.equal(forecast(pileOf(steady(MIN_DAYS, 5)), { days: 30, cap: 1e6 }).misses, null);
+  assert.equal(forecast(pileOf(steady(30, 0)), { days: 30, cap: 1e6 }), null);
 });
