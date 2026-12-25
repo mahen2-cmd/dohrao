@@ -1080,6 +1080,18 @@ kbd {
   gap: 10px;
   padding-left: 8px;
 }
+/* The column is narrow: its speaker buttons take less of the text's room. */
+@media (pointer: fine) {
+  .deck-reserve .card-row {
+    column-gap: 6px;
+  }
+  .deck-reserve .card-row .side {
+    gap: 2px;
+  }
+  .deck-reserve .card-row .row-sound {
+    width: 24px;
+  }
+}
 .deck-reserve .place {
   color: var(--muted);
   font-size: 12px;
@@ -1392,7 +1404,28 @@ kbd {
   accent-color: var(--accent);
   cursor: pointer;
 }
+/* One side of a card in a list: its speaker button, then its text. */
+.card-row .side {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.card-row .row-sound {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+.card-row .row-sound .icon svg {
+  width: 17px;
+  height: 17px;
+}
+.card-row .row-sound[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--link);
+}
 .card-row .text {
+  min-width: 0;
   font-family: var(--font-card);
   font-size: 16px;
   line-height: 1.45;
@@ -3169,10 +3202,10 @@ table.upcoming {
     grid-column: 1;
     grid-row: 1 / span 3;
   }
-  .card-row .text {
+  .card-row .side {
     grid-column: 2;
   }
-  .card-row .back-text {
+  .card-row .back-side {
     grid-row: 2;
   }
   .card-row .due {
@@ -3344,7 +3377,8 @@ table.upcoming {
     height: 44px;
   }
   .icon-btn,
-  .card-row .row-actions .icon-btn {
+  .card-row .row-actions .icon-btn,
+  .card-row .row-sound {
     width: 44px;
     height: 44px;
   }

@@ -560,6 +560,55 @@ const speakButton = (card, deck, side) =>
   hasSpeech(card, deck, side) &&
   h('button', { class: 'speak', type: 'button', title: `Listen to the ${side} (R)`, 'aria-label': `Listen to the ${side}`, onclick: () => speakSideOf(card, deck, side) }, icon('speaker'));
 
+// The side being read aloud from a list of cards: { deckId, cardId, side }, or null. Lists are
+// redrawn while it plays, so their buttons are marked from this.
+let rowSound = null;
+
+const isRowSound = (cardId, side) => rowSound?.cardId === cardId && rowSound.side === side;
+
+function markRowSounds() {
+  for (const button of app.querySelectorAll('.row-sound')) button.setAttribute('aria-pressed', String(isRowSound(button.dataset.card, button.dataset.side)));
+}
+
+/** Read one side of a card in a list aloud, or stop it when it is the one playing. */
+async function toggleRowSound(card, deck, side) {
+  if (isRowSound(card.id, side)) return stopRowSound();
+  const mine = (rowSound = { deckId: deck.id, cardId: card.id, side });
+  markRowSounds();
+  await speakSideOf(card, deck, side);
+  if (rowSound !== mine) return; // another has started, or this one was stopped
+  rowSound = null;
+  markRowSounds();
+}
+
+function stopRowSound() {
+  rowSound = null;
+  stopSpeaking();
+  markRowSounds();
+}
+
+/** The small speaker button beside one side of a card in a list. */
+const rowSoundButton = (card, deck, side) =>
+  canSpeak() &&
+  hasSpeech(card, deck, side) &&
+  h(
+    'button',
+    {
+      class: 'icon-btn row-sound',
+      type: 'button',
+      title: `Listen to the ${side}`,
+      'aria-label': `Listen to the ${side}`,
+      'aria-pressed': String(isRowSound(card.id, side)),
+      'data-card': card.id,
+      'data-side': side,
+      onclick: (e) => {
+        e.stopPropagation(); // a click on the row opens the card
+        toggleRowSound(card, deck, side);
+      },
+    },
+    icon('speaker'),
+  );
+
 // The front of a listening deck's card is a sound in place of its text, played once each time the
 // card comes up. `failed` is when it could not play (a browser refuses sound on a page nobody has
 // touched yet), and only then is there a button to play it.
@@ -3375,8 +3424,13 @@ function cardList(deck, view, { filters, filtering, hasTopics, now, column = nul
               h('input', { type: 'checkbox', 'aria-label': 'Select card', checked: selected.has(card.id), onchange: (e) => pick([card.id], e.target.checked) }),
             ),
             column && h('span', { class: 'place' }, preview.place.get(card.id)?.toLocaleString()),
-            h('div', { class: 'text' }, sideFace(card, deck, 'front'), card.mine && h('span', { class: 'mine-mark', title: `You added this card. It is not in ${deck.from}’s deck.` }, 'Yours')),
-            h('div', { class: 'text back-text' }, sideFace(card, deck, 'back')),
+            h(
+              'div',
+              { class: 'side' },
+              rowSoundButton(card, deck, 'front'),
+              h('div', { class: 'text' }, sideFace(card, deck, 'front'), card.mine && h('span', { class: 'mine-mark', title: `You added this card. It is not in ${deck.from}’s deck.` }, 'Yours')),
+            ),
+            h('div', { class: 'side back-side' }, rowSoundButton(card, deck, 'back'), h('div', { class: 'text back-text' }, sideFace(card, deck, 'back'))),
             !column && hasTopics && h('div', { class: 'topic-name' }, topicLabel(deck, card)),
             !column && statusMark(status, status.label, 'due'),
             !column &&
@@ -6396,6 +6450,8 @@ function render() {
     session.deckId = null;
     stopSpeaking();
   }
+  // A card playing from a deck's list stops when that deck's page is left.
+  if (rowSound && !(view === 'deck' && id === rowSound.deckId)) stopRowSound();
   // Leaving practice ends the round; coming back starts a fresh one.
   if (view !== 'practice' && practice.deckId) {
     Object.assign(practice, { deckId: null, round: null, cardId: null, revealed: false, spoken: null, picked: null });
