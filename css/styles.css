@@ -3660,7 +3660,7 @@ table.upcoming {
 /* ---- Phone, thumb first ------------------------------------------------- */
 /* Everything pressed often sits low on the screen. Above 640px none of this applies. */
 
-/* ---- Deck page up to 1099px: the phone's Cards / Reserve / Topics tabs ---- */
+/* ---- Deck page up to 1099px: the phone's Reserve / Cards / Topics tabs ---- */
 
 @media (max-width: 1099px) {
   .deck-tabs {

@@ -58,7 +58,7 @@ let filters = { ...NO_FILTERS };
 let filtersDeck = null;
 // Whether the filter and sort selects are open on a phone, where they start folded away.
 let filtersOpen = false;
-// On a phone the deck page shows one of its tabs: 'cards', 'reserve' or 'topics'.
+// On a phone the deck page shows one of its tabs: 'reserve', 'cards' or 'topics'.
 let deckTab = 'cards';
 // On a wide screen: the topic the reserve column pulls from ('' for all), and how many (null: the default).
 let reserveTopic = '';
@@ -3552,7 +3552,8 @@ function renderDeck(deck) {
     filters = { ...NO_FILTERS };
     filtersDeck = deck.id;
     selected = new Set();
-    deckTab = 'cards';
+    // The reserve comes first, to pull cards in from, unless there is nothing on it.
+    deckTab = c.reserve ? 'reserve' : 'cards';
     reserveTopic = '';
     pullAmount = null;
   }
@@ -3989,11 +3990,11 @@ document.addEventListener(
 );
 document.addEventListener('contextmenu', (e) => Date.now() - heldAt < 700 && e.preventDefault());
 
-/** On a phone: the deck's tabs, Cards, Reserve and (when there is anything to show) Topics. */
+/** On a phone: the deck's tabs, Reserve, Cards and (when there is anything to show) Topics. */
 function deckTabs(deck, c, cards, withTopics) {
   const tabs = [
-    ['cards', 'Cards', cards.length - c.reserve],
     ['reserve', 'Reserve', c.reserve],
+    ['cards', 'Cards', cards.length - c.reserve],
     withTopics && ['topics', 'Topics', null],
   ].filter(Boolean);
   if (!withTopics && deckTab === 'topics') deckTab = 'cards';

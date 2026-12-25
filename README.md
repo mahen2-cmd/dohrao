@@ -142,7 +142,7 @@ The syllabuses say what to teach; the cards' sentences and translations were wri
 - **Tap the card** to show the answer, or press **Show answer** at the bottom.
 - **Swipe the answer** to rate it: right for Good, left for Again, up for Easy, down for Hard. A stamp on the card shows the answer and when the card comes back; let go short of it and nothing happens. A long answer scrolls instead of swiping up and down, and a wide equation scrolls sideways. The four buttons work too.
 - Edit, delete and listen again are in the **⋯** menu at the top.
-- A deck's page has three tabs, **Cards**, **Reserve** and **Topics**, with **Study** and **Add card** at the bottom. Hold a card to tick it; ticked cards get a toolbar along the bottom, and on the Reserve tab **Move** puts them up, down, to the top or to the bottom.
+- A deck's page has three tabs, **Reserve**, **Cards** and **Topics**, with **Study** and **Add card** at the bottom. It opens on the reserve, ready to pull cards in, or on the cards when nothing is on reserve. Hold a card to tick it; ticked cards get a toolbar along the bottom, and on the Reserve tab **Move** puts them up, down, to the top or to the bottom.
 
 ### Keyboard shortcuts
 
