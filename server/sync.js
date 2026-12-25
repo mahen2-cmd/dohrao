@@ -346,9 +346,22 @@ function applyCard(db, userId, { mine, ...card }, now, room) {
   return true;
 }
 
+/**
+ * A device sends its settings whole. One that has not yet seen folders given to the person since
+ * it last loaded would wipe them, so those are put back; one that has seen them may delete them.
+ */
+function keepGivenFolders(stored, sent) {
+  const seen = Number.isFinite(sent?.foldersGivenAt) ? sent.foldersGivenAt : 0;
+  if (!(stored.foldersGivenAt > seen) || !Array.isArray(stored.folders)) return sent;
+  const folders = Array.isArray(sent.folders) ? sent.folders : [];
+  const ids = new Set(folders.map((f) => f?.id));
+  const missed = stored.folders.filter((f) => f?.given > seen && !ids.has(f.id));
+  return { ...sent, folders: [...folders, ...missed], foldersGivenAt: stored.foldersGivenAt };
+}
+
 function applyState(db, userId, changes, now) {
   const s = db.prepare('SELECT daily, log, time, settings, saved_at FROM user_state WHERE user_id = ?').get(userId);
-  const pick = (key, column) => (changes[key] !== undefined ? JSON.stringify(changes[key]) : (s?.[column] ?? '{}'));
+  const settings = changes.settings === undefined ? (s?.settings ?? '{}') : JSON.stringify(keepGivenFolders(parse(s?.settings), changes.settings));
   // Answer counts from two devices are merged; neither one's count for a day is lost.
   // Only real days and whole counts are kept, on both sides, so hand-made data never sticks.
   const merge = (key) => (changes[key] !== undefined
@@ -357,7 +370,7 @@ function applyState(db, userId, changes, now) {
   db.prepare(`INSERT INTO user_state (user_id, daily, log, time, settings, saved_at) VALUES (?, ?, ?, ?, ?, ?)
     ON CONFLICT (user_id) DO UPDATE SET daily = excluded.daily, log = excluded.log, time = excluded.time,
       settings = excluded.settings, saved_at = excluded.saved_at`)
-    .run(userId, merge('daily'), merge('log'), merge('time'), pick('settings', 'settings'),
+    .run(userId, merge('daily'), merge('log'), merge('time'), settings,
       changes.savedAt !== undefined ? changes.savedAt : (s?.saved_at ?? 0));
 }
 

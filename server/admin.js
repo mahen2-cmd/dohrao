@@ -30,7 +30,7 @@ export function ownedDecks(db, ownerId) {
 }
 
 /** Card ids in the owner's order: studied cards by age, then the reserve as arranged. */
-function ownerOrder(db, ownerId, deckId) {
+export function ownerOrder(db, ownerId, deckId) {
   const rows = db.prepare(`
     SELECT c.id, c.data, p.data AS progress FROM cards c
     LEFT JOIN progress p ON p.card_id = c.id AND p.user_id = ?
@@ -42,7 +42,8 @@ function ownerOrder(db, ownerId, deckId) {
   return [...studied, ...reserve].map((c) => c.id);
 }
 
-function giveTo(db, ownerId, deckId, userId, ids, now) {
+/** Give one person a deck, inside the caller's transaction; `ids` are its cards in `ownerOrder`. */
+export function giveTo(db, ownerId, deckId, userId, ids, now) {
   const row = db.prepare('SELECT active FROM assignments WHERE deck_id = ? AND user_id = ?').get(deckId, userId);
   if (row) {
     db.prepare('UPDATE assignments SET active = 1 WHERE deck_id = ? AND user_id = ?').run(deckId, userId);

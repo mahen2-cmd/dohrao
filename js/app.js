@@ -2746,6 +2746,7 @@ function folderSection(node, rowOf, open, depth = 0) {
         ),
         h('button', { type: 'button', onclick: () => openMoveFolderDialog(folder) }, icon('folder'), 'Move to…'),
         h('button', { type: 'button', onclick: () => openFolderDialog({ folder, onsave: render }) }, icon('edit'), 'Rename folder'),
+        account?.role === 'admin' && h('button', { type: 'button', onclick: () => openGiveFolderDialog(folder) }, icon('share'), 'Give to…'),
         h('button', { type: 'button', class: 'danger', onclick: () => removeFolder(folder) }, icon('trash'), 'Delete folder'),
       ]),
     ),
@@ -6081,6 +6082,82 @@ function openGiveDialog(deck, users) {
     ),
   );
   const dialog = modal(`Give “${deck.name}” to…`, form, { narrow: true, onclose: render });
+  boxes[0]?.focus();
+}
+
+/**
+ * Give a whole folder: every deck in it, with its folders made on each person's home page. Ticked
+ * people have all of it. Anyone with only part says so, with a half-ticked box: left alone it
+ * changes nothing, ticked it gives the rest, and unticked it takes back what they have.
+ */
+async function openGiveFolderDialog(folder) {
+  let users;
+  let status;
+  try {
+    // The server gives what it holds, so what was just moved or made must reach it first.
+    await store.flush();
+    if (!store.storageInfo().ok) throw new TypeError('not saved');
+    [users, status] = await Promise.all([api.admin.users(), api.admin.folder(folder.id)]);
+  } catch (error) {
+    if (!needsConnection(error)) toast('Could not open that. Try again.');
+    return;
+  }
+  const people = users.filter((u) => u.id !== account.id);
+  const has = new Map(status.people.map((p) => [p.userId, p]));
+  const complete = (id) => status.decks > 0 && has.get(id)?.decks === status.decks && has.get(id).folder;
+  const note = (id) => {
+    const p = has.get(id);
+    if (!p?.decks || complete(id)) return null;
+    return p.decks === status.decks ? 'Has the decks, not the folder' : `Has ${p.decks} of ${plural(status.decks, 'deck')}`;
+  };
+  const boxes = people.map((u) => h('input', { type: 'checkbox', value: u.id, checked: complete(u.id), indeterminate: Boolean(note(u.id)) }));
+  const names = (ids) => listFormat.format(ids.map((id) => people.find((u) => u.id === id).name));
+  const close = () => dialog.close();
+  const form = h(
+    'form',
+    {
+      onsubmit: async (e) => {
+        e.preventDefault();
+        const added = boxes.filter((box) => box.checked && !complete(box.value)).map((box) => box.value);
+        const removed = boxes.filter((box) => !box.checked && !box.indeterminate && has.get(box.value)?.decks > 0).map((box) => box.value);
+        close();
+        if (!added.length && !removed.length) return;
+        try {
+          if (added.length) await api.admin.giveFolder(folder.id, added);
+          if (removed.length) await api.admin.takeFolderBack(folder.id, removed);
+        } catch (error) {
+          if (!needsConnection(error)) toast('Could not save that. Try again.');
+          return;
+        }
+        toast(
+          [added.length && `“${folder.name}” given to ${names(added)}`, removed.length && `${added.length ? 'taken' : `“${folder.name}” taken`} back from ${names(removed)}`]
+            .filter(Boolean)
+            .join(', '),
+        );
+      },
+    },
+    !status.decks
+      ? h('p', { class: 'message' }, 'This folder has no decks of yours to give. Hidden decks are left out.')
+      : people.length
+        ? [
+            h('p', { class: 'message' }, `They get every deck in it (${status.decks.toLocaleString()}), in the same folders, and study with their own progress. Decks you add to the folder later are not given until you come back here. Taking it back hides its decks from them and keeps their progress.`),
+            h(
+              'div',
+              { class: 'give-list' },
+              people.map((u, i) =>
+                h('div', { class: 'give-row' }, h('label', { class: 'check' }, boxes[i], h('span', null, u.name, ' ', h('span', { class: 'give-user' }, u.username))), note(u.id) && h('span', { class: 'give-user' }, note(u.id))),
+              ),
+            ),
+          ]
+        : h('p', { class: 'message' }, 'No one else has an account yet. Make an invite code and send it to them.'),
+    h(
+      'div',
+      { class: 'modal-foot' },
+      h('button', { class: 'btn', type: 'button', onclick: close }, status.decks && people.length ? 'Cancel' : 'Close'),
+      status.decks > 0 && people.length > 0 && h('button', { class: 'btn primary', type: 'submit' }, 'Save'),
+    ),
+  );
+  const dialog = modal(`Give “${folder.name}” to…`, form, { narrow: true, onclose: render });
   boxes[0]?.focus();
 }
 

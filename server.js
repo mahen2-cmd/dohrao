@@ -22,6 +22,7 @@ import { buildView, applyChanges, firstAnswers, access as deckAccess } from './s
 import { fingerprintOf } from './server/fingerprint.js';
 import { overlay } from './js/overlay.js';
 import { FIT_MIN_ANSWERS, runFit, usableReviews } from './server/fit.js';
+import { folderRecipients, giveFolder, takeFolderBack } from './server/give-folder.js';
 import { listUsers, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from './server/admin.js';
 import { backupDb } from './server/backup.js';
 import { loadSorter } from './server/sorter.js';
@@ -500,6 +501,23 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
       const give = m[2] === 'assign' ? assignDeck : unassignDeck;
       give(db, { ownerId: user.id, deckId: m[1], userIds }, Date.now());
       return noContent(res);
+    }
+    if ((m = path.match(/^\/api\/admin\/folders\/([^/]+)(?:\/(assign|unassign))?$/)) && method === (m[2] ? 'POST' : 'GET')) {
+      const folder = { ownerId: user.id, folderId: m[1] };
+      try {
+        if (!m[2]) return sendJson(res, 200, folderRecipients(db, folder));
+        const { userIds } = await readJson(req, MAX_FORM);
+        const known = db.prepare('SELECT 1 FROM users WHERE id = ?');
+        if (!Array.isArray(userIds) || !userIds.every((id) => typeof id === 'string' && known.get(id))) {
+          throw new HttpError(400, 'bad-request');
+        }
+        const give = m[2] === 'assign' ? giveFolder : takeFolderBack;
+        return sendJson(res, 200, give(db, { ...folder, userIds }, Date.now()));
+      } catch (err) {
+        if (err.message === 'no-folder') throw new HttpError(404, 'not-found');
+        if (err.message === 'empty-folder') throw new HttpError(400, 'empty-folder');
+        throw err;
+      }
     }
     if (method === 'POST' && (m = path.match(/^\/api\/admin\/decks\/([^/]+)\/urdu$/))) {
       const { userId, on, front } = await readJson(req, MAX_FORM);

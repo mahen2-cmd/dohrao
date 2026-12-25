@@ -143,11 +143,33 @@ test('admin endpoints refuse ordinary users', async (t) => {
     ['DELETE', 'api/admin/invites/ABC'], ['GET', 'api/admin/decks'], ['POST', 'api/admin/decks/d1/assign'],
     ['POST', 'api/admin/decks/d1/unassign'], ['POST', 'api/admin/users/x/password'],
     ['GET', 'api/admin/progress'], ['GET', 'api/admin/progress/x'],
+    ['GET', 'api/admin/folders/f'], ['POST', 'api/admin/folders/f/assign'], ['POST', 'api/admin/folders/f/unassign'],
   ]) {
     const res = await call(port, method, path, { cookie, body: {} });
     assert.equal(res.status, 403, `${method} ${path}`);
   }
   assert.equal((await call(port, 'GET', 'api/admin/users')).status, 401);
+});
+
+test('the admin gives a folder and the recipient sees it', async (t) => {
+  const { port, invite } = await start(t);
+  const admin = (await logIn(port, 'admin', 'admin-password')).cookie;
+  const ben = await signUp(port, invite);
+  const id = ben.json.user.id;
+  await call(port, 'POST', 'api/sync', { cookie: admin, body: { decks: [{ ...deck, folder: 'f' }], cards: [card], settings: { folders: [{ id: 'f', name: 'Languages' }, { id: 'e', name: 'Empty' }] } } });
+  const post = (path, body) => call(port, 'POST', `api/admin/folders/${path}`, { cookie: admin, body });
+  assert.equal((await post('f/assign', { userIds: ['nobody'] })).status, 400);
+  assert.equal((await post('f/assign', {})).status, 400);
+  assert.equal((await post('nope/assign', { userIds: [id] })).status, 404);
+  assert.deepEqual((await post('e/assign', { userIds: [id] })).json, { error: 'empty-folder' });
+  assert.deepEqual((await post('f/assign', { userIds: [id] })).json, { decks: 1 });
+  const seen = (await call(port, 'GET', 'api/state', { cookie: ben.cookie })).json;
+  assert.equal(seen.settings.folders[0].name, 'Languages');
+  assert.equal(seen.decks[0].folder, 'f');
+  const status = (await call(port, 'GET', 'api/admin/folders/f', { cookie: admin })).json;
+  assert.deepEqual(status, { decks: 1, people: [{ userId: id, decks: 1, folder: true }] });
+  assert.equal((await post('f/unassign', { userIds: [id] })).status, 200);
+  assert.equal((await call(port, 'GET', 'api/state', { cookie: ben.cookie })).json.decks.length, 0);
 });
 
 test('POST /api/admin/decks/:id/urdu needs the owner', async (t) => {
