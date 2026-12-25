@@ -1150,7 +1150,8 @@ function urduEditor(card, deck, onKeydown) {
 }
 
 function openCardDialog({ card, deckId }) {
-  if (card && !store.cardEditable(card)) return;
+  // The owner's card in a given deck: only this person's copy of its two sides can change.
+  const own = !card || store.cardEditable(card);
   const front = h('textarea', { required: true, value: card?.front ?? '', placeholder: 'Question or prompt' });
   const back = h('textarea', { required: true, value: card?.back ?? '', placeholder: 'Answer' });
   const deckSelect = h(
@@ -1170,10 +1171,10 @@ function openCardDialog({ card, deckId }) {
   const fillTopics = () => {
     const d = store.deck(deckSelect.value);
     topicSelect.replaceChildren(...topicChoices(d, currentTopic(d)).flat(Infinity).filter(Boolean));
-    topicField.hidden = !(d?.topics ?? []).length;
-    // A card added to a given deck does not reach its owner's deck or anyone else's copy.
+    topicField.hidden = !own || !(d?.topics ?? []).length;
+    // Neither a card added to a given deck nor a change to one there reaches anyone else.
     privateNote.hidden = !d?.assigned;
-    privateNote.textContent = d?.assigned ? `This card goes in your copy only. ${d.from}’s deck stays as it is.` : '';
+    privateNote.textContent = !d?.assigned ? '' : own ? `This card goes in your copy only. ${d.from}’s deck stays as it is.` : `This changes only your copy of the card. ${d.from} and others keep the original.`;
   };
   deckSelect.addEventListener('change', fillTopics);
   fillTopics();
@@ -1200,7 +1201,7 @@ function openCardDialog({ card, deckId }) {
         if (card) {
           const wasIn = currentTopic(store.deck(deckSelect.value));
           const moved = deckSelect.value !== card.deckId;
-          const chosen = topic !== wasIn || (moved && topic);
+          const chosen = own && (topic !== wasIn || (moved && topic));
           const urduPatch = urdu?.patch({ ...card, ...values }) ?? {};
           store.updateCard(card.id, { ...values, ...urduPatch, deckId: deckSelect.value, reserved: (canReserve && reserved.checked) || undefined });
           if (chosen) store.setCardsTopic([card.id], topic || null, Date.now());
@@ -1228,7 +1229,7 @@ function openCardDialog({ card, deckId }) {
     sideEditor('Back', back),
     urdu?.side === 'back' && urdu.fields,
     h('small', { class: 'field-note', style: 'margin: -6px 0 14px' }, 'Paste or drop images into a side. Press Maths to write an equation, or click one in the preview to change it. Maths can also be typed as LaTeX: \\( x^2 \\) within a line, \\[ x^2 \\] on its own line.'),
-    h('label', { class: 'field' }, h('span', null, 'Deck'), deckSelect),
+    own && h('label', { class: 'field' }, h('span', null, 'Deck'), deckSelect),
     privateNote,
     topicField,
     canReserve && h('label', { class: 'check' }, reserved, 'Keep on reserve, out of study until pulled in'),
@@ -3237,8 +3238,8 @@ function cardList(deck, view, { filters, filtering, hasTopics, now, column = nul
           const row = h(
             'div',
             {
-              class: `card-row ${selected.has(card.id) ? 'selected' : ''} ${editable ? '' : 'read-only'} ${hasTopics && !column ? 'has-topic' : ''} ${preview?.next.has(card.id) ? 'next' : ''} ${card.id === lastNext ? 'next-last' : ''}`,
-              onclick: editable && (() => openCardDialog({ card })),
+              class: `card-row ${selected.has(card.id) ? 'selected' : ''} ${hasTopics && !column ? 'has-topic' : ''} ${preview?.next.has(card.id) ? 'next' : ''} ${card.id === lastNext ? 'next-last' : ''}`,
+              onclick: () => openCardDialog({ card }),
               // A phone reorders through the Move sheet: touch does not drag rows.
               ...(sortable && !isPhone() && {
                 draggable: true,
@@ -3276,12 +3277,11 @@ function cardList(deck, view, { filters, filtering, hasTopics, now, column = nul
             !column && hasTopics && h('div', { class: 'topic-name' }, topicLabel(deck, card)),
             !column && statusMark(status, status.label, 'due'),
             !column &&
-              editable &&
               h(
                 'div',
                 { class: 'row-actions', onclick: (e) => e.stopPropagation() },
                 iconButton('edit', 'Edit card', () => openCardDialog({ card })),
-                iconButton('trash', 'Delete card', () => removeCard(card), 'danger'),
+                editable && iconButton('trash', 'Delete card', () => removeCard(card), 'danger'),
               ),
           );
           if (isPhone()) holdToTick(row, () => pick([card.id], true));
@@ -4101,7 +4101,7 @@ function cardOptions(card, deck, revealed = session.revealed) {
   const editable = store.cardEditable(card);
   const side = revealed ? 'back' : 'front';
   const items = [
-    editable && h('button', { type: 'button', onclick: () => openCardDialog({ card }) }, icon('edit'), 'Edit card'),
+    h('button', { type: 'button', onclick: () => openCardDialog({ card }) }, icon('edit'), 'Edit card'),
     canSpeak() && hasSpeech(card, deck, side) && h('button', { type: 'button', onclick: () => speakSideOf(card, deck, side) }, icon('speaker'), 'Listen again'),
     editable && h('button', { type: 'button', class: 'danger', onclick: () => removeCard(card) }, icon('trash'), 'Delete card'),
   ].filter(Boolean);
@@ -4130,7 +4130,7 @@ function renderStudy(deck) {
       card && statusMark(cardStatus(card, now), card.state === State.Review ? 'Review' : cardStatus(card, now).label, 'state'),
       countPills(c),
       session.undo.size > 0 && iconButton('undo', 'Undo last answer (Ctrl+Z)', undoAnswer, 'undo'),
-      card && store.cardEditable(card) && h('div', { class: 'tools' }, iconButton('edit', 'Edit card (E)', () => openCardDialog({ card })), iconButton('trash', 'Delete card', () => removeCard(card), 'danger')),
+      card && h('div', { class: 'tools' }, iconButton('edit', 'Edit card (E)', () => openCardDialog({ card })), store.cardEditable(card) && iconButton('trash', 'Delete card', () => removeCard(card), 'danger')),
       // On a phone: where you are in the session, and the card's tools in a sheet.
       card && h('span', { class: 'study-count phone-only' }, `${(session.done + 1).toLocaleString()} of ${total.toLocaleString()}`),
       card && cardOptions(card, deck),
@@ -4455,7 +4455,7 @@ function renderPractice(deck) {
       h('a', { class: 'icon-btn', href: '#/', title: 'Home (H)', 'aria-label': 'Home' }, icon('home')),
       h('div', { class: 'study-title' }, practice.picked ? `${deck.name} · Picked cards` : filtered ? `${deck.name} · ${label}` : deck.name),
       statusMark({ kind: 'practice' }, 'Practice', 'state'),
-      card && editable && h('div', { class: 'tools' }, iconButton('edit', 'Edit card (E)', () => openCardDialog({ card })), iconButton('trash', 'Delete card', () => removeCard(card), 'danger')),
+      card && h('div', { class: 'tools' }, iconButton('edit', 'Edit card (E)', () => openCardDialog({ card })), editable && iconButton('trash', 'Delete card', () => removeCard(card), 'danger')),
       card && h('span', { class: 'study-count phone-only' }, `${round.got.toLocaleString()} of ${round.total.toLocaleString()}`),
       card && cardOptions(card, deck, practice.revealed),
     ),
@@ -4547,7 +4547,7 @@ function practiceKey(e) {
     answerPracticeCard(e.key === '3');
   } else if (e.key.toLowerCase() === 'r' && canSpeak()) {
     speakSideOf(card, deck, deck.speak === 'front' || !practice.revealed ? 'front' : 'back');
-  } else if (e.key.toLowerCase() === 'e' && store.cardEditable(card)) {
+  } else if (e.key.toLowerCase() === 'e') {
     e.preventDefault();
     openCardDialog({ card });
   }
@@ -6370,7 +6370,7 @@ document.addEventListener('keydown', (e) => {
     const deck = store.deck(card.deckId);
     const side = deck.speak === 'front' || !session.revealed ? 'front' : 'back';
     speakSideOf(card, deck, side);
-  } else if (e.key.toLowerCase() === 'e' && store.cardEditable(store.card(session.cardId))) {
+  } else if (e.key.toLowerCase() === 'e') {
     e.preventDefault();
     openCardDialog({ card: store.card(session.cardId) });
   }

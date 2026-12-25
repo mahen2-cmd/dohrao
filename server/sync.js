@@ -1,6 +1,6 @@
 // Each user's view of the store, and applying their changes under ownership rules.
 import { randomUUID } from 'node:crypto';
-import { DECK_SHARED, DECK_CUSTOM, CARD_CONTENT, split, mergeTopics, mergeDeckTopics } from './fields.js';
+import { DECK_SHARED, DECK_CUSTOM, CARD_CONTENT, OWN_SIDES, split, mergeTopics, mergeDeckTopics } from './fields.js';
 import { newSchedule } from '../js/fsrs.js';
 import { FRONTS, URDU_FIELDS, switchedFront } from '../js/urdu.js';
 import { cleanCounts, mergeCounts } from '../js/counts.js';
@@ -43,7 +43,13 @@ function validProgress(p) {
   if (PROGRESS_NUMBERS.some((key) => has(p, key) && !Number.isFinite(p[key]))) return false;
   if (has(p, 'lastReview') && p.lastReview !== null && !Number.isFinite(p.lastReview)) return false;
   if (has(p, 'reserved') && typeof p.reserved !== 'boolean') return false;
-  return bytes(p) <= MAX_PROGRESS;
+  // A person's own sides are card text, held to a side's limit rather than progress's.
+  const rest = { ...p };
+  for (const key of Object.values(OWN_SIDES)) {
+    if (has(p, key) && !(typeof p[key] === 'string' && p[key].length <= MAX_SIDE)) return false;
+    delete rest[key];
+  }
+  return bytes(rest) <= MAX_PROGRESS;
 }
 
 /** Whether a card's content fits the limits. Too much is refused, never cut short. */
@@ -154,6 +160,11 @@ function cardsFor(db, userId, deckId, given) {
     WHERE c.deck_id = ? AND (c.owner_id IS NULL OR c.owner_id = ?) ORDER BY c.rowid`).all(userId, deckId, userId);
   const cards = rows.map((r) => ({ id: r.id, deckId, ...parse(r.data), ...parse(r.progress), ...(r.owner_id !== null && { mine: true }) }));
   if (!given) return cards;
+  // Sides of the owner's cards that the person changed in their copy show their text instead.
+  for (const c of cards) {
+    if (c.mine) continue;
+    for (const [side, key] of Object.entries(OWN_SIDES)) if (typeof c[key] === 'string') c[side] = c[key];
+  }
   const orders = rows.filter((r) => r.progress).map((r) => parse(r.progress).order).filter(Number.isFinite);
   // A loop, not Math.max(...orders): spreading a big deck's cards into a call overflows the stack.
   const maxOrder = orders.length ? orders.reduce((max, order) => (order > max ? order : max)) : -1;
@@ -352,8 +363,8 @@ function applyState(db, userId, changes, now) {
 
 /**
  * Apply one user's changes in a single transaction. Shared content changes only on decks they
- * own. On decks given to them, their own prefs and progress are saved, and so are cards they add,
- * which reach nobody else's copy.
+ * own. On decks given to them, their own prefs and progress are saved, which hold the text of any
+ * card sides they changed in their copy, and so are cards they add. None of it reaches anyone else.
  * Returns the ids that were refused.
  */
 export function applyChanges(db, userId, changes, now) {

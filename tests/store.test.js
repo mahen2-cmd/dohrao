@@ -523,7 +523,6 @@ test("a given deck's own cards cannot be edited, but it can be studied and its r
   assert.equal(store.editable(own.id), true);
 
   const readOnly = { message: 'read-only deck' };
-  assert.throws(() => store.updateCard('g0', { front: 'changed' }), readOnly);
   assert.throws(() => store.updateCard('g0', { deckId: own.id }), readOnly);
   assert.throws(() => store.deleteCard('g0'), readOnly);
   assert.throws(() => store.deleteCards(['g0']), readOnly);
@@ -851,6 +850,36 @@ test('hiding and showing a deck', () => {
   store.setHidden(deck.id, false);
   assert.equal('hidden' in store.deck(deck.id), false);
   assert.equal(store.isHidden(store.deck(deck.id)), false);
+});
+
+test("editing a card in a given deck changes this person's copy of its sides, and nothing shared", () => {
+  store.importData(JSON.stringify({
+    decks: [{ id: 'given', name: 'Words', assigned: true, from: 'Ana', newPerDay: 20 }],
+    cards: [{ id: 'g0', deckId: 'given', front: 'one', back: 'uno', created: T0, updated: T0, reserved: true, order: 0 }],
+  }));
+  assert.equal(store.cardEditable(store.card('g0')), false);
+  assert.equal(store.editable('given'), false);
+  const before = store.snapshotOf(current());
+
+  // The edit dialog sends both sides and the card's own deck; only the changed side is kept as the person's.
+  store.updateCard('g0', { front: 'one', back: 'un', deckId: 'given', reserved: true });
+  const c = store.card('g0');
+  assert.equal(c.back, 'un');
+  assert.equal(c.ownBack, 'un');
+  assert.equal('ownFront' in c, false);
+  assert.equal(c.updated, T0);
+  assert.equal(c.order, 0);
+
+  const sent = store.diffState(before, current()).cards[0];
+  assert.equal(sent.ownBack, 'un');
+
+  store.updateCard('g0', { front: 'One!' });
+  assert.equal(store.card('g0').ownFront, 'One!');
+  assert.equal(store.card('g0').front, 'One!');
+
+  // Nor can it leave its deck, even for no deck at all.
+  assert.throws(() => store.updateCard('g0', { back: 'x', deckId: '' }), { message: 'read-only deck' });
+  assert.equal(store.card('g0').deckId, 'given');
 });
 
 test('hidden is a personal deck field', () => {

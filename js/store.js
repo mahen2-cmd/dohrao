@@ -855,7 +855,14 @@ const CUSTOM_DECK_KEYS = ['name', 'frontLang', 'backLang', 'saveAudio'];
 /** Whether a deck is the person's own to change for everyone: not one given by the admin. */
 export const editable = (deckId) => !deck(deckId)?.assigned;
 
-/** Whether a card's sides can be changed: it is in a deck of theirs, or they added it (`mine`) to a given one. */
+// Where a person keeps their own text for a card side in a deck given to them, as in server/fields.js.
+const OWN_SIDES = { front: 'ownFront', back: 'ownBack' };
+
+/**
+ * Whether a card is the person's to delete, move and file: it is in a deck of theirs, or they
+ * added it (`mine`) to a given one. The sides of the owner's cards in a given deck can still be
+ * edited, which changes only this person's copy (see `updateCard`).
+ */
 export const cardEditable = (c) => Boolean(c) && (c.mine === true || editable(c.deckId));
 
 // A card someone adds to a given deck is theirs alone, and says so.
@@ -1240,7 +1247,17 @@ export function ankiDuplicates(imported) {
 
 export function updateCard(id, patch) {
   const c = card(id);
-  if (['front', 'back', 'deckId', ...URDU_FIELDS].some((key) => key in patch)) mustEditCard(c);
+  if (!cardEditable(c)) {
+    // The owner's card in a given deck: only this person's copy of its sides changes, where it is.
+    if (('deckId' in patch && patch.deckId !== c.deckId) || URDU_FIELDS.some((key) => key in patch)) mustEditCard(c);
+    for (const [side, key] of Object.entries(OWN_SIDES)) {
+      if (side in patch && patch[side] !== c[side]) c[key] = patch[side];
+    }
+    Object.assign(c, patch);
+    if (!c.reserved) delete c.order;
+    save();
+    return;
+  }
   const moved = patch.deckId && patch.deckId !== c.deckId;
   Object.assign(c, patch, { updated: Date.now() });
   if (moved) {

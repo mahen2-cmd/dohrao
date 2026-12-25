@@ -12,6 +12,12 @@ export const DECK_CUSTOM = ['name', 'frontLang', 'backLang', 'saveAudio'];
 /** Card fields that are content; the rest (due, state, ...) are progress. */
 export const CARD_CONTENT = ['front', 'back', 'created', 'updated', 'ankiId', 'reversed', 'topic', 'topicBy', 'topicAt', 'urdu', 'urduRoman', 'urduOf', 'urduBy', 'urduAt'];
 
+/**
+ * A person's own text for a side of a card in a deck given to them, kept with their progress
+ * (so never shared) and shown in place of the owner's: `{ side: key }`.
+ */
+export const OWN_SIDES = { front: 'ownFront', back: 'ownBack' };
+
 /** Split an object into [shared, personal] by key list, dropping id and deckId. */
 export function split(obj, sharedKeys) {
   const shared = {};

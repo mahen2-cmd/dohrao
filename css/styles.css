@@ -1327,9 +1327,6 @@ kbd {
 .card-row:hover {
   background: var(--hover);
 }
-.card-row.read-only {
-  cursor: default;
-}
 /* On a card the person added to a deck given to them. */
 .mine-mark {
   display: inline-block;
