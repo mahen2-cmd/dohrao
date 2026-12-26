@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from '../js/deckpage.js';
+import { clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview, tickOne, tickRange } from '../js/deckpage.js';
 
 test('the amount stays within what the queue holds', () => {
   assert.equal(clampAmount(10, 3), 3);
@@ -48,4 +48,35 @@ test('a list clears its own ticks that are no longer shown, and keeps the other 
   const everything = new Set(['r1', 's1']);
   pruneTicks(everything, [all.s1], 'all', (id) => all[id]);
   assert.deepEqual([...everything], ['s1']);
+});
+
+test('Shift-click ticks every card from the last one clicked, either way', () => {
+  const order = ['a', 'b', 'c', 'd', 'e', 'f'];
+  const selected = new Set();
+  const ticked = () => order.filter((id) => selected.has(id)).join('');
+  let anchor = tickRange(selected, order, null, 'c');
+  assert.equal(ticked(), 'c'); // nothing clicked before: just this card
+  anchor = tickRange(selected, order, anchor, 'e');
+  assert.equal(ticked(), 'cde');
+  // From the same card again: shorter, then the other way.
+  anchor = tickRange(selected, order, anchor, 'd');
+  assert.equal(ticked(), 'cd');
+  anchor = tickRange(selected, order, anchor, 'b');
+  assert.equal(ticked(), 'bc');
+
+  // A click elsewhere starts a new range and keeps what is ticked, inside the range too.
+  anchor = tickOne(selected, 'e');
+  anchor = tickRange(selected, order, anchor, 'a');
+  assert.equal(ticked(), 'abcde');
+  anchor = tickRange(selected, order, anchor, 'f');
+  assert.equal(ticked(), 'bcef');
+});
+
+test('a range starts afresh when its first card is no longer on screen', () => {
+  const selected = new Set(['x', 'y']);
+  const anchor = tickRange(selected, ['a', 'b', 'c'], { id: 'x', added: ['y'] }, 'b');
+  assert.deepEqual([...selected], ['x', 'y', 'b']); // another list's ticks are left alone
+  assert.deepEqual(anchor, { id: 'b', added: [] });
+  assert.deepEqual(tickOne(selected, 'b'), { id: 'b', added: [] });
+  assert.deepEqual([...selected], ['x', 'y']);
 });

@@ -1,6 +1,7 @@
 // What the desktop deck page decides without a page: how wide the tabbed layout reaches, which
 // reserve cards Pull in would take, and which ticked cards each column acts on.
 
+import { pickRange } from './home.js';
 import { inTab } from './phone.js';
 
 // Up to this width the deck page shows the phone's Reserve / Cards / Topics tabs; wider, the
@@ -34,6 +35,28 @@ export function pullAllLabel(count, topicName) {
 /** The ticked ids among `cards` that belong to a list's view: 'reserve' or 'cards'. */
 export function ownTicks(selected, cards, view) {
   return cards.filter((card) => selected.has(card.id) && inTab(card, view)).map((card) => card.id);
+}
+
+/** Tick or untick one card, in place. Returns the anchor a Shift-click after it starts from. */
+export function tickOne(selected, id, on = !selected.has(id)) {
+  if (on) selected.add(id);
+  else selected.delete(id);
+  return { id, added: [] };
+}
+
+/**
+ * A Shift-click on card `id`, as in a file manager: tick, in place, every card from the anchor to
+ * it in `order` (the ids on screen). The next Shift-click starts from the same anchor and replaces
+ * this range, so it can shrink too; cards ticked before the range stay ticked. With no anchor on
+ * screen, only `id` is ticked and becomes it. Returns the anchor: `{ id, added }`, `added` being
+ * the ids this range ticked.
+ */
+export function tickRange(selected, order, anchor, id) {
+  if (!anchor || !order.includes(anchor.id)) return tickOne(selected, id, true);
+  for (const other of anchor.added) selected.delete(other);
+  const added = pickRange(order, anchor.id, id).filter((other) => !selected.has(other));
+  for (const other of added) selected.add(other);
+  return { id: anchor.id, added };
 }
 
 /**

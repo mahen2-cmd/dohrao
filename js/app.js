@@ -4,7 +4,7 @@ import { DAY, MINUTE, Rating, State, dayStart } from './fsrs.js';
 import { HELP, HELP_LANGS, HELP_LANG_KEY, initialHelpLang, isHelpKey } from './help.js';
 import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
-import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview } from './deckpage.js';
+import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview, tickOne, tickRange } from './deckpage.js';
 import { mergeAnkiResults } from './ankibatch.js';
 import { deckCsv, exportFileName } from './exporter.js';
 import { naturalOrder, suggestFolderName } from './importfolder.js';
@@ -65,6 +65,8 @@ let reserveTopic = '';
 let pullAmount = null;
 // Ids of the ticked cards. Only cards on screen stay ticked; beside the reserve column, each list keeps its own.
 let selected = new Set();
+// The card last ticked or unticked by itself, where a Shift-click range starts (see `tickRange`).
+let tickAnchor = null;
 // How many cards the list draws at first, and how many more each "Show more" adds.
 const CARD_PAGE = 200;
 
@@ -3326,7 +3328,23 @@ function cardList(deck, view, { filters, filtering, hasTopics, now, column = nul
     const changeable = matches.every((card) => !mine.has(card.id) || store.cardEditable(card));
     const pick = (ids, on) => {
       for (const id of ids) on ? selected.add(id) : selected.delete(id);
+      tickAnchor = null;
       drawList();
+    };
+    const tick = (id, on) => {
+      tickAnchor = tickOne(selected, id, on);
+      drawList();
+    };
+    // Shift-click ticks every card from the last one clicked; Ctrl/⌘-click ticks or unticks one.
+    // Returns whether the click was one of these.
+    const tickClick = (e, id) => {
+      if (e.shiftKey) {
+        tickAnchor = tickRange(selected, matches.slice(0, limit).map((card) => card.id), tickAnchor, id);
+        drawList();
+      } else if (e.ctrlKey || e.metaKey) tick(id);
+      else return false;
+      e.preventDefault();
+      return true;
     };
     // In reserve order, the reserve cards shown can be moved: `line` is those, first to last.
     const line = view === 'reserve' ? matches.filter((card) => card.reserved) : [];
@@ -3484,7 +3502,9 @@ function cardList(deck, view, { filters, filtering, hasTopics, now, column = nul
             'div',
             {
               class: `card-row ${selected.has(card.id) ? 'selected' : ''} ${hasTopics && !column ? 'has-topic' : ''} ${preview?.next.has(card.id) ? 'next' : ''} ${card.id === lastNext ? 'next-last' : ''}`,
-              onclick: () => openCardDialog({ card }),
+              onclick: (e) => tickClick(e, card.id) || openCardDialog({ card }),
+              // A Shift-click would select the text in between as well.
+              onmousedown: (e) => e.shiftKey && e.preventDefault(),
               // A phone reorders through the Move sheet: touch does not drag rows.
               ...(sortable && !isPhone() && {
                 draggable: true,
@@ -3512,9 +3532,16 @@ function cardList(deck, view, { filters, filtering, hasTopics, now, column = nul
             },
             h(
               'label',
-              { class: 'pick', onclick: (e) => e.stopPropagation() },
+              {
+                class: 'pick',
+                title: isPhone() ? null : 'Shift-click to select every card in between',
+                onclick: (e) => {
+                  e.stopPropagation();
+                  tickClick(e, card.id);
+                },
+              },
               sortable && h('span', { class: 'grip', title: 'Drag to reorder' }, icon('grip')),
-              h('input', { type: 'checkbox', 'aria-label': 'Select card', checked: selected.has(card.id), onchange: (e) => pick([card.id], e.target.checked) }),
+              h('input', { type: 'checkbox', 'aria-label': 'Select card', checked: selected.has(card.id), onchange: (e) => tick(card.id, e.target.checked) }),
             ),
             column && h('span', { class: 'place' }, preview.place.get(card.id)?.toLocaleString()),
             h(
@@ -3534,7 +3561,7 @@ function cardList(deck, view, { filters, filtering, hasTopics, now, column = nul
                 editable && iconButton('trash', 'Delete card', () => removeCard(card), 'danger'),
               ),
           );
-          if (isPhone()) holdToTick(row, () => pick([card.id], true));
+          if (isPhone()) holdToTick(row, () => tick(card.id, true));
           return row;
         }),
         matches.length > limit &&
@@ -3572,6 +3599,7 @@ function renderDeck(deck) {
     filters = { ...NO_FILTERS };
     filtersDeck = deck.id;
     selected = new Set();
+    tickAnchor = null;
     // The reserve comes first, to pull cards in from, unless there is nothing on it.
     deckTab = c.reserve ? 'reserve' : 'cards';
     reserveTopic = '';
