@@ -286,6 +286,20 @@ test('the physics knowledge graph is served beside the app, and only its page an
   }
 });
 
+test('the calculus knowledge graph is served beside the app, and only its page and data', async (t) => {
+  const { port } = await start(t);
+  const page = await call(port, 'GET', 'calculus-graph/');
+  assert.equal(page.status, 200);
+  assert.match(page.text, /<title>Calculus knowledge graph<\/title>/);
+  assert.equal((await call(port, 'GET', 'calculus-graph')).status, 301);
+  assert.equal((await call(port, 'GET', 'physics-graph')).status, 301);
+  assert.equal((await call(port, 'GET', 'calculus-graph/graph-data.js')).headers['content-type'], 'text/javascript; charset=utf-8');
+  assert.ok(JSON.parse((await call(port, 'GET', 'calculus-graph/graph.json')).text).nodes.length > 300);
+  for (const path of ['calculus-graph/build.cjs', 'calculus-graph/source/01-foundations.txt', 'calculus-graph/README.md']) {
+    assert.equal((await call(port, 'GET', path)).status, 404, path);
+  }
+});
+
 test('phones can add the app to the home screen with a proper icon', async (t) => {
   const { port } = await start(t);
   const page = (await call(port, 'GET', '')).text;

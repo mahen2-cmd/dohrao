@@ -1,0 +1,46 @@
+# Format: id | section | skill name | prerequisite ids (comma separated) | short description
+# Lines starting with @unit / @chapter set the unit and chapter for the skills below them.
+# Foundations follow the book's appendixes A to E, plus the school algebra it assumes.
+
+@unit Foundations
+
+@chapter P | Algebra essentials
+p-fractions | P | Simplify numerical and algebraic fractions | | Add, multiply, divide and cancel fractions that contain letters as well as numbers.
+p-exponents | P | Use the rules for exponents and radicals | p-fractions | Combine powers, treat roots as fractional powers and handle negative exponents.
+p-geometry | P | Use area, volume, similar-triangle and Pythagorean relations | p-exponents | Recall the standard formulas for common shapes and relate the sides of similar and right triangles.
+p-expand | P | Expand and factor polynomials | p-exponents | Multiply out brackets and reverse the process, including differences of squares and cubes.
+p-binomial | P | Expand a binomial power | p-expand | Use the binomial pattern for (a + b) to a whole-number power.
+p-linear | P | Solve a linear equation | p-fractions | Isolate one unknown, including in a formula full of other letters.
+p-systems | P | Solve simultaneous equations | p-linear | Find several unknowns by substitution or elimination.
+p-complete-square | P | Complete the square | p-expand | Rewrite a quadratic as a squared bracket plus a constant.
+p-quadratic | P | Solve a quadratic equation | p-complete-square, p-linear | Use factoring or the quadratic formula and interpret the discriminant.
+p-rational-expr | P | Combine and simplify rational expressions | p-expand | Find common denominators, cancel common factors and simplify compound fractions.
+p-poly-division | P | Divide one polynomial by another | p-expand | Use long division to get a quotient and remainder.
+p-rationalize | P | Rationalise a numerator or denominator | p-expand | Multiply by a conjugate to remove a square root from one side of a fraction.
+
+@chapter A | Numbers, inequalities and absolute value
+a-intervals | A | Use interval notation | | Describe sets of real numbers with brackets and on a number line.
+a-inequalities | A | Solve linear and polynomial inequalities | a-intervals, p-quadratic | Find where an expression is positive or negative using a sign chart.
+a-abs | A | Solve equations and inequalities with absolute values | a-inequalities | Read absolute value as distance and turn it into two-sided conditions.
+
+@chapter B | Coordinates and lines
+b-distance | B | Find the distance between two points | p-geometry | Use the distance and midpoint formulas in the plane.
+b-slope | B | Find the slope of a line | p-fractions | Use rise over run and interpret positive, negative, zero and undefined slopes.
+b-line-eq | B | Write the equation of a line | b-slope, p-linear | Use point-slope and slope-intercept forms, and the conditions for parallel and perpendicular lines.
+
+@chapter C | Graphs of second-degree equations
+c-parabola-graph | C | Graph a quadratic function | p-complete-square, b-line-eq | Find the vertex, axis and intercepts of a parabola.
+c-circle | C | Write and read the equation of a circle | b-distance, p-complete-square | Find centre and radius, completing the square when needed.
+c-conics-basic | C | Recognise ellipses and hyperbolas from their equations | c-circle | Sketch the standard ellipse and hyperbola centred at the origin.
+
+@chapter D | Trigonometry
+d-radians | D | Measure angles in radians | p-fractions | Convert between degrees and radians and relate angle to arc length.
+d-trig-def | D | Define the six trigonometric functions | d-radians, b-distance | Use right-triangle ratios and the unit circle for any angle.
+d-trig-values | D | Evaluate trig functions at special angles | d-trig-def | Know exact values at multiples of 30 and 45 degrees, with the right signs.
+d-trig-identities | D | Use trigonometric identities | d-trig-def | Apply the Pythagorean, addition, double-angle and half-angle formulas.
+d-trig-graphs | D | Graph trigonometric functions | d-trig-values | Read period, amplitude and asymptotes from the graphs of sine, cosine and tangent.
+d-trig-equations | D | Solve trigonometric equations | d-trig-values, d-trig-identities | Find every solution in an interval.
+
+@chapter E | Sigma notation
+e-sigma | E | Read and write sigma notation | p-fractions | Express a long sum compactly and split or re-index it.
+e-sum-formulas | E | Use formulas for sums of powers | e-sigma, p-expand | Sum the first n integers, squares and cubes in closed form.

@@ -1,0 +1,100 @@
+@unit Integration Techniques and Differential Equations
+
+@chapter 7 | Techniques of Integration
+parts | 7.1 | Integrate by parts | integral-exp, integral-1-x, product-rule | Reverse the product rule, choosing which factor to differentiate.
+parts-repeated | 7.1 | Use integration by parts repeatedly | parts, substitution-definite | Handle definite integrals, integrals that cycle back, and reduction formulas.
+trig-int-sin-cos | 7.2 | Integrate powers of sine and cosine | substitution, d-trig-identities | Peel off a factor for odd powers and use half-angle formulas for even ones.
+trig-int-tan-sec | 7.2 | Integrate powers of tangent and secant | trig-int-sin-cos, integral-1-x, parts | Choose the substitution from the parity of the powers.
+trig-int-products | 7.2 | Integrate products of sines and cosines of different angles | trig-int-sin-cos | Use product-to-sum identities.
+trig-sub | 7.3 | Integrate by trigonometric substitution | trig-int-tan-sec, integral-inverse-trig | Replace x by a trig function to remove a root of a quadratic, then convert back.
+partial-fractions-linear | 7.4 | Integrate rational functions with linear factors | integral-1-x, p-rational-expr, p-systems, p-poly-division | Split into partial fractions for distinct and repeated linear factors, dividing first if needed.
+partial-fractions-quadratic | 7.4 | Integrate rational functions with irreducible quadratic factors | partial-fractions-linear, integral-inverse-trig | Include linear numerators and finish with logs and arctangents.
+rationalizing-sub | 7.4 | Use a rationalising substitution | partial-fractions-linear | Substitute for a root to turn an integrand into a rational function.
+integration-strategy | 7.5 | Choose an integration method | parts-repeated, trig-sub, partial-fractions-quadratic, rationalizing-sub, trig-int-products | Classify an integrand by its form and try methods in a sensible order.
+integral-tables | 7.6 | Integrate with tables and computer algebra | integration-strategy | Rewrite an integral to match a table entry and judge software output.
+trapezoid-midpoint | 7.7 | Apply the trapezoidal and midpoint rules | midpoint-rule | Approximate a definite integral that cannot be found exactly.
+error-bounds | 7.7 | Bound the error of a numerical integral | trapezoid-midpoint, closed-interval-method, higher-derivs | Use a bound on the second derivative to choose the number of subintervals.
+simpson | 7.7 | Apply Simpson's rule | trapezoid-midpoint, c-parabola-graph | Approximate with parabolic arcs and use its error bound.
+improper-infinite | 7.8 | Evaluate improper integrals over infinite intervals | substitution-definite, log-limits | Replace the infinite limit by a variable and take a limit.
+improper-discontinuous | 7.8 | Evaluate improper integrals with discontinuous integrands | improper-infinite, limit-infinite | Approach the point of discontinuity with a limit, splitting the interval if it is inside.
+improper-comparison | 7.8 | Test an improper integral by comparison | improper-infinite, integral-properties | Decide convergence by comparing with a simpler integrand.
+
+@chapter 8 | Further Applications of Integration
+arc-length | 8.1 | Find the length of a curve | substitution-definite, mvt, b-distance | Integrate the root of one plus the derivative squared.
+arc-length-function | 8.1 | Use the arc length function | arc-length, ftc-1 | Measure distance along a curve from a fixed starting point.
+surface-revolution | 8.2 | Find the area of a surface of revolution | arc-length, volume-disk | Integrate circumference times arc length element.
+hydrostatic | 8.3 | Calculate hydrostatic force | work-pumping | Integrate pressure times area over horizontal strips of a submerged plate.
+moments-centroid | 8.3 | Find moments and the centroid of a plane region | area-between-x, average-value | Locate the balance point of a flat plate.
+pappus | 8.3 | Apply the theorem of Pappus | moments-centroid, volume-washer | Get a volume of revolution from an area and the distance its centroid travels.
+consumer-surplus | 8.4 | Calculate consumer surplus | area-between-x | Integrate the gap between a demand curve and the selling price.
+bio-applications | 8.4 | Apply integrals to blood flow and cardiac output | net-change, volume-shells | Integrate over concentric rings and over dye-dilution data.
+pdf | 8.5 | Use a probability density function | improper-infinite, integral-properties | Find probabilities as areas and check that a density integrates to one.
+pdf-mean | 8.5 | Find the mean and median of a distribution | pdf, parts | Compute the long-run average and middle value, as for waiting times.
+normal-dist | 8.5 | Use the normal distribution | pdf-mean | Interpret the mean and standard deviation of the bell curve and find probabilities numerically.
+
+@chapter 9 | Differential Equations
+de-concept | 9.1 | Recognise a differential equation and check a solution | higher-derivs, exp-growth-de | Identify order and verify by substitution that a function satisfies the equation.
+de-initial-value | 9.1 | Solve an initial-value problem | de-concept, antideriv-initial | Pick the member of a family of solutions that meets a starting condition.
+de-model | 9.1 | Model a situation with a differential equation | de-concept, rates-science | Write equations for population growth and for a mass on a spring.
+direction-field | 9.2 | Sketch and read a direction field | de-concept, b-slope | Draw short slope segments and trace solution curves through them.
+euler-method | 9.2 | Apply Euler's method | direction-field, linear-approx | Step along tangent lines to approximate a solution numerically.
+separable | 9.3 | Solve a separable equation | de-initial-value, substitution, integral-1-x | Separate the variables and integrate each side.
+orthogonal-trajectories | 9.3 | Find orthogonal trajectories | separable, implicit-diff | Find the family of curves crossing a given family at right angles.
+mixing-problems | 9.3 | Solve mixing problems | separable, de-model | Balance the rate in against the rate out for a tank.
+logistic | 9.4 | Solve and interpret the logistic equation | separable, partial-fractions-linear, growth-decay-apps, de-model | Model growth limited by a carrying capacity.
+linear-de | 9.5 | Solve a first-order linear equation | de-initial-value, integral-exp, integral-1-x, product-rule | Multiply by an integrating factor so the left side becomes a product derivative.
+linear-de-apps | 9.5 | Apply linear equations to circuits | linear-de, mixing-problems | Find the current in a circuit with resistance and inductance.
+predator-prey | 9.6 | Analyse a predator-prey system | de-model, direction-field, chain-rule | Find equilibrium solutions and follow phase trajectories of two linked populations.
+
+@unit Curves and Series
+
+@chapter 10 | Parametric Equations and Polar Coordinates
+parametric-curve | 10.1 | Sketch a parametric curve and eliminate the parameter | fn-trig, d-trig-identities | Plot points with direction of travel and recover a Cartesian equation.
+parametrize | 10.1 | Write parametric equations for a curve | parametric-curve, c-circle | Parametrise lines, circles and the cycloid.
+parametric-tangent | 10.2 | Find tangents to a parametric curve | parametric-curve, chain-rule-combo, tangent-line, higher-derivs | Compute dy/dx and the second derivative from the two derivatives in t.
+parametric-area | 10.2 | Find the area under a parametric curve | parametric-curve, substitution-definite | Integrate y times dx/dt.
+parametric-arc-length | 10.2 | Find the length of a parametric curve | arc-length, parametric-tangent | Integrate the speed along the curve.
+parametric-surface-area | 10.2 | Find the surface area from rotating a parametric curve | parametric-arc-length, surface-revolution | Combine the parametric arc element with the radius of rotation.
+polar-coords | 10.3 | Convert between polar and Cartesian coordinates | d-trig-def | Move between (r, theta) and (x, y) for points and equations.
+polar-curves | 10.3 | Sketch polar curves | polar-coords, d-trig-graphs | Draw circles, cardioids and roses, using symmetry.
+polar-tangent | 10.3 | Find tangents to a polar curve | polar-curves, parametric-tangent | Treat theta as a parameter to get the slope.
+polar-area | 10.4 | Find the area enclosed by a polar curve | polar-curves, trig-int-sin-cos | Integrate one half r squared.
+polar-area-between | 10.4 | Find the area between polar curves | polar-area, d-trig-equations | Find intersection angles and subtract sector areas.
+polar-arc-length | 10.4 | Find the length of a polar curve | polar-curves, parametric-arc-length | Integrate the root of r squared plus its derivative squared.
+parabola-focus | 10.5 | Analyse a parabola by focus and directrix | c-parabola-graph, b-distance | Find the focus, directrix and equation of a parabola.
+ellipse | 10.5 | Analyse an ellipse | c-conics-basic, parabola-focus | Find the foci, vertices and equation of an ellipse.
+hyperbola | 10.5 | Analyse a hyperbola | ellipse | Find the foci, vertices, asymptotes and equation of a hyperbola.
+conics-shifted | 10.5 | Identify a shifted conic | hyperbola | Complete the square to find the type and centre of a conic.
+conics-polar | 10.6 | Write conics in polar coordinates | conics-shifted, polar-curves | Use eccentricity and a focus at the origin to give one equation for all conics.
+kepler-orbits | 10.6 | Describe planetary orbits with polar conics | conics-polar | Relate eccentricity to closest and farthest distances from the sun.
+
+@chapter 11 | Sequences, Series, and Power Series
+sequence-concept | 11.1 | Describe a sequence | fn-concept | Write terms from a formula or a recurrence and find a formula from a pattern.
+sequence-limit | 11.1 | Find the limit of a sequence | sequence-concept, lhopital | Use limit laws, the squeeze theorem and the matching function of a real variable.
+sequence-monotonic | 11.1 | Use the monotonic sequence theorem | sequence-limit, inc-dec-test | Show a bounded, monotonic sequence converges.
+series-concept | 11.2 | Define the sum of a series by partial sums | sequence-limit, e-sigma | Decide convergence from the sequence of partial sums.
+geometric-series | 11.2 | Sum a geometric series | series-concept | Use the common ratio to test convergence and find the sum.
+telescoping | 11.2 | Sum a telescoping series | series-concept, partial-fractions-linear | Cancel terms in the partial sums.
+divergence-test | 11.2 | Apply the test for divergence | series-concept | Show a series diverges when its terms do not tend to zero, and know the harmonic series still diverges.
+integral-test | 11.3 | Apply the integral test | divergence-test, improper-infinite, sequence-monotonic | Compare a series with an improper integral.
+p-series | 11.3 | Decide convergence of a p-series | integral-test | Use the exponent to settle convergence at a glance.
+remainder-integral | 11.3 | Estimate the sum of a series with integrals | integral-test | Bound the remainder after n terms.
+comparison-test | 11.4 | Apply the direct comparison test | p-series, geometric-series | Compare term by term with a known series.
+limit-comparison | 11.4 | Apply the limit comparison test | comparison-test | Compare the ratio of terms in the limit.
+alternating-test | 11.5 | Apply the alternating series test | divergence-test, sequence-monotonic | Show convergence when terms alternate in sign and shrink to zero.
+alternating-error | 11.5 | Estimate the sum of an alternating series | alternating-test | Bound the error by the first omitted term.
+absolute-convergence | 11.5 | Distinguish absolute and conditional convergence | alternating-test, comparison-test | Test the series of absolute values.
+ratio-test | 11.6 | Apply the ratio test | absolute-convergence, geometric-series | Use the limiting ratio of successive terms.
+root-test | 11.6 | Apply the root test | ratio-test | Use the limiting nth root of the terms.
+series-strategy | 11.7 | Choose a convergence test | root-test, limit-comparison, remainder-integral | Classify a series by its form and pick the test that fits.
+power-series | 11.8 | Find the radius of convergence of a power series | ratio-test, a-abs | Find the set of x for which the series converges.
+interval-endpoints | 11.8 | Find the full interval of convergence | power-series, series-strategy | Test each endpoint separately.
+power-series-geometric | 11.9 | Represent a function as a power series from the geometric series | power-series, geometric-series | Rewrite a function in the form of 1/(1 - x).
+power-series-calculus | 11.9 | Differentiate and integrate a power series | power-series-geometric, integral-1-x, deriv-inverse-trig | Work term by term to get series for logarithms and arctangent.
+taylor-series | 11.10 | Find a Taylor or Maclaurin series | power-series-calculus, higher-derivs | Compute coefficients from the derivatives at the centre.
+maclaurin-standard | 11.10 | Know the standard Maclaurin series | taylor-series, deriv-exp | Use the series for the exponential, sine and cosine and where they converge.
+taylor-remainder | 11.10 | Bound the remainder with Taylor's inequality | taylor-series, closed-interval-method | Prove that a function equals its Taylor series.
+binomial-series | 11.10 | Use the binomial series | taylor-series, p-binomial | Expand (1 + x) to any real power.
+series-manipulate | 11.10 | Build new series from known ones | maclaurin-standard, binomial-series | Substitute, multiply and integrate series, and use them to find limits.
+taylor-poly-approx | 11.11 | Approximate with Taylor polynomials | taylor-remainder, linear-approx, alternating-error | Choose the degree needed for a given accuracy.
+taylor-physics | 11.11 | Apply Taylor polynomials in physics | taylor-poly-approx, series-manipulate | Derive low-order approximations, as in relativity and optics.

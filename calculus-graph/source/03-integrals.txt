@@ -1,0 +1,67 @@
+@unit Integrals
+
+@chapter 4 | Integrals
+area-rectangles | 4.1 | Approximate an area with rectangles | fn-representations, e-sigma, p-geometry | Use left, right or midpoint heights and see over- and under-estimates.
+area-limit | 4.1 | Find an exact area as a limit of sums | area-rectangles, e-sum-formulas, limit-infinity-compute | Let the number of rectangles grow without bound.
+distance-problem | 4.1 | Estimate distance from velocity data | area-rectangles, velocity-problem | Add velocity times time over short intervals.
+riemann-sum | 4.2 | Define the definite integral as a limit of Riemann sums | area-limit, continuity-interval | Write and interpret the limit that defines an integral.
+integral-evaluate-limit | 4.2 | Evaluate a definite integral from the definition | riemann-sum | Compute the limit of a Riemann sum for a polynomial.
+integral-area-interpret | 4.2 | Interpret a definite integral as net area | riemann-sum, c-circle | Count area below the axis as negative and evaluate simple integrals by geometry.
+midpoint-rule | 4.2 | Apply the midpoint rule | riemann-sum | Approximate an integral using midpoints of subintervals.
+integral-properties | 4.2 | Use the properties of the definite integral | riemann-sum, a-inequalities | Split, combine, reverse and bound integrals.
+ftc-1 | 4.3 | Apply the fundamental theorem of calculus, part 1 | integral-properties, deriv-function, extrema-def | Differentiate a function defined as an integral with a variable upper limit.
+ftc-1-chain | 4.3 | Differentiate an integral with variable limits | ftc-1, chain-rule | Combine part 1 with the chain rule when a limit is itself a function.
+ftc-2 | 4.3 | Evaluate a definite integral with an antiderivative | ftc-1, antiderivative | Apply the fundamental theorem, part 2.
+indefinite-integral | 4.4 | Find indefinite integrals from the basic table | ftc-2 | Integrate powers and trig functions and simplify first where needed.
+net-change | 4.4 | Apply the net change theorem | ftc-2, rectilinear-motion, integral-area-interpret | Integrate a rate to get total change, and tell displacement from distance travelled.
+substitution | 4.5 | Integrate by substitution | indefinite-integral, chain-rule-combo, differentials | Reverse the chain rule by changing variable.
+substitution-definite | 4.5 | Use substitution in a definite integral | substitution | Change the limits along with the variable.
+integral-symmetry | 4.5 | Use symmetry to evaluate integrals | substitution-definite, fn-symmetry | Halve the work for even functions and get zero for odd ones.
+
+@chapter 5 | Applications of Integration
+area-between-x | 5.1 | Find the area between curves by integrating in x | indefinite-integral, p-quadratic | Integrate top minus bottom between intersection points.
+area-between-y | 5.1 | Find the area between curves by integrating in y | area-between-x | Integrate right minus left, and split a region when the boundaries change.
+volume-slicing | 5.2 | Find a volume from cross-sectional areas | area-between-x, p-geometry | Integrate the area of a slice along an axis.
+volume-disk | 5.2 | Find a volume of revolution with discs | volume-slicing | Rotate a region touching the axis and integrate circular slices.
+volume-washer | 5.2 | Find a volume of revolution with washers | volume-disk | Subtract the inner disc when the region does not touch the axis.
+volume-other-axis | 5.2 | Rotate a region about a line other than an axis | volume-washer, fn-transform | Adjust the radii for a shifted axis of rotation.
+volume-shells | 5.3 | Find a volume with cylindrical shells | volume-washer | Integrate circumference times height times thickness.
+volume-choose | 5.3 | Choose between discs, washers and shells | volume-shells, volume-other-axis, area-between-y | Pick the method and variable that make the integral simplest.
+work-variable | 5.4 | Calculate work done by a variable force | indefinite-integral, riemann-sum | Integrate force over distance, as for stretching a spring.
+work-pumping | 5.4 | Calculate work to lift a cable or pump a liquid | work-variable, volume-slicing | Add the work for each thin layer over its own lifting distance.
+average-value | 5.5 | Find the average value of a function | indefinite-integral, integral-properties | Divide the integral by the length of the interval.
+mvt-integrals | 5.5 | Apply the mean value theorem for integrals | average-value, ivt | Find where a continuous function equals its average value.
+
+@unit Transcendental Functions
+
+@chapter 6 | Inverse Functions: Exponential, Logarithmic, and Inverse Trigonometric Functions
+one-to-one | 6.1 | Test whether a function is one-to-one | fn-vertical-line, fn-increasing | Use the horizontal line test or monotonicity.
+inverse-find | 6.1 | Find and graph an inverse function | one-to-one, fn-compose, b-line-eq | Swap the roles of input and output and reflect the graph in the line y = x.
+inverse-derivative | 6.1 | Differentiate an inverse function | inverse-find, implicit-diff | Use the reciprocal of the original derivative at the matching point.
+exp-function | 6.2 | Work with exponential functions | fn-transform, limit-at-infinity | Use the laws of exponents and the graphs of growth and decay.
+number-e | 6.2 | Define the number e | exp-function, deriv-at-point | Pick the base whose exponential has slope one at zero.
+deriv-exp | 6.2 | Differentiate exponential functions | number-e, chain-rule-combo | Differentiate e to the power of any function.
+integral-exp | 6.2 | Integrate exponential functions | deriv-exp, substitution | Reverse the exponential derivative, with substitution when needed.
+ln-as-integral | 6.2 | Define the natural logarithm as an integral | ftc-1, deriv-log | Follow the alternative route that starts from the area under 1/t and derives the exponential from it.
+log-function | 6.3 | Define logarithms as inverses of exponentials | exp-function, inverse-find | Convert between exponential and logarithmic form and graph a logarithm.
+log-laws | 6.3 | Use the laws of logarithms | log-function | Expand and combine logarithms of products, quotients and powers.
+log-equations | 6.3 | Solve exponential and logarithmic equations | log-laws, number-e | Use natural logs and the change-of-base formula.
+log-limits | 6.3 | Find limits involving exponentials and logarithms | log-function, limit-infinity-compute | Use the end behaviour and asymptotes of these functions.
+deriv-log | 6.4 | Differentiate logarithmic functions | log-equations, inverse-derivative, deriv-exp | Differentiate the natural log of any function.
+log-differentiation | 6.4 | Use logarithmic differentiation | deriv-log, product-rule | Take logs first to differentiate awkward products, quotients and variable powers.
+deriv-general-exp-log | 6.4 | Differentiate exponentials and logarithms of any base | deriv-log | Handle a to the x, log base a, and a variable raised to a variable.
+integral-1-x | 6.4 | Integrate 1/x and related functions | deriv-log, substitution | Use the natural log of the absolute value, including for tangent.
+e-as-limit | 6.4 | Express e as a limit | deriv-log | Write e as the limit of (1 + 1/n) to the n.
+exp-growth-de | 6.5 | Solve the growth and decay equation | deriv-exp, log-equations | Show that a rate proportional to the amount gives an exponential.
+growth-decay-apps | 6.5 | Model population growth and radioactive decay | exp-growth-de | Find the rate constant, doubling time or half-life from data.
+newton-cooling | 6.5 | Apply Newton's law of cooling | exp-growth-de | Model a temperature approaching that of its surroundings.
+compound-interest | 6.5 | Model continuously compounded interest | exp-growth-de, e-as-limit | Compare compounding periods and pass to the continuous limit.
+inverse-trig | 6.6 | Define and evaluate inverse trigonometric functions | inverse-find, fn-trig | Restrict domains to get arcsine, arccosine and arctangent and simplify compositions.
+deriv-inverse-trig | 6.6 | Differentiate inverse trigonometric functions | inverse-trig, inverse-derivative | Know the derivatives of arcsine and arctangent and use them with the chain rule.
+integral-inverse-trig | 6.6 | Integrate to inverse trigonometric functions | deriv-inverse-trig, substitution, p-complete-square | Recognise integrands that give arcsine or arctangent.
+hyperbolic | 6.7 | Define the hyperbolic functions | exp-function, d-trig-identities | Build sinh, cosh and tanh from exponentials and use their identities.
+deriv-hyperbolic | 6.7 | Differentiate hyperbolic functions | hyperbolic, deriv-exp | Know the derivatives and how they differ in sign from the trig ones.
+inverse-hyperbolic | 6.7 | Use inverse hyperbolic functions | deriv-hyperbolic, deriv-log | Write them as logarithms and differentiate them.
+lhopital | 6.8 | Apply l'Hospital's rule to quotients | limit-algebra, limit-infinity-compute, deriv-log, mvt | Resolve zero-over-zero and infinity-over-infinity forms by differentiating top and bottom.
+lhopital-products | 6.8 | Resolve indeterminate products and differences | lhopital | Rewrite zero-times-infinity and infinity-minus-infinity forms as quotients.
+lhopital-powers | 6.8 | Resolve indeterminate powers | lhopital-products, log-differentiation | Take a logarithm to handle forms such as one to the infinity.

@@ -76,8 +76,9 @@ const TYPES = {
   '.json': 'application/json; charset=utf-8',
 };
 
-/** The physics knowledge graph's page and data; the rest of its folder (sources, scripts) is not served. */
-const GRAPH_FILES = ['index.html', 'graph-data.js', 'graph.json'].map((name) => join('physics-graph', name));
+/** The knowledge graphs' pages and data; the rest of each folder (sources, scripts) is not served. */
+const GRAPH_DIRS = ['physics-graph', 'calculus-graph'];
+const GRAPH_FILES = GRAPH_DIRS.flatMap((dir) => ['index.html', 'graph-data.js', 'graph.json'].map((name) => join(dir, name)));
 
 const exists = (file) => access(file).then(() => true, () => false);
 
@@ -229,10 +230,13 @@ async function appFiles(root) {
 
 async function staticFile(path, req, res) {
   if (path === '/') path = '/index.html';
-  // The physics knowledge graph: a page of its own beside the app, at physics-graph/. Its
-  // script is addressed relative to the page, so the folder's address must end in a slash.
-  if (path === '/physics-graph') return res.writeHead(301, { Location: 'physics-graph/' }).end();
-  if (path === '/physics-graph/') path = '/physics-graph/index.html';
+  // The knowledge graphs: pages of their own beside the app, at physics-graph/ and
+  // calculus-graph/. Each page addresses its script relative to itself, so the folder's
+  // address must end in a slash.
+  for (const dir of GRAPH_DIRS) {
+    if (path === `/${dir}`) return res.writeHead(301, { Location: `${dir}/` }).end();
+    if (path === `/${dir}/`) path = `/${dir}/index.html`;
+  }
   // Only the app itself is served; the data folder is not reachable by URL. The file is
   // resolved first and must then lie inside one of the served folders.
   if (/\.\.|\\|\0/.test(path)) throw new Error('not found');

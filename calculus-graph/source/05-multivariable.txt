@@ -1,0 +1,97 @@
+@unit Multivariable Calculus
+
+@chapter 12 | Vectors and the Geometry of Space
+coords-3d | 12.1 | Work in three-dimensional coordinates | c-circle | Plot points, describe planes parallel to the axes, and use the distance formula and the equation of a sphere.
+vector-concept | 12.2 | Add and scale vectors geometrically | b-distance | Treat a vector as a directed arrow and combine arrows tip to tail.
+vector-components | 12.2 | Work with vector components | vector-concept, coords-3d, d-trig-def | Find components, length and unit vectors, and use the standard basis vectors.
+vector-applications | 12.2 | Resolve forces and velocities with vectors | vector-components | Find resultants and tensions in applied problems.
+dot-product | 12.3 | Compute a dot product | vector-components | Multiply two vectors to get a number.
+dot-angle | 12.3 | Find the angle between two vectors | dot-product | Use the dot product to get an angle and test for perpendicularity.
+projections | 12.3 | Find scalar and vector projections | dot-angle | Find the part of one vector along another, and use it for work.
+cross-product | 12.4 | Compute a cross product | dot-product | Use the determinant pattern to get a vector perpendicular to two others.
+cross-geometry | 12.4 | Interpret the cross product geometrically | cross-product, dot-angle | Use the right-hand rule and read the length as a parallelogram's area.
+triple-product | 12.4 | Use the scalar triple product | cross-geometry | Find the volume of a parallelepiped, test coplanarity and compute torque.
+line-3d | 12.5 | Write equations of a line in space | vector-components, parametrize | Use vector, parametric and symmetric forms.
+plane-eq | 12.5 | Write the equation of a plane | cross-geometry, line-3d | Use a point and a normal vector, or three points.
+line-plane-relations | 12.5 | Find intersections, angles and distances for lines and planes | plane-eq, projections, p-systems | Decide whether lines meet or are skew and find the distance from a point to a plane.
+cylinders | 12.6 | Sketch cylinders from their traces | coords-3d, c-conics-basic | Recognise a surface whose equation is missing one variable.
+quadrics | 12.6 | Identify and sketch quadric surfaces | cylinders, conics-shifted | Use traces to tell ellipsoids, paraboloids, cones and hyperboloids apart.
+
+@chapter 13 | Vector Functions
+vector-function | 13.1 | Work with vector-valued functions | line-3d, limit-laws | Find the domain, limit and continuity of a function whose output is a vector.
+space-curve | 13.1 | Sketch and parametrise a space curve | vector-function, cylinders | Draw helices and other curves and parametrise the intersection of two surfaces.
+vector-deriv | 13.2 | Differentiate a vector function | vector-function, chain-rule-combo, cross-product | Find tangent vectors and use the product rules for dot and cross products.
+vector-integral | 13.2 | Integrate a vector function | vector-deriv, substitution-definite | Integrate component by component.
+space-arc-length | 13.3 | Find the length of a space curve | vector-deriv, parametric-arc-length, arc-length-function | Integrate the speed and reparametrise by arc length.
+curvature | 13.3 | Calculate curvature | space-arc-length, cross-geometry | Measure how sharply a curve bends.
+tnb | 13.3 | Find the tangent, normal and binormal vectors | curvature, plane-eq | Build the moving frame and the normal and osculating planes.
+space-motion | 13.4 | Find velocity and acceleration in space | vector-integral, rectilinear-motion | Differentiate position, or integrate acceleration, including projectile paths.
+accel-components | 13.4 | Split acceleration into tangential and normal components | space-motion, curvature, projections | Separate change of speed from change of direction.
+kepler-laws | 13.4 | Derive Kepler's laws | space-motion, triple-product, kepler-orbits | Use vector calculus to show planets move in ellipses.
+
+@chapter 14 | Partial Derivatives
+multi-function | 14.1 | Describe a function of several variables | fn-domain, coords-3d | Find its domain and range and picture its graph as a surface.
+level-curves | 14.1 | Draw level curves and level surfaces | multi-function, quadrics | Read a contour map and link it to the surface.
+multi-limit | 14.2 | Investigate a limit of a function of two variables | multi-function, limit-squeeze | Show a limit fails by comparing paths, or prove it exists.
+multi-continuity | 14.2 | Determine continuity of a function of several variables | multi-limit, continuity-interval | Use continuity of standard functions and their combinations.
+partial-deriv | 14.3 | Compute and interpret partial derivatives | level-curves, chain-rule-combo | Differentiate in one variable with the others held fixed, and read it as a slope or rate.
+partial-higher | 14.3 | Compute higher partial derivatives | partial-deriv, higher-derivs | Use equality of mixed partials and check solutions of partial differential equations.
+tangent-plane | 14.4 | Find a tangent plane to a surface | partial-deriv, plane-eq | Use the two partial derivatives as slopes.
+multi-linear-approx | 14.4 | Linearise a function of two variables | tangent-plane, linear-approx | Approximate values near a point and say what differentiable means.
+total-differential | 14.4 | Use the total differential | multi-linear-approx, differentials | Estimate the combined effect of small changes in each variable.
+multi-chain | 14.5 | Apply the chain rule for several variables | partial-deriv, vector-deriv | Use a tree diagram to track every dependence.
+implicit-partial | 14.5 | Differentiate implicitly with partial derivatives | multi-chain, implicit-diff | Get derivatives of an implicitly defined function from a ratio of partials.
+directional-deriv | 14.6 | Find a directional derivative | partial-deriv, dot-product | Find the rate of change in any direction given by a unit vector.
+gradient | 14.6 | Use the gradient vector | directional-deriv, dot-angle | Find the direction and size of the steepest increase.
+gradient-level | 14.6 | Find tangent planes and normal lines to level surfaces | gradient, tangent-plane, multi-chain | Use the gradient as the normal to a level surface.
+multi-critical | 14.7 | Find critical points of a function of two variables | partial-deriv, critical-numbers, p-systems | Solve for where both partial derivatives vanish.
+second-deriv-test-2d | 14.7 | Classify critical points with the second derivatives test | multi-critical, partial-higher, second-deriv-test | Tell local maxima, minima and saddle points apart.
+multi-absolute | 14.7 | Find absolute extrema on a closed bounded region | multi-critical, closed-interval-method | Compare interior critical points with extreme values on the boundary.
+lagrange | 14.8 | Optimise with a Lagrange multiplier | gradient-level, multi-critical | Find extreme values subject to one constraint.
+lagrange-two | 14.8 | Optimise with two constraints | lagrange | Use two multipliers.
+
+@chapter 15 | Multiple Integrals
+double-riemann | 15.1 | Define a double integral over a rectangle | multi-function, midpoint-rule | Approximate a volume with boxes and take a limit.
+iterated-integral | 15.1 | Evaluate an iterated integral | double-riemann, partial-deriv, substitution-definite | Integrate one variable at a time, in either order.
+double-average | 15.1 | Find the average value of a function of two variables | iterated-integral, average-value | Divide the double integral by the area.
+double-general | 15.2 | Evaluate a double integral over a general region | iterated-integral, area-between-y | Set variable limits for regions bounded by curves.
+reverse-order | 15.2 | Reverse the order of integration | double-general | Redescribe the region to make an integral possible.
+double-properties | 15.2 | Use double integrals for area and volume | double-general | Find the area of a region and the volume between surfaces.
+double-polar | 15.3 | Evaluate a double integral in polar coordinates | double-general, polar-area | Convert the region and integrand and include the extra factor of r.
+density-mass | 15.4 | Find mass, centre of mass and moments of inertia of a lamina | double-polar, moments-centroid | Integrate a density that varies over a plate.
+joint-probability | 15.4 | Use joint density functions | double-general, pdf-mean | Find probabilities and expected values for two random variables.
+surface-area-graph | 15.5 | Find the area of a surface z = f(x, y) | double-polar, tangent-plane, surface-revolution | Integrate the stretch factor built from the partial derivatives.
+triple-integral | 15.6 | Evaluate a triple integral | double-general, quadrics | Set limits for boxes and for solids bounded by surfaces.
+triple-order | 15.6 | Change the order of integration in a triple integral | triple-integral, reverse-order | Project the solid onto a different coordinate plane.
+triple-apps | 15.6 | Apply triple integrals to volume and mass | triple-integral, density-mass | Find volume, mass and centre of mass of a solid.
+cylindrical | 15.7 | Integrate in cylindrical coordinates | triple-integral, double-polar | Convert solids with an axis of symmetry.
+spherical | 15.8 | Integrate in spherical coordinates | cylindrical | Convert solids bounded by spheres and cones, with the correct volume factor.
+jacobian | 15.9 | Change variables in a double integral | double-polar, cross-product | Use the Jacobian of a transformation to simplify a region.
+jacobian-3d | 15.9 | Change variables in a triple integral | jacobian, spherical | Use a three-by-three Jacobian and recover the spherical volume factor.
+
+@unit Vector Calculus
+
+@chapter 16 | Vector Calculus
+vector-field | 16.1 | Sketch and interpret a vector field | gradient, vector-function | Draw the arrows of a field and recognise gradient fields.
+line-integral-scalar | 16.2 | Evaluate a line integral with respect to arc length | space-arc-length, multi-function | Integrate a function along a curve, as for the mass of a wire.
+line-integral-dx | 16.2 | Evaluate a line integral with respect to x, y and z | line-integral-scalar | Integrate along a curve against changes in one coordinate.
+line-integral-vector | 16.2 | Evaluate a line integral of a vector field | line-integral-dx, vector-field, projections | Compute the work done by a force along a path.
+ftc-line | 16.3 | Apply the fundamental theorem for line integrals | line-integral-vector, multi-chain | Evaluate the line integral of a gradient from the endpoints alone.
+conservative-test | 16.3 | Test whether a field is conservative and find a potential | ftc-line, partial-higher | Use equality of cross partials and integrate to recover the potential function.
+energy-conservation | 16.3 | Derive conservation of energy | conservative-test, space-motion | Show kinetic plus potential energy stays constant in a conservative field.
+green | 16.4 | Apply Green's theorem | conservative-test, double-general | Trade a line integral round a closed curve for a double integral over its inside.
+green-area | 16.4 | Use Green's theorem for areas and regions with holes | green, parametric-area | Compute an area by a boundary integral and extend the theorem to more general regions.
+curl | 16.5 | Compute the curl of a vector field | vector-field, cross-product, partial-higher | Measure rotation and use zero curl as a test for a conservative field.
+divergence | 16.5 | Compute the divergence of a vector field | vector-field, partial-higher | Measure outflow per unit volume.
+green-vector-forms | 16.5 | Write Green's theorem in vector form | curl, divergence, green | Express it with curl (circulation) and with divergence (flux).
+parametric-surface | 16.6 | Describe a surface with parameters | space-curve, spherical, quadrics | Parametrise planes, spheres, cylinders and surfaces of revolution.
+surface-tangent-plane | 16.6 | Find the tangent plane to a parametric surface | parametric-surface, tangent-plane, cross-geometry | Cross the two tangent vectors to get a normal.
+surface-area-param | 16.6 | Find the area of a parametric surface | surface-tangent-plane, surface-area-graph | Integrate the length of the normal vector over the parameter region.
+surface-integral-scalar | 16.7 | Evaluate a surface integral of a function | surface-area-param, density-mass | Integrate over a surface, as for the mass of a thin shell.
+orientation | 16.7 | Orient a surface | surface-tangent-plane | Choose a consistent unit normal and recognise a surface that cannot be oriented.
+flux | 16.7 | Evaluate a surface integral of a vector field | surface-integral-scalar, orientation, vector-field | Compute the flux of a field through an oriented surface.
+stokes | 16.8 | Apply Stokes' theorem | flux, green-vector-forms, line-integral-vector | Relate the flux of a curl through a surface to circulation round its boundary.
+curl-meaning | 16.8 | Interpret curl as circulation | stokes | Explain curl as rotation per unit area.
+divergence-theorem | 16.9 | Apply the divergence theorem | flux, divergence, triple-apps, spherical | Relate flux out of a closed surface to the triple integral of divergence inside.
+div-meaning | 16.9 | Interpret divergence as sources and sinks | divergence-theorem | Explain divergence as net outflow per unit volume.
+vector-calc-summary | 16.10 | Connect the fundamental theorems of calculus | stokes, divergence-theorem, ftc-line | See each theorem as "integral of a derivative over a region equals values on its boundary".
