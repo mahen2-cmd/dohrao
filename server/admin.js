@@ -12,6 +12,35 @@ export function listUsers(db) {
   return db.prepare('SELECT id, username, name, role, created FROM users ORDER BY name COLLATE NOCASE, rowid').all();
 }
 
+/**
+ * Delete a person's account for good, with their decks, the cards they added to given decks, their
+ * progress and answers; they are logged out everywhere. False when there is no such account. An
+ * admin's account is refused (Error 'admin-account'): their decks are other people's too.
+ */
+export function deleteUser(db, userId) {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const user = db.prepare('SELECT role FROM users WHERE id = ?').get(userId);
+    if (user?.role === 'admin') throw new Error('admin-account');
+    if (user) {
+      const decks = db.prepare('SELECT id FROM decks WHERE owner_id = ?').all(userId);
+      // Everything of theirs refers to the user row and goes with it, but the change marks do not.
+      db.prepare('DELETE FROM users WHERE id = ?').run(userId);
+      for (const { id } of decks) {
+        db.prepare('DELETE FROM deck_revs WHERE deck_id = ?').run(id);
+        db.prepare('DELETE FROM deck_user_revs WHERE deck_id = ?').run(id);
+      }
+      db.prepare('DELETE FROM deck_user_revs WHERE user_id = ?').run(userId);
+      db.prepare('DELETE FROM user_revs WHERE user_id = ?').run(userId);
+    }
+    db.exec('COMMIT');
+    return Boolean(user);
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
 /** The owner's decks with card counts and everyone the deck has been given to. */
 export function ownedDecks(db, ownerId) {
   const recipients = db.prepare(`

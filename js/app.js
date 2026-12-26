@@ -6136,6 +6136,44 @@ function openResetDialog(user) {
   password.focus();
 }
 
+/** Delete someone's account. It cannot be undone, so their username is typed to confirm it. */
+function openDeleteUserDialog(user) {
+  const typed = h('input', { type: 'text', name: 'confirm-username', autocomplete: 'off', autocapitalize: 'none', spellcheck: false, oninput: () => (submit.disabled = !matches()) });
+  const matches = () => typed.value.trim().toLowerCase() === user.username.toLowerCase();
+  const error = h('p', { class: 'auth-error', role: 'alert' });
+  const submit = h('button', { class: 'btn danger', type: 'submit', disabled: true }, 'Delete account');
+  const form = h(
+    'form',
+    {
+      onsubmit: async (e) => {
+        e.preventDefault();
+        if (!matches()) return;
+        submit.disabled = true;
+        error.textContent = '';
+        try {
+          await api.admin.deleteUser(user.id);
+        } catch (err) {
+          // Already gone, perhaps deleted on another device: that is what was asked for.
+          if (err.message !== 'not-found') {
+            error.textContent = isNetworkError(err) ? NEEDS_CONNECTION : 'Could not delete the account. Try again.';
+            submit.disabled = false;
+            return;
+          }
+        }
+        dialog.close();
+        toast(`${user.name}’s account is deleted`);
+        await loadAdmin();
+      },
+    },
+    h('p', { class: 'message' }, `This deletes ${user.name}’s own decks and cards, their progress on every deck, and their study history, and logs them out everywhere. It cannot be undone. Decks you gave them stay yours.`),
+    h('label', { class: 'field' }, h('span', null, `Type ${user.username} to confirm`), typed),
+    error,
+    h('div', { class: 'modal-foot' }, h('button', { class: 'btn', type: 'button', onclick: () => dialog.close() }, 'Cancel'), submit),
+  );
+  const dialog = modal(`Delete ${user.name}’s account?`, form, { narrow: true, onclose: render });
+  typed.focus();
+}
+
 function openGiveDialog(deck, users) {
   const people = users.filter((u) => u.id !== account.id);
   const had = new Set(deck.recipients.filter((r) => r.active).map((r) => r.userId));
@@ -6310,6 +6348,7 @@ function peopleSection({ users }) {
           h('b', null, u.name),
           u.role === 'admin' ? `${u.username} · admin` : u.username,
           h('button', { class: 'btn', type: 'button', onclick: () => openResetDialog(u) }, icon('key'), 'Reset password'),
+          u.role !== 'admin' && iconButton('trash', `Delete ${u.name}’s account`, () => openDeleteUserDialog(u), 'danger'),
         ),
       ),
     ),

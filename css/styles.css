@@ -5044,3 +5044,7 @@ form > .share-head:first-child {
   border-color: var(--link);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
+/* A field asked for below a dialog's text. */
+.modal .message + .field {
+  margin-top: 18px;
+}

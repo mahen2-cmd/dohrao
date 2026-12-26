@@ -40,6 +40,7 @@ A small, fast flashcard app with Anki's scheduling and a cleaner interface, host
 - **Taking a deck back** hides it from that person and keeps their progress, so giving it again picks up where they left off. **Deleting** a deck the admin has given removes it, and everyone's progress on it, after a warning that says how many people have it. Cards people added to it themselves are kept, with their progress, in a new deck of their own.
 - **Knowledge graphs.** **Knowledge graphs** in the account menu lists every graph on a tile that shows its shape, and opens it in a new tab. The admin sees them all, and **Share** on a tile gives its link, which anyone can open without an account, and chooses which people have it on their own Knowledge graphs page. Taking a graph back removes it from that page; the link still works.
 - **Forgotten passwords.** There is no reset email. The admin sets a new password with **Reset password** on the Admin screen.
+- **Deleting an account.** The bin beside a person on the Admin screen deletes their account, after you type their username: their own decks and cards, their progress and their study history go for good, and they are logged out everywhere. Decks the admin gave them stay the admin's. An admin's account cannot be deleted. Their images stay on the server, as other cards may use the same ones, and the daily backups keep the account until they are replaced, 30 days on.
 - Everyone can still make their own decks and import from Excel or Anki; those stay private to them.
 
 ## Hosting it

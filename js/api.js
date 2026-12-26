@@ -68,6 +68,7 @@ export const admin = {
   giveFolder: (folderId, userIds) => call('POST', `api/admin/folders/${part(folderId)}/assign`, { userIds }),
   takeFolderBack: (folderId, userIds) => call('POST', `api/admin/folders/${part(folderId)}/unassign`, { userIds }),
   setFront: (deckId, userId, front) => call('POST', `api/admin/decks/${part(deckId)}/urdu`, { userId, front }),
+  deleteUser: (userId) => call('DELETE', `api/admin/users/${part(userId)}`),
   resetPassword: (userId, password) => call('POST', `api/admin/users/${part(userId)}/password`, { password }),
   sort: (deckId) => call('POST', `api/admin/decks/${part(deckId)}/sort`),
   sortStatus: (deckId) => call('GET', `api/admin/decks/${part(deckId)}/sort`),

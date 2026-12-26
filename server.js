@@ -24,7 +24,7 @@ import { fingerprintOf } from './server/fingerprint.js';
 import { overlay } from './js/overlay.js';
 import { FIT_MIN_ANSWERS, runFit, usableReviews } from './server/fit.js';
 import { folderRecipients, giveFolder, takeFolderBack } from './server/give-folder.js';
-import { listUsers, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from './server/admin.js';
+import { listUsers, deleteUser, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from './server/admin.js';
 import { listGraphs, shareGraph } from './server/graphs.js';
 import { backupDb } from './server/backup.js';
 import { loadSorter } from './server/sorter.js';
@@ -577,6 +577,14 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
         if (err.message === 'not-owner') throw new HttpError(404, 'not-found');
         if (err.message === 'not-given') throw new HttpError(400, 'bad-request');
         throw err;
+      }
+      return noContent(res);
+    }
+    if (method === 'DELETE' && (m = path.match(/^\/api\/admin\/users\/([^/]+)$/))) {
+      try {
+        if (!deleteUser(db, m[1])) throw new HttpError(404, 'not-found');
+      } catch (error) {
+        throw error.message === 'admin-account' ? new HttpError(409, 'admin-account') : error;
       }
       return noContent(res);
     }

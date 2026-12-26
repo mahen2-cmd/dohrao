@@ -5,7 +5,7 @@ import { openDb } from '../server/db.js';
 import { createUser } from '../server/auth.js';
 import { buildView, applyChanges } from '../server/sync.js';
 import { addSubscription } from '../server/reminders.js';
-import { listUsers, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from '../server/admin.js';
+import { listUsers, deleteUser, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from '../server/admin.js';
 import { newSchedule, State } from '../js/fsrs.js';
 
 const NOW = 1_700_000_000_000;
@@ -263,4 +263,40 @@ test('a switch set before fronts could be chosen reads as Urdu', async () => {
   db.prepare('UPDATE assignments SET urdu = 1, urdu_at = ?, front = NULL WHERE user_id = ?').run(NOW, ben.id);
   assert.equal(buildView(db, ben.id, NOW).decks[0].urduSwitch, 'ur');
   assert.equal(ownedDecks(db, ana.id)[0].recipients[0].front, 'ur');
+});
+
+test('deleting an account takes everything of theirs and nothing of anyone else\'s', async () => {
+  const { db, ana, ben, cal } = await seed();
+  assignDeck(db, { ownerId: ana.id, deckId: 'd1', userIds: [ben.id, cal.id] }, NOW);
+  for (const who of [ben, cal]) {
+    const id = who.username;
+    applyChanges(db, who.id, {
+      decks: [{ ...deck, id: `own-${id}`, name: 'Own' }],
+      cards: [card(`own-card-${id}`, { deckId: `own-${id}` }), card(`added-${id}`, { mine: true }), { ...cardsOf(db, who).find((c) => c.id === 's1'), reps: 3 }],
+      reviews: [{ id: `r-${id}`, cardId: 's1', at: NOW, rating: 3 }],
+    }, NOW);
+    addSubscription(db, who.id, { endpoint: `https://push.example/${id}`, keys: { p256dh: 'p', auth: 'a' } }, NOW);
+    db.prepare('INSERT INTO sessions (token_hash, user_id, expires) VALUES (?, ?, ?)').run(id, who.id, NOW + 1);
+    db.prepare('INSERT INTO graph_shares (graph, user_id) VALUES (?, ?)').run('physics-graph', who.id);
+  }
+  const before = [buildView(db, ana.id, NOW), buildView(db, cal.id, NOW)];
+
+  assert.equal(deleteUser(db, ben.id), true);
+  assert.deepEqual([buildView(db, ana.id, NOW), buildView(db, cal.id, NOW)], before);
+  // No row anywhere still names Ben, his deck or his cards.
+  for (const { name } of db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").all()) {
+    const rows = JSON.stringify(db.prepare(`SELECT * FROM ${name}`).all());
+    for (const trace of [ben.id, 'own-ben', 'own-card-ben', 'added-ben', 'r-ben']) assert.ok(!rows.includes(trace), `${name} still has ${trace}`);
+  }
+  assert.deepEqual(listUsers(db).map((u) => u.username), ['ana', 'cal']);
+  assert.equal(deleteUser(db, ben.id), false);
+  // The username is free again.
+  await createUser(db, { username: 'ben', name: 'Ben', password: 'password-ben' }, NOW);
+});
+
+test('an admin account is not deleted', async () => {
+  const { db, ana } = await seed();
+  db.prepare("UPDATE users SET role = 'admin' WHERE id = ?").run(ana.id);
+  assert.throws(() => deleteUser(db, ana.id), /admin-account/);
+  assert.equal(cardsOf(db, ana).length, 4);
 });

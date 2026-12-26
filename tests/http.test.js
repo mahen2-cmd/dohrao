@@ -383,6 +383,22 @@ test('the robotics knowledge graph is served, pointing into the calculus, physic
   }
 });
 
+test('the admin deletes an account, and its owner is logged out for good', async (t) => {
+  const { port, invite, admin: { id: adminId } } = await start(t);
+  const admin = (await logIn(port, 'admin', 'admin-password')).cookie;
+  const ben = await signUp(port, invite);
+  const id = ben.json.user.id;
+  const remove = (who, cookie) => call(port, 'DELETE', `api/admin/users/${who}`, { cookie });
+  assert.equal((await remove(id)).status, 401);
+  assert.equal((await remove(id, ben.cookie)).status, 403);
+  assert.deepEqual([(await remove(adminId, admin)).status, (await remove(adminId, admin)).json], [409, { error: 'admin-account' }]);
+  assert.equal((await remove(id, admin)).status, 204);
+  assert.equal((await remove(id, admin)).status, 404);
+  assert.equal((await call(port, 'GET', 'api/state', { cookie: ben.cookie })).status, 401);
+  assert.equal((await logIn(port, 'ben', 'ben-password')).status, 401);
+  assert.deepEqual((await call(port, 'GET', 'api/admin/users', { cookie: admin })).json.map((u) => u.username), ['admin']);
+});
+
 test('the admin shares a graph, and it joins that person\'s list', async (t) => {
   const { port, invite } = await start(t);
   assert.equal((await call(port, 'GET', 'api/graphs')).status, 401);
