@@ -1,11 +1,11 @@
-// Independent check of the combined graph.json against the three subject graphs.
+// Independent check of the combined graph.json against the subject graphs.
 // Run:  node knowledge-graph/check.cjs
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const g = read(path.join(__dirname, 'graph.json'));
-const PREFIX = { calculus: 'calc', probability: 'prob', physics: 'phys' };
+const PREFIX = { calculus: 'calc', probability: 'prob', physics: 'phys', electrodynamics: 'ed' };
 const problems = [];
 
 const byId = new Map();
@@ -92,7 +92,7 @@ const d = id => { if (depth.has(id)) return depth.get(id); const v = 1 + Math.ma
 g.nodes.forEach(n => d(n.id));
 const top = g.nodes.map(n => [ancestors(n.id).size, n.id]).sort((a, b) => b[0] - a[0]).slice(0, 3);
 const hasChild = new Set(g.nodes.flatMap(n => n.prerequisites));
-console.log('OK - no loops, no broken links, no duplicate ids, only direct prerequisites, nothing lost from the three subjects.');
+console.log('OK - no loops, no broken links, no duplicate ids, only direct prerequisites, nothing lost from the ' + g.subjects.length + ' subjects.');
 console.log(`Skills: ${g.nodes.length} (from ${original}: ${g.merged.length} merged, ${g.replaced.length} replaced)   Links: ${edges}, of which ${cross} cross between subjects`);
 for (const s of g.subjects) console.log(`  ${s.name}: ${g.nodes.filter(n => n.subject === s.id).length} of ${perSubject[s.id]}`);
 console.log(`Related pairs across subjects: ${g.nodes.reduce((s, n) => s + (n.related || []).length, 0) / 2}`);

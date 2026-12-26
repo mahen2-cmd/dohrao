@@ -8,6 +8,10 @@
   "probability": {
    "title": "Probability and statistics knowledge graph",
    "page": "../probability-graph/index.html"
+  },
+  "electrodynamics": {
+   "title": "Electrodynamics knowledge graph",
+   "page": "../electrodynamics-graph/index.html"
   }
  },
  "source": "Structured after University Physics with Modern Physics, 13th edition (Young and Freedman). Skill names and descriptions are original; only chapter and section numbers refer to the book.",
@@ -3339,6 +3343,13 @@
    "prerequisites": [
     "wave-k-omega",
     "shm-xva"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "sinusoidal-wave",
+     "name": "Describe a sinusoidal wave by amplitude, wave number, frequency and phase"
+    }
    ]
   },
   {
@@ -3362,6 +3373,13 @@
    "description": "Check that a function satisfies the wave equation and read the wave speed from it.",
    "prerequisites": [
     "wave-particle-velocity"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "wave-equation-1d",
+     "name": "Derive the wave equation for a stretched string"
+    }
    ]
   },
   {
@@ -3374,6 +3392,13 @@
    "prerequisites": [
     "wave-periodic",
     "newton-2"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "wave-equation-1d",
+     "name": "Derive the wave equation for a stretched string"
+    }
    ]
   },
   {
@@ -3409,6 +3434,13 @@
    "description": "Decide whether a pulse comes back inverted (fixed end) or upright (free end).",
    "prerequisites": [
     "wave-types"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "string-reflection",
+     "name": "Find the reflected and transmitted waves where two strings join"
+    }
    ]
   },
   {
@@ -4275,6 +4307,13 @@
     "charge-concept",
     "m-proportion",
     "units-si"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "coulomb-law",
+     "name": "Apply Coulomb's law in vector form"
+    }
    ]
   },
   {
@@ -4334,6 +4373,13 @@
    "prerequisites": [
     "efield-point",
     "coulomb-superposition"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "efield-discrete",
+     "name": "Find the electric field of a set of point charges"
+    }
    ]
   },
   {
@@ -4360,6 +4406,13 @@
     "charge-density",
     "m-multi-int",
     "m-int-techniques"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "efield-line",
+     "name": "Find the field of a line of charge by integration"
+    }
    ]
   },
   {
@@ -4371,6 +4424,13 @@
    "description": "Use line direction and spacing to show a field's direction and strength.",
    "prerequisites": [
     "efield-superposition"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "field-lines",
+     "name": "Sketch and interpret electric field lines"
+    }
    ]
   },
   {
@@ -4384,6 +4444,13 @@
     "efield-def",
     "torque-vector",
     "work-const"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "dipole-torque",
+     "name": "Find the torque on a dipole in an electric field"
+    }
    ]
   },
   {
@@ -4397,6 +4464,13 @@
     "efield-superposition",
     "dipole-torque",
     "m-binomial"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "dipole-field",
+     "name": "Find the electric field of a dipole"
+    }
    ]
   },
   {
@@ -4420,6 +4494,13 @@
    "prerequisites": [
     "eflux-concept",
     "m-line-surface-int"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "eflux",
+     "name": "Calculate the flux of an electric field through a surface"
+    }
    ]
   },
   {
@@ -4431,6 +4512,13 @@
    "description": "Set the total flux through a closed surface equal to enclosed charge over epsilon-zero.",
    "prerequisites": [
     "eflux-calc"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "gauss-integral",
+     "name": "State Gauss's law in integral form"
+    }
    ]
   },
   {
@@ -4443,6 +4531,13 @@
    "prerequisites": [
     "gauss-law",
     "charge-density"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "gauss-sphere",
+     "name": "Use Gauss's law with spherical symmetry"
+    }
    ]
   },
   {
@@ -4455,6 +4550,13 @@
    "prerequisites": [
     "gauss-law",
     "charge-density"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "gauss-cylinder",
+     "name": "Use Gauss's law with cylindrical symmetry"
+    }
    ]
   },
   {
@@ -4467,6 +4569,13 @@
    "prerequisites": [
     "gauss-law",
     "charge-density"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "gauss-plane",
+     "name": "Use Gauss's law with planar symmetry"
+    }
    ]
   },
   {
@@ -4480,6 +4589,13 @@
     "gauss-plane",
     "gauss-sphere",
     "conductors-insulators"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "conductor-properties",
+     "name": "State the electrostatic properties of a conductor"
+    }
    ]
   },
   {
@@ -4514,6 +4630,13 @@
    "description": "Add the energy of every pair.",
    "prerequisites": [
     "epe-point"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "energy-point-charges",
+     "name": "Find the energy of a collection of point charges"
+    }
    ]
   },
   {
@@ -4572,6 +4695,13 @@
    "prerequisites": [
     "potential-def",
     "m-line-surface-int"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "potential-def",
+     "name": "Define electric potential as a line integral of the field"
+    }
    ]
   },
   {
@@ -4586,6 +4716,13 @@
     "potential-from-field",
     "m-multi-int",
     "gauss-sphere"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "potential-continuous",
+     "name": "Calculate the potential of a continuous charge distribution"
+    }
    ]
   },
   {
@@ -4610,6 +4747,13 @@
    "prerequisites": [
     "potential-from-field",
     "force-from-pe-3d"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "field-from-potential",
+     "name": "Recover the field as minus the gradient of the potential"
+    }
    ]
   },
   {
@@ -4635,6 +4779,13 @@
     "capacitance-def",
     "gauss-plane",
     "potential-from-field"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "capacitance",
+     "name": "Calculate the capacitance of a pair of conductors"
+    }
    ]
   },
   {
@@ -4649,6 +4800,13 @@
     "gauss-sphere",
     "gauss-cylinder",
     "m-int-techniques"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "capacitance",
+     "name": "Calculate the capacitance of a pair of conductors"
+    }
    ]
   },
   {
@@ -4682,6 +4840,13 @@
    "description": "Use the equivalent forms in terms of charge, voltage and capacitance.",
    "prerequisites": [
     "capacitance-def"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "capacitor-energy",
+     "name": "Find the energy stored in a capacitor"
+    }
    ]
   },
   {
@@ -4694,6 +4859,13 @@
    "prerequisites": [
     "cap-energy",
     "cap-parallel-plate"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "energy-field",
+     "name": "Express electrostatic energy as an integral over the field"
+    }
    ]
   },
   {
@@ -4706,6 +4878,13 @@
    "prerequisites": [
     "cap-parallel-plate",
     "cap-energy"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "capacitor-dielectric",
+     "name": "Find the capacitance of a capacitor filled with a dielectric"
+    }
    ]
   },
   {
@@ -4729,6 +4908,13 @@
    "prerequisites": [
     "dielectric",
     "dipole-torque"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "bound-charges",
+     "name": "Calculate bound surface and volume charges"
+    }
    ]
   },
   {
@@ -4740,6 +4926,13 @@
    "description": "Rewrite Gauss's law in terms of free charge and the dielectric constant.",
    "prerequisites": [
     "induced-charge-model"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "displacement-d",
+     "name": "Use the electric displacement and Gauss's law for free charge"
+    }
    ]
   },
   {
@@ -4764,6 +4957,13 @@
    "prerequisites": [
     "current-def",
     "charge-density"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "ohm-law-local",
+     "name": "Apply Ohm's law for current density"
+    }
    ]
   },
   {
@@ -4776,6 +4976,13 @@
    "prerequisites": [
     "drift-velocity",
     "efield-def"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "ohm-law-local",
+     "name": "Apply Ohm's law for current density"
+    }
    ]
   },
   {
@@ -4800,6 +5007,13 @@
    "prerequisites": [
     "ohm-law",
     "resistivity"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "resistance-calc",
+     "name": "Calculate the resistance of a conductor from its shape"
+    }
    ]
   },
   {
@@ -4811,6 +5025,13 @@
    "description": "Explain how a source maintains a potential difference and drives current round a loop.",
    "prerequisites": [
     "ohm-law"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "emf-def",
+     "name": "Define electromotive force"
+    }
    ]
   },
   {
@@ -4845,6 +5066,13 @@
    "prerequisites": [
     "ohm-law",
     "power"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "joule-heating",
+     "name": "Calculate the power dissipated in a resistor"
+    }
    ]
   },
   {
@@ -4869,6 +5097,13 @@
    "prerequisites": [
     "resistivity",
     "mean-free-path"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "drude-picture",
+     "name": "Explain Ohm's law by collisions of the charge carriers"
+    }
    ]
   },
   {
@@ -4989,6 +5224,13 @@
     "cross-product",
     "charge-concept",
     "pos-vel-vectors"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "lorentz-force",
+     "name": "Apply the Lorentz force law"
+    }
    ]
   },
   {
@@ -5013,6 +5255,13 @@
    "prerequisites": [
     "b-field-lines",
     "eflux-calc"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "b-flux",
+     "name": "Calculate the magnetic flux through a loop"
+    }
    ]
   },
   {
@@ -5026,6 +5275,13 @@
     "magnetic-force-charge",
     "circ-dynamics",
     "ucm-period"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "cyclotron-motion",
+     "name": "Analyse circular and helical motion in a uniform magnetic field"
+    }
    ]
   },
   {
@@ -5037,6 +5293,13 @@
    "description": "Split velocity into parts along and across the field to get a spiral path.",
    "prerequisites": [
     "cyclotron-motion"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "cyclotron-motion",
+     "name": "Analyse circular and helical motion in a uniform magnetic field"
+    }
    ]
   },
   {
@@ -5075,6 +5338,13 @@
    "prerequisites": [
     "magnetic-force-charge",
     "drift-velocity"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "line-current",
+     "name": "Describe a current in a wire and the magnetic force on it"
+    }
    ]
   },
   {
@@ -5087,6 +5357,13 @@
    "prerequisites": [
     "force-on-wire",
     "dipole-torque"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "mag-dipole-torque",
+     "name": "Find the torque on a magnetic dipole"
+    }
    ]
   },
   {
@@ -5137,6 +5414,13 @@
     "b-moving-charge",
     "current-def",
     "m-int-sum"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "biot-savart",
+     "name": "Apply the Biot-Savart law to a line current"
+    }
    ]
   },
   {
@@ -5149,6 +5433,13 @@
    "prerequisites": [
     "biot-savart",
     "m-int-techniques"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "b-straight-wire",
+     "name": "Find the magnetic field of a straight wire"
+    }
    ]
   },
   {
@@ -5161,6 +5452,13 @@
    "prerequisites": [
     "b-straight-wire",
     "force-on-wire"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "force-between-wires",
+     "name": "Find the force between parallel currents"
+    }
    ]
   },
   {
@@ -5173,6 +5471,13 @@
    "prerequisites": [
     "biot-savart",
     "loop-torque"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "b-loop-axis",
+     "name": "Find the magnetic field on the axis of a circular loop"
+    }
    ]
   },
   {
@@ -5185,6 +5490,13 @@
    "prerequisites": [
     "b-straight-wire",
     "m-line-surface-int"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "ampere-law",
+     "name": "State Ampere's law in integral form"
+    }
    ]
   },
   {
@@ -5197,6 +5509,13 @@
    "prerequisites": [
     "ampere-law",
     "drift-velocity"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "ampere-wire",
+     "name": "Use Ampere's law for a straight wire"
+    }
    ]
   },
   {
@@ -5209,6 +5528,13 @@
    "prerequisites": [
     "ampere-law",
     "b-loop"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "ampere-solenoid",
+     "name": "Use Ampere's law for a long solenoid"
+    }
    ]
   },
   {
@@ -5220,6 +5546,13 @@
    "description": "Distinguish paramagnetic, diamagnetic and ferromagnetic behaviour and use permeability.",
    "prerequisites": [
     "ampere-solenoid"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "magnetic-material-types",
+     "name": "Distinguish diamagnets, paramagnets and ferromagnets"
+    }
    ]
   },
   {
@@ -5244,6 +5577,13 @@
    "prerequisites": [
     "induction-experiments",
     "emf"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "faraday-law",
+     "name": "State Faraday's law in integral and differential form"
+    }
    ]
   },
   {
@@ -5269,6 +5609,13 @@
    "prerequisites": [
     "faraday-law",
     "b-loop"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "lenz-law",
+     "name": "Find the direction of an induced current"
+    }
    ]
   },
   {
@@ -5280,6 +5627,13 @@
    "description": "Find the emf of a conductor moving through a magnetic field.",
    "prerequisites": [
     "faraday-law"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "motional-emf",
+     "name": "Calculate a motional emf"
+    }
    ]
   },
   {
@@ -5293,6 +5647,13 @@
     "motional-emf",
     "lenz-law",
     "electric-power"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "motional-energy",
+     "name": "Identify what does the work in a generator"
+    }
    ]
   },
   {
@@ -5304,6 +5665,13 @@
    "description": "Relate a changing flux to a non-conservative electric field circling it.",
    "prerequisites": [
     "faraday-law"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "induced-efield",
+     "name": "Find an induced electric field by analogy with Ampere's law"
+    }
    ]
   },
   {
@@ -5328,6 +5696,13 @@
    "prerequisites": [
     "ampere-law",
     "cap-parallel-plate"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "displacement-current",
+     "name": "Add the displacement-current term to Ampere's law"
+    }
    ]
   },
   {
@@ -5340,6 +5715,13 @@
    "prerequisites": [
     "displacement-current",
     "induced-efield"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "maxwell-equations",
+     "name": "State Maxwell's equations"
+    }
    ]
   },
   {
@@ -5364,6 +5746,13 @@
    "prerequisites": [
     "faraday-law",
     "ampere-solenoid"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "mutual-inductance",
+     "name": "Calculate a mutual inductance"
+    }
    ]
   },
   {
@@ -5376,6 +5765,13 @@
    "prerequisites": [
     "mutual-inductance",
     "lenz-law"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "self-inductance",
+     "name": "Calculate a self-inductance and the back emf"
+    }
    ]
   },
   {
@@ -5400,6 +5796,13 @@
    "prerequisites": [
     "inductor-element",
     "electric-power"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "magnetic-energy-circuit",
+     "name": "Find the energy stored in a current-carrying circuit"
+    }
    ]
   },
   {
@@ -5412,6 +5815,13 @@
    "prerequisites": [
     "inductor-energy",
     "efield-energy-density"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "magnetic-energy-field",
+     "name": "Express magnetic energy as an integral over the field"
+    }
    ]
   },
   {
@@ -5424,6 +5834,13 @@
    "prerequisites": [
     "inductor-element",
     "rc-charging"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "rl-circuit",
+     "name": "Find how current builds up in a circuit with inductance and resistance"
+    }
    ]
   },
   {
@@ -5570,6 +5987,13 @@
    "prerequisites": [
     "maxwell-equations",
     "wave-periodic"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "em-wave-equation",
+     "name": "Derive the wave equation for electric and magnetic fields in vacuum"
+    }
    ]
   },
   {
@@ -5593,6 +6017,13 @@
    "prerequisites": [
     "em-wave-concept",
     "wave-equation"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "plane-wave",
+     "name": "Describe a monochromatic plane electromagnetic wave"
+    }
    ]
   },
   {
@@ -5604,6 +6035,13 @@
    "description": "Give E and B as in-phase sinusoids with the right directions.",
    "prerequisites": [
     "em-plane-wave"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "plane-wave",
+     "name": "Describe a monochromatic plane electromagnetic wave"
+    }
    ]
   },
   {
@@ -5616,6 +6054,13 @@
    "prerequisites": [
     "em-sinusoidal",
     "dielectric"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "wave-linear-media",
+     "name": "Find the speed of electromagnetic waves in a linear medium"
+    }
    ]
   },
   {
@@ -5628,6 +6073,13 @@
    "prerequisites": [
     "em-plane-wave",
     "bfield-energy-density"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "em-wave-energy",
+     "name": "Find the energy density and intensity of an electromagnetic wave"
+    }
    ]
   },
   {
@@ -5641,6 +6093,18 @@
     "em-energy-density",
     "em-sinusoidal",
     "wave-intensity"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "poynting-vector",
+     "name": "Calculate the flow of energy with the Poynting vector"
+    },
+    {
+     "graph": "electrodynamics",
+     "id": "em-wave-energy",
+     "name": "Find the energy density and intensity of an electromagnetic wave"
+    }
    ]
   },
   {
@@ -5654,6 +6118,13 @@
     "poynting",
     "momentum",
     "pressure-def"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "em-wave-momentum",
+     "name": "Find the momentum and radiation pressure of an electromagnetic wave"
+    }
    ]
   },
   {
@@ -5689,6 +6160,13 @@
    "description": "Use equal angles of incidence and reflection, measured from the normal.",
    "prerequisites": [
     "light-nature"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "oblique-kinematics",
+     "name": "Derive the laws of reflection and refraction from phase matching"
+    }
    ]
   },
   {
@@ -5701,6 +6179,13 @@
    "prerequisites": [
     "light-nature",
     "em-in-matter"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "wave-linear-media",
+     "name": "Find the speed of electromagnetic waves in a linear medium"
+    }
    ]
   },
   {
@@ -5713,6 +6198,13 @@
    "prerequisites": [
     "refractive-index",
     "law-of-reflection"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "oblique-kinematics",
+     "name": "Derive the laws of reflection and refraction from phase matching"
+    }
    ]
   },
   {
@@ -5735,6 +6227,13 @@
    "description": "Show how an index that depends on wavelength spreads white light into colours, as in prisms and rainbows.",
    "prerequisites": [
     "snell-law"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "dispersion-absorption",
+     "name": "Find index of refraction and absorption from a complex permittivity"
+    }
    ]
   },
   {
@@ -5747,6 +6246,13 @@
    "prerequisites": [
     "em-plane-wave",
     "light-nature"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "wave-polarization",
+     "name": "Describe the polarisation of a transverse wave"
+    }
    ]
   },
   {
@@ -5771,6 +6277,13 @@
    "prerequisites": [
     "polarization-concept",
     "snell-law"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "brewster",
+     "name": "Find Brewster's angle"
+    }
    ]
   },
   {
@@ -5795,6 +6308,13 @@
    "description": "Explain why the sky is blue, sunsets are red and skylight is partly polarised.",
    "prerequisites": [
     "polarization-concept"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "electric-dipole-power",
+     "name": "Find the power radiated by an oscillating electric dipole"
+    }
    ]
   },
   {
@@ -6181,6 +6701,13 @@
    "prerequisites": [
     "inertial-frames",
     "em-plane-wave"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "relativity-principle",
+     "name": "State Einstein's postulates and why electrodynamics demands them"
+    }
    ]
   },
   {
@@ -6192,6 +6719,13 @@
    "description": "Show that events simultaneous in one frame need not be in another.",
    "prerequisites": [
     "relativity-postulates"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "simultaneity",
+     "name": "Explain the relativity of simultaneity"
+    }
    ]
   },
   {
@@ -6203,6 +6737,13 @@
    "description": "Identify the proper time and use the gamma factor to find the interval in another frame.",
    "prerequisites": [
     "simultaneity"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "time-dilation",
+     "name": "Derive and use time dilation"
+    }
    ]
   },
   {
@@ -6214,6 +6755,13 @@
    "description": "Identify the proper length and find the shortened length along the direction of motion.",
    "prerequisites": [
     "time-dilation"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "length-contraction",
+     "name": "Derive and use length contraction"
+    }
    ]
   },
   {
@@ -6226,6 +6774,13 @@
    "prerequisites": [
     "length-contraction",
     "m-simultaneous"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "lorentz-transformation",
+     "name": "Use the Lorentz transformations"
+    }
    ]
   },
   {
@@ -6237,6 +6792,13 @@
    "description": "Combine velocities so that nothing exceeds the speed of light.",
    "prerequisites": [
     "lorentz-transform"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "velocity-addition",
+     "name": "Use Einstein's velocity addition rule"
+    }
    ]
   },
   {
@@ -6262,6 +6824,13 @@
    "prerequisites": [
     "time-dilation",
     "momentum"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "rel-energy-momentum",
+     "name": "Use relativistic energy and momentum"
+    }
    ]
   },
   {
@@ -6274,6 +6843,13 @@
    "prerequisites": [
     "rel-momentum",
     "work-energy-theorem"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "rel-energy-momentum",
+     "name": "Use relativistic energy and momentum"
+    }
    ]
   },
   {
@@ -6286,6 +6862,13 @@
    "prerequisites": [
     "rel-energy",
     "electron-volt"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "rel-energy-momentum",
+     "name": "Use relativistic energy and momentum"
+    }
    ]
   },
   {
@@ -6346,6 +6929,13 @@
    "prerequisites": [
     "photon-energy",
     "energy-momentum-relation"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "massless-particles",
+     "name": "Treat massless particles such as photons"
+    }
    ]
   },
   {
@@ -6369,6 +6959,13 @@
    "prerequisites": [
     "photon-momentum",
     "momentum-cons-2d"
+   ],
+   "related": [
+    {
+     "graph": "electrodynamics",
+     "id": "massless-particles",
+     "name": "Treat massless particles such as photons"
+    }
    ]
   },
   {

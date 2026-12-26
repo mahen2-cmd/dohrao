@@ -1,6 +1,6 @@
 {
  "title": "Knowledge graph",
- "source": "Combines three maps: Calculus (Calculus, 9th edition (James Stewart)); Probability and statistics (Introduction to Probability and Statistics for Engineers and Scientists, 6th edition (Sheldon M. Ross)); Physics (University Physics with Modern Physics, 13th edition (Young and Freedman)). Skill names and descriptions are original; only chapter and section numbers refer to the books.",
+ "source": "Combines 4 maps: Calculus (Calculus, 9th edition (James Stewart)); Probability and statistics (Introduction to Probability and Statistics for Engineers and Scientists, 6th edition (Sheldon M. Ross)); Physics (University Physics with Modern Physics, 13th edition (Young and Freedman)); Electrodynamics (Introduction to Electrodynamics, 5th edition (David J. Griffiths)). Skill names and descriptions are original; only chapter and section numbers refer to the books.",
  "subjects": [
   {
    "id": "calculus",
@@ -16,6 +16,11 @@
    "id": "physics",
    "name": "Physics",
    "book": "University Physics with Modern Physics, 13th edition (Young and Freedman)"
+  },
+  {
+   "id": "electrodynamics",
+   "name": "Electrodynamics",
+   "book": "Introduction to Electrodynamics, 5th edition (David J. Griffiths)"
   }
  ],
  "units": [
@@ -177,6 +182,55 @@
    "id": "physics-modern-physics",
    "name": "Modern Physics",
    "subject": "physics",
+   "light": "#1d7b4d",
+   "dark": "#5fd19a"
+  },
+  {
+   "id": "electrodynamics-foundations",
+   "name": "Foundations",
+   "subject": "electrodynamics",
+   "light": "#5b6478",
+   "dark": "#a5adc4"
+  },
+  {
+   "id": "electrodynamics-vector-analysis",
+   "name": "Vector Analysis",
+   "subject": "electrodynamics",
+   "light": "#2f63d1",
+   "dark": "#7fb0ff"
+  },
+  {
+   "id": "electrodynamics-electrostatics",
+   "name": "Electrostatics",
+   "subject": "electrodynamics",
+   "light": "#a8780c",
+   "dark": "#e0b765"
+  },
+  {
+   "id": "electrodynamics-magnetostatics",
+   "name": "Magnetostatics",
+   "subject": "electrodynamics",
+   "light": "#0b8a8a",
+   "dark": "#4fd0cf"
+  },
+  {
+   "id": "electrodynamics-electrodynamics",
+   "name": "Electrodynamics",
+   "subject": "electrodynamics",
+   "light": "#c4502a",
+   "dark": "#ff906b"
+  },
+  {
+   "id": "electrodynamics-waves-and-radiation",
+   "name": "Waves and Radiation",
+   "subject": "electrodynamics",
+   "light": "#7a4cc2",
+   "dark": "#b99cff"
+  },
+  {
+   "id": "electrodynamics-relativity",
+   "name": "Relativity",
+   "subject": "electrodynamics",
    "light": "#1d7b4d",
    "dark": "#5fd19a"
   }
@@ -797,6 +851,97 @@
    "title": "Particle Physics and Cosmology",
    "unit": "physics-modern-physics",
    "subject": "physics"
+  },
+  {
+   "id": "electrodynamics:FD",
+   "number": null,
+   "title": "Series, complex numbers and differential equations",
+   "unit": "electrodynamics-foundations",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:1",
+   "number": "1",
+   "title": "Vector Analysis",
+   "unit": "electrodynamics-vector-analysis",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:2",
+   "number": "2",
+   "title": "Electrostatics",
+   "unit": "electrodynamics-electrostatics",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:3",
+   "number": "3",
+   "title": "Potentials",
+   "unit": "electrodynamics-electrostatics",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:4",
+   "number": "4",
+   "title": "Electric Fields in Matter",
+   "unit": "electrodynamics-electrostatics",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:5",
+   "number": "5",
+   "title": "Magnetostatics",
+   "unit": "electrodynamics-magnetostatics",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:6",
+   "number": "6",
+   "title": "Magnetic Fields in Matter",
+   "unit": "electrodynamics-magnetostatics",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:7",
+   "number": "7",
+   "title": "Electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:8",
+   "number": "8",
+   "title": "Conservation Laws",
+   "unit": "electrodynamics-electrodynamics",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:9",
+   "number": "9",
+   "title": "Electromagnetic Waves",
+   "unit": "electrodynamics-waves-and-radiation",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:10",
+   "number": "10",
+   "title": "Potentials and Fields",
+   "unit": "electrodynamics-waves-and-radiation",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:11",
+   "number": "11",
+   "title": "Radiation",
+   "unit": "electrodynamics-waves-and-radiation",
+   "subject": "electrodynamics"
+  },
+  {
+   "id": "electrodynamics:12",
+   "number": "12",
+   "title": "Electrodynamics and Relativity",
+   "unit": "electrodynamics-relativity",
+   "subject": "electrodynamics"
   }
  ],
  "nodes": [
@@ -1757,6 +1902,9 @@
    "description": "Estimate how an input error propagates to the output.",
    "prerequisites": [
     "calc-linear-approx"
+   ],
+   "related": [
+    "ed-differential-1d"
    ]
   },
   {
@@ -3884,6 +4032,9 @@
    "description": "Plot points, describe planes parallel to the axes, and use the distance formula and the equation of a sphere.",
    "prerequisites": [
     "calc-c-circle"
+   ],
+   "related": [
+    "ed-vec-components"
    ]
   },
   {
@@ -3896,6 +4047,9 @@
    "description": "Treat a vector as a directed arrow and combine arrows tip to tail.",
    "prerequisites": [
     "calc-b-distance"
+   ],
+   "related": [
+    "ed-vec-add"
    ]
   },
   {
@@ -3910,6 +4064,9 @@
     "calc-d-trig-def",
     "calc-coords-3d",
     "calc-vector-concept"
+   ],
+   "related": [
+    "ed-vec-components"
    ]
   },
   {
@@ -3934,6 +4091,9 @@
    "description": "Multiply two vectors to get a number.",
    "prerequisites": [
     "calc-vector-components"
+   ],
+   "related": [
+    "ed-dot-product"
    ]
   },
   {
@@ -3946,6 +4106,9 @@
    "description": "Use the dot product to get an angle and test for perpendicularity.",
    "prerequisites": [
     "calc-dot-product"
+   ],
+   "related": [
+    "ed-dot-product"
    ]
   },
   {
@@ -3970,6 +4133,9 @@
    "description": "Use the determinant pattern to get a vector perpendicular to two others.",
    "prerequisites": [
     "calc-dot-product"
+   ],
+   "related": [
+    "ed-cross-product"
    ]
   },
   {
@@ -3983,6 +4149,9 @@
    "prerequisites": [
     "calc-dot-angle",
     "calc-cross-product"
+   ],
+   "related": [
+    "ed-cross-product"
    ]
   },
   {
@@ -3995,6 +4164,9 @@
    "description": "Find the volume of a parallelepiped, test coplanarity and compute torque.",
    "prerequisites": [
     "calc-cross-geometry"
+   ],
+   "related": [
+    "ed-triple-scalar"
    ]
   },
   {
@@ -4351,6 +4523,9 @@
    "prerequisites": [
     "calc-dot-product",
     "calc-partial-deriv"
+   ],
+   "related": [
+    "ed-gradient-meaning"
    ]
   },
   {
@@ -4364,6 +4539,9 @@
    "prerequisites": [
     "calc-dot-angle",
     "calc-directional-deriv"
+   ],
+   "related": [
+    "ed-gradient"
    ]
   },
   {
@@ -4612,6 +4790,9 @@
    "prerequisites": [
     "calc-double-polar",
     "calc-triple-integral"
+   ],
+   "related": [
+    "ed-cylindrical-elements"
    ]
   },
   {
@@ -4624,6 +4805,9 @@
    "description": "Convert solids bounded by spheres and cones, with the correct volume factor.",
    "prerequisites": [
     "calc-cylindrical"
+   ],
+   "related": [
+    "ed-spherical-elements"
    ]
   },
   {
@@ -4702,6 +4886,9 @@
     "calc-projections",
     "calc-vector-field",
     "calc-line-integral-dx"
+   ],
+   "related": [
+    "ed-line-integral"
    ]
   },
   {
@@ -4715,6 +4902,9 @@
    "prerequisites": [
     "calc-multi-chain",
     "calc-line-integral-vector"
+   ],
+   "related": [
+    "ed-gradient-theorem"
    ]
   },
   {
@@ -4728,6 +4918,9 @@
    "prerequisites": [
     "calc-partial-higher",
     "calc-ftc-line"
+   ],
+   "related": [
+    "ed-path-independence"
    ]
   },
   {
@@ -4781,6 +4974,9 @@
     "calc-cross-product",
     "calc-partial-higher",
     "calc-vector-field"
+   ],
+   "related": [
+    "ed-curl"
    ]
   },
   {
@@ -4794,6 +4990,9 @@
    "prerequisites": [
     "calc-partial-higher",
     "calc-vector-field"
+   ],
+   "related": [
+    "ed-divergence"
    ]
   },
   {
@@ -4872,6 +5071,9 @@
    "description": "Choose a consistent unit normal and recognise a surface that cannot be oriented.",
    "prerequisites": [
     "calc-surface-tangent-plane"
+   ],
+   "related": [
+    "ed-surface-integral"
    ]
   },
   {
@@ -4886,6 +5088,9 @@
     "calc-vector-field",
     "calc-surface-integral-scalar",
     "calc-orientation"
+   ],
+   "related": [
+    "ed-surface-integral"
    ]
   },
   {
@@ -4899,6 +5104,9 @@
    "prerequisites": [
     "calc-green-vector-forms",
     "calc-flux"
+   ],
+   "related": [
+    "ed-stokes-theorem"
    ]
   },
   {
@@ -4911,6 +5119,9 @@
    "description": "Explain curl as rotation per unit area.",
    "prerequisites": [
     "calc-stokes"
+   ],
+   "related": [
+    "ed-curl-meaning"
    ]
   },
   {
@@ -4925,6 +5136,9 @@
     "calc-triple-apps",
     "calc-divergence",
     "calc-flux"
+   ],
+   "related": [
+    "ed-divergence-theorem"
    ]
   },
   {
@@ -4937,6 +5151,9 @@
    "description": "Explain divergence as net outflow per unit volume.",
    "prerequisites": [
     "calc-divergence-theorem"
+   ],
+   "related": [
+    "ed-divergence-meaning"
    ]
   },
   {
@@ -4950,6 +5167,9 @@
    "prerequisites": [
     "calc-stokes",
     "calc-divergence-theorem"
+   ],
+   "related": [
+    "ed-ftc-view"
    ]
   },
   {
@@ -10387,6 +10607,9 @@
    "description": "Check that a function satisfies the wave equation and read the wave speed from it.",
    "prerequisites": [
     "phys-wave-particle-velocity"
+   ],
+   "related": [
+    "ed-wave-equation-1d"
    ]
   },
   {
@@ -10400,6 +10623,9 @@
    "prerequisites": [
     "phys-newton-2",
     "phys-wave-periodic"
+   ],
+   "related": [
+    "ed-wave-equation-1d"
    ]
   },
   {
@@ -11400,6 +11626,9 @@
    "prerequisites": [
     "phys-coulomb-superposition",
     "phys-efield-point"
+   ],
+   "related": [
+    "ed-efield-discrete"
    ]
   },
   {
@@ -11433,6 +11662,9 @@
     "calc-cylindrical",
     "phys-efield-superposition",
     "phys-charge-density"
+   ],
+   "related": [
+    "ed-efield-line"
    ]
   },
   {
@@ -11445,6 +11677,9 @@
    "description": "Use line direction and spacing to show a field's direction and strength.",
    "prerequisites": [
     "phys-efield-superposition"
+   ],
+   "related": [
+    "ed-field-lines"
    ]
   },
   {
@@ -11459,6 +11694,9 @@
     "phys-work-const",
     "phys-torque-vector",
     "phys-efield-def"
+   ],
+   "related": [
+    "ed-dipole-torque"
    ]
   },
   {
@@ -11473,6 +11711,9 @@
     "calc-binomial-series",
     "phys-efield-superposition",
     "phys-dipole-torque"
+   ],
+   "related": [
+    "ed-dipole-field"
    ]
   },
   {
@@ -11503,6 +11744,9 @@
     "calc-flux",
     "phys-dot-product",
     "phys-eflux-concept"
+   ],
+   "related": [
+    "ed-eflux"
    ]
   },
   {
@@ -11515,6 +11759,9 @@
    "description": "Set the total flux through a closed surface equal to enclosed charge over epsilon-zero.",
    "prerequisites": [
     "phys-eflux-calc"
+   ],
+   "related": [
+    "ed-gauss-integral"
    ]
   },
   {
@@ -11528,6 +11775,9 @@
    "prerequisites": [
     "phys-charge-density",
     "phys-gauss-law"
+   ],
+   "related": [
+    "ed-gauss-sphere"
    ]
   },
   {
@@ -11541,6 +11791,9 @@
    "prerequisites": [
     "phys-charge-density",
     "phys-gauss-law"
+   ],
+   "related": [
+    "ed-gauss-cylinder"
    ]
   },
   {
@@ -11554,6 +11807,9 @@
    "prerequisites": [
     "phys-charge-density",
     "phys-gauss-law"
+   ],
+   "related": [
+    "ed-gauss-plane"
    ]
   },
   {
@@ -11568,6 +11824,9 @@
     "phys-conductors-insulators",
     "phys-gauss-sphere",
     "phys-gauss-plane"
+   ],
+   "related": [
+    "ed-conductor-properties"
    ]
   },
   {
@@ -11605,6 +11864,9 @@
    "description": "Add the energy of every pair.",
    "prerequisites": [
     "phys-epe-point"
+   ],
+   "related": [
+    "ed-energy-point-charges"
    ]
   },
   {
@@ -11670,6 +11932,9 @@
     "calc-line-integral-vector",
     "calc-flux",
     "phys-potential-def"
+   ],
+   "related": [
+    "ed-potential-def"
    ]
   },
   {
@@ -11684,6 +11949,9 @@
     "phys-gauss-sphere",
     "phys-potential-point",
     "phys-potential-from-field"
+   ],
+   "related": [
+    "ed-potential-continuous"
    ]
   },
   {
@@ -11710,6 +11978,9 @@
    "prerequisites": [
     "phys-force-from-pe-3d",
     "phys-potential-from-field"
+   ],
+   "related": [
+    "ed-field-from-potential"
    ]
   },
   {
@@ -11737,6 +12008,9 @@
     "phys-gauss-plane",
     "phys-potential-from-field",
     "phys-capacitance-def"
+   ],
+   "related": [
+    "ed-capacitance"
    ]
   },
   {
@@ -11753,6 +12027,9 @@
     "phys-gauss-sphere",
     "phys-gauss-cylinder",
     "phys-cap-parallel-plate"
+   ],
+   "related": [
+    "ed-capacitance"
    ]
   },
   {
@@ -11789,6 +12066,9 @@
    "description": "Use the equivalent forms in terms of charge, voltage and capacitance.",
    "prerequisites": [
     "phys-capacitance-def"
+   ],
+   "related": [
+    "ed-capacitor-energy"
    ]
   },
   {
@@ -11802,6 +12082,9 @@
    "prerequisites": [
     "phys-cap-parallel-plate",
     "phys-cap-energy"
+   ],
+   "related": [
+    "ed-energy-field"
    ]
   },
   {
@@ -11815,6 +12098,9 @@
    "prerequisites": [
     "phys-cap-parallel-plate",
     "phys-cap-energy"
+   ],
+   "related": [
+    "ed-capacitor-dielectric"
    ]
   },
   {
@@ -11840,6 +12126,9 @@
    "prerequisites": [
     "phys-dipole-torque",
     "phys-dielectric"
+   ],
+   "related": [
+    "ed-bound-charges"
    ]
   },
   {
@@ -11852,6 +12141,9 @@
    "description": "Rewrite Gauss's law in terms of free charge and the dielectric constant.",
    "prerequisites": [
     "phys-induced-charge-model"
+   ],
+   "related": [
+    "ed-displacement-d"
    ]
   },
   {
@@ -11879,6 +12171,9 @@
    "prerequisites": [
     "phys-charge-density",
     "phys-current-def"
+   ],
+   "related": [
+    "ed-ohm-law-local"
    ]
   },
   {
@@ -11892,6 +12187,9 @@
    "prerequisites": [
     "phys-efield-def",
     "phys-drift-velocity"
+   ],
+   "related": [
+    "ed-ohm-law-local"
    ]
   },
   {
@@ -11918,6 +12216,9 @@
    "prerequisites": [
     "phys-resistivity",
     "phys-ohm-law"
+   ],
+   "related": [
+    "ed-resistance-calc"
    ]
   },
   {
@@ -11967,6 +12268,9 @@
    "prerequisites": [
     "phys-power",
     "phys-ohm-law"
+   ],
+   "related": [
+    "ed-joule-heating"
    ]
   },
   {
@@ -11993,6 +12297,9 @@
    "prerequisites": [
     "phys-mean-free-path",
     "phys-resistivity"
+   ],
+   "related": [
+    "ed-drude-picture"
    ]
   },
   {
@@ -12150,6 +12457,9 @@
    "prerequisites": [
     "phys-eflux-calc",
     "phys-b-field-lines"
+   ],
+   "related": [
+    "ed-b-flux"
    ]
   },
   {
@@ -12164,6 +12474,9 @@
     "phys-ucm-period",
     "phys-circ-dynamics",
     "phys-magnetic-force-charge"
+   ],
+   "related": [
+    "ed-cyclotron-motion"
    ]
   },
   {
@@ -12176,6 +12489,9 @@
    "description": "Split velocity into parts along and across the field to get a spiral path.",
    "prerequisites": [
     "phys-cyclotron-motion"
+   ],
+   "related": [
+    "ed-cyclotron-motion"
    ]
   },
   {
@@ -12217,6 +12533,9 @@
    "prerequisites": [
     "phys-drift-velocity",
     "phys-magnetic-force-charge"
+   ],
+   "related": [
+    "ed-line-current"
    ]
   },
   {
@@ -12230,6 +12549,9 @@
    "prerequisites": [
     "phys-dipole-torque",
     "phys-force-on-wire"
+   ],
+   "related": [
+    "ed-mag-dipole-torque"
    ]
   },
   {
@@ -12313,6 +12635,9 @@
    "prerequisites": [
     "phys-force-on-wire",
     "phys-b-straight-wire"
+   ],
+   "related": [
+    "ed-force-between-wires"
    ]
   },
   {
@@ -12326,6 +12651,9 @@
    "prerequisites": [
     "phys-loop-torque",
     "phys-biot-savart"
+   ],
+   "related": [
+    "ed-b-loop-axis"
    ]
   },
   {
@@ -12341,6 +12669,9 @@
     "calc-flux",
     "phys-dot-product",
     "phys-b-straight-wire"
+   ],
+   "related": [
+    "ed-ampere-law"
    ]
   },
   {
@@ -12354,6 +12685,9 @@
    "prerequisites": [
     "phys-drift-velocity",
     "phys-ampere-law"
+   ],
+   "related": [
+    "ed-ampere-wire"
    ]
   },
   {
@@ -12367,6 +12701,9 @@
    "prerequisites": [
     "phys-b-loop",
     "phys-ampere-law"
+   ],
+   "related": [
+    "ed-ampere-solenoid"
    ]
   },
   {
@@ -12379,6 +12716,9 @@
    "description": "Distinguish paramagnetic, diamagnetic and ferromagnetic behaviour and use permeability.",
    "prerequisites": [
     "phys-ampere-solenoid"
+   ],
+   "related": [
+    "ed-magnetic-material-types"
    ]
   },
   {
@@ -12405,6 +12745,9 @@
    "prerequisites": [
     "phys-emf",
     "phys-induction-experiments"
+   ],
+   "related": [
+    "ed-faraday-law"
    ]
   },
   {
@@ -12444,6 +12787,9 @@
    "description": "Find the emf of a conductor moving through a magnetic field.",
    "prerequisites": [
     "phys-faraday-law"
+   ],
+   "related": [
+    "ed-motional-emf"
    ]
   },
   {
@@ -12458,6 +12804,9 @@
     "phys-electric-power",
     "phys-lenz-law",
     "phys-motional-emf"
+   ],
+   "related": [
+    "ed-motional-energy"
    ]
   },
   {
@@ -12470,6 +12819,9 @@
    "description": "Relate a changing flux to a non-conservative electric field circling it.",
    "prerequisites": [
     "phys-faraday-law"
+   ],
+   "related": [
+    "ed-induced-efield"
    ]
   },
   {
@@ -12496,6 +12848,9 @@
    "prerequisites": [
     "phys-cap-parallel-plate",
     "phys-ampere-law"
+   ],
+   "related": [
+    "ed-displacement-current"
    ]
   },
   {
@@ -12509,6 +12864,9 @@
    "prerequisites": [
     "phys-induced-efield",
     "phys-displacement-current"
+   ],
+   "related": [
+    "ed-maxwell-equations"
    ]
   },
   {
@@ -12535,6 +12893,9 @@
    "prerequisites": [
     "phys-ampere-solenoid",
     "phys-faraday-law"
+   ],
+   "related": [
+    "ed-mutual-inductance"
    ]
   },
   {
@@ -12548,6 +12909,9 @@
    "prerequisites": [
     "phys-lenz-law",
     "phys-mutual-inductance"
+   ],
+   "related": [
+    "ed-self-inductance"
    ]
   },
   {
@@ -12574,6 +12938,9 @@
    "prerequisites": [
     "phys-electric-power",
     "phys-inductor-element"
+   ],
+   "related": [
+    "ed-magnetic-energy-circuit"
    ]
   },
   {
@@ -12587,6 +12954,9 @@
    "prerequisites": [
     "phys-efield-energy-density",
     "phys-inductor-energy"
+   ],
+   "related": [
+    "ed-magnetic-energy-field"
    ]
   },
   {
@@ -12600,6 +12970,9 @@
    "prerequisites": [
     "phys-rc-charging",
     "phys-inductor-element"
+   ],
+   "related": [
+    "ed-rl-circuit"
    ]
   },
   {
@@ -12757,6 +13130,9 @@
    "prerequisites": [
     "phys-wave-periodic",
     "phys-maxwell-equations"
+   ],
+   "related": [
+    "ed-em-wave-equation"
    ]
   },
   {
@@ -12782,6 +13158,9 @@
    "prerequisites": [
     "phys-wave-equation",
     "phys-em-wave-concept"
+   ],
+   "related": [
+    "ed-plane-wave"
    ]
   },
   {
@@ -12794,6 +13173,9 @@
    "description": "Give E and B as in-phase sinusoids with the right directions.",
    "prerequisites": [
     "phys-em-plane-wave"
+   ],
+   "related": [
+    "ed-plane-wave"
    ]
   },
   {
@@ -12820,6 +13202,9 @@
    "prerequisites": [
     "phys-bfield-energy-density",
     "phys-em-plane-wave"
+   ],
+   "related": [
+    "ed-em-wave-energy"
    ]
   },
   {
@@ -12834,6 +13219,10 @@
     "phys-wave-intensity",
     "phys-em-sinusoidal",
     "phys-em-energy-density"
+   ],
+   "related": [
+    "ed-poynting-vector",
+    "ed-em-wave-energy"
    ]
   },
   {
@@ -12848,6 +13237,9 @@
     "phys-momentum",
     "phys-pressure-def",
     "phys-poynting"
+   ],
+   "related": [
+    "ed-em-wave-momentum"
    ]
   },
   {
@@ -12936,6 +13328,9 @@
    "description": "Show how an index that depends on wavelength spreads white light into colours, as in prisms and rainbows.",
    "prerequisites": [
     "phys-snell-law"
+   ],
+   "related": [
+    "ed-dispersion-absorption"
    ]
   },
   {
@@ -12949,6 +13344,9 @@
    "prerequisites": [
     "phys-em-plane-wave",
     "phys-light-nature"
+   ],
+   "related": [
+    "ed-wave-polarization"
    ]
   },
   {
@@ -12975,6 +13373,9 @@
    "prerequisites": [
     "phys-snell-law",
     "phys-polarization-concept"
+   ],
+   "related": [
+    "ed-brewster"
    ]
   },
   {
@@ -13001,6 +13402,9 @@
    "description": "Explain why the sky is blue, sunsets are red and skylight is partly polarised.",
    "prerequisites": [
     "phys-polarization-concept"
+   ],
+   "related": [
+    "ed-electric-dipole-power"
    ]
   },
   {
@@ -13465,6 +13869,9 @@
    "prerequisites": [
     "calc-p-systems",
     "phys-length-contraction"
+   ],
+   "related": [
+    "ed-lorentz-transformation"
    ]
   },
   {
@@ -13477,6 +13884,9 @@
    "description": "Combine velocities so that nothing exceeds the speed of light.",
    "prerequisites": [
     "phys-lorentz-transform"
+   ],
+   "related": [
+    "ed-velocity-addition"
    ]
   },
   {
@@ -13504,6 +13914,9 @@
    "prerequisites": [
     "phys-momentum",
     "phys-time-dilation"
+   ],
+   "related": [
+    "ed-rel-energy-momentum"
    ]
   },
   {
@@ -13517,6 +13930,9 @@
    "prerequisites": [
     "phys-work-energy-theorem",
     "phys-rel-momentum"
+   ],
+   "related": [
+    "ed-rel-energy-momentum"
    ]
   },
   {
@@ -13530,6 +13946,9 @@
    "prerequisites": [
     "phys-electron-volt",
     "phys-rel-energy"
+   ],
+   "related": [
+    "ed-rel-energy-momentum"
    ]
   },
   {
@@ -13595,6 +14014,9 @@
    "prerequisites": [
     "phys-energy-momentum-relation",
     "phys-photon-energy"
+   ],
+   "related": [
+    "ed-massless-particles"
    ]
   },
   {
@@ -13620,6 +14042,9 @@
    "prerequisites": [
     "phys-momentum-cons-2d",
     "phys-photon-momentum"
+   ],
+   "related": [
+    "ed-massless-particles"
    ]
   },
   {
@@ -14420,6 +14845,4328 @@
     "phys-standard-model",
     "phys-critical-density"
    ]
+  },
+  {
+   "id": "ed-f-ode-second",
+   "name": "Solve a linear second-order equation with constant coefficients",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-foundations",
+   "chapter": "electrodynamics:FD",
+   "section": "FD",
+   "description": "Find the exponential or sinusoidal solutions and fit the two constants to the starting conditions.",
+   "prerequisites": [
+    "calc-hyperbolic",
+    "calc-parts",
+    "calc-separable",
+    "calc-linear-de",
+    "phys-m-complex"
+   ]
+  },
+  {
+   "id": "ed-vec-add",
+   "name": "Add, subtract and scale vectors",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.1",
+   "description": "Combine arrows head to tail, reverse one to subtract, and stretch one by a number.",
+   "prerequisites": [
+    "calc-p-expand",
+    "calc-d-trig-identities"
+   ],
+   "related": [
+    "calc-vector-concept"
+   ]
+  },
+  {
+   "id": "ed-dot-product",
+   "name": "Take the dot product of two vectors",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.1",
+   "description": "Multiply two vectors to get a number from their lengths and the cosine of the angle between them.",
+   "prerequisites": [
+    "ed-vec-add"
+   ],
+   "related": [
+    "calc-dot-product",
+    "calc-dot-angle"
+   ]
+  },
+  {
+   "id": "ed-cross-product",
+   "name": "Take the cross product of two vectors",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.1",
+   "description": "Multiply two vectors to get a third, perpendicular to both, with size set by the sine of the angle and direction by the right-hand rule.",
+   "prerequisites": [
+    "ed-vec-add"
+   ],
+   "related": [
+    "calc-cross-product",
+    "calc-cross-geometry"
+   ]
+  },
+  {
+   "id": "ed-vec-components",
+   "name": "Work with vectors in Cartesian components",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.2",
+   "description": "Write a vector as multiples of the three unit vectors and find its length and direction.",
+   "prerequisites": [
+    "ed-vec-add"
+   ],
+   "related": [
+    "calc-coords-3d",
+    "calc-vector-components"
+   ]
+  },
+  {
+   "id": "ed-dot-cross-components",
+   "name": "Compute dot and cross products from components",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.2",
+   "description": "Sum products of matching components for the dot product and expand a determinant for the cross product.",
+   "prerequisites": [
+    "calc-p-systems",
+    "ed-dot-product",
+    "ed-cross-product",
+    "ed-vec-components"
+   ]
+  },
+  {
+   "id": "ed-triple-scalar",
+   "name": "Evaluate a scalar triple product",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.3",
+   "description": "Compute A dot (B cross C), read it as the volume of a box, and cycle the three vectors freely.",
+   "prerequisites": [
+    "ed-dot-cross-components"
+   ],
+   "related": [
+    "calc-triple-product"
+   ]
+  },
+  {
+   "id": "ed-triple-vector",
+   "name": "Simplify a vector triple product",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.3",
+   "description": "Reduce A cross (B cross C) to two dot products with the back-minus-cab rule.",
+   "prerequisites": [
+    "ed-dot-cross-components"
+   ]
+  },
+  {
+   "id": "ed-position-vector",
+   "name": "Use position and displacement vectors",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.4",
+   "description": "Describe a point by the vector from the origin and a small step by its three coordinate changes.",
+   "prerequisites": [
+    "ed-vec-components"
+   ]
+  },
+  {
+   "id": "ed-separation-vector",
+   "name": "Use the separation vector from a source point to a field point",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.4",
+   "description": "Form the vector from where a charge sits to where the field is wanted, with its length and unit vector.",
+   "prerequisites": [
+    "ed-position-vector"
+   ]
+  },
+  {
+   "id": "ed-vec-transform",
+   "name": "Describe how vector components change under a rotation of axes",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.1.5",
+   "description": "Use a rotation matrix on the components and recognise a vector, or a tensor, by how it transforms.",
+   "prerequisites": [
+    "calc-p-systems",
+    "ed-vec-components"
+   ]
+  },
+  {
+   "id": "ed-differential-1d",
+   "name": "Read a derivative as the change produced by a small step",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.1",
+   "description": "Interpret df = (df/dx) dx as how fast a function changes when its argument moves a little.",
+   "prerequisites": [
+    "calc-deriv-trig",
+    "calc-chain-rule",
+    "calc-log-laws",
+    "calc-hyperbolic"
+   ],
+   "related": [
+    "calc-differentials"
+   ]
+  },
+  {
+   "id": "ed-gradient",
+   "name": "Compute the gradient of a scalar field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.2",
+   "description": "Assemble the three partial derivatives of a function into a vector.",
+   "prerequisites": [
+    "calc-partial-higher",
+    "ed-vec-components",
+    "ed-differential-1d"
+   ],
+   "related": [
+    "calc-gradient"
+   ]
+  },
+  {
+   "id": "ed-gradient-meaning",
+   "name": "Interpret the gradient geometrically",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.2",
+   "description": "Read the gradient as pointing along the steepest increase, with the slope in that direction as its size, and find stationary points where it vanishes.",
+   "prerequisites": [
+    "ed-dot-product",
+    "ed-gradient"
+   ],
+   "related": [
+    "calc-directional-deriv"
+   ]
+  },
+  {
+   "id": "ed-del-operator",
+   "name": "Treat del as a vector operator",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.3",
+   "description": "Handle the symbol del as a vector of derivatives that can act on a scalar, or dot or cross into a vector field.",
+   "prerequisites": [
+    "ed-gradient"
+   ]
+  },
+  {
+   "id": "ed-divergence",
+   "name": "Compute the divergence of a vector field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.4",
+   "description": "Add the three matching partial derivatives of the components to get a scalar.",
+   "prerequisites": [
+    "ed-dot-cross-components",
+    "ed-del-operator"
+   ],
+   "related": [
+    "calc-divergence"
+   ]
+  },
+  {
+   "id": "ed-divergence-meaning",
+   "name": "Interpret divergence as spreading out from a point",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.4",
+   "description": "Judge from a sketch whether a field has a source, a sink or neither at a point.",
+   "prerequisites": [
+    "ed-divergence"
+   ],
+   "related": [
+    "calc-div-meaning"
+   ]
+  },
+  {
+   "id": "ed-curl",
+   "name": "Compute the curl of a vector field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.5",
+   "description": "Expand the determinant of del crossed into the field to get a new vector field.",
+   "prerequisites": [
+    "ed-dot-cross-components",
+    "ed-del-operator"
+   ],
+   "related": [
+    "calc-curl"
+   ]
+  },
+  {
+   "id": "ed-curl-meaning",
+   "name": "Interpret curl as swirling about a point",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.5",
+   "description": "Judge from a sketch whether a field would turn a small paddle wheel, and about which axis.",
+   "prerequisites": [
+    "ed-curl"
+   ],
+   "related": [
+    "calc-curl-meaning"
+   ]
+  },
+  {
+   "id": "ed-product-rules",
+   "name": "Apply the product rules for gradient, divergence and curl",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.6",
+   "description": "Differentiate products of scalar and vector fields using the six standard identities.",
+   "prerequisites": [
+    "ed-triple-vector",
+    "ed-divergence",
+    "ed-curl"
+   ]
+  },
+  {
+   "id": "ed-laplacian",
+   "name": "Compute the Laplacian of a scalar or vector field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.7",
+   "description": "Take the divergence of the gradient, and apply the same operator to each component of a vector.",
+   "prerequisites": [
+    "ed-divergence"
+   ]
+  },
+  {
+   "id": "ed-second-deriv-identities",
+   "name": "Use the identities for second derivatives of fields",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.2.7",
+   "description": "Know that the curl of a gradient and the divergence of a curl vanish, and rewrite a curl of a curl.",
+   "prerequisites": [
+    "ed-curl",
+    "ed-laplacian"
+   ]
+  },
+  {
+   "id": "ed-line-integral",
+   "name": "Evaluate a line integral of a vector field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.1",
+   "description": "Integrate the component of a field along a given path between two points or around a loop.",
+   "prerequisites": [
+    "calc-chain-rule",
+    "calc-indefinite-integral",
+    "calc-log-laws",
+    "calc-hyperbolic",
+    "ed-dot-cross-components",
+    "ed-position-vector"
+   ],
+   "related": [
+    "calc-line-integral-vector"
+   ]
+  },
+  {
+   "id": "ed-surface-integral",
+   "name": "Evaluate a surface integral of a vector field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.1",
+   "description": "Integrate the component of a field through a surface, choosing the direction of the area element.",
+   "prerequisites": [
+    "calc-hyperbolic",
+    "calc-parts",
+    "calc-partial-higher",
+    "calc-triple-integral",
+    "ed-dot-cross-components"
+   ],
+   "related": [
+    "calc-orientation",
+    "calc-flux"
+   ]
+  },
+  {
+   "id": "ed-volume-integral",
+   "name": "Evaluate a volume integral",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.1",
+   "description": "Integrate a scalar, or each component of a vector, over a region of space.",
+   "prerequisites": [
+    "calc-hyperbolic",
+    "calc-parts",
+    "calc-partial-higher",
+    "calc-triple-integral",
+    "ed-vec-components"
+   ]
+  },
+  {
+   "id": "ed-ftc-view",
+   "name": "Read the fundamental theorem of calculus as a statement about boundaries",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.2",
+   "description": "See that integrating a derivative over a region leaves only the values of the function at the region's edge.",
+   "prerequisites": [
+    "calc-indefinite-integral",
+    "ed-differential-1d"
+   ],
+   "related": [
+    "calc-vector-calc-summary"
+   ]
+  },
+  {
+   "id": "ed-gradient-theorem",
+   "name": "Apply the fundamental theorem for gradients",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.3",
+   "description": "Replace the line integral of a gradient by the difference in the function between the end points.",
+   "prerequisites": [
+    "ed-gradient",
+    "ed-line-integral",
+    "ed-ftc-view"
+   ],
+   "related": [
+    "calc-ftc-line"
+   ]
+  },
+  {
+   "id": "ed-path-independence",
+   "name": "Recognise path-independent line integrals",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.3",
+   "description": "Conclude that the integral of a gradient is the same along every path and zero round a closed loop.",
+   "prerequisites": [
+    "ed-gradient-theorem"
+   ],
+   "related": [
+    "calc-conservative-test"
+   ]
+  },
+  {
+   "id": "ed-divergence-theorem",
+   "name": "Apply the divergence theorem",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.4",
+   "description": "Trade the volume integral of a divergence for the flux of the field through the enclosing surface.",
+   "prerequisites": [
+    "ed-divergence-meaning",
+    "ed-surface-integral",
+    "ed-volume-integral",
+    "ed-ftc-view"
+   ],
+   "related": [
+    "calc-divergence-theorem"
+   ]
+  },
+  {
+   "id": "ed-stokes-theorem",
+   "name": "Apply Stokes' theorem",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.5",
+   "description": "Trade the flux of a curl through a surface for the line integral of the field round its edge, with consistent orientation.",
+   "prerequisites": [
+    "ed-curl-meaning",
+    "ed-line-integral",
+    "ed-surface-integral",
+    "ed-ftc-view"
+   ],
+   "related": [
+    "calc-stokes"
+   ]
+  },
+  {
+   "id": "ed-stokes-corollaries",
+   "name": "Use the consequences of Stokes' theorem",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.5",
+   "description": "Conclude that the flux of a curl depends only on the boundary line and vanishes for a closed surface.",
+   "prerequisites": [
+    "ed-stokes-theorem"
+   ]
+  },
+  {
+   "id": "ed-vector-int-by-parts",
+   "name": "Integrate by parts with vector fields",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.3.6",
+   "description": "Move a derivative from one factor to the other inside a volume integral at the cost of a boundary term.",
+   "prerequisites": [
+    "ed-product-rules",
+    "ed-divergence-theorem"
+   ]
+  },
+  {
+   "id": "ed-spherical-coords",
+   "name": "Describe points and vectors in spherical coordinates",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.4.1",
+   "description": "Use radius, polar angle and azimuth, with unit vectors that change direction from point to point.",
+   "prerequisites": [
+    "calc-double-polar",
+    "ed-vec-components"
+   ]
+  },
+  {
+   "id": "ed-spherical-elements",
+   "name": "Integrate with spherical line, area and volume elements",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.4.1",
+   "description": "Write the small displacement, patch of sphere and volume cell in spherical coordinates and integrate with them.",
+   "prerequisites": [
+    "ed-line-integral",
+    "ed-surface-integral",
+    "ed-volume-integral",
+    "ed-spherical-coords"
+   ],
+   "related": [
+    "calc-spherical"
+   ]
+  },
+  {
+   "id": "ed-spherical-operators",
+   "name": "Compute gradient, divergence, curl and Laplacian in spherical coordinates",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.4.1",
+   "description": "Use the spherical forms of the vector derivatives rather than converting back to x, y and z.",
+   "prerequisites": [
+    "calc-multi-chain",
+    "ed-curl",
+    "ed-laplacian",
+    "ed-spherical-coords"
+   ]
+  },
+  {
+   "id": "ed-cylindrical-coords",
+   "name": "Describe points and vectors in cylindrical coordinates",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.4.2",
+   "description": "Use distance from the axis, azimuth and height, with their unit vectors.",
+   "prerequisites": [
+    "calc-double-polar",
+    "ed-vec-components"
+   ]
+  },
+  {
+   "id": "ed-cylindrical-elements",
+   "name": "Integrate with cylindrical line, area and volume elements",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.4.2",
+   "description": "Write the small displacement, surface patch and volume cell in cylindrical coordinates and integrate with them.",
+   "prerequisites": [
+    "ed-line-integral",
+    "ed-surface-integral",
+    "ed-volume-integral",
+    "ed-cylindrical-coords"
+   ],
+   "related": [
+    "calc-cylindrical"
+   ]
+  },
+  {
+   "id": "ed-cylindrical-operators",
+   "name": "Compute gradient, divergence, curl and Laplacian in cylindrical coordinates",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.4.2",
+   "description": "Use the cylindrical forms of the vector derivatives.",
+   "prerequisites": [
+    "calc-multi-chain",
+    "ed-curl",
+    "ed-laplacian",
+    "ed-cylindrical-coords"
+   ]
+  },
+  {
+   "id": "ed-inverse-square-divergence",
+   "name": "Explain the puzzle in the divergence of an inverse-square field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.5.1",
+   "description": "Show that the radial inverse-square field has zero divergence away from the origin yet a fixed outward flux, so everything happens at one point.",
+   "prerequisites": [
+    "ed-divergence-theorem",
+    "ed-spherical-elements",
+    "ed-spherical-operators"
+   ]
+  },
+  {
+   "id": "ed-delta-1d",
+   "name": "Use the one-dimensional Dirac delta function",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.5.2",
+   "description": "Treat an infinitely narrow spike of unit area as a tool that picks out the value of a function at one point under an integral.",
+   "prerequisites": [
+    "calc-chain-rule",
+    "calc-indefinite-integral",
+    "calc-log-laws",
+    "calc-hyperbolic"
+   ]
+  },
+  {
+   "id": "ed-delta-properties",
+   "name": "Rescale and shift a delta function",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.5.2",
+   "description": "Handle a delta function of a scaled or shifted argument, and judge two delta expressions equal by their effect inside an integral.",
+   "prerequisites": [
+    "calc-parts",
+    "ed-delta-1d"
+   ]
+  },
+  {
+   "id": "ed-delta-3d",
+   "name": "Use the three-dimensional delta function",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.5.3",
+   "description": "Multiply three one-dimensional spikes to pick out the value of a function at one point of space.",
+   "prerequisites": [
+    "ed-volume-integral",
+    "ed-delta-1d"
+   ]
+  },
+  {
+   "id": "ed-delta-point-source",
+   "name": "Write the divergence of an inverse-square field as a delta function",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.5.3",
+   "description": "State that the divergence of the inverse-square field, and the Laplacian of one over distance, are delta functions at the source point.",
+   "prerequisites": [
+    "ed-separation-vector",
+    "ed-inverse-square-divergence",
+    "ed-delta-3d"
+   ]
+  },
+  {
+   "id": "ed-helmholtz",
+   "name": "State what information fixes a vector field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.6.1",
+   "description": "Know that a field is determined by its divergence and curl together with suitable conditions far away.",
+   "prerequisites": [
+    "ed-divergence-meaning",
+    "ed-curl-meaning",
+    "ed-second-deriv-identities"
+   ]
+  },
+  {
+   "id": "ed-scalar-potential-theorem",
+   "name": "Recognise a curl-free field and write it as a gradient",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.6.2",
+   "description": "Use the equivalent tests for a field with no curl: path independence, zero loop integral and existence of a scalar potential.",
+   "prerequisites": [
+    "ed-second-deriv-identities",
+    "ed-path-independence",
+    "ed-stokes-corollaries"
+   ]
+  },
+  {
+   "id": "ed-vector-potential-theorem",
+   "name": "Recognise a divergence-free field and write it as a curl",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-vector-analysis",
+   "chapter": "electrodynamics:1",
+   "section": "1.6.2",
+   "description": "Use the equivalent tests for a field with no divergence: surface independence, zero flux through closed surfaces and existence of a vector potential.",
+   "prerequisites": [
+    "ed-second-deriv-identities",
+    "ed-divergence-theorem",
+    "ed-stokes-corollaries"
+   ]
+  },
+  {
+   "id": "ed-source-test-charges",
+   "name": "Frame a problem as source charges acting on a test charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.1.1",
+   "description": "Separate the charges that make the field from the charge that feels it, and label their positions.",
+   "prerequisites": [
+    "calc-log-laws",
+    "calc-hyperbolic",
+    "phys-newton-2",
+    "phys-newton-3",
+    "phys-efield-def",
+    "ed-separation-vector"
+   ]
+  },
+  {
+   "id": "ed-superposition-principle",
+   "name": "Apply the principle of superposition to electric forces",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.1.1",
+   "description": "Find the total force on a charge by adding, as vectors, the force each source would exert alone.",
+   "prerequisites": [
+    "ed-source-test-charges"
+   ]
+  },
+  {
+   "id": "ed-coulomb-law",
+   "name": "Apply Coulomb's law in vector form",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.1.2",
+   "description": "Write the force between two stationary point charges using the separation vector and the permittivity of free space.",
+   "prerequisites": [
+    "ed-superposition-principle"
+   ]
+  },
+  {
+   "id": "ed-efield-discrete",
+   "name": "Find the electric field of a set of point charges",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.1.3",
+   "description": "Sum the inverse-square contributions of each charge at the field point, as vectors.",
+   "prerequisites": [
+    "ed-coulomb-law"
+   ],
+   "related": [
+    "phys-efield-superposition"
+   ]
+  },
+  {
+   "id": "ed-charge-densities",
+   "name": "Describe charge spread along a line, over a surface or through a volume",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.1.4",
+   "description": "Use charge per unit length, area or volume and turn the sum over charges into an integral.",
+   "prerequisites": [
+    "ed-line-integral",
+    "ed-surface-integral",
+    "ed-volume-integral",
+    "ed-efield-discrete"
+   ]
+  },
+  {
+   "id": "ed-efield-line",
+   "name": "Find the field of a line of charge by integration",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.1.4",
+   "description": "Integrate Coulomb's law along a straight or curved line charge, using symmetry to drop components that cancel.",
+   "prerequisites": [
+    "ed-charge-densities"
+   ],
+   "related": [
+    "phys-efield-continuous"
+   ]
+  },
+  {
+   "id": "ed-efield-surface",
+   "name": "Find the field of a charged surface by integration",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.1.4",
+   "description": "Integrate Coulomb's law over a disc, plane or spherical shell of charge.",
+   "prerequisites": [
+    "ed-spherical-elements",
+    "ed-cylindrical-elements",
+    "ed-charge-densities"
+   ]
+  },
+  {
+   "id": "ed-field-lines",
+   "name": "Sketch and interpret electric field lines",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.1",
+   "description": "Draw lines that start on positive and end on negative charge, with density showing field strength.",
+   "prerequisites": [
+    "ed-efield-discrete"
+   ],
+   "related": [
+    "phys-field-lines"
+   ]
+  },
+  {
+   "id": "ed-eflux",
+   "name": "Calculate the flux of an electric field through a surface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.1",
+   "description": "Integrate the normal component of the field over a surface as a measure of the lines passing through.",
+   "prerequisites": [
+    "ed-surface-integral",
+    "ed-field-lines"
+   ],
+   "related": [
+    "phys-eflux-calc"
+   ]
+  },
+  {
+   "id": "ed-gauss-integral",
+   "name": "State Gauss's law in integral form",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.1",
+   "description": "Relate the flux through any closed surface to the total charge inside it.",
+   "prerequisites": [
+    "ed-eflux"
+   ],
+   "related": [
+    "phys-gauss-law"
+   ]
+  },
+  {
+   "id": "ed-gauss-differential",
+   "name": "Convert Gauss's law to differential form",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.1",
+   "description": "Use the divergence theorem to show that the divergence of the field equals the charge density over the permittivity of free space.",
+   "prerequisites": [
+    "ed-divergence-theorem",
+    "ed-charge-densities",
+    "ed-gauss-integral"
+   ]
+  },
+  {
+   "id": "ed-div-e-direct",
+   "name": "Derive the divergence of the electric field directly from Coulomb's law",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.2",
+   "description": "Differentiate the integral for the field and let the delta function pick out the local charge density.",
+   "prerequisites": [
+    "ed-delta-point-source",
+    "ed-charge-densities"
+   ]
+  },
+  {
+   "id": "ed-gauss-symmetry",
+   "name": "Judge when symmetry makes Gauss's law enough to find the field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.3",
+   "description": "Argue from spherical, cylindrical or planar symmetry which way the field points and what it can depend on, and pick a matching surface.",
+   "prerequisites": [
+    "ed-gauss-integral"
+   ]
+  },
+  {
+   "id": "ed-gauss-sphere",
+   "name": "Use Gauss's law with spherical symmetry",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.3",
+   "description": "Find the field inside and outside a ball or shell of charge from the charge enclosed by a concentric sphere.",
+   "prerequisites": [
+    "ed-spherical-elements",
+    "ed-charge-densities",
+    "ed-gauss-symmetry"
+   ],
+   "related": [
+    "phys-gauss-sphere"
+   ]
+  },
+  {
+   "id": "ed-gauss-cylinder",
+   "name": "Use Gauss's law with cylindrical symmetry",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.3",
+   "description": "Find the field of a long wire or cylinder of charge from a coaxial cylindrical surface.",
+   "prerequisites": [
+    "ed-cylindrical-elements",
+    "ed-charge-densities",
+    "ed-gauss-symmetry"
+   ],
+   "related": [
+    "phys-gauss-cylinder"
+   ]
+  },
+  {
+   "id": "ed-gauss-plane",
+   "name": "Use Gauss's law with planar symmetry",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.3",
+   "description": "Find the field of an infinite sheet or slab of charge from a pillbox straddling it.",
+   "prerequisites": [
+    "ed-charge-densities",
+    "ed-gauss-symmetry"
+   ],
+   "related": [
+    "phys-gauss-plane"
+   ]
+  },
+  {
+   "id": "ed-gauss-superpose",
+   "name": "Combine Gauss's-law results by superposition",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.3",
+   "description": "Build the field of parallel sheets, off-centre cavities and similar arrangements from symmetric pieces.",
+   "prerequisites": [
+    "ed-gauss-sphere",
+    "ed-gauss-cylinder",
+    "ed-gauss-plane"
+   ]
+  },
+  {
+   "id": "ed-curl-e",
+   "name": "Show that an electrostatic field has zero curl",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.2.4",
+   "description": "Show the line integral of a point charge's field round any loop vanishes, and extend the result by superposition.",
+   "prerequisites": [
+    "ed-stokes-theorem",
+    "ed-spherical-elements",
+    "ed-efield-discrete"
+   ]
+  },
+  {
+   "id": "ed-potential-def",
+   "name": "Define electric potential as a line integral of the field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.1",
+   "description": "Use path independence to assign every point a number: minus the integral of the field from a reference point.",
+   "prerequisites": [
+    "ed-scalar-potential-theorem",
+    "ed-curl-e"
+   ],
+   "related": [
+    "phys-potential-from-field"
+   ]
+  },
+  {
+   "id": "ed-field-from-potential",
+   "name": "Recover the field as minus the gradient of the potential",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.1",
+   "description": "Differentiate a potential to obtain the three components of the field.",
+   "prerequisites": [
+    "ed-gradient-meaning",
+    "ed-potential-def"
+   ],
+   "related": [
+    "phys-potential-gradient"
+   ]
+  },
+  {
+   "id": "ed-potential-from-field",
+   "name": "Calculate a potential by integrating a known field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.1",
+   "description": "Integrate a field found from Gauss's law inward from the reference point, region by region.",
+   "prerequisites": [
+    "ed-gauss-sphere",
+    "ed-potential-def"
+   ]
+  },
+  {
+   "id": "ed-potential-reference",
+   "name": "Choose the reference point of the potential",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.2",
+   "description": "Know that only potential differences matter, that infinity is the usual zero, and when that choice fails.",
+   "prerequisites": [
+    "ed-potential-def"
+   ]
+  },
+  {
+   "id": "ed-potential-superposition",
+   "name": "Superpose potentials",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.2",
+   "description": "Add the potentials of separate sources as ordinary numbers rather than vectors.",
+   "prerequisites": [
+    "ed-potential-def"
+   ]
+  },
+  {
+   "id": "ed-poisson-eq",
+   "name": "Derive Poisson's and Laplace's equations for the potential",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.3",
+   "description": "Combine Gauss's law with the gradient relation into one second-order equation, which is Laplace's equation where there is no charge.",
+   "prerequisites": [
+    "ed-gauss-differential",
+    "ed-field-from-potential"
+   ]
+  },
+  {
+   "id": "ed-potential-point",
+   "name": "Write the potential of point charges",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.4",
+   "description": "Use the one-over-distance potential of each charge, with zero at infinity, and add them.",
+   "prerequisites": [
+    "ed-potential-reference",
+    "ed-potential-superposition"
+   ]
+  },
+  {
+   "id": "ed-potential-continuous",
+   "name": "Calculate the potential of a continuous charge distribution",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.4",
+   "description": "Integrate charge over distance along a line, over a surface or through a volume.",
+   "prerequisites": [
+    "ed-charge-densities",
+    "ed-potential-point"
+   ],
+   "related": [
+    "phys-potential-continuous"
+   ]
+  },
+  {
+   "id": "ed-bc-e-normal",
+   "name": "Find the jump in the normal field across a surface charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.5",
+   "description": "Apply Gauss's law to a thin pillbox to show the perpendicular field changes by the surface charge over the permittivity of free space.",
+   "prerequisites": [
+    "ed-gauss-plane"
+   ]
+  },
+  {
+   "id": "ed-bc-e-tangential",
+   "name": "Show the tangential field is continuous across a surface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.5",
+   "description": "Apply the zero loop integral to a thin rectangle straddling the surface.",
+   "prerequisites": [
+    "ed-curl-e"
+   ]
+  },
+  {
+   "id": "ed-bc-potential",
+   "name": "Apply boundary conditions to the potential",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.3.5",
+   "description": "Use the continuity of the potential, and the jump in its normal derivative at a surface charge.",
+   "prerequisites": [
+    "ed-field-from-potential",
+    "ed-bc-e-normal",
+    "ed-bc-e-tangential"
+   ]
+  },
+  {
+   "id": "ed-work-move-charge",
+   "name": "Find the work needed to move a charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.4.1",
+   "description": "Show the work to carry a charge between two points is the charge times the potential difference.",
+   "prerequisites": [
+    "phys-energy-general",
+    "ed-potential-def"
+   ]
+  },
+  {
+   "id": "ed-energy-point-charges",
+   "name": "Find the energy of a collection of point charges",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.4.2",
+   "description": "Add the work done bringing in the charges one at a time, counting each pair once.",
+   "prerequisites": [
+    "ed-potential-point",
+    "ed-work-move-charge"
+   ],
+   "related": [
+    "phys-epe-system"
+   ]
+  },
+  {
+   "id": "ed-energy-continuous",
+   "name": "Find the energy of a continuous charge distribution",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.4.3",
+   "description": "Integrate half the charge density times the potential over the distribution.",
+   "prerequisites": [
+    "ed-potential-continuous",
+    "ed-energy-point-charges"
+   ]
+  },
+  {
+   "id": "ed-energy-field",
+   "name": "Express electrostatic energy as an integral over the field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.4.3",
+   "description": "Rewrite the energy as the square of the field integrated over all space.",
+   "prerequisites": [
+    "ed-vector-int-by-parts",
+    "ed-gauss-differential",
+    "ed-energy-continuous"
+   ],
+   "related": [
+    "phys-efield-energy-density"
+   ]
+  },
+  {
+   "id": "ed-energy-subtleties",
+   "name": "Explain the subtleties of electrostatic energy",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.4.4",
+   "description": "Account for the infinite self-energy of a point charge, the question of where energy resides, and why energies do not simply add.",
+   "prerequisites": [
+    "ed-energy-field"
+   ]
+  },
+  {
+   "id": "ed-conductor-properties",
+   "name": "State the electrostatic properties of a conductor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.5.1",
+   "description": "Use zero field inside, zero net charge density inside, charge on the surface, constant potential and a perpendicular field just outside.",
+   "prerequisites": [
+    "ed-gauss-integral",
+    "ed-potential-def"
+   ],
+   "related": [
+    "phys-conductor-charges"
+   ]
+  },
+  {
+   "id": "ed-induced-charges",
+   "name": "Predict the charges induced on a conductor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.5.2",
+   "description": "Work out how charge rearranges on a conductor and on the wall of a cavity, and what the outside world can detect.",
+   "prerequisites": [
+    "ed-gauss-sphere",
+    "ed-conductor-properties"
+   ]
+  },
+  {
+   "id": "ed-conductor-surface-field",
+   "name": "Relate the field just outside a conductor to its surface charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.5.3",
+   "description": "Use the field equal to the local surface charge density over the permittivity of free space, directed along the normal.",
+   "prerequisites": [
+    "ed-bc-e-normal",
+    "ed-conductor-properties"
+   ]
+  },
+  {
+   "id": "ed-electrostatic-pressure",
+   "name": "Find the outward force per unit area on a conductor's surface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.5.3",
+   "description": "Average the field above and below a charged surface to get the force on it.",
+   "prerequisites": [
+    "ed-conductor-surface-field"
+   ]
+  },
+  {
+   "id": "ed-capacitance",
+   "name": "Calculate the capacitance of a pair of conductors",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.5.4",
+   "description": "Put opposite charges on two conductors, find the potential difference, and take the ratio for plates, spheres and cylinders.",
+   "prerequisites": [
+    "phys-energy-general",
+    "phys-capacitance-def",
+    "phys-kirchhoff-rules",
+    "ed-gauss-cylinder",
+    "ed-gauss-plane",
+    "ed-potential-from-field",
+    "ed-conductor-properties"
+   ],
+   "related": [
+    "phys-cap-parallel-plate",
+    "phys-cap-geometries"
+   ]
+  },
+  {
+   "id": "ed-capacitor-energy",
+   "name": "Find the energy stored in a capacitor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:2",
+   "section": "2.5.4",
+   "description": "Integrate the work of moving charge from one conductor to the other against the growing potential difference.",
+   "prerequisites": [
+    "ed-work-move-charge",
+    "ed-capacitance"
+   ],
+   "related": [
+    "phys-cap-energy"
+   ]
+  },
+  {
+   "id": "ed-laplace-bvp",
+   "name": "Pose an electrostatics problem as a boundary-value problem",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.1.1",
+   "description": "State the task as solving Laplace's equation in a charge-free region subject to conditions on its boundary.",
+   "prerequisites": [
+    "ed-poisson-eq"
+   ]
+  },
+  {
+   "id": "ed-laplace-1d",
+   "name": "Solve Laplace's equation in one dimension",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.1.2",
+   "description": "Find the straight-line solution and note that it is the average of its neighbours and has no interior maximum or minimum.",
+   "prerequisites": [
+    "ed-laplace-bvp"
+   ]
+  },
+  {
+   "id": "ed-laplace-2d",
+   "name": "Use the averaging property of harmonic functions in two dimensions",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.1.3",
+   "description": "Use the facts that the value at a point is the mean over a surrounding circle and that extremes occur only on the boundary.",
+   "prerequisites": [
+    "ed-laplace-1d"
+   ]
+  },
+  {
+   "id": "ed-laplace-3d-mean",
+   "name": "Apply the mean-value property in three dimensions",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.1.4",
+   "description": "Use the mean over a sphere, and conclude that a charge cannot be held in stable equilibrium by electrostatic forces alone.",
+   "prerequisites": [
+    "ed-potential-point",
+    "ed-laplace-2d"
+   ]
+  },
+  {
+   "id": "ed-uniqueness-first",
+   "name": "Use the first uniqueness theorem",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.1.5",
+   "description": "Argue that a solution of Laplace's equation matching the potential on the boundary is the only one, however it was found.",
+   "prerequisites": [
+    "ed-laplace-3d-mean"
+   ]
+  },
+  {
+   "id": "ed-uniqueness-second",
+   "name": "Use the second uniqueness theorem for conductors",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.1.6",
+   "description": "Argue that the field is fixed once the total charge on each conductor is given.",
+   "prerequisites": [
+    "ed-product-rules",
+    "ed-conductor-properties",
+    "ed-uniqueness-first"
+   ]
+  },
+  {
+   "id": "ed-image-plane",
+   "name": "Solve a point charge near a grounded conducting plane with an image charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.2.1",
+   "description": "Replace the plane by an opposite charge behind it, check the boundary condition, and take the result in the physical region.",
+   "prerequisites": [
+    "ed-conductor-properties",
+    "ed-uniqueness-first"
+   ]
+  },
+  {
+   "id": "ed-image-induced-charge",
+   "name": "Find the induced surface charge from an image solution",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.2.2",
+   "description": "Differentiate the potential at the surface to get the charge density and integrate it for the total.",
+   "prerequisites": [
+    "ed-conductor-surface-field",
+    "ed-image-plane"
+   ]
+  },
+  {
+   "id": "ed-image-force-energy",
+   "name": "Find the force and energy in an image problem",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.2.3",
+   "description": "Get the force from the image charge, and explain why the energy is half that of the real pair of charges.",
+   "prerequisites": [
+    "ed-energy-field",
+    "ed-image-plane"
+   ]
+  },
+  {
+   "id": "ed-image-sphere",
+   "name": "Solve a point charge near a grounded conducting sphere with an image charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.2.4",
+   "description": "Place a smaller opposite charge inside the sphere at the point that makes the surface an equipotential.",
+   "prerequisites": [
+    "ed-image-plane"
+   ]
+  },
+  {
+   "id": "ed-image-other",
+   "name": "Extend the method of images to other arrangements",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.2.4",
+   "description": "Handle a neutral or charged sphere, perpendicular planes and similar cases with extra image charges.",
+   "prerequisites": [
+    "ed-image-sphere"
+   ]
+  },
+  {
+   "id": "ed-separation-idea",
+   "name": "Separate Laplace's equation into ordinary differential equations",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.1",
+   "description": "Try a product of one-variable functions and split the equation with separation constants.",
+   "prerequisites": [
+    "ed-f-ode-second",
+    "ed-laplace-bvp"
+   ]
+  },
+  {
+   "id": "ed-fourier-trick",
+   "name": "Find series coefficients using the orthogonality of sines",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.1",
+   "description": "Multiply by one member of the family and integrate so that every other term drops out.",
+   "prerequisites": [
+    "ed-separation-idea"
+   ]
+  },
+  {
+   "id": "ed-separation-cartesian-2d",
+   "name": "Solve a two-dimensional Cartesian boundary-value problem by separation of variables",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.1",
+   "description": "Choose sinusoidal and exponential factors to fit three walls, then sum a series to fit the fourth.",
+   "prerequisites": [
+    "ed-uniqueness-first",
+    "ed-fourier-trick"
+   ]
+  },
+  {
+   "id": "ed-completeness-orthogonality",
+   "name": "Explain completeness and orthogonality of a set of functions",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.1",
+   "description": "Say what it means for a family of functions to be able to build any function, and to have vanishing overlap integrals.",
+   "prerequisites": [
+    "ed-fourier-trick"
+   ]
+  },
+  {
+   "id": "ed-separation-cartesian-3d",
+   "name": "Solve a three-dimensional Cartesian boundary-value problem by separation of variables",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.1",
+   "description": "Use a double series of products of sines to fit a potential given on one face of a box or pipe.",
+   "prerequisites": [
+    "ed-separation-cartesian-2d"
+   ]
+  },
+  {
+   "id": "ed-separation-spherical",
+   "name": "Separate Laplace's equation in spherical coordinates with axial symmetry",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.2",
+   "description": "Split the equation into a radial part with power-law solutions and an angular part.",
+   "prerequisites": [
+    "ed-spherical-operators",
+    "ed-separation-idea"
+   ]
+  },
+  {
+   "id": "ed-legendre",
+   "name": "Use Legendre polynomials",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.2",
+   "description": "Recognise the first few polynomials in the cosine of the polar angle, and use their orthogonality to find coefficients.",
+   "prerequisites": [
+    "ed-completeness-orthogonality",
+    "ed-separation-spherical"
+   ]
+  },
+  {
+   "id": "ed-laplace-sphere",
+   "name": "Find the potential inside or outside a sphere from its value on the surface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.2",
+   "description": "Keep the radial powers that stay finite in the region of interest and match the given surface potential.",
+   "prerequisites": [
+    "ed-uniqueness-first",
+    "ed-legendre"
+   ]
+  },
+  {
+   "id": "ed-laplace-sphere-charge",
+   "name": "Find the potential of a surface charge on a sphere by matching inside and outside",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.2",
+   "description": "Join the interior and exterior series using continuity and the jump in the radial derivative.",
+   "prerequisites": [
+    "ed-bc-potential",
+    "ed-laplace-sphere"
+   ]
+  },
+  {
+   "id": "ed-conducting-sphere-uniform-field",
+   "name": "Solve an uncharged conducting sphere placed in a uniform field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.3.2",
+   "description": "Fit the uniform field far away and constant potential on the sphere, and find the induced charge.",
+   "prerequisites": [
+    "ed-conductor-properties",
+    "ed-laplace-sphere"
+   ]
+  },
+  {
+   "id": "ed-multipole-expansion",
+   "name": "Expand the potential far from a localised charge distribution",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.4.1",
+   "description": "Write the potential as a series in inverse powers of distance: monopole, dipole, quadrupole and beyond.",
+   "prerequisites": [
+    "calc-taylor-physics",
+    "ed-potential-continuous",
+    "ed-legendre"
+   ]
+  },
+  {
+   "id": "ed-quadrupole-term",
+   "name": "Recognise quadrupole and higher terms of the expansion",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.4.1",
+   "description": "Identify arrangements whose leading term falls off as the inverse cube or faster.",
+   "prerequisites": [
+    "ed-multipole-expansion"
+   ]
+  },
+  {
+   "id": "ed-monopole-term",
+   "name": "Identify the monopole term",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.4.2",
+   "description": "Use the total charge as the leading approximation at large distance.",
+   "prerequisites": [
+    "ed-multipole-expansion"
+   ]
+  },
+  {
+   "id": "ed-dipole-moment",
+   "name": "Calculate the dipole moment of a charge distribution",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.4.2",
+   "description": "Sum or integrate charge times position to get a vector.",
+   "prerequisites": [
+    "ed-multipole-expansion"
+   ]
+  },
+  {
+   "id": "ed-dipole-potential",
+   "name": "Write the potential of a dipole",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.4.2",
+   "description": "Express the dipole term through the moment dotted into the radial unit vector over the distance squared.",
+   "prerequisites": [
+    "ed-dipole-moment"
+   ]
+  },
+  {
+   "id": "ed-pure-physical-dipole",
+   "name": "Distinguish a physical dipole from an ideal one",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.4.2",
+   "description": "Treat two real charges as a point dipole only far away, with the ideal dipole as the limit of shrinking separation at fixed moment.",
+   "prerequisites": [
+    "ed-dipole-potential"
+   ]
+  },
+  {
+   "id": "ed-multipole-origin",
+   "name": "Find how multipole moments depend on the choice of origin",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.4.3",
+   "description": "Show that the dipole moment is independent of the origin only when the total charge is zero.",
+   "prerequisites": [
+    "ed-monopole-term",
+    "ed-dipole-moment"
+   ]
+  },
+  {
+   "id": "ed-dipole-field",
+   "name": "Find the electric field of a dipole",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:3",
+   "section": "3.4.4",
+   "description": "Take the gradient of the dipole potential in spherical coordinates, or write it in coordinate-free form.",
+   "prerequisites": [
+    "ed-dipole-potential"
+   ],
+   "related": [
+    "phys-dipole-field"
+   ]
+  },
+  {
+   "id": "ed-dielectric-concept",
+   "name": "Distinguish a dielectric from a conductor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.1.1",
+   "description": "Describe a material whose charges are tied to atoms and can shift but not flow.",
+   "prerequisites": [
+    "ed-conductor-properties"
+   ]
+  },
+  {
+   "id": "ed-induced-dipole",
+   "name": "Use atomic polarisability",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.1.2",
+   "description": "Relate the dipole moment an atom acquires to the applied field, and estimate the constant from a simple atomic model.",
+   "prerequisites": [
+    "ed-gauss-sphere",
+    "ed-dipole-moment",
+    "ed-dielectric-concept"
+   ]
+  },
+  {
+   "id": "ed-polarizability-tensor",
+   "name": "Describe the polarisability of a molecule with a tensor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.1.2",
+   "description": "Handle molecules that polarise more easily in some directions, so the moment need not be parallel to the field.",
+   "prerequisites": [
+    "ed-vec-transform",
+    "ed-induced-dipole"
+   ]
+  },
+  {
+   "id": "ed-dipole-torque",
+   "name": "Find the torque on a dipole in an electric field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.1.3",
+   "description": "Use the moment crossed into the field, which turns a polar molecule to line up with the field.",
+   "prerequisites": [
+    "phys-ang-momentum-cons",
+    "ed-dipole-moment"
+   ],
+   "related": [
+    "phys-dipole-torque"
+   ]
+  },
+  {
+   "id": "ed-dipole-force",
+   "name": "Find the force on a dipole in a non-uniform field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.1.3",
+   "description": "Use the moment acting through del on the field, which vanishes when the field is uniform.",
+   "prerequisites": [
+    "ed-dipole-torque"
+   ]
+  },
+  {
+   "id": "ed-dipole-energy",
+   "name": "Find the energy of a dipole in an electric field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.1.3",
+   "description": "Use minus the moment dotted into the field, lowest when the two are aligned.",
+   "prerequisites": [
+    "ed-work-move-charge",
+    "ed-dipole-torque"
+   ]
+  },
+  {
+   "id": "ed-polarization",
+   "name": "Define polarisation as dipole moment per unit volume",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.1.4",
+   "description": "Describe a polarised material by a vector field, whichever mechanism produced it.",
+   "prerequisites": [
+    "ed-induced-dipole",
+    "ed-dipole-torque"
+   ]
+  },
+  {
+   "id": "ed-bound-charges",
+   "name": "Calculate bound surface and volume charges",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.2.1",
+   "description": "Replace a polarised object by a surface charge equal to the normal component of the polarisation and a volume charge equal to minus its divergence.",
+   "prerequisites": [
+    "ed-vector-int-by-parts",
+    "ed-dipole-potential",
+    "ed-polarization"
+   ],
+   "related": [
+    "phys-induced-charge-model"
+   ]
+  },
+  {
+   "id": "ed-field-polarized-object",
+   "name": "Find the field of a polarised object from its bound charges",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.2.1",
+   "description": "Treat the bound charges as ordinary sources, as for a uniformly polarised sphere.",
+   "prerequisites": [
+    "ed-laplace-sphere-charge",
+    "ed-bound-charges"
+   ]
+  },
+  {
+   "id": "ed-bound-charge-meaning",
+   "name": "Explain bound charge as a real accumulation of charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.2.2",
+   "description": "Picture the ends of lined-up dipoles that fail to cancel at a surface or where the polarisation varies.",
+   "prerequisites": [
+    "ed-bound-charges"
+   ]
+  },
+  {
+   "id": "ed-macroscopic-field",
+   "name": "Explain the macroscopic field inside matter",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.2.3",
+   "description": "Justify using the dipole formula inside a dielectric by averaging the true field over regions holding many atoms.",
+   "prerequisites": [
+    "ed-dipole-field",
+    "ed-field-polarized-object"
+   ]
+  },
+  {
+   "id": "ed-displacement-d",
+   "name": "Use the electric displacement and Gauss's law for free charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.3.1",
+   "description": "Combine field and polarisation into a quantity whose divergence is the free charge density alone.",
+   "prerequisites": [
+    "ed-bound-charges"
+   ],
+   "related": [
+    "phys-gauss-dielectric"
+   ]
+  },
+  {
+   "id": "ed-gauss-d-symmetry",
+   "name": "Find the displacement in a symmetric problem from the free charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.3.1",
+   "description": "Apply Gauss's law for the displacement with a symmetric surface, before the polarisation is known.",
+   "prerequisites": [
+    "ed-gauss-cylinder",
+    "ed-displacement-d"
+   ]
+  },
+  {
+   "id": "ed-d-vs-e",
+   "name": "Explain why the displacement is not fixed by free charge alone",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.3.2",
+   "description": "Note that the displacement can have a curl, so it has no potential and no Coulomb-style formula in general.",
+   "prerequisites": [
+    "ed-helmholtz",
+    "ed-displacement-d"
+   ]
+  },
+  {
+   "id": "ed-bc-dielectric",
+   "name": "Apply boundary conditions for the displacement and field at an interface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.3.3",
+   "description": "Use the jump in the normal displacement equal to the free surface charge, alongside the conditions on the field.",
+   "prerequisites": [
+    "ed-bc-e-normal",
+    "ed-bc-e-tangential",
+    "ed-displacement-d"
+   ]
+  },
+  {
+   "id": "ed-crystal-ambiguity",
+   "name": "Explain the ambiguity of polarisation in a crystal",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.3.4",
+   "description": "Show that different ways of grouping charges into cells of a crystal give different polarisations but the same physics.",
+   "prerequisites": [
+    "ed-bound-charge-meaning"
+   ]
+  },
+  {
+   "id": "ed-linear-dielectric",
+   "name": "Use susceptibility, permittivity and dielectric constant",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.4.1",
+   "description": "Relate polarisation and displacement to the field by constants for a material that responds in proportion.",
+   "prerequisites": [
+    "ed-displacement-d"
+   ]
+  },
+  {
+   "id": "ed-linear-dielectric-solve",
+   "name": "Find the fields in a linear dielectric from the free charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.4.1",
+   "description": "Get the displacement first, then the field, polarisation and bound charge, and see the field reduced by the dielectric constant.",
+   "prerequisites": [
+    "ed-gauss-d-symmetry",
+    "ed-linear-dielectric"
+   ]
+  },
+  {
+   "id": "ed-capacitor-dielectric",
+   "name": "Find the capacitance of a capacitor filled with a dielectric",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.4.1",
+   "description": "Show that filling a capacitor multiplies its capacitance by the dielectric constant.",
+   "prerequisites": [
+    "ed-capacitance",
+    "ed-linear-dielectric-solve"
+   ],
+   "related": [
+    "phys-dielectric"
+   ]
+  },
+  {
+   "id": "ed-dielectric-bvp",
+   "name": "Solve a boundary-value problem with a linear dielectric",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.4.2",
+   "description": "Solve Laplace's equation in each region and join the pieces at the interface, as for a dielectric sphere in a uniform field.",
+   "prerequisites": [
+    "ed-conducting-sphere-uniform-field",
+    "ed-bc-dielectric",
+    "ed-linear-dielectric"
+   ]
+  },
+  {
+   "id": "ed-dielectric-image",
+   "name": "Use an image charge for a point charge near a dielectric surface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.4.2",
+   "description": "Find the bound charge induced on a flat dielectric surface and the force on the charge.",
+   "prerequisites": [
+    "ed-image-plane",
+    "ed-dielectric-bvp"
+   ]
+  },
+  {
+   "id": "ed-dielectric-energy",
+   "name": "Find the energy stored in a dielectric system",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.4.3",
+   "description": "Use half the displacement dotted into the field, counting the work done on free charge only.",
+   "prerequisites": [
+    "ed-energy-field",
+    "ed-linear-dielectric"
+   ]
+  },
+  {
+   "id": "ed-dielectric-force",
+   "name": "Find the force on a dielectric from the change in stored energy",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrostatics",
+   "chapter": "electrodynamics:4",
+   "section": "4.4.4",
+   "description": "Differentiate the energy with respect to position, as for a slab drawn into a capacitor, taking care over what is held fixed.",
+   "prerequisites": [
+    "ed-capacitor-energy",
+    "ed-capacitor-dielectric",
+    "ed-dielectric-energy"
+   ]
+  },
+  {
+   "id": "ed-magnetic-field-concept",
+   "name": "Describe how currents produce and respond to magnetic fields",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.1.1",
+   "description": "Recognise attraction and repulsion between currents as the work of a second field, circling each wire.",
+   "prerequisites": [
+    "phys-b-straight-wire",
+    "ed-source-test-charges"
+   ]
+  },
+  {
+   "id": "ed-lorentz-force",
+   "name": "Apply the Lorentz force law",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.1.2",
+   "description": "Find the force on a charge from the electric field plus its velocity crossed into the magnetic field.",
+   "prerequisites": [
+    "ed-cross-product",
+    "ed-efield-discrete",
+    "ed-magnetic-field-concept"
+   ]
+  },
+  {
+   "id": "ed-cyclotron-motion",
+   "name": "Analyse circular and helical motion in a uniform magnetic field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.1.2",
+   "description": "Relate momentum, charge, field and radius, and add a steady drift along the field.",
+   "prerequisites": [
+    "phys-circ-dynamics",
+    "ed-lorentz-force"
+   ],
+   "related": [
+    "phys-cyclotron-motion",
+    "phys-helical-motion"
+   ]
+  },
+  {
+   "id": "ed-crossed-fields-motion",
+   "name": "Analyse the motion of a charge in crossed electric and magnetic fields",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.1.2",
+   "description": "Solve the coupled equations of motion to get a cycloid.",
+   "prerequisites": [
+    "ed-f-ode-second",
+    "ed-cyclotron-motion"
+   ]
+  },
+  {
+   "id": "ed-magnetic-no-work",
+   "name": "Show that magnetic forces do no work",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.1.2",
+   "description": "Use the force being perpendicular to the velocity: it can turn a charge but not change its speed.",
+   "prerequisites": [
+    "phys-energy-general",
+    "ed-lorentz-force"
+   ]
+  },
+  {
+   "id": "ed-line-current",
+   "name": "Describe a current in a wire and the magnetic force on it",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.1.3",
+   "description": "Treat current as charge per unit time passing a point and integrate the force along the wire.",
+   "prerequisites": [
+    "phys-energy-general",
+    "phys-capacitance-def",
+    "phys-kirchhoff-rules",
+    "ed-line-integral",
+    "ed-lorentz-force"
+   ],
+   "related": [
+    "phys-force-on-wire"
+   ]
+  },
+  {
+   "id": "ed-surface-current",
+   "name": "Use surface current density",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.1.3",
+   "description": "Describe charge flowing over a surface by current per unit width.",
+   "prerequisites": [
+    "ed-charge-densities",
+    "ed-line-current"
+   ]
+  },
+  {
+   "id": "ed-volume-current",
+   "name": "Use volume current density",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.1.3",
+   "description": "Describe charge flowing through a volume by current per unit area, and get the total current as a flux.",
+   "prerequisites": [
+    "ed-surface-current"
+   ]
+  },
+  {
+   "id": "ed-continuity-eq",
+   "name": "Derive the continuity equation",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.1.3",
+   "description": "Express local conservation of charge: the divergence of the current density is minus the rate of change of charge density.",
+   "prerequisites": [
+    "ed-divergence-theorem",
+    "ed-volume-current"
+   ]
+  },
+  {
+   "id": "ed-steady-currents",
+   "name": "Define steady currents and the domain of magnetostatics",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.2.1",
+   "description": "Require charge and current densities that do not change in time, so the current density has no divergence.",
+   "prerequisites": [
+    "ed-continuity-eq"
+   ]
+  },
+  {
+   "id": "ed-biot-savart",
+   "name": "Apply the Biot-Savart law to a line current",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.2.2",
+   "description": "Integrate the current element crossed into the separation unit vector over the distance squared.",
+   "prerequisites": [
+    "ed-steady-currents"
+   ]
+  },
+  {
+   "id": "ed-b-straight-wire",
+   "name": "Find the magnetic field of a straight wire",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.2.2",
+   "description": "Integrate along a finite segment and take the infinite-wire limit.",
+   "prerequisites": [
+    "ed-biot-savart"
+   ]
+  },
+  {
+   "id": "ed-b-loop-axis",
+   "name": "Find the magnetic field on the axis of a circular loop",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.2.2",
+   "description": "Integrate round the loop, keeping only the axial components.",
+   "prerequisites": [
+    "ed-biot-savart"
+   ],
+   "related": [
+    "phys-b-loop"
+   ]
+  },
+  {
+   "id": "ed-force-between-wires",
+   "name": "Find the force between parallel currents",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.2.2",
+   "description": "Combine one wire's field with the force law on the other to get the force per unit length.",
+   "prerequisites": [
+    "ed-b-straight-wire"
+   ],
+   "related": [
+    "phys-force-parallel-wires"
+   ]
+  },
+  {
+   "id": "ed-biot-savart-distributed",
+   "name": "Apply the Biot-Savart law to surface and volume currents",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.2.2",
+   "description": "Replace the line integral by an integral over a surface or volume carrying current.",
+   "prerequisites": [
+    "ed-biot-savart"
+   ]
+  },
+  {
+   "id": "ed-curl-b-straight",
+   "name": "Find the circulation of the field around a straight wire",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.3.1",
+   "description": "Show the line integral round any loop is the permeability of free space times the current through it.",
+   "prerequisites": [
+    "ed-stokes-theorem",
+    "ed-cylindrical-elements",
+    "ed-b-straight-wire"
+   ]
+  },
+  {
+   "id": "ed-div-b",
+   "name": "Show that the magnetic field has zero divergence",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.3.2",
+   "description": "Take the divergence of the Biot-Savart integral.",
+   "prerequisites": [
+    "ed-product-rules",
+    "ed-biot-savart-distributed"
+   ]
+  },
+  {
+   "id": "ed-curl-b",
+   "name": "Derive the curl of the magnetic field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.3.2",
+   "description": "Take the curl of the Biot-Savart integral to get the permeability of free space times the current density.",
+   "prerequisites": [
+    "ed-product-rules",
+    "ed-delta-point-source",
+    "ed-biot-savart-distributed",
+    "ed-curl-b-straight"
+   ]
+  },
+  {
+   "id": "ed-ampere-law",
+   "name": "State Ampere's law in integral form",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.3.3",
+   "description": "Relate the line integral of the field round a loop to the current passing through it, with the right-hand rule for sign.",
+   "prerequisites": [
+    "ed-curl-b"
+   ],
+   "related": [
+    "phys-ampere-law"
+   ]
+  },
+  {
+   "id": "ed-ampere-wire",
+   "name": "Use Ampere's law for a straight wire",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.3.3",
+   "description": "Find the field inside and outside a long wire from circular loops.",
+   "prerequisites": [
+    "ed-ampere-law"
+   ],
+   "related": [
+    "phys-ampere-conductor"
+   ]
+  },
+  {
+   "id": "ed-ampere-sheet",
+   "name": "Use Ampere's law for a plane sheet of current",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.3.3",
+   "description": "Find the uniform field on each side of an infinite sheet from a rectangular loop.",
+   "prerequisites": [
+    "ed-ampere-law"
+   ]
+  },
+  {
+   "id": "ed-ampere-solenoid",
+   "name": "Use Ampere's law for a long solenoid",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.3.3",
+   "description": "Show the field is uniform inside and zero outside.",
+   "prerequisites": [
+    "ed-ampere-law"
+   ],
+   "related": [
+    "phys-ampere-solenoid"
+   ]
+  },
+  {
+   "id": "ed-ampere-toroid",
+   "name": "Use Ampere's law for a toroidal coil",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.3.3",
+   "description": "Show the field is confined to the coil and falls off inversely with distance from the axis.",
+   "prerequisites": [
+    "ed-ampere-solenoid"
+   ]
+  },
+  {
+   "id": "ed-magneto-electro-compare",
+   "name": "Compare the equations of magnetostatics and electrostatics",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.3.4",
+   "description": "Set the two pairs of divergence and curl equations side by side and note the absence of magnetic charge.",
+   "prerequisites": [
+    "ed-helmholtz",
+    "ed-gauss-differential",
+    "ed-curl-e",
+    "ed-div-b",
+    "ed-curl-b"
+   ]
+  },
+  {
+   "id": "ed-vector-potential",
+   "name": "Define the magnetic vector potential",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.4.1",
+   "description": "Write the field as a curl and use the freedom left over to make the potential divergence-free.",
+   "prerequisites": [
+    "ed-vector-potential-theorem",
+    "ed-div-b"
+   ]
+  },
+  {
+   "id": "ed-vector-potential-poisson",
+   "name": "Solve for the vector potential of a localised current",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.4.1",
+   "description": "Reduce Ampere's law to a Poisson equation for each component and write the solution as an integral over the current.",
+   "prerequisites": [
+    "ed-poisson-eq",
+    "ed-potential-continuous",
+    "ed-curl-b",
+    "ed-vector-potential"
+   ]
+  },
+  {
+   "id": "ed-vector-potential-calc",
+   "name": "Calculate the vector potential in a symmetric problem",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.4.1",
+   "description": "Integrate over the current, or use the flux through a loop, as for a spinning charged shell or a solenoid.",
+   "prerequisites": [
+    "ed-ampere-solenoid",
+    "ed-vector-potential-poisson"
+   ]
+  },
+  {
+   "id": "ed-bc-magnetostatic",
+   "name": "Find the jump in the magnetic field across a surface current",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.4.2",
+   "description": "Show the normal component is continuous and the tangential component changes by the permeability of free space times the surface current.",
+   "prerequisites": [
+    "ed-div-b",
+    "ed-ampere-sheet"
+   ]
+  },
+  {
+   "id": "ed-bc-vector-potential",
+   "name": "Apply boundary conditions to the vector potential",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.4.2",
+   "description": "Use a continuous potential whose normal derivative jumps at a surface current.",
+   "prerequisites": [
+    "ed-vector-potential",
+    "ed-bc-magnetostatic"
+   ]
+  },
+  {
+   "id": "ed-magnetic-multipole",
+   "name": "Expand the vector potential of a current loop in multipoles",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.4.3",
+   "description": "Expand in inverse powers of distance and show the monopole term always vanishes.",
+   "prerequisites": [
+    "ed-multipole-expansion",
+    "ed-vector-potential-poisson"
+   ]
+  },
+  {
+   "id": "ed-magnetic-dipole-moment",
+   "name": "Calculate a magnetic dipole moment",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.4.3",
+   "description": "Use current times vector area for a loop.",
+   "prerequisites": [
+    "ed-magnetic-multipole"
+   ]
+  },
+  {
+   "id": "ed-magnetic-dipole-field",
+   "name": "Find the vector potential and field of a magnetic dipole",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:5",
+   "section": "5.4.3",
+   "description": "Write the dipole potential and take its curl, noting the same shape as the field of an electric dipole.",
+   "prerequisites": [
+    "ed-dipole-field",
+    "ed-magnetic-dipole-moment"
+   ]
+  },
+  {
+   "id": "ed-magnetic-material-types",
+   "name": "Distinguish diamagnets, paramagnets and ferromagnets",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.1.1",
+   "description": "Classify materials by whether they magnetise against the applied field, along it, or stay magnetised without it.",
+   "prerequisites": [
+    "ed-magnetic-dipole-moment"
+   ],
+   "related": [
+    "phys-magnetic-materials"
+   ]
+  },
+  {
+   "id": "ed-mag-dipole-torque",
+   "name": "Find the torque on a magnetic dipole",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.1.2",
+   "description": "Use the moment crossed into the field, found from the forces on the sides of a current loop.",
+   "prerequisites": [
+    "phys-ang-momentum-cons",
+    "ed-magnetic-dipole-moment"
+   ],
+   "related": [
+    "phys-loop-torque"
+   ]
+  },
+  {
+   "id": "ed-mag-dipole-force",
+   "name": "Find the force on a magnetic dipole in a non-uniform field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.1.2",
+   "description": "Use the gradient of the moment dotted into the field, which vanishes when the field is uniform.",
+   "prerequisites": [
+    "ed-mag-dipole-torque"
+   ]
+  },
+  {
+   "id": "ed-paramagnetism-mechanism",
+   "name": "Explain paramagnetism by the alignment of atomic dipoles",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.1.2",
+   "description": "Describe how the torque lines up the moments of unpaired electrons with the field.",
+   "prerequisites": [
+    "ed-magnetic-material-types",
+    "ed-mag-dipole-torque"
+   ]
+  },
+  {
+   "id": "ed-diamagnetism-mechanism",
+   "name": "Explain diamagnetism by the change in orbital motion",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.1.3",
+   "description": "Show that switching on a field alters an orbiting electron's speed so as to give a moment opposite to the field.",
+   "prerequisites": [
+    "ed-cyclotron-motion",
+    "ed-magnetic-material-types"
+   ]
+  },
+  {
+   "id": "ed-magnetization",
+   "name": "Define magnetisation as magnetic dipole moment per unit volume",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.1.4",
+   "description": "Describe a magnetised material by a vector field, whichever mechanism produced it.",
+   "prerequisites": [
+    "ed-paramagnetism-mechanism",
+    "ed-diamagnetism-mechanism"
+   ]
+  },
+  {
+   "id": "ed-bound-currents",
+   "name": "Calculate bound surface and volume currents",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.2.1",
+   "description": "Replace a magnetised object by a volume current equal to the curl of the magnetisation and a surface current equal to the magnetisation crossed into the normal.",
+   "prerequisites": [
+    "ed-vector-int-by-parts",
+    "ed-magnetic-dipole-field",
+    "ed-magnetization"
+   ]
+  },
+  {
+   "id": "ed-field-magnetized-object",
+   "name": "Find the field of a magnetised object from its bound currents",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.2.1",
+   "description": "Treat the bound currents as ordinary sources, as for a uniformly magnetised sphere or cylinder.",
+   "prerequisites": [
+    "ed-vector-potential-calc",
+    "ed-bound-currents"
+   ]
+  },
+  {
+   "id": "ed-bound-current-meaning",
+   "name": "Explain bound current as a real flow of charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.2.2",
+   "description": "Picture neighbouring atomic current loops cancelling inside and leaving a ribbon of current at the edge.",
+   "prerequisites": [
+    "ed-bound-currents"
+   ]
+  },
+  {
+   "id": "ed-macroscopic-b",
+   "name": "Explain the macroscopic magnetic field inside matter",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.2.3",
+   "description": "Justify using the dipole formula inside a material by averaging over regions holding many atoms.",
+   "prerequisites": [
+    "ed-field-magnetized-object"
+   ]
+  },
+  {
+   "id": "ed-h-field",
+   "name": "Use the auxiliary field and Ampere's law for free current",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.3.1",
+   "description": "Combine field and magnetisation into a quantity whose curl is the free current density alone.",
+   "prerequisites": [
+    "ed-ampere-law",
+    "ed-bound-currents"
+   ]
+  },
+  {
+   "id": "ed-ampere-h-symmetry",
+   "name": "Find the auxiliary field in a symmetric problem from the free current",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.3.1",
+   "description": "Apply Ampere's law for the auxiliary field with a symmetric loop, before the magnetisation is known.",
+   "prerequisites": [
+    "ed-ampere-wire",
+    "ed-h-field"
+   ]
+  },
+  {
+   "id": "ed-h-vs-b",
+   "name": "Explain why the auxiliary field is not fixed by free current alone",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.3.2",
+   "description": "Note that the auxiliary field can have a divergence wherever the magnetisation does.",
+   "prerequisites": [
+    "ed-helmholtz",
+    "ed-h-field"
+   ]
+  },
+  {
+   "id": "ed-bc-magnetic-matter",
+   "name": "Apply boundary conditions for the magnetic and auxiliary fields at an interface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.3.3",
+   "description": "Use the jump in the tangential auxiliary field equal to the free surface current, alongside continuity of the normal magnetic field.",
+   "prerequisites": [
+    "ed-bc-magnetostatic",
+    "ed-h-field"
+   ]
+  },
+  {
+   "id": "ed-linear-magnetic",
+   "name": "Use magnetic susceptibility and permeability",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.4.1",
+   "description": "Relate magnetisation and magnetic field to the auxiliary field by constants for a material that responds in proportion.",
+   "prerequisites": [
+    "ed-h-field"
+   ]
+  },
+  {
+   "id": "ed-linear-magnetic-solve",
+   "name": "Find the fields in a linear magnetic material from the free current",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.4.1",
+   "description": "Get the auxiliary field first, then the magnetic field, magnetisation and bound currents, as for a filled solenoid.",
+   "prerequisites": [
+    "ed-ampere-solenoid",
+    "ed-ampere-h-symmetry",
+    "ed-linear-magnetic"
+   ]
+  },
+  {
+   "id": "ed-magnetic-bvp",
+   "name": "Solve a boundary-value problem with a linear magnetic material",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.4.1",
+   "description": "Where no free current flows, use a scalar potential for the auxiliary field and join the regions at the interface.",
+   "prerequisites": [
+    "ed-dielectric-bvp",
+    "ed-bc-magnetic-matter",
+    "ed-linear-magnetic"
+   ]
+  },
+  {
+   "id": "ed-ferromagnet-domains",
+   "name": "Explain ferromagnetism with domains",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.4.2",
+   "description": "Describe neighbouring moments that align of their own accord within domains, and how an applied field moves the domain walls.",
+   "prerequisites": [
+    "ed-paramagnetism-mechanism"
+   ]
+  },
+  {
+   "id": "ed-hysteresis",
+   "name": "Read a hysteresis loop",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.4.2",
+   "description": "Follow magnetisation against applied field round a cycle, with saturation and a remnant magnetisation that depends on history.",
+   "prerequisites": [
+    "ed-h-field",
+    "ed-ferromagnet-domains"
+   ]
+  },
+  {
+   "id": "ed-curie-point",
+   "name": "Describe the Curie temperature",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-magnetostatics",
+   "chapter": "electrodynamics:6",
+   "section": "6.4.2",
+   "description": "Know that above a sharp temperature thermal motion destroys the alignment and the material becomes paramagnetic.",
+   "prerequisites": [
+    "ed-ferromagnet-domains"
+   ]
+  },
+  {
+   "id": "ed-ohm-law-local",
+   "name": "Apply Ohm's law for current density",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.1",
+   "description": "Relate current density to the force per unit charge through the conductivity of the material.",
+   "prerequisites": [
+    "ed-volume-current"
+   ],
+   "related": [
+    "phys-drift-velocity",
+    "phys-resistivity"
+   ]
+  },
+  {
+   "id": "ed-resistance-calc",
+   "name": "Calculate the resistance of a conductor from its shape",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.1",
+   "description": "Find the field and current between two electrodes and take the ratio of potential difference to current.",
+   "prerequisites": [
+    "ed-gauss-cylinder",
+    "ed-potential-from-field",
+    "ed-ohm-law-local"
+   ],
+   "related": [
+    "phys-resistance-geometry"
+   ]
+  },
+  {
+   "id": "ed-steady-current-field",
+   "name": "Find the field inside a conductor carrying steady current",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.1",
+   "description": "Show the charge density inside a uniform conductor is zero, so the potential obeys Laplace's equation.",
+   "prerequisites": [
+    "ed-laplace-bvp",
+    "ed-steady-currents",
+    "ed-ohm-law-local"
+   ]
+  },
+  {
+   "id": "ed-drude-picture",
+   "name": "Explain Ohm's law by collisions of the charge carriers",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.1",
+   "description": "Account for a steady drift speed, rather than steady acceleration, from frequent collisions.",
+   "prerequisites": [
+    "ed-ohm-law-local"
+   ],
+   "related": [
+    "phys-metallic-conduction"
+   ]
+  },
+  {
+   "id": "ed-joule-heating",
+   "name": "Calculate the power dissipated in a resistor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.1",
+   "description": "Find the rate at which the field does work on the moving charges, which appears as heat.",
+   "prerequisites": [
+    "ed-work-move-charge",
+    "ed-ohm-law-local"
+   ],
+   "related": [
+    "phys-electric-power"
+   ]
+  },
+  {
+   "id": "ed-emf-def",
+   "name": "Define electromotive force",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.2",
+   "description": "Take the line integral round a circuit of the force per unit charge, to which only the source contributes.",
+   "prerequisites": [
+    "ed-curl-e",
+    "ed-ohm-law-local"
+   ]
+  },
+  {
+   "id": "ed-motional-emf",
+   "name": "Calculate a motional emf",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.3",
+   "description": "Find the emf when a wire moves through a magnetic field, from the magnetic force on its charges.",
+   "prerequisites": [
+    "ed-emf-def"
+   ],
+   "related": [
+    "phys-motional-emf"
+   ]
+  },
+  {
+   "id": "ed-b-flux",
+   "name": "Calculate the magnetic flux through a loop",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.3",
+   "description": "Integrate the field over any surface spanning the loop, the choice of surface making no difference.",
+   "prerequisites": [
+    "ed-div-b"
+   ],
+   "related": [
+    "phys-magnetic-flux"
+   ]
+  },
+  {
+   "id": "ed-flux-rule",
+   "name": "Use the flux rule for a moving loop",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.3",
+   "description": "Get the emf as minus the rate of change of flux through the circuit, with a consistent sign convention.",
+   "prerequisites": [
+    "ed-motional-emf",
+    "ed-b-flux"
+   ]
+  },
+  {
+   "id": "ed-motional-energy",
+   "name": "Identify what does the work in a generator",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.1.3",
+   "description": "Trace the energy to whoever pulls the wire, the magnetic force only redirecting it.",
+   "prerequisites": [
+    "ed-magnetic-no-work",
+    "ed-motional-emf"
+   ],
+   "related": [
+    "phys-slidewire-energy"
+   ]
+  },
+  {
+   "id": "ed-faraday-law",
+   "name": "State Faraday's law in integral and differential form",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.2.1",
+   "description": "Recognise that a changing magnetic field induces an electric field whose curl is minus the rate of change of the magnetic field.",
+   "prerequisites": [
+    "ed-flux-rule"
+   ],
+   "related": [
+    "phys-faraday-law"
+   ]
+  },
+  {
+   "id": "ed-lenz-law",
+   "name": "Find the direction of an induced current",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.2.1",
+   "description": "Use the rule that the induced current flows so as to oppose the change in flux.",
+   "prerequisites": [
+    "phys-lenz-law",
+    "ed-faraday-law"
+   ]
+  },
+  {
+   "id": "ed-induced-efield",
+   "name": "Find an induced electric field by analogy with Ampere's law",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.2.2",
+   "description": "Exploit symmetry and a suitable loop, with the changing flux playing the part of enclosed current.",
+   "prerequisites": [
+    "ed-ampere-wire",
+    "ed-ampere-solenoid",
+    "ed-faraday-law"
+   ],
+   "related": [
+    "phys-induced-efield"
+   ]
+  },
+  {
+   "id": "ed-quasistatic",
+   "name": "Judge when the quasistatic approximation holds",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.2.2",
+   "description": "Use magnetostatic formulas for slowly changing currents and say when that breaks down.",
+   "prerequisites": [
+    "ed-induced-efield"
+   ]
+  },
+  {
+   "id": "ed-mutual-inductance",
+   "name": "Calculate a mutual inductance",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.2.3",
+   "description": "Find the flux through one loop per unit current in another, and show the result is the same either way round.",
+   "prerequisites": [
+    "ed-vector-potential-calc",
+    "ed-faraday-law"
+   ],
+   "related": [
+    "phys-mutual-inductance"
+   ]
+  },
+  {
+   "id": "ed-self-inductance",
+   "name": "Calculate a self-inductance and the back emf",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.2.3",
+   "description": "Find the flux through a circuit per unit of its own current, and the emf that opposes a change in that current.",
+   "prerequisites": [
+    "ed-lenz-law",
+    "ed-mutual-inductance"
+   ],
+   "related": [
+    "phys-self-inductance"
+   ]
+  },
+  {
+   "id": "ed-rl-circuit",
+   "name": "Find how current builds up in a circuit with inductance and resistance",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.2.3",
+   "description": "Solve the first-order equation for the current and identify the time constant.",
+   "prerequisites": [
+    "calc-separable",
+    "calc-linear-de",
+    "ed-self-inductance"
+   ],
+   "related": [
+    "phys-rl-circuit"
+   ]
+  },
+  {
+   "id": "ed-magnetic-energy-circuit",
+   "name": "Find the energy stored in a current-carrying circuit",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.2.4",
+   "description": "Integrate the work done against the back emf while the current is built up.",
+   "prerequisites": [
+    "ed-work-move-charge",
+    "ed-self-inductance"
+   ],
+   "related": [
+    "phys-inductor-energy"
+   ]
+  },
+  {
+   "id": "ed-magnetic-energy-field",
+   "name": "Express magnetic energy as an integral over the field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.2.4",
+   "description": "Rewrite the energy as the square of the magnetic field integrated over all space.",
+   "prerequisites": [
+    "ed-vector-int-by-parts",
+    "ed-magnetic-energy-circuit"
+   ],
+   "related": [
+    "phys-bfield-energy-density"
+   ]
+  },
+  {
+   "id": "ed-pre-maxwell-inconsistency",
+   "name": "Show that Ampere's law fails for changing currents",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.3.1",
+   "description": "Take the divergence of each curl equation and find a contradiction with charge conservation.",
+   "prerequisites": [
+    "ed-second-deriv-identities",
+    "ed-gauss-differential",
+    "ed-curl-b",
+    "ed-faraday-law"
+   ]
+  },
+  {
+   "id": "ed-displacement-current",
+   "name": "Add the displacement-current term to Ampere's law",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.3.2",
+   "description": "Include the rate of change of the electric field as a source of magnetic field, which restores consistency.",
+   "prerequisites": [
+    "ed-pre-maxwell-inconsistency"
+   ],
+   "related": [
+    "phys-displacement-current"
+   ]
+  },
+  {
+   "id": "ed-displacement-current-capacitor",
+   "name": "Apply the displacement current to a charging capacitor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.3.2",
+   "description": "Find the magnetic field between the plates, and show any surface spanning the loop gives the same answer.",
+   "prerequisites": [
+    "ed-capacitance",
+    "ed-ampere-wire",
+    "ed-displacement-current"
+   ]
+  },
+  {
+   "id": "ed-maxwell-equations",
+   "name": "State Maxwell's equations",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.3.3",
+   "description": "Write the four field equations, with the force law and charge conservation, as the complete basis of the subject.",
+   "prerequisites": [
+    "ed-displacement-current"
+   ],
+   "related": [
+    "phys-maxwell-equations"
+   ]
+  },
+  {
+   "id": "ed-magnetic-charge",
+   "name": "Describe how magnetic charge would change Maxwell's equations",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.3.4",
+   "description": "Add hypothetical magnetic charge and current to make the equations symmetric, and note none has been found.",
+   "prerequisites": [
+    "ed-maxwell-equations"
+   ]
+  },
+  {
+   "id": "ed-polarization-current",
+   "name": "Account for the current due to changing polarisation",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.3.5",
+   "description": "Add the flow of bound charge that accompanies a time-varying polarisation.",
+   "prerequisites": [
+    "ed-bound-charges",
+    "ed-bound-currents"
+   ]
+  },
+  {
+   "id": "ed-maxwell-matter",
+   "name": "Write Maxwell's equations in matter",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.3.5",
+   "description": "Express the equations through free charge and free current using the displacement and auxiliary fields.",
+   "prerequisites": [
+    "ed-linear-dielectric",
+    "ed-linear-magnetic",
+    "ed-maxwell-equations",
+    "ed-polarization-current"
+   ]
+  },
+  {
+   "id": "ed-bc-electrodynamic",
+   "name": "Apply the general boundary conditions at an interface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.3.6",
+   "description": "Use the four conditions on the normal and tangential fields that hold even when the fields vary in time.",
+   "prerequisites": [
+    "ed-bc-dielectric",
+    "ed-bc-magnetic-matter",
+    "ed-maxwell-matter"
+   ]
+  },
+  {
+   "id": "ed-rotating-magnet",
+   "name": "Analyse the fields and emf of a rotating magnet",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:7",
+   "section": "7.4",
+   "description": "Work out the electric field and emf that appear when a magnetised conductor spins about its axis.",
+   "prerequisites": [
+    "ed-field-magnetized-object",
+    "ed-faraday-law"
+   ]
+  },
+  {
+   "id": "ed-continuity-local",
+   "name": "Read the continuity equation as the model of a local conservation law",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.1.1",
+   "description": "See charge conservation as a density and a flow, a consequence of Maxwell's equations, and the pattern for energy and momentum.",
+   "prerequisites": [
+    "ed-maxwell-equations"
+   ]
+  },
+  {
+   "id": "ed-em-energy-density",
+   "name": "Write the energy density of the electromagnetic field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.1.2",
+   "description": "Add the electric and magnetic contributions to get the energy stored per unit volume.",
+   "prerequisites": [
+    "ed-energy-field",
+    "ed-magnetic-energy-field"
+   ]
+  },
+  {
+   "id": "ed-poynting-theorem",
+   "name": "Derive Poynting's theorem",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.1.2",
+   "description": "Show the work done on charges equals the drop in field energy less the energy flowing out through the surface.",
+   "prerequisites": [
+    "ed-continuity-local",
+    "ed-em-energy-density"
+   ]
+  },
+  {
+   "id": "ed-poynting-vector",
+   "name": "Calculate the flow of energy with the Poynting vector",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.1.2",
+   "description": "Use the electric field crossed into the magnetic field to follow energy into a heated wire or a charging capacitor.",
+   "prerequisites": [
+    "ed-joule-heating",
+    "ed-displacement-current-capacitor",
+    "ed-poynting-theorem"
+   ],
+   "related": [
+    "phys-poynting"
+   ]
+  },
+  {
+   "id": "ed-third-law-failure",
+   "name": "Show that Newton's third law fails for moving charges",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.2.1",
+   "description": "Find unequal forces between two moving charges and conclude that the fields must carry momentum.",
+   "prerequisites": [
+    "phys-momentum-cons",
+    "ed-maxwell-equations"
+   ]
+  },
+  {
+   "id": "ed-stress-tensor",
+   "name": "Write Maxwell's stress tensor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.2.2",
+   "description": "Express the force per unit volume on charges through a nine-component array built from the fields.",
+   "prerequisites": [
+    "ed-vec-transform",
+    "ed-maxwell-equations"
+   ]
+  },
+  {
+   "id": "ed-stress-tensor-force",
+   "name": "Calculate a force by integrating the stress tensor over a surface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.2.2",
+   "description": "Find the net force on the charges in a region from the fields on its boundary.",
+   "prerequisites": [
+    "ed-poynting-vector",
+    "ed-stress-tensor"
+   ]
+  },
+  {
+   "id": "ed-field-momentum",
+   "name": "Use the momentum density of the electromagnetic field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.2.3",
+   "description": "State conservation of momentum with a field momentum density proportional to the Poynting vector.",
+   "prerequisites": [
+    "ed-third-law-failure",
+    "ed-stress-tensor-force"
+   ]
+  },
+  {
+   "id": "ed-static-field-momentum",
+   "name": "Find the momentum stored in static fields",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.2.3",
+   "description": "Compute the momentum carried by crossed static electric and magnetic fields, as in a cable delivering power.",
+   "prerequisites": [
+    "ed-field-momentum"
+   ]
+  },
+  {
+   "id": "ed-field-angular-momentum",
+   "name": "Use the angular momentum of the electromagnetic field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.2.4",
+   "description": "Take position crossed into the momentum density, and use it to account for mechanical rotation when a field is switched off.",
+   "prerequisites": [
+    "phys-ang-momentum-cons",
+    "ed-induced-efield",
+    "ed-field-momentum"
+   ]
+  },
+  {
+   "id": "ed-magnetic-work-paradox",
+   "name": "Resolve cases where magnetic forces seem to do work",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-electrodynamics",
+   "chapter": "electrodynamics:8",
+   "section": "8.3",
+   "description": "Identify the agent that really supplies the energy when a magnet lifts or moves an object.",
+   "prerequisites": [
+    "ed-mag-dipole-force",
+    "ed-motional-energy"
+   ]
+  },
+  {
+   "id": "ed-wave-equation-1d",
+   "name": "Derive the wave equation for a stretched string",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.1.1",
+   "description": "Apply Newton's second law to a short piece of string to relate its second derivatives in space and time.",
+   "prerequisites": [
+    "calc-hyperbolic",
+    "calc-partial-higher",
+    "phys-newton-3",
+    "phys-wave-function"
+   ],
+   "related": [
+    "phys-wave-equation",
+    "phys-wave-speed-string"
+   ]
+  },
+  {
+   "id": "ed-wave-general-solution",
+   "name": "Recognise the general solution of the wave equation",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.1.1",
+   "description": "Show that any shape sliding left or right at the wave speed is a solution, and that solutions add.",
+   "prerequisites": [
+    "ed-wave-equation-1d"
+   ]
+  },
+  {
+   "id": "ed-sinusoidal-wave",
+   "name": "Describe a sinusoidal wave by amplitude, wave number, frequency and phase",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.1.2",
+   "description": "Write the wave as a cosine and read off its wavelength, period, speed and phase constant.",
+   "prerequisites": [
+    "ed-wave-general-solution"
+   ]
+  },
+  {
+   "id": "ed-complex-wave",
+   "name": "Use complex notation for sinusoidal waves",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.1.2",
+   "description": "Write the wave as the real part of a complex exponential with a complex amplitude holding the phase.",
+   "prerequisites": [
+    "phys-m-complex",
+    "ed-sinusoidal-wave"
+   ]
+  },
+  {
+   "id": "ed-wave-linear-combos",
+   "name": "Build a general wave from sinusoidal waves",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.1.2",
+   "description": "Express any wave as a sum or integral over sinusoidal waves of different wave numbers.",
+   "prerequisites": [
+    "ed-completeness-orthogonality",
+    "ed-complex-wave"
+   ]
+  },
+  {
+   "id": "ed-string-reflection",
+   "name": "Find the reflected and transmitted waves where two strings join",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.1.3",
+   "description": "Match the displacement and slope at the join to get the outgoing amplitudes and phases.",
+   "prerequisites": [
+    "phys-standing-string",
+    "ed-complex-wave"
+   ]
+  },
+  {
+   "id": "ed-wave-polarization",
+   "name": "Describe the polarisation of a transverse wave",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.1.4",
+   "description": "Give the direction of displacement by a unit vector perpendicular to the direction of travel.",
+   "prerequisites": [
+    "ed-vec-components",
+    "ed-complex-wave"
+   ],
+   "related": [
+    "phys-polarization-concept"
+   ]
+  },
+  {
+   "id": "ed-em-wave-equation",
+   "name": "Derive the wave equation for electric and magnetic fields in vacuum",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.2.1",
+   "description": "Take the curl of the curl equations to decouple the fields and identify the speed of light.",
+   "prerequisites": [
+    "ed-maxwell-equations",
+    "ed-wave-equation-1d"
+   ],
+   "related": [
+    "phys-em-wave-concept"
+   ]
+  },
+  {
+   "id": "ed-plane-wave",
+   "name": "Describe a monochromatic plane electromagnetic wave",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.2.2",
+   "description": "Show the fields are transverse, in phase, mutually perpendicular and in the ratio of the speed of light.",
+   "prerequisites": [
+    "ed-wave-polarization",
+    "ed-em-wave-equation"
+   ],
+   "related": [
+    "phys-em-plane-wave",
+    "phys-em-sinusoidal"
+   ]
+  },
+  {
+   "id": "ed-plane-wave-general",
+   "name": "Write a plane wave travelling in an arbitrary direction",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.2.2",
+   "description": "Use a wave vector and a polarisation vector, with the magnetic field given by a cross product.",
+   "prerequisites": [
+    "ed-plane-wave"
+   ]
+  },
+  {
+   "id": "ed-em-wave-energy",
+   "name": "Find the energy density and intensity of an electromagnetic wave",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.2.3",
+   "description": "Average the energy density and Poynting vector over a cycle to get the power per unit area.",
+   "prerequisites": [
+    "ed-poynting-vector",
+    "ed-plane-wave"
+   ],
+   "related": [
+    "phys-em-energy-density",
+    "phys-poynting"
+   ]
+  },
+  {
+   "id": "ed-em-wave-momentum",
+   "name": "Find the momentum and radiation pressure of an electromagnetic wave",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.2.3",
+   "description": "Relate momentum density to energy flow, and find the pressure on an absorbing or reflecting surface.",
+   "prerequisites": [
+    "ed-field-momentum",
+    "ed-em-wave-energy"
+   ],
+   "related": [
+    "phys-radiation-pressure"
+   ]
+  },
+  {
+   "id": "ed-wave-linear-media",
+   "name": "Find the speed of electromagnetic waves in a linear medium",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.3.1",
+   "description": "Replace the vacuum constants by those of the material and identify the index of refraction.",
+   "prerequisites": [
+    "phys-snell-law",
+    "ed-maxwell-matter",
+    "ed-plane-wave"
+   ]
+  },
+  {
+   "id": "ed-normal-incidence",
+   "name": "Find reflection and transmission at normal incidence",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.3.2",
+   "description": "Match fields at the interface to get the amplitudes, and the fractions of energy reflected and transmitted.",
+   "prerequisites": [
+    "ed-bc-electrodynamic",
+    "ed-string-reflection",
+    "ed-em-wave-energy",
+    "ed-wave-linear-media"
+   ]
+  },
+  {
+   "id": "ed-oblique-kinematics",
+   "name": "Derive the laws of reflection and refraction from phase matching",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.3.3",
+   "description": "Require the three waves to stay in step along the interface, which gives equal angles and Snell's law.",
+   "prerequisites": [
+    "ed-bc-electrodynamic",
+    "ed-plane-wave-general",
+    "ed-wave-linear-media"
+   ]
+  },
+  {
+   "id": "ed-fresnel",
+   "name": "Use Fresnel's equations for oblique incidence",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.3.3",
+   "description": "Find the reflected and transmitted amplitudes for a given polarisation as a function of angle.",
+   "prerequisites": [
+    "ed-normal-incidence",
+    "ed-oblique-kinematics"
+   ]
+  },
+  {
+   "id": "ed-brewster",
+   "name": "Find Brewster's angle",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.3.3",
+   "description": "Locate the angle at which light polarised in the plane of incidence is not reflected at all.",
+   "prerequisites": [
+    "ed-fresnel"
+   ],
+   "related": [
+    "phys-brewster"
+   ]
+  },
+  {
+   "id": "ed-wave-conductor",
+   "name": "Describe an electromagnetic wave inside a conductor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.4.1",
+   "description": "Include the conduction current in Maxwell's equations to get a complex wave number.",
+   "prerequisites": [
+    "ed-wave-linear-media"
+   ]
+  },
+  {
+   "id": "ed-skin-depth",
+   "name": "Find the skin depth in a conductor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.4.1",
+   "description": "Get the distance over which the wave dies away, and the phase lag of the magnetic field behind the electric field.",
+   "prerequisites": [
+    "ed-wave-conductor"
+   ]
+  },
+  {
+   "id": "ed-conductor-reflection",
+   "name": "Find the reflection at a conducting surface",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.4.2",
+   "description": "Use a complex index in the boundary conditions and show a good conductor reflects almost everything.",
+   "prerequisites": [
+    "ed-normal-incidence",
+    "ed-skin-depth"
+   ]
+  },
+  {
+   "id": "ed-dispersion-concept",
+   "name": "Distinguish phase velocity from group velocity",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.4.3",
+   "description": "Describe how a wave packet travels and spreads when speed depends on frequency.",
+   "prerequisites": [
+    "ed-wave-linear-combos",
+    "ed-wave-linear-media"
+   ]
+  },
+  {
+   "id": "ed-electron-oscillator-model",
+   "name": "Model the response of a bound electron as a damped driven oscillator",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.4.3",
+   "description": "Find the dipole moment a bound electron acquires when driven by a field at a given frequency.",
+   "prerequisites": [
+    "phys-forced-resonance",
+    "ed-induced-dipole",
+    "ed-complex-wave"
+   ]
+  },
+  {
+   "id": "ed-dispersion-absorption",
+   "name": "Find index of refraction and absorption from a complex permittivity",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.4.3",
+   "description": "Obtain the frequency dependence of the index, the absorption near resonance and the region of anomalous dispersion.",
+   "prerequisites": [
+    "ed-wave-conductor",
+    "ed-dispersion-concept",
+    "ed-electron-oscillator-model"
+   ],
+   "related": [
+    "phys-dispersion"
+   ]
+  },
+  {
+   "id": "ed-waveguide-setup",
+   "name": "Set up the equations for waves in a hollow conducting pipe",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.5.1",
+   "description": "Impose the conditions at a perfect conductor and express the transverse fields through the two longitudinal components.",
+   "prerequisites": [
+    "ed-bc-electrodynamic",
+    "ed-complex-wave"
+   ]
+  },
+  {
+   "id": "ed-te-tm-tem",
+   "name": "Classify guided waves as TE, TM or TEM",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.5.1",
+   "description": "Sort modes by which longitudinal field vanishes, and show a hollow pipe cannot carry a wave with both zero.",
+   "prerequisites": [
+    "ed-laplace-2d",
+    "ed-waveguide-setup"
+   ]
+  },
+  {
+   "id": "ed-rect-waveguide-te",
+   "name": "Find the TE modes of a rectangular wave guide",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.5.2",
+   "description": "Separate variables across the pipe and fit the walls to get a family of modes labelled by two integers.",
+   "prerequisites": [
+    "ed-separation-cartesian-2d",
+    "ed-te-tm-tem"
+   ]
+  },
+  {
+   "id": "ed-cutoff-frequency",
+   "name": "Find the cutoff frequency and wave speeds in a wave guide",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.5.2",
+   "description": "Find the lowest frequency each mode can carry, and its phase and group velocities.",
+   "prerequisites": [
+    "ed-dispersion-concept",
+    "ed-rect-waveguide-te"
+   ]
+  },
+  {
+   "id": "ed-coax-line",
+   "name": "Find the TEM wave on a coaxial transmission line",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:9",
+   "section": "9.5.3",
+   "description": "Use the static field patterns of a coaxial cable, travelling along it at the speed of light.",
+   "prerequisites": [
+    "ed-gauss-cylinder",
+    "ed-ampere-wire",
+    "ed-te-tm-tem"
+   ]
+  },
+  {
+   "id": "ed-potentials-dynamic",
+   "name": "Express time-dependent fields through scalar and vector potentials",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.1.1",
+   "description": "Keep the magnetic field as a curl and add a time derivative of the vector potential to the electric field.",
+   "prerequisites": [
+    "ed-potential-def",
+    "ed-vector-potential",
+    "ed-maxwell-equations"
+   ]
+  },
+  {
+   "id": "ed-potential-equations",
+   "name": "Write Maxwell's equations as equations for the potentials",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.1.1",
+   "description": "Reduce the four field equations to two coupled second-order equations.",
+   "prerequisites": [
+    "ed-potentials-dynamic"
+   ]
+  },
+  {
+   "id": "ed-gauge-transformation",
+   "name": "Apply a gauge transformation",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.1.2",
+   "description": "Change the two potentials together using one scalar function so that the fields stay the same.",
+   "prerequisites": [
+    "ed-potentials-dynamic"
+   ]
+  },
+  {
+   "id": "ed-coulomb-gauge",
+   "name": "Use the Coulomb gauge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.1.3",
+   "description": "Make the vector potential divergence-free, so the scalar potential obeys Poisson's equation at each instant.",
+   "prerequisites": [
+    "ed-poisson-eq",
+    "ed-potential-equations",
+    "ed-gauge-transformation"
+   ]
+  },
+  {
+   "id": "ed-lorenz-gauge",
+   "name": "Use the Lorenz gauge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.1.3",
+   "description": "Choose the condition that turns both equations into wave equations with the charge and current as sources.",
+   "prerequisites": [
+    "ed-em-wave-equation",
+    "ed-potential-equations",
+    "ed-gauge-transformation"
+   ]
+  },
+  {
+   "id": "ed-lorentz-force-potentials",
+   "name": "Write the Lorentz force law in terms of the potentials",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.1.4",
+   "description": "Recast the force as the rate of change of a generalised momentum, with a velocity-dependent potential energy.",
+   "prerequisites": [
+    "ed-potentials-dynamic"
+   ]
+  },
+  {
+   "id": "ed-retarded-time",
+   "name": "Use the retarded time",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.2.1",
+   "description": "Evaluate a source at the earlier moment from which a signal at light speed would arrive just now.",
+   "prerequisites": [
+    "ed-lorenz-gauge"
+   ]
+  },
+  {
+   "id": "ed-retarded-potentials",
+   "name": "Write the retarded potentials of a changing source",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.2.1",
+   "description": "Use the static integral formulas with the sources taken at the retarded time, and confirm they satisfy the wave equations.",
+   "prerequisites": [
+    "ed-vector-potential-poisson",
+    "ed-retarded-time"
+   ]
+  },
+  {
+   "id": "ed-retarded-potential-calc",
+   "name": "Calculate the potentials and fields of a current that changes in time",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.2.1",
+   "description": "Work out which part of the source has had time to be felt, as for a wire switched on suddenly.",
+   "prerequisites": [
+    "ed-retarded-potentials"
+   ]
+  },
+  {
+   "id": "ed-jefimenko",
+   "name": "Use Jefimenko's equations",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.2.2",
+   "description": "Write the fields directly as integrals over the retarded sources and their rates of change, and see why the static laws hold so well.",
+   "prerequisites": [
+    "ed-quasistatic",
+    "ed-retarded-potentials"
+   ]
+  },
+  {
+   "id": "ed-lienard-wiechert",
+   "name": "Write the Lienard-Wiechert potentials of a moving point charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.3.1",
+   "description": "Include the factor, depending on the velocity towards the observer, that multiplies the simple retarded formula.",
+   "prerequisites": [
+    "ed-retarded-potentials"
+   ]
+  },
+  {
+   "id": "ed-lw-constant-velocity",
+   "name": "Find the potentials of a charge moving at constant velocity",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.3.1",
+   "description": "Solve for the retarded time explicitly and express the potentials through the present position.",
+   "prerequisites": [
+    "ed-lienard-wiechert"
+   ]
+  },
+  {
+   "id": "ed-moving-charge-fields",
+   "name": "Find the fields of a point charge in arbitrary motion",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.3.2",
+   "description": "Differentiate the potentials and split the result into a velocity field and an acceleration field.",
+   "prerequisites": [
+    "ed-lienard-wiechert"
+   ]
+  },
+  {
+   "id": "ed-uniform-motion-field",
+   "name": "Describe the fields of a charge in uniform motion",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:10",
+   "section": "10.3.2",
+   "description": "Show the electric field points from the present position, is squeezed towards the perpendicular plane, and is circled by a magnetic field.",
+   "prerequisites": [
+    "ed-lw-constant-velocity",
+    "ed-moving-charge-fields"
+   ]
+  },
+  {
+   "id": "ed-radiation-concept",
+   "name": "Define radiation as energy carried off to infinity",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.1.1",
+   "description": "Require a power through a distant sphere that does not die away, which needs fields falling only as one over distance.",
+   "prerequisites": [
+    "ed-poynting-vector",
+    "ed-retarded-potentials"
+   ]
+  },
+  {
+   "id": "ed-electric-dipole-potentials",
+   "name": "Find the retarded potentials of an oscillating electric dipole",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.1.2",
+   "description": "Apply three approximations: small source, source much smaller than the wavelength, and observer many wavelengths away.",
+   "prerequisites": [
+    "ed-dipole-potential",
+    "ed-radiation-concept"
+   ]
+  },
+  {
+   "id": "ed-electric-dipole-fields",
+   "name": "Find the radiation fields of an oscillating electric dipole",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.1.2",
+   "description": "Differentiate the potentials to get transverse spherical waves, in phase and perpendicular to each other.",
+   "prerequisites": [
+    "ed-electric-dipole-potentials"
+   ]
+  },
+  {
+   "id": "ed-electric-dipole-power",
+   "name": "Find the power radiated by an oscillating electric dipole",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.1.2",
+   "description": "Average the Poynting vector to get a doughnut-shaped pattern and a total power rising as the fourth power of frequency.",
+   "prerequisites": [
+    "ed-em-wave-energy",
+    "ed-electric-dipole-fields"
+   ],
+   "related": [
+    "phys-scattering"
+   ]
+  },
+  {
+   "id": "ed-magnetic-dipole-radiation",
+   "name": "Find the radiation from an oscillating magnetic dipole",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.1.3",
+   "description": "Repeat the calculation for a loop of alternating current and compare its much weaker power with the electric case.",
+   "prerequisites": [
+    "ed-magnetic-dipole-field",
+    "ed-electric-dipole-power"
+   ]
+  },
+  {
+   "id": "ed-arbitrary-source-radiation",
+   "name": "Find the radiation from an arbitrary localised source",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.1.4",
+   "description": "Expand the retarded potentials to show the leading radiation is set by the second time derivative of the dipole moment.",
+   "prerequisites": [
+    "ed-electric-dipole-power"
+   ]
+  },
+  {
+   "id": "ed-radiation-multipoles",
+   "name": "Rank radiation by multipole order",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.1.4",
+   "description": "Know that a changing monopole cannot radiate, and that magnetic dipole and quadrupole terms matter when the electric dipole term vanishes.",
+   "prerequisites": [
+    "ed-quadrupole-term",
+    "ed-magnetic-dipole-radiation",
+    "ed-arbitrary-source-radiation"
+   ]
+  },
+  {
+   "id": "ed-larmor",
+   "name": "Use the Larmor formula",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.2.1",
+   "description": "Find the power radiated by a slowly moving point charge from the square of its acceleration.",
+   "prerequisites": [
+    "ed-em-wave-energy",
+    "ed-moving-charge-fields",
+    "ed-radiation-concept"
+   ]
+  },
+  {
+   "id": "ed-lienard-formula",
+   "name": "Use Lienard's formula for a fast-moving charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.2.2",
+   "description": "Allow for speeds near that of light, distinguishing the rate energy is emitted from the rate it is received.",
+   "prerequisites": [
+    "ed-larmor"
+   ]
+  },
+  {
+   "id": "ed-bremsstrahlung-synchrotron",
+   "name": "Find the angular distribution of radiation from a fast charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.2.2",
+   "description": "Show the radiation is thrown forward in a narrow cone for acceleration along, or perpendicular to, the velocity.",
+   "prerequisites": [
+    "ed-lienard-formula"
+   ]
+  },
+  {
+   "id": "ed-abraham-lorentz",
+   "name": "Use the Abraham-Lorentz formula for the radiation reaction",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.3.1",
+   "description": "Deduce from energy conservation a recoil force proportional to the rate of change of acceleration.",
+   "prerequisites": [
+    "ed-larmor"
+   ]
+  },
+  {
+   "id": "ed-runaway-preacceleration",
+   "name": "Explain the runaway and preacceleration problems",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.3.1",
+   "description": "Show the reaction force allows solutions that accelerate without limit, or that respond before a force is applied.",
+   "prerequisites": [
+    "ed-f-ode-second",
+    "ed-abraham-lorentz"
+   ]
+  },
+  {
+   "id": "ed-radiation-damping",
+   "name": "Find the damping of an oscillating charge by its own radiation",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.3.1",
+   "description": "Treat the reaction force as a small damping term and find the decay rate.",
+   "prerequisites": [
+    "phys-forced-resonance",
+    "ed-f-ode-second",
+    "ed-abraham-lorentz"
+   ]
+  },
+  {
+   "id": "ed-self-force",
+   "name": "Explain the radiation reaction as a self-force",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.3.2",
+   "description": "Show the forces between parts of an extended accelerating charge do not cancel, using the fields of a moving charge.",
+   "prerequisites": [
+    "calc-taylor-physics",
+    "ed-third-law-failure",
+    "ed-abraham-lorentz"
+   ]
+  },
+  {
+   "id": "ed-em-mass",
+   "name": "Describe electromagnetic mass",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-waves-and-radiation",
+   "chapter": "electrodynamics:11",
+   "section": "11.3.2",
+   "description": "Interpret the part of the self-force proportional to acceleration as extra inertia due to the charge's own field.",
+   "prerequisites": [
+    "ed-energy-subtleties",
+    "ed-self-force"
+   ]
+  },
+  {
+   "id": "ed-relativity-principle",
+   "name": "State Einstein's postulates and why electrodynamics demands them",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.1",
+   "description": "Explain how the same induced emf seen from two frames, and a fixed speed of light, lead to the principle of relativity.",
+   "prerequisites": [
+    "phys-length-contraction",
+    "ed-em-wave-equation"
+   ]
+  },
+  {
+   "id": "ed-simultaneity",
+   "name": "Explain the relativity of simultaneity",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.2",
+   "description": "Show that events simultaneous for one observer are not for another moving past.",
+   "prerequisites": [
+    "ed-relativity-principle"
+   ]
+  },
+  {
+   "id": "ed-time-dilation",
+   "name": "Derive and use time dilation",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.2",
+   "description": "Use a light clock to show a moving clock runs slow by the factor gamma.",
+   "prerequisites": [
+    "ed-simultaneity"
+   ]
+  },
+  {
+   "id": "ed-length-contraction",
+   "name": "Derive and use length contraction",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.2",
+   "description": "Show a moving object is shortened along its motion by gamma, with perpendicular lengths unchanged.",
+   "prerequisites": [
+    "ed-time-dilation"
+   ]
+  },
+  {
+   "id": "ed-relativity-paradoxes",
+   "name": "Resolve the standard paradoxes of relativity",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.2",
+   "description": "Analyse the twins and the ladder in the barn by keeping track of who measures what, and when.",
+   "prerequisites": [
+    "ed-length-contraction"
+   ]
+  },
+  {
+   "id": "ed-lorentz-transformation",
+   "name": "Use the Lorentz transformations",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.3",
+   "description": "Convert the place and time of an event from one inertial frame to another.",
+   "prerequisites": [
+    "ed-length-contraction"
+   ],
+   "related": [
+    "phys-lorentz-transform"
+   ]
+  },
+  {
+   "id": "ed-lt-consequences",
+   "name": "Recover simultaneity, dilation and contraction from the Lorentz transformations",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.3",
+   "description": "Derive each effect by transforming a suitably chosen pair of events.",
+   "prerequisites": [
+    "ed-lorentz-transformation"
+   ]
+  },
+  {
+   "id": "ed-velocity-addition",
+   "name": "Use Einstein's velocity addition rule",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.3",
+   "description": "Combine velocities so that nothing exceeds the speed of light.",
+   "prerequisites": [
+    "ed-lorentz-transformation"
+   ],
+   "related": [
+    "phys-velocity-addition-rel"
+   ]
+  },
+  {
+   "id": "ed-four-vectors",
+   "name": "Use four-vectors and the Lorentz transformation matrix",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.4",
+   "description": "Collect time and position into one object with four components that transform by a matrix.",
+   "prerequisites": [
+    "ed-vec-transform",
+    "ed-lorentz-transformation"
+   ]
+  },
+  {
+   "id": "ed-invariant-interval",
+   "name": "Use the invariant product and the interval between events",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.4",
+   "description": "Form the combination, with a minus sign for time, that every observer agrees on, and classify intervals as timelike, spacelike or lightlike.",
+   "prerequisites": [
+    "ed-four-vectors"
+   ]
+  },
+  {
+   "id": "ed-spacetime-diagrams",
+   "name": "Read a space-time diagram",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.1.4",
+   "description": "Draw world lines and the light cone, and decide which events can influence which.",
+   "prerequisites": [
+    "ed-invariant-interval"
+   ]
+  },
+  {
+   "id": "ed-proper-time",
+   "name": "Use proper time and proper velocity",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.2.1",
+   "description": "Measure time along a particle's own world line and build a velocity four-vector from it.",
+   "prerequisites": [
+    "ed-velocity-addition",
+    "ed-invariant-interval"
+   ]
+  },
+  {
+   "id": "ed-rel-energy-momentum",
+   "name": "Use relativistic energy and momentum",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.2.2",
+   "description": "Define momentum as mass times proper velocity, identify rest and kinetic energy, and relate energy, momentum and mass.",
+   "prerequisites": [
+    "phys-momentum-cons",
+    "ed-proper-time"
+   ],
+   "related": [
+    "phys-rel-momentum",
+    "phys-rel-energy",
+    "phys-energy-momentum-relation"
+   ]
+  },
+  {
+   "id": "ed-rel-kinematics",
+   "name": "Solve collisions and decays with relativistic conservation laws",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.2.3",
+   "description": "Conserve total energy and momentum where mass need not be conserved.",
+   "prerequisites": [
+    "ed-rel-energy-momentum"
+   ]
+  },
+  {
+   "id": "ed-massless-particles",
+   "name": "Treat massless particles such as photons",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.2.3",
+   "description": "Use energy equal to momentum times the speed of light, as in the scattering of light by an electron.",
+   "prerequisites": [
+    "ed-rel-kinematics"
+   ],
+   "related": [
+    "phys-photon-momentum",
+    "phys-compton"
+   ]
+  },
+  {
+   "id": "ed-rel-dynamics",
+   "name": "Apply Newton's second law in relativistic form",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.2.4",
+   "description": "Use force as the rate of change of relativistic momentum, as for motion under a constant force.",
+   "prerequisites": [
+    "ed-rel-energy-momentum"
+   ]
+  },
+  {
+   "id": "ed-force-transformation",
+   "name": "Transform forces between frames",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.2.4",
+   "description": "Find how the components of a force change from frame to frame, and define the force four-vector.",
+   "prerequisites": [
+    "ed-rel-dynamics"
+   ]
+  },
+  {
+   "id": "ed-rel-charged-motion",
+   "name": "Analyse the motion of a fast charge in a magnetic field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.2.4",
+   "description": "Redo cyclotron motion with relativistic momentum.",
+   "prerequisites": [
+    "ed-cyclotron-motion",
+    "ed-rel-dynamics"
+   ]
+  },
+  {
+   "id": "ed-magnetism-from-relativity",
+   "name": "Derive the magnetic force from electrostatics and relativity",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.3.1",
+   "description": "View a current-carrying wire from the frame of a moving charge, where contraction leaves a net line charge.",
+   "prerequisites": [
+    "ed-gauss-cylinder",
+    "ed-force-between-wires",
+    "ed-force-transformation"
+   ]
+  },
+  {
+   "id": "ed-field-transformation",
+   "name": "Use the transformation rules for electric and magnetic fields",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.3.2",
+   "description": "Find the fields in a moving frame, derived by viewing a capacitor and a solenoid in motion.",
+   "prerequisites": [
+    "ed-gauss-plane",
+    "ed-ampere-solenoid",
+    "ed-magnetism-from-relativity"
+   ]
+  },
+  {
+   "id": "ed-field-transformation-apply",
+   "name": "Apply the field transformations to a moving point charge",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.3.2",
+   "description": "Obtain the fields of a uniformly moving charge from its rest frame, and find frames in which a field is purely electric or magnetic.",
+   "prerequisites": [
+    "ed-uniform-motion-field",
+    "ed-field-transformation"
+   ]
+  },
+  {
+   "id": "ed-field-tensor",
+   "name": "Use the electromagnetic field tensor",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.3.3",
+   "description": "Arrange the six field components in an antisymmetric array, and its dual, that transform as a tensor.",
+   "prerequisites": [
+    "ed-field-transformation"
+   ]
+  },
+  {
+   "id": "ed-field-invariants",
+   "name": "Use the two invariants of the electromagnetic field",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.3.3",
+   "description": "Know the two combinations of the fields on which every observer agrees.",
+   "prerequisites": [
+    "ed-field-tensor"
+   ]
+  },
+  {
+   "id": "ed-current-four-vector",
+   "name": "Use the charge-current four-vector",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.3.4",
+   "description": "Combine charge density and current density into a four-vector and write the continuity equation as a four-dimensional divergence.",
+   "prerequisites": [
+    "ed-continuity-local",
+    "ed-proper-time"
+   ]
+  },
+  {
+   "id": "ed-maxwell-tensor-form",
+   "name": "Write Maxwell's equations in tensor notation",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.3.4",
+   "description": "Compress the four equations into two, one for the field tensor and one for its dual.",
+   "prerequisites": [
+    "ed-field-tensor",
+    "ed-current-four-vector"
+   ]
+  },
+  {
+   "id": "ed-minkowski-force-em",
+   "name": "Write the Lorentz force law in tensor notation",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.3.4",
+   "description": "Express the force four-vector on a charge as the field tensor acting on its proper velocity.",
+   "prerequisites": [
+    "ed-field-tensor"
+   ]
+  },
+  {
+   "id": "ed-four-potential",
+   "name": "Use the four-vector potential",
+   "subject": "electrodynamics",
+   "unit": "electrodynamics-relativity",
+   "chapter": "electrodynamics:12",
+   "section": "12.3.5",
+   "description": "Combine the scalar and vector potentials, write the field tensor as its derivatives, and put the Lorenz-gauge equations in covariant form.",
+   "prerequisites": [
+    "ed-lorenz-gauge",
+    "ed-maxwell-tensor-form"
+   ]
   }
  ],
  "merged": [
@@ -14881,6 +19628,247 @@
     "prob-rv-continuous",
     "prob-expectation-continuous",
     "prob-sample-mean"
+   ]
+  },
+  {
+   "id": "ed-f-algebra",
+   "name": "Manipulate algebra and trigonometry fluently",
+   "by": [
+    "calc-p-expand",
+    "calc-d-trig-identities"
+   ]
+  },
+  {
+   "id": "ed-f-explog",
+   "name": "Use exponential, logarithmic and hyperbolic functions",
+   "by": [
+    "calc-exp-function",
+    "calc-log-laws",
+    "calc-hyperbolic"
+   ]
+  },
+  {
+   "id": "ed-f-derivative",
+   "name": "Differentiate functions of one variable",
+   "by": [
+    "calc-product-rule",
+    "calc-chain-rule",
+    "calc-deriv-trig"
+   ]
+  },
+  {
+   "id": "ed-f-integral",
+   "name": "Integrate functions of one variable",
+   "by": [
+    "calc-indefinite-integral",
+    "calc-ftc-2"
+   ]
+  },
+  {
+   "id": "ed-f-int-techniques",
+   "name": "Integrate by substitution and by parts",
+   "by": [
+    "calc-substitution",
+    "calc-parts"
+   ]
+  },
+  {
+   "id": "ed-f-partial",
+   "name": "Take partial derivatives",
+   "by": [
+    "calc-partial-deriv",
+    "calc-partial-higher"
+   ]
+  },
+  {
+   "id": "ed-f-multi-chain",
+   "name": "Apply the chain rule with several variables",
+   "by": [
+    "calc-multi-chain"
+   ]
+  },
+  {
+   "id": "ed-f-multiple-int",
+   "name": "Evaluate double and triple integrals",
+   "by": [
+    "calc-iterated-integral",
+    "calc-triple-integral"
+   ]
+  },
+  {
+   "id": "ed-f-polar",
+   "name": "Use plane polar coordinates",
+   "by": [
+    "calc-polar-coords",
+    "calc-double-polar"
+   ]
+  },
+  {
+   "id": "ed-f-linear-systems",
+   "name": "Solve simultaneous equations and use matrices and determinants",
+   "by": [
+    "calc-p-systems"
+   ]
+  },
+  {
+   "id": "ed-f-complex",
+   "name": "Use complex numbers and Euler's formula",
+   "by": [
+    "phys-m-complex"
+   ]
+  },
+  {
+   "id": "ed-f-taylor",
+   "name": "Expand a function in a Taylor series",
+   "by": [
+    "calc-taylor-series",
+    "calc-maclaurin-standard",
+    "calc-taylor-physics"
+   ]
+  },
+  {
+   "id": "ed-f-binomial",
+   "name": "Use the binomial expansion for a small quantity",
+   "by": [
+    "calc-binomial-series"
+   ]
+  },
+  {
+   "id": "ed-f-ode-first",
+   "name": "Solve a first-order differential equation",
+   "by": [
+    "calc-separable",
+    "calc-linear-de"
+   ]
+  },
+  {
+   "id": "ed-f-newton",
+   "name": "Apply Newton's laws of motion",
+   "by": [
+    "phys-newton-2",
+    "phys-newton-3"
+   ]
+  },
+  {
+   "id": "ed-f-work-energy",
+   "name": "Use work, kinetic energy and potential energy",
+   "by": [
+    "phys-work-energy-theorem",
+    "phys-conservative-forces",
+    "phys-energy-general"
+   ]
+  },
+  {
+   "id": "ed-f-momentum",
+   "name": "Use momentum and its conservation",
+   "by": [
+    "phys-momentum",
+    "phys-momentum-cons"
+   ]
+  },
+  {
+   "id": "ed-f-circular",
+   "name": "Analyse circular motion",
+   "by": [
+    "phys-ucm-accel",
+    "phys-circ-dynamics"
+   ]
+  },
+  {
+   "id": "ed-f-torque-angmom",
+   "name": "Use torque and angular momentum",
+   "by": [
+    "phys-torque-vector",
+    "phys-ang-momentum-particle",
+    "phys-ang-momentum-cons"
+   ]
+  },
+  {
+   "id": "ed-f-oscillator",
+   "name": "Analyse simple, damped and driven oscillators",
+   "by": [
+    "phys-shm-xva",
+    "phys-damped-osc",
+    "phys-forced-resonance"
+   ]
+  },
+  {
+   "id": "ed-f-charge-field",
+   "name": "Describe charge, Coulomb's force and the electric field at an introductory level",
+   "by": [
+    "phys-charge-concept",
+    "phys-coulomb-law",
+    "phys-efield-def"
+   ]
+  },
+  {
+   "id": "ed-f-intro-potential",
+   "name": "Use voltage and electric potential energy at an introductory level",
+   "by": [
+    "phys-potential-def",
+    "phys-epe-point"
+   ]
+  },
+  {
+   "id": "ed-f-circuits",
+   "name": "Analyse simple circuits with current, resistance and capacitance",
+   "by": [
+    "phys-current-def",
+    "phys-ohm-law",
+    "phys-kirchhoff-rules",
+    "phys-capacitance-def"
+   ]
+  },
+  {
+   "id": "ed-f-intro-magnetism",
+   "name": "Describe magnetic fields and forces at an introductory level",
+   "by": [
+    "phys-magnetism-basics",
+    "phys-magnetic-force-charge",
+    "phys-b-straight-wire"
+   ]
+  },
+  {
+   "id": "ed-f-intro-induction",
+   "name": "Describe electromagnetic induction at an introductory level",
+   "by": [
+    "phys-faraday-law",
+    "phys-lenz-law"
+   ]
+  },
+  {
+   "id": "ed-f-waves",
+   "name": "Describe a travelling sinusoidal wave",
+   "by": [
+    "phys-wave-k-omega",
+    "phys-wave-function"
+   ]
+  },
+  {
+   "id": "ed-f-standing",
+   "name": "Superpose waves and describe reflection and standing waves",
+   "by": [
+    "phys-superposition",
+    "phys-wave-reflection",
+    "phys-standing-string"
+   ]
+  },
+  {
+   "id": "ed-f-intro-optics",
+   "name": "Apply the laws of reflection and refraction",
+   "by": [
+    "phys-law-of-reflection",
+    "phys-refractive-index",
+    "phys-snell-law"
+   ]
+  },
+  {
+   "id": "ed-f-intro-relativity",
+   "name": "Describe time dilation and length contraction at an introductory level",
+   "by": [
+    "phys-relativity-postulates",
+    "phys-time-dilation",
+    "phys-length-contraction"
    ]
   }
  ]

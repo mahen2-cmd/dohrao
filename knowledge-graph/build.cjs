@@ -1,4 +1,4 @@
-// Builds one combined graph from the three subject graphs beside this folder.
+// Builds one combined graph from the subject graphs beside this folder.
 //
 //   node knowledge-graph/build.cjs
 //
@@ -7,7 +7,9 @@
 //
 //   Merged    Two skills that point at each other are the same topic taught in two books.
 //             They become one skill, filed under the later subject in SUBJECTS, that needs
-//             everything either of them needed.
+//             everything either of them needed. Not so where the later subject "deepens"
+//             the earlier one (the same topic again, at a higher level): merging would make
+//             the first course wait for the advanced one, so such a pair is only Related.
 //   Replaced  A foundation skill (a subject's own summary of the maths it assumes) that
 //             points to skills in an earlier subject is removed. Whatever needed it now
 //             needs those skills instead, so a path runs on into the other subject.
@@ -24,6 +26,7 @@ const SUBJECTS = [
   { id: 'calculus', prefix: 'calc', name: 'Calculus', foundations: ['foundations'] },
   { id: 'probability', prefix: 'prob', name: 'Probability and statistics', foundations: ['foundations'] },
   { id: 'physics', prefix: 'phys', name: 'Physics', foundations: ['mathematics'] },
+  { id: 'electrodynamics', prefix: 'ed', name: 'Electrodynamics', foundations: ['foundations'], deepens: ['physics'] },
 ];
 const rank = new Map(SUBJECTS.map((s, i) => [s.id, i]));
 const prefixOf = new Map(SUBJECTS.map(s => [s.id, s.prefix]));
@@ -72,6 +75,7 @@ const merged = [];
 for (const a of order) for (const t of a.points) {
   const b = all.get(t);
   if (rank.get(a.subject) <= rank.get(b.subject) || !b.points.includes(a.id)) continue;
+  if ((SUBJECTS[rank.get(a.subject)].deepens || []).includes(b.subject)) continue;   // two levels of one topic: related, not merged
   if (absorbedInto.has(b.id) || merged.some(m => m.kept === a.id)) { errors.push(`${a.id} and ${b.id}: a skill can be merged with only one other`); continue; }
   absorbedInto.set(b.id, a.id); merged.push({ kept: a.id, absorbed: b.id });
 }
@@ -159,7 +163,7 @@ const usedUnits = units.filter(u => nodes.some(n => n.unit === u.id));
 const usedChapters = chapters.filter(c => nodes.some(n => n.chapter === c.id));
 const graph = {
   title: 'Knowledge graph',
-  source: 'Combines three maps: ' + SUBJECTS.map(s => `${s.name} (${s.book})`).join('; ') + '. Skill names and descriptions are original; only chapter and section numbers refer to the books.',
+  source: 'Combines ' + SUBJECTS.length + ' maps: ' + SUBJECTS.map(s => `${s.name} (${s.book})`).join('; ') + '. Skill names and descriptions are original; only chapter and section numbers refer to the books.',
   subjects: SUBJECTS.map(s => ({ id: s.id, name: s.name, book: s.book })),
   units: usedUnits.map(({ foundation, ...u }) => u), chapters: usedChapters, nodes,
   merged: merged.map(m => ({ kept: m.kept, absorbed: m.absorbed, name: all.get(m.absorbed).name })),

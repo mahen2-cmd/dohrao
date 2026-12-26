@@ -231,7 +231,7 @@ async function appFiles(root) {
 async function staticFile(path, req, res) {
   if (path === '/') path = '/index.html';
   // The knowledge graphs: pages of their own beside the app, at physics-graph/,
-  // calculus-graph/, probability-graph/, knowledge-graph/ (the three joined), portuguese-graph/ and electrodynamics-graph/. Each page addresses its script relative to itself, so the folder's
+  // calculus-graph/, probability-graph/, knowledge-graph/ (the subjects joined), portuguese-graph/ and electrodynamics-graph/. Each page addresses its script relative to itself, so the folder's
   // address must end in a slash.
   for (const dir of GRAPH_DIRS) {
     if (path === `/${dir}`) return res.writeHead(301, { Location: `${dir}/` }).end();
