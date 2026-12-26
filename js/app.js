@@ -2156,9 +2156,10 @@ function accountMenu() {
       { class: 'menu-items', onclick: () => el.removeAttribute('open') },
       account?.username && h('div', { class: 'menu-who' }, h('b', null, account.name), h('span', null, account.username)),
       account?.role === 'admin' && h('a', { href: '#/admin' }, icon('shield'), 'Admin'),
-      // Pages of their own beside the app (see physics-graph/ and calculus-graph/), so they open in a new tab.
+      // Pages of their own beside the app (see physics-graph/, calculus-graph/ and probability-graph/), so they open in a new tab.
       account?.role === 'admin' && h('a', { href: 'physics-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Physics graph'),
       account?.role === 'admin' && h('a', { href: 'calculus-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Calculus graph'),
+      account?.role === 'admin' && h('a', { href: 'probability-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Probability graph'),
       h('button', { class: 'phone-only', type: 'button', onclick: exportBackup }, icon('download'), 'Export backup'),
       h('a', { href: '#/reminders' }, icon('bell'), 'Reminders'),
       h('a', { href: '#/help' }, icon('help'), 'How it works'),

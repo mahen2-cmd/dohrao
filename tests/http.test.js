@@ -300,6 +300,29 @@ test('the calculus knowledge graph is served beside the app, and only its page a
   }
 });
 
+test('the probability knowledge graph is served, and the graphs link to each other', async (t) => {
+  const { port } = await start(t);
+  const page = await call(port, 'GET', 'probability-graph/');
+  assert.equal(page.status, 200);
+  assert.match(page.text, /<title>Probability and statistics knowledge graph<\/title>/);
+  assert.equal((await call(port, 'GET', 'probability-graph')).status, 301);
+  assert.equal((await call(port, 'GET', 'probability-graph/calculus-links.txt')).status, 404);
+  // Every pointer from one graph into another names a page that is served and a skill that exists there.
+  const graphs = {};
+  for (const name of ['physics', 'calculus', 'probability']) graphs[name] = JSON.parse((await call(port, 'GET', `${name}-graph/graph.json`)).text);
+  let pointers = 0;
+  for (const graph of Object.values(graphs)) {
+    for (const node of graph.nodes) {
+      for (const link of node.related ?? []) {
+        pointers++;
+        assert.equal(graph.related[link.graph].page, `../${link.graph}-graph/index.html`);
+        assert.ok(graphs[link.graph].nodes.some((other) => other.id === link.id), `${node.id} -> ${link.graph}:${link.id}`);
+      }
+    }
+  }
+  assert.ok(pointers > 100);
+});
+
 test('phones can add the app to the home screen with a proper icon', async (t) => {
   const { port } = await start(t);
   const page = (await call(port, 'GET', '')).text;

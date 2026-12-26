@@ -1,5 +1,11 @@
 {
  "title": "Calculus knowledge graph",
+ "related": {
+  "probability": {
+   "title": "Probability and statistics knowledge graph",
+   "page": "../probability-graph/index.html"
+  }
+ },
  "source": "Structured after Calculus, 9th edition (James Stewart). Skill names and descriptions are original; only chapter and section numbers refer to the book.",
  "units": [
   {
@@ -2289,6 +2295,18 @@
    "description": "Find probabilities as areas and check that a density integrates to one.",
    "prerequisites": [
     "improper-infinite"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "rv-continuous",
+     "name": "Work with a probability density function"
+    },
+    {
+     "graph": "probability",
+     "id": "cdf",
+     "name": "Use a cumulative distribution function"
+    }
    ]
   },
   {
@@ -2301,6 +2319,18 @@
    "prerequisites": [
     "pdf",
     "parts"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "expectation-continuous",
+     "name": "Calculate the expected value of a continuous random variable"
+    },
+    {
+     "graph": "probability",
+     "id": "exponential-rv",
+     "name": "Use an exponential random variable"
+    }
    ]
   },
   {
@@ -2312,6 +2342,18 @@
    "description": "Interpret the mean and standard deviation of the bell curve and find probabilities numerically.",
    "prerequisites": [
     "pdf-mean"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "normal-rv",
+     "name": "Describe a normal random variable"
+    },
+    {
+     "graph": "probability",
+     "id": "standardize",
+     "name": "Standardise a normal variable and use the normal table"
+    }
    ]
   },
   {
@@ -3644,6 +3686,23 @@
    "prerequisites": [
     "double-general",
     "pdf-mean"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "joint-continuous",
+     "name": "Use a joint probability density function"
+    },
+    {
+     "graph": "probability",
+     "id": "rv-independent",
+     "name": "Test random variables for independence"
+    },
+    {
+     "graph": "probability",
+     "id": "expectation-sum",
+     "name": "Find the expected value of a sum"
+    }
    ]
   },
   {

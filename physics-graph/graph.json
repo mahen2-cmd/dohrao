@@ -1,5 +1,15 @@
 {
  "title": "Physics knowledge graph",
+ "related": {
+  "calculus": {
+   "title": "Calculus knowledge graph",
+   "page": "../calculus-graph/index.html"
+  },
+  "probability": {
+   "title": "Probability and statistics knowledge graph",
+   "page": "../probability-graph/index.html"
+  }
+ },
  "source": "Structured after University Physics with Modern Physics, 13th edition (Young and Freedman). Skill names and descriptions are original; only chapter and section numbers refer to the book.",
  "units": [
   {
@@ -301,7 +311,14 @@
    "chapter": "M1",
    "section": "M1",
    "description": "Combine, simplify and compare fractions and ratios without a calculator getting in the way.",
-   "prerequisites": []
+   "prerequisites": [],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "p-fractions",
+     "name": "Simplify numerical and algebraic fractions"
+    }
+   ]
   },
   {
    "id": "m-exponents",
@@ -312,6 +329,13 @@
    "description": "Multiply, divide and raise powers, and treat roots as fractional powers.",
    "prerequisites": [
     "m-arith"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "p-exponents",
+     "name": "Use the rules for exponents and radicals"
+    }
    ]
   },
   {
@@ -334,6 +358,13 @@
    "description": "Isolate one unknown by doing the same thing to both sides.",
    "prerequisites": [
     "m-arith"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "p-linear",
+     "name": "Solve a linear equation"
+    }
    ]
   },
   {
@@ -346,6 +377,13 @@
    "prerequisites": [
     "m-linear-eq",
     "m-exponents"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "p-linear",
+     "name": "Solve a linear equation"
+    }
    ]
   },
   {
@@ -368,6 +406,13 @@
    "description": "Find two or more unknowns from the same number of equations by substitution or elimination.",
    "prerequisites": [
     "m-linear-eq"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "p-systems",
+     "name": "Solve simultaneous equations"
+    }
    ]
   },
   {
@@ -379,6 +424,13 @@
    "description": "Use factoring or the quadratic formula and pick the root that makes physical sense.",
    "prerequisites": [
     "m-rearrange"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "p-quadratic",
+     "name": "Solve a quadratic equation"
+    }
    ]
   },
   {
@@ -390,6 +442,28 @@
    "description": "Read a line's steepness and starting value and connect them to an equation of the form y = mx + b.",
    "prerequisites": [
     "m-linear-eq"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "b-slope",
+     "name": "Find the slope of a line"
+    },
+    {
+     "graph": "calculus",
+     "id": "b-line-eq",
+     "name": "Write the equation of a line"
+    },
+    {
+     "graph": "probability",
+     "id": "scatter",
+     "name": "Draw a scatter diagram of paired data"
+    },
+    {
+     "graph": "probability",
+     "id": "least-squares",
+     "name": "Find the least squares estimators"
+    }
    ]
   },
   {
@@ -401,6 +475,18 @@
    "description": "Treat one quantity as a function of another and read values, trends and intersections from its graph.",
    "prerequisites": [
     "m-graph-line"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "fn-concept",
+     "name": "Identify a function, its domain and its range"
+    },
+    {
+     "graph": "calculus",
+     "id": "fn-representations",
+     "name": "Move between the four ways of representing a function"
+    }
    ]
   },
   {
@@ -412,6 +498,18 @@
    "description": "Replace (1 + x) to a power by 1 + nx when x is much smaller than one.",
    "prerequisites": [
     "m-exponents"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "p-binomial",
+     "name": "Expand a binomial power"
+    },
+    {
+     "graph": "calculus",
+     "id": "binomial-series",
+     "name": "Use the binomial series"
+    }
    ]
   },
   {
@@ -434,6 +532,13 @@
    "description": "Use the circumference, area and volume formulas for circles, rectangles, cylinders and spheres.",
    "prerequisites": [
     "m-exponents"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "p-geometry",
+     "name": "Use area, volume, similar-triangle and Pythagorean relations"
+    }
    ]
   },
   {
@@ -446,6 +551,18 @@
    "prerequisites": [
     "m-angles",
     "m-exponents"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "p-geometry",
+     "name": "Use area, volume, similar-triangle and Pythagorean relations"
+    },
+    {
+     "graph": "calculus",
+     "id": "b-distance",
+     "name": "Find the distance between two points"
+    }
    ]
   },
   {
@@ -458,6 +575,13 @@
    "prerequisites": [
     "m-angles",
     "m-geometry"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "d-radians",
+     "name": "Measure angles in radians"
+    }
    ]
   },
   {
@@ -469,6 +593,13 @@
    "description": "Relate an angle of a right triangle to the ratios of its sides.",
    "prerequisites": [
     "m-pythagoras"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "d-trig-def",
+     "name": "Define the six trigonometric functions"
+    }
    ]
   },
   {
@@ -480,6 +611,13 @@
    "description": "Recover an angle from a ratio of sides, and check which quadrant it belongs in.",
    "prerequisites": [
     "m-trig-ratios"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "inverse-trig",
+     "name": "Define and evaluate inverse trigonometric functions"
+    }
    ]
   },
   {
@@ -492,6 +630,18 @@
    "prerequisites": [
     "m-trig-ratios",
     "m-radians"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "d-trig-def",
+     "name": "Define the six trigonometric functions"
+    },
+    {
+     "graph": "calculus",
+     "id": "d-trig-values",
+     "name": "Evaluate trig functions at special angles"
+    }
    ]
   },
   {
@@ -503,6 +653,13 @@
    "description": "Apply sin² + cos² = 1 and the sum and double-angle formulas to simplify expressions.",
    "prerequisites": [
     "m-trig-unit-circle"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "d-trig-identities",
+     "name": "Use trigonometric identities"
+    }
    ]
   },
   {
@@ -525,6 +682,18 @@
    "description": "Replace sin θ and tan θ by θ (in radians) when the angle is small.",
    "prerequisites": [
     "m-trig-unit-circle"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "limit-sinx-x",
+     "name": "Evaluate limits built on sin x over x"
+    },
+    {
+     "graph": "calculus",
+     "id": "linear-approx",
+     "name": "Approximate with a tangent line"
+    }
    ]
   },
   {
@@ -537,6 +706,18 @@
    "prerequisites": [
     "m-trig-unit-circle",
     "m-functions"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "d-trig-graphs",
+     "name": "Graph trigonometric functions"
+    },
+    {
+     "graph": "calculus",
+     "id": "fn-transform",
+     "name": "Transform a graph by shifting, stretching and reflecting"
+    }
    ]
   },
   {
@@ -549,6 +730,18 @@
    "prerequisites": [
     "m-exponents",
     "m-functions"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "exp-function",
+     "name": "Work with exponential functions"
+    },
+    {
+     "graph": "calculus",
+     "id": "number-e",
+     "name": "Define the number e"
+    }
    ]
   },
   {
@@ -560,6 +753,23 @@
    "description": "Undo exponentials with logs (base 10 and natural) and use the log rules.",
    "prerequisites": [
     "m-exp"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "log-function",
+     "name": "Define logarithms as inverses of exponentials"
+    },
+    {
+     "graph": "calculus",
+     "id": "log-laws",
+     "name": "Use the laws of logarithms"
+    },
+    {
+     "graph": "calculus",
+     "id": "log-equations",
+     "name": "Solve exponential and logarithmic equations"
+    }
    ]
   },
   {
@@ -571,6 +781,13 @@
    "description": "Describe what a quantity approaches as an interval shrinks toward zero.",
    "prerequisites": [
     "m-functions"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "limit-intuitive",
+     "name": "Estimate a limit from a table or graph"
+    }
    ]
   },
   {
@@ -582,6 +799,23 @@
    "description": "See the derivative as the slope of a tangent line and as an instantaneous rate.",
    "prerequisites": [
     "m-limits"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "deriv-at-point",
+     "name": "Find the derivative at a point from the definition"
+    },
+    {
+     "graph": "calculus",
+     "id": "tangent-line",
+     "name": "Write the equation of a tangent line"
+    },
+    {
+     "graph": "calculus",
+     "id": "rate-of-change",
+     "name": "Interpret a derivative as a rate of change"
+    }
    ]
   },
   {
@@ -593,6 +827,18 @@
    "description": "Use the power, constant-multiple and sum rules.",
    "prerequisites": [
     "m-deriv"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "power-rule",
+     "name": "Apply the power rule"
+    },
+    {
+     "graph": "calculus",
+     "id": "deriv-linearity",
+     "name": "Differentiate sums and constant multiples"
+    }
    ]
   },
   {
@@ -604,6 +850,18 @@
    "description": "Differentiate twice and read the result as the curvature of a graph.",
    "prerequisites": [
     "m-deriv-rules"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "higher-derivs",
+     "name": "Find and interpret higher derivatives"
+    },
+    {
+     "graph": "calculus",
+     "id": "concavity",
+     "name": "Find concavity and inflection points"
+    }
    ]
   },
   {
@@ -615,6 +873,23 @@
    "description": "Differentiate products and functions of functions.",
    "prerequisites": [
     "m-deriv-rules"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "product-rule",
+     "name": "Apply the product rule"
+    },
+    {
+     "graph": "calculus",
+     "id": "chain-rule",
+     "name": "Apply the chain rule"
+    },
+    {
+     "graph": "calculus",
+     "id": "chain-rule-combo",
+     "name": "Combine the chain rule with other rules"
+    }
    ]
   },
   {
@@ -628,6 +903,23 @@
     "m-chain-rule",
     "m-trig-unit-circle",
     "m-log"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "deriv-trig",
+     "name": "Differentiate the trigonometric functions"
+    },
+    {
+     "graph": "calculus",
+     "id": "deriv-exp",
+     "name": "Differentiate exponential functions"
+    },
+    {
+     "graph": "calculus",
+     "id": "deriv-log",
+     "name": "Differentiate logarithmic functions"
+    }
    ]
   },
   {
@@ -639,6 +931,23 @@
    "description": "Locate turning points by setting the derivative to zero and decide which kind each is.",
    "prerequisites": [
     "m-deriv-rules"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "critical-numbers",
+     "name": "Find critical numbers"
+    },
+    {
+     "graph": "calculus",
+     "id": "first-deriv-test",
+     "name": "Classify extrema with the first derivative test"
+    },
+    {
+     "graph": "calculus",
+     "id": "second-deriv-test",
+     "name": "Classify extrema with the second derivative test"
+    }
    ]
   },
   {
@@ -650,6 +959,13 @@
    "description": "Reverse differentiation for powers, including the constant of integration.",
    "prerequisites": [
     "m-deriv-rules"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "antiderivative",
+     "name": "Find a general antiderivative"
+    }
    ]
   },
   {
@@ -661,6 +977,23 @@
    "description": "Compute the accumulated total of a varying quantity and read it as the area under a graph.",
    "prerequisites": [
     "m-antideriv"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "riemann-sum",
+     "name": "Define the definite integral as a limit of Riemann sums"
+    },
+    {
+     "graph": "calculus",
+     "id": "integral-area-interpret",
+     "name": "Interpret a definite integral as net area"
+    },
+    {
+     "graph": "calculus",
+     "id": "ftc-2",
+     "name": "Evaluate a definite integral with an antiderivative"
+    }
    ]
   },
   {
@@ -673,6 +1006,23 @@
    "prerequisites": [
     "m-definite-int",
     "m-deriv-trig-exp"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "substitution",
+     "name": "Integrate by substitution"
+    },
+    {
+     "graph": "calculus",
+     "id": "integral-exp",
+     "name": "Integrate exponential functions"
+    },
+    {
+     "graph": "calculus",
+     "id": "integral-1-x",
+     "name": "Integrate 1/x and related functions"
+    }
    ]
   },
   {
@@ -684,6 +1034,18 @@
    "description": "Break an object or process into small pieces, write the contribution of one piece and add them with an integral.",
    "prerequisites": [
     "m-definite-int"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "volume-slicing",
+     "name": "Find a volume from cross-sectional areas"
+    },
+    {
+     "graph": "calculus",
+     "id": "work-variable",
+     "name": "Calculate work done by a variable force"
+    }
    ]
   },
   {
@@ -696,6 +1058,23 @@
    "prerequisites": [
     "m-int-sum",
     "m-geometry"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "double-general",
+     "name": "Evaluate a double integral over a general region"
+    },
+    {
+     "graph": "calculus",
+     "id": "triple-integral",
+     "name": "Evaluate a triple integral"
+    },
+    {
+     "graph": "calculus",
+     "id": "cylindrical",
+     "name": "Integrate in cylindrical coordinates"
+    }
    ]
   },
   {
@@ -707,6 +1086,13 @@
    "description": "Differentiate with respect to one variable while holding the others fixed.",
    "prerequisites": [
     "m-chain-rule"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "partial-deriv",
+     "name": "Compute and interpret partial derivatives"
+    }
    ]
   },
   {
@@ -719,6 +1105,13 @@
    "prerequisites": [
     "m-partial",
     "unit-vectors"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "gradient",
+     "name": "Use the gradient vector"
+    }
    ]
   },
   {
@@ -731,6 +1124,18 @@
    "prerequisites": [
     "m-int-sum",
     "dot-product"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "line-integral-vector",
+     "name": "Evaluate a line integral of a vector field"
+    },
+    {
+     "graph": "calculus",
+     "id": "flux",
+     "name": "Evaluate a surface integral of a vector field"
+    }
    ]
   },
   {
@@ -742,6 +1147,18 @@
    "description": "Separate variables to show that a rate proportional to the amount gives an exponential.",
    "prerequisites": [
     "m-int-techniques"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "exp-growth-de",
+     "name": "Solve the growth and decay equation"
+    },
+    {
+     "graph": "calculus",
+     "id": "separable",
+     "name": "Solve a separable equation"
+    }
    ]
   },
   {
@@ -754,6 +1171,13 @@
    "prerequisites": [
     "m-deriv-trig-exp",
     "m-second-deriv"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "de-concept",
+     "name": "Recognise a differential equation and check a solution"
+    }
    ]
   },
   {
@@ -777,6 +1201,33 @@
    "description": "Compute means and root-mean-square values and read a distribution curve as a probability.",
    "prerequisites": [
     "m-functions"
+   ],
+   "related": [
+    {
+     "graph": "calculus",
+     "id": "pdf",
+     "name": "Use a probability density function"
+    },
+    {
+     "graph": "calculus",
+     "id": "pdf-mean",
+     "name": "Find the mean and median of a distribution"
+    },
+    {
+     "graph": "probability",
+     "id": "sample-mean",
+     "name": "Calculate a sample mean"
+    },
+    {
+     "graph": "probability",
+     "id": "rv-continuous",
+     "name": "Work with a probability density function"
+    },
+    {
+     "graph": "probability",
+     "id": "expectation-continuous",
+     "name": "Calculate the expected value of a continuous random variable"
+    }
    ]
   },
   {
@@ -831,6 +1282,18 @@
    "description": "Round results to the precision the data justify and state uncertainty sensibly.",
    "prerequisites": [
     "m-sci-notation"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "sample-variance",
+     "name": "Calculate sample variance and standard deviation"
+    },
+    {
+     "graph": "probability",
+     "id": "ci-concept",
+     "name": "Interpret a confidence interval"
+    }
    ]
   },
   {
@@ -3408,6 +3871,13 @@
    "prerequisites": [
     "kinetic-pressure",
     "kinetic-energy"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "expectation-function",
+     "name": "Find the expected value of a function of a random variable"
+    }
    ]
   },
   {
@@ -3419,6 +3889,18 @@
    "description": "Find how far a molecule travels between collisions.",
    "prerequisites": [
     "kinetic-temperature"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "exponential-rv",
+     "name": "Use an exponential random variable"
+    },
+    {
+     "graph": "probability",
+     "id": "poisson-process",
+     "name": "Model events with a Poisson process"
+    }
    ]
   },
   {
@@ -3456,6 +3938,23 @@
    "prerequisites": [
     "kinetic-temperature",
     "m-exp"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "rv-continuous",
+     "name": "Work with a probability density function"
+    },
+    {
+     "graph": "probability",
+     "id": "expectation-function",
+     "name": "Find the expected value of a function of a random variable"
+    },
+    {
+     "graph": "probability",
+     "id": "normal-rv",
+     "name": "Describe a normal random variable"
+    }
    ]
   },
   {
@@ -3722,6 +4221,23 @@
    "description": "Relate entropy to the number of microscopic arrangements of a state.",
    "prerequisites": [
     "entropy-irreversible"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "equally-likely",
+     "name": "Find probabilities with equally likely outcomes"
+    },
+    {
+     "graph": "probability",
+     "id": "counting-principle",
+     "name": "Apply the basic principle of counting"
+    },
+    {
+     "graph": "probability",
+     "id": "combinations",
+     "name": "Count unordered selections"
+    }
    ]
   },
   {
@@ -5888,6 +6404,13 @@
     "photon-momentum",
     "double-slit",
     "m-probability"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "prob-interpret",
+     "name": "Interpret a probability"
+    }
    ]
   },
   {
@@ -5900,6 +6423,13 @@
    "prerequisites": [
     "wave-particle-duality",
     "single-slit-minima"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "variance-rv",
+     "name": "Calculate the variance of a random variable"
+    }
    ]
   },
   {
@@ -6010,6 +6540,13 @@
    "prerequisites": [
     "uncertainty-photon",
     "de-broglie"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "variance-rv",
+     "name": "Calculate the variance of a random variable"
+    }
    ]
   },
   {
@@ -6023,6 +6560,18 @@
     "de-broglie",
     "m-complex",
     "m-probability"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "rv-continuous",
+     "name": "Work with a probability density function"
+    },
+    {
+     "graph": "probability",
+     "id": "expectation-continuous",
+     "name": "Calculate the expected value of a continuous random variable"
+    }
    ]
   },
   {
@@ -6070,6 +6619,13 @@
    "description": "Normalise the wave functions and integrate for the chance of finding the particle in a region.",
    "prerequisites": [
     "box-levels"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "rv-continuous",
+     "name": "Work with a probability density function"
+    }
    ]
   },
   {
@@ -6152,6 +6708,18 @@
     "hydrogen-quantum-numbers",
     "box-probability",
     "m-multi-int"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "joint-continuous",
+     "name": "Use a joint probability density function"
+    },
+    {
+     "graph": "probability",
+     "id": "expectation-continuous",
+     "name": "Calculate the expected value of a continuous random variable"
+    }
    ]
   },
   {
@@ -6417,6 +6985,23 @@
    "prerequisites": [
     "decay-types",
     "m-de-first"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "exponential-rv",
+     "name": "Use an exponential random variable"
+    },
+    {
+     "graph": "probability",
+     "id": "memoryless",
+     "name": "Use the memoryless property"
+    },
+    {
+     "graph": "probability",
+     "id": "poisson-process",
+     "name": "Model events with a Poisson process"
+    }
    ]
   },
   {
