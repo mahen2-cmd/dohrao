@@ -1,0 +1,88 @@
+# Chapters 10 and 11: motion planning and robot control.
+# Format: id | section | skill name | prerequisite ids | description
+
+@unit Planning and control
+
+@chapter 10 | Motion Planning
+mp-problem | 10.1 | State the motion planning problem | cspace-topology, path-vs-trajectory | Ask for a motion from a start state to a goal that stays in the collision-free part of the configuration space.
+mp-types | 10.1 | Classify motion planning problems | mp-problem, nonholonomic | Sort problems by whether timing matters, whether motion is constrained, whether the plan is made in advance, and whether it must be the best.
+mp-properties | 10.1 | Judge a planner by completeness, optimality and cost | mp-problem | Ask whether a planner always finds a solution when one exists, how good the solution is, and how much computing it takes.
+mp-methods | 10.1 | Survey the families of planning methods | mp-properties | Outline complete, grid, sampling, potential-field, optimisation and smoothing methods and what each suits.
+cspace-obstacle | 10.2 | Map workspace obstacles into configuration space | mp-problem, cspace-product, fk-planar-trig | Find the set of configurations in which some part of the robot touches an obstacle.
+free-space-connectivity | 10.2 | Decide whether start and goal lie in the same piece of free space | cspace-obstacle | See that obstacles can split the free space into separate regions with no path between them.
+cobs-translating | 10.2 | Grow obstacles for a robot that only translates | cspace-obstacle | Slide the robot around each obstacle to find the enlarged obstacle its reference point must avoid.
+cobs-rotating | 10.2 | Build configuration-space obstacles for a robot that also rotates | cobs-translating | Stack one enlarged obstacle per orientation to get a three-dimensional obstacle.
+distance-collision | 10.2 | Detect collisions with a distance function | cspace-obstacle, f-dot | Compute how far the robot is from an obstacle, for example by covering both with spheres.
+path-collision-check | 10.2 | Check a path segment for collisions | distance-collision | Test points along a segment closely enough that no collision between them can be missed.
+graph-tree | 10.2 | Represent possible motions as a graph or tree | f-algorithm | Use nodes for configurations and weighted edges for motions between them.
+a-star | 10.2 | Search a graph for a lowest-cost path with A-star | graph-tree | Expand nodes in order of cost so far plus estimated cost to go, keeping track of each node's best parent.
+a-star-heuristic | 10.2 | Choose an estimate of cost to go that keeps A-star optimal | a-star | Use an estimate that never exceeds the true remaining cost.
+search-variants | 10.2 | Relate Dijkstra's and breadth-first search to A-star | a-star-heuristic | See the other searches as A-star with no estimate or equal edge costs, and inflate the estimate to trade quality for speed.
+complete-roadmap | 10.3 | State what a roadmap needs for a complete planner | mp-properties, graph-tree | Require that every free point can reach the roadmap and that the roadmap is connected wherever the free space is.
+visibility-graph | 10.3 | Find a shortest path among polygons with a visibility graph | complete-roadmap, cobs-translating, a-star | Join obstacle corners that can see each other and search the resulting graph.
+grid-plan | 10.4 | Plan on a grid over the configuration space | a-star-heuristic, cspace-obstacle | Mark grid cells as free or blocked and search from the start cell to the goal cell.
+grid-connectivity | 10.4 | Choose grid neighbours and a matching distance estimate | grid-plan | Allow moves along the axes only or diagonals as well, and pair each choice with a suitable cost-to-go estimate.
+grid-curse | 10.4 | Explain why grids fail in high dimensions | grid-plan, mp-properties | Show that the number of cells grows exponentially with the number of freedoms, and that a grid is complete only up to its resolution.
+multires-grid | 10.4 | Refine a grid only near obstacles | grid-curse | Subdivide cells that are partly blocked, as in a quadtree or octree.
+grid-control-lattice | 10.4 | Plan on a grid for a robot with motion constraints | grid-plan, nonholonomic, f-euler-step | Apply a small set of control inputs for a short time from each node and record the grid cells they reach.
+grid-state-space | 10.4 | Plan for an arm under dynamics on a grid of positions and velocities | grid-control-lattice, forward-dynamics | Search over states for a fast motion that respects torque limits.
+sampling-idea | 10.5 | Explain what sampling planners give up and what they gain | mp-properties, path-collision-check, f-random-sample | Trade a guarantee of finding a path for the ability to handle many freedoms, with success becoming certain only as samples grow.
+rrt | 10.5 | Grow a rapidly exploring random tree | sampling-idea, graph-tree | Repeatedly pick a random sample, find the nearest tree node, and extend the tree a short step toward the sample.
+rrt-parts | 10.5 | Choose the sampler, the distance measure and the local planner of an RRT | rrt | Decide how to pick samples, what nearest means, and how to move from a node toward a sample.
+rrt-bidirectional | 10.5 | Grow trees from both the start and the goal | rrt | Alternate between two trees and try to connect them.
+rrt-star | 10.5 | Improve path quality by rewiring the tree | rrt | Reconnect nearby nodes through a new node whenever that shortens their path from the start.
+prm | 10.5 | Build and query a probabilistic roadmap | sampling-idea, a-star | Sample free configurations, join neighbours with collision-free segments, then connect start and goal and search.
+potential-attractive | 10.6 | Pull a robot to its goal with an attractive potential | mp-problem, f-partial, f-work-energy | Define an energy that is lowest at the goal and move down its gradient.
+potential-repulsive | 10.6 | Push a robot from obstacles with repulsive potentials | potential-attractive, distance-collision | Add an energy that rises steeply near each obstacle and fades to zero beyond a chosen range.
+potential-local-minima | 10.6 | Recognise local minima of a potential field | potential-repulsive | See that attraction and repulsion can cancel away from the goal and leave the robot stuck.
+navigation-function | 10.6 | Describe a potential with a single minimum | potential-local-minima | State the properties of a potential that has no local minima other than the goal, and why one is hard to construct.
+workspace-potential | 10.6 | Convert forces on points of the robot into joint forces | potential-repulsive, statics-jt | Define potentials on control points in the workspace and map each force to the joints with that point's Jacobian transpose.
+potential-wheeled | 10.6 | Follow a potential field with a wheeled robot | potential-repulsive, nonholonomic | Project the field's force onto the directions the robot is able to move.
+potential-in-planner | 10.6 | Use a potential as a guide inside a search planner | potential-repulsive, grid-plan | Explore the lowest-potential nodes first and fall back on search to escape a local minimum.
+planning-optimisation | 10.7 | Pose motion planning as a constrained optimisation | mp-problem, lagrange-multiple | Minimise a cost such as time or effort over trajectories, subject to dynamics, limits and obstacles.
+trajectory-parameterise | 10.7 | Describe a trajectory with a finite set of design variables | planning-optimisation, simulate-euler | Parameterise the state history, the control history or both, so that a numerical optimiser can adjust them.
+smoothing-nonlinear | 10.8 | Smooth a planned path by optimisation | planning-optimisation | Start an optimiser from a jerky plan with a cost that penalises rapid change.
+smoothing-shortcut | 10.8 | Smooth a planned path by subdividing and reconnecting | path-collision-check, mp-problem | Try to replace stretches of the path by direct collision-free segments, and repeat on the pieces.
+
+@chapter 11 | Robot Control
+control-types | 11.1 | Choose a control objective for a task | robot-subproblems, wrench | Decide between controlling motion, force, a mix of the two, or the relation between them.
+control-block | 11.1 | Read a feedback control block diagram | control-types | Follow the signals between the desired behaviour, the controller, the actuators, the robot and its sensors.
+error-def | 11.2 | Define the control error and its dynamics | control-block | Take the error as desired minus actual, and describe how it evolves under a controller by a differential equation.
+error-response | 11.2 | Measure a step response | error-def | Read steady-state error, overshoot and settling time from how the error decays after a sudden change.
+linear-error-dynamics | 11.2 | Write linear error dynamics and the characteristic equation | error-def, f-ode-second, f-ode-vector | Put the error equation in standard form and find the polynomial whose roots govern the response.
+stability-eigen | 11.2 | Test stability from the roots of the characteristic equation | linear-error-dynamics, f-eigen | Require every root to have a negative real part so that the error decays to zero.
+first-order-error | 11.2 | Characterise first-order error dynamics by a time constant | linear-error-dynamics | Describe exponential decay of the error and the time it takes to fall by a fixed fraction.
+second-order-error | 11.2 | Characterise second-order error dynamics | linear-error-dynamics, f-oscillator | Rewrite the equation with a natural frequency and a damping ratio.
+damping-cases | 11.2 | Distinguish overdamped, critically damped and underdamped responses | second-order-error | Tell from the damping ratio whether the error creeps, returns as fast as possible without oscillating, or oscillates.
+second-order-specs | 11.2 | Compute overshoot and settling time of a second-order response | damping-cases, error-response | Find the response measures from the damping ratio and natural frequency.
+vel-control-openloop | 11.3 | Command joint velocities by feedforward alone | control-block, traj-derivatives | Send the planned velocity directly and see that errors, once present, are never corrected.
+p-control-vel | 11.3 | Apply proportional control with a velocity input | vel-control-openloop, first-order-error | Command a velocity proportional to the position error, giving first-order decay to a fixed target.
+p-steady-state-error | 11.3 | Find the tracking error of proportional control for a moving target | p-control-vel | Show that a target moving at constant speed leaves a constant lag that shrinks as the gain grows.
+pi-control-vel | 11.3 | Apply proportional-integral control with a velocity input | p-steady-state-error, damping-cases | Add a term proportional to the accumulated error to remove the lag, and choose gains for a well-damped response.
+ff-fb-vel | 11.3 | Combine feedforward and feedback velocity control | pi-control-vel | Command the planned velocity plus a correction from the error, so feedback only handles what the plan missed.
+multi-joint-vel | 11.3 | Control several joints with velocity inputs | ff-fb-vel | Apply the single-joint law to every joint independently using gain matrices.
+task-space-vel | 11.3 | Control end-effector motion with velocity inputs | multi-joint-vel, matrix-log-se3, inverse-velocity | Express the frame error as a twist, form a commanded twist in the end-effector frame, and convert it to joint rates.
+single-joint-dyn | 11.4 | Model a single joint with inertia, friction and gravity | friction-models, f-moment-inertia | Write the equation of motion of one link turning about a revolute joint.
+pd-control | 11.4 | Apply proportional-derivative control with a torque input | single-joint-dyn, second-order-specs | Command a torque from position error and velocity error, acting like a spring and a damper.
+pid-control | 11.4 | Apply proportional-integral-derivative control | pd-control, stability-eigen | Add an integral term to remove steady error under gravity, and find the limits on gains that keep the loop stable.
+pid-practical | 11.4 | Choose gains within practical limits | pid-control | Allow for torque limits, sensor noise, sampling rate and a growing integral term when picking gains.
+ff-torque | 11.4 | Command torque by feedforward from a dynamic model | single-joint-dyn, dynamics-problem | Compute the torque the planned motion needs from a model, with no correction for error.
+computed-torque-1 | 11.4 | Combine model-based feedforward with feedback for one joint | ff-torque, pid-control | Use the model to cancel the joint's dynamics so that the error follows a chosen linear equation.
+computed-torque | 11.4 | Apply computed torque control to a multi-joint robot | computed-torque-1, closed-form-dynamics | Feed the planned acceleration plus a feedback correction through the model of the mass matrix and bias forces.
+decentralized-pid | 11.4 | Control each joint separately with gravity compensation | pid-control, high-gear-effect | Run independent loops per joint, adding a modelled gravity torque, when coupling between joints is weak.
+computed-torque-task | 11.4 | Apply computed torque control in the task space | computed-torque, task-space-dynamics, task-space-vel | Write the feedback law on the end-effector's twist error and convert the resulting wrench to joint torques.
+force-control-ff | 11.5 | Command an end-effector wrench without force feedback | control-types, tip-wrench-term | Apply joint torques equal to gravity compensation plus the Jacobian transpose times the wanted wrench.
+force-control-pi | 11.5 | Regulate force with feedback from a force sensor | force-control-ff, pi-control-vel | Correct the commanded wrench with proportional and integral terms on the measured force error.
+force-control-damping | 11.5 | Add damping to a force controller for safety | force-control-pi | Include a velocity-dependent term so the robot does not race away when it loses contact.
+natural-artificial | 11.6 | Split a task into natural and artificial constraints | control-types, pfaffian, twist-wrench-power | Find the directions the environment fixes motion in and those it leaves free, and specify motion or force accordingly.
+hybrid-projection | 11.6 | Build the projection that separates motion directions from force directions | natural-artificial, constraint-projection, task-space-dynamics | Use the constraint matrix and the task-space mass matrix to split a wrench into its two parts.
+hybrid-controller | 11.6 | Combine a motion controller and a force controller | hybrid-projection, computed-torque-task, force-control-pi | Run each controller on its own subspace and add the results.
+impedance-concept | 11.7 | Describe a robot's behaviour as a mass, spring and damper | control-types, f-oscillator | Specify how the end-effector's force should respond to being displaced, instead of specifying motion or force alone.
+impedance-vs-admittance | 11.7 | Tell impedance from admittance | impedance-concept | Distinguish a system that takes motion in and returns force from one that takes force in and returns motion.
+impedance-algorithm | 11.7 | Implement impedance control by commanding force | impedance-vs-admittance, task-space-dynamics | Measure the end-effector's motion and command the joint torques that create the wanted spring and damper force.
+admittance-algorithm | 11.7 | Implement admittance control by commanding motion | impedance-vs-admittance, task-space-vel | Measure the applied force and command the acceleration a virtual mass, spring and damper would have.
+current-control | 11.8 | Control joint torque through motor current | control-block, gearing | Command a current proportional to the wanted torque and accept errors from friction in the gears.
+torque-sensing | 11.8 | Close a torque loop with a joint torque sensor | current-control, friction-models | Measure the torque delivered after the gearing and adjust the current to correct it.
+series-elastic | 11.8 | Control torque with a series elastic actuator | torque-sensing, flexibility | Put a spring between gearhead and link and control its measured deflection.
+robust-adaptive | 11.9 | Describe robust, adaptive and learning control | computed-torque | Outline controllers that tolerate model error, estimate model parameters while running, or improve over repeated trials.
+compliant-actuation | 11.9 | Describe passive compliance and variable-impedance actuators | series-elastic, impedance-concept | Outline actuators whose mechanical stiffness, rather than their control law, sets how they respond to contact.

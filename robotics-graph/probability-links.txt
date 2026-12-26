@@ -1,0 +1,8 @@
+# Which probability-graph skills teach something a skill here relies on.
+# Format: skill id | probability skill ids (comma separated)
+# build.cjs copies these onto the skills; check.cjs fails if any id does not exist.
+# The book uses very little probability: random sampling in the sampling planners, and matrices (which that graph also teaches).
+
+f-matrix-mult | f-matrix
+f-inverse | f-matrix-inverse
+f-random-sample | uniform-rv, random-numbers

@@ -1,0 +1,51 @@
+# Which physics-graph skills give the first-course version of a skill here.
+# Format: skill id | physics skill ids (comma separated)
+# build.cjs copies these onto the skills; check.cjs fails if any id does not exist.
+
+f-algebra | m-simultaneous, m-rearrange
+f-trig | m-trig-unit-circle, m-trig-identities
+f-atan2 | m-inverse-trig
+f-cosine-law | m-sine-cosine-law
+f-complex | m-complex
+f-vectors | vec-components, vec-add-components
+f-dot | dot-product, dot-angle
+f-cross | cross-product, cross-components
+f-derivative | m-deriv, m-chain-rule
+f-partial | m-partial, m-gradient
+f-ode-first | m-de-first
+f-ode-second | m-de-shm
+f-newton | newton-2, newton-3, fbd
+f-work-energy | kinetic-energy, grav-pe, work-energy-theorem
+f-power | power, rot-work-power
+f-angular-velocity | angular-velocity, angular-accel, linear-angular
+f-torque | torque, torque-vector
+f-moment-inertia | moment-inertia, moi-table, rot-newton-2
+f-ang-momentum | ang-momentum-particle, ang-momentum-rigid
+f-com | center-of-mass, cm-motion
+f-statics | rigid-equil-conditions, rigid-equil-solve
+f-friction | friction-static, friction-kinetic
+f-rolling | rolling-kinematics
+f-oscillator | shm-omega, damped-osc, forced-resonance
+f-circuit | ohm-law, electric-power
+f-dc-motor | loop-torque, dc-motor, motional-emf
+ang-vel-vector | angular-vector
+wrench | torque-vector
+twist-wrench-power | power, rot-work-power
+static-power | rot-work-power
+lagrangian | kinetic-energy, rot-ke, grav-pe
+dyn-terms | ucm-accel
+rotational-inertia-matrix | moi-integrate
+steiner | parallel-axis
+euler-rot-eq | rot-newton-2, gyroscope
+body-kinetic-energy | rot-ke
+spatial-momentum | momentum, ang-momentum-rigid
+motor-torque-speed | dc-motor
+friction-models | friction-static, friction-kinetic, fluid-resistance
+single-joint-dyn | rot-newton-2
+second-order-error | damped-osc
+potential-attractive | force-from-pe-3d
+impedance-concept | hooke-law, damped-osc
+rolling-constraint | rolling-kinematics
+coulomb-cone | friction-static
+manip-statics | rigid-equil-solve
+wrench-sum | rigid-equil-conditions

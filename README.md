@@ -438,6 +438,7 @@ probability-graph/  the same for probability and statistics, served at /probabil
 knowledge-graph/    calculus, probability, physics and electrodynamics joined into one map, served at /knowledge-graph/ (its own README)
 portuguese-graph/   a map of Portuguese skills from A1 to C1, served at /portuguese-graph/ (its own README)
 electrodynamics-graph/ a map of electrodynamics skills (Griffiths), served at /electrodynamics-graph/ (its own README)
+robotics-graph/     a map of robotics skills (Lynch and Park), served at /robotics-graph/ (its own README)
 tests/              tests for the scheduler, the store, the importers and the server
 ```
 

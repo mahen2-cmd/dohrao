@@ -1,0 +1,30 @@
+# Which calculus-graph skills teach the mathematics behind a skill here.
+# Format: skill id | calculus skill ids (comma separated)
+# build.cjs copies these onto the skills; check.cjs fails if any id does not exist.
+# Skills with no calculus counterpart (matrices, complex numbers, second-order equations) are left out.
+
+f-algebra | p-systems, p-expand
+f-trig | d-radians, d-trig-def, d-trig-identities
+f-atan2 | inverse-trig
+f-vectors | vector-concept, vector-components
+f-dot | dot-product, dot-angle, projections
+f-cross | cross-product, cross-geometry
+f-derivative | product-rule, chain-rule, deriv-trig
+f-integral | indefinite-integral, ftc-2
+f-partial | partial-deriv, gradient
+f-chain-multi | multi-chain
+f-taylor | taylor-series, maclaurin-standard
+f-vector-deriv | vector-deriv
+f-jacobian-matrix | multi-linear-approx, total-differential
+f-optimise | multi-critical
+f-newton-root | newton-method
+f-volume-integral | triple-integral, triple-apps
+f-ode-first | separable, linear-de
+f-euler-step | euler-method
+f-work-energy | work-variable
+path-vs-trajectory | vector-function, parametrize
+traj-derivatives | space-motion
+potential-attractive | gradient, directional-deriv
+optimisation-necessary | multi-critical, second-deriv-test-2d
+lagrange-multiplier | lagrange
+lagrange-multiple | lagrange-two

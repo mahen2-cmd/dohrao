@@ -1,0 +1,81 @@
+# Chapters 1 to 3: preview, configuration space and rigid-body motions.
+# Format: id | section | skill name | prerequisite ids | description
+
+@unit Rigid-body motion
+
+@chapter 1 | Preview
+robot-anatomy | 1 | Name the parts of a robot mechanism | | Identify links, joints, actuators, sensors and the end-effector of a robot.
+open-vs-closed | 1 | Tell open-chain from closed-chain mechanisms | robot-anatomy | Decide whether a mechanism is a single string of links or contains a loop.
+robot-subproblems | 1 | Distinguish kinematics, dynamics, planning and control | robot-anatomy | Say which question each part of robotics answers: where things are, what forces move them, what motion to make, and how to make it happen.
+
+@chapter 2 | Configuration Space
+configuration | 2.1 | Define the configuration of a robot | robot-anatomy | State that a configuration fixes the position of every point of the robot.
+dof-concept | 2.1 | Define degrees of freedom and configuration space | configuration | Count the fewest numbers that pin down a configuration, and call the set of all configurations the C-space.
+dof-counting-rule | 2.1 | Count freedoms as variables minus independent constraints | dof-concept, f-algebra | Find degrees of freedom by subtracting the number of independent equations from the number of coordinates.
+dof-rigid-planar | 2.1 | Count the degrees of freedom of a rigid body in the plane | dof-counting-rule, f-vectors | Show that a flat rigid body needs three numbers: two for position and one for angle.
+dof-rigid-spatial | 2.1 | Count the degrees of freedom of a rigid body in space | dof-rigid-planar | Show that a rigid body in three dimensions needs six numbers: three for position and three for orientation.
+joint-types | 2.2 | Identify the common joint types and their freedoms | dof-rigid-spatial | Recognise revolute, prismatic, helical, cylindrical, universal and spherical joints and how many freedoms each allows.
+joint-constraints | 2.2 | Count the constraints a joint places between two bodies | joint-types | Find how many freedoms a joint removes as the body's freedoms minus the joint's.
+grubler | 2.2 | Apply Grübler's formula to a mechanism | joint-constraints, open-vs-closed | Find a mechanism's degrees of freedom from its numbers of links and joints and the freedoms of each joint.
+grubler-planar | 2.2 | Find the freedoms of planar linkages | grubler | Apply the formula to four-bar, slider-crank and other flat linkages, counting overlapping joints correctly.
+grubler-spatial | 2.2 | Find the freedoms of spatial mechanisms | grubler | Apply the formula to three-dimensional mechanisms such as the Stewart platform and the Delta robot.
+grubler-fail | 2.2 | Recognise when Grübler's formula gives the wrong answer | grubler-planar | Spot mechanisms whose constraints are not independent, where the formula only gives a lower bound.
+cspace-topology | 2.3 | Tell configuration spaces apart by their shape | dof-concept | Distinguish a line, a circle, a plane, a sphere and a torus as different kinds of space even when they have the same dimension.
+cspace-product | 2.3 | Build a configuration space as a product of simpler spaces | cspace-topology, joint-types | Describe the C-space of a multi-joint robot or a planar body by combining lines, circles and spheres.
+explicit-param | 2.3 | Represent a configuration space with a minimum set of coordinates | cspace-topology | Use as many numbers as there are freedoms, and recognise where such coordinates break down.
+implicit-param | 2.3 | Represent a configuration space as a constrained surface in a larger space | explicit-param | Use more numbers than freedoms together with constraint equations, avoiding breakdowns at the cost of extra variables.
+loop-closure | 2.4 | Write loop-closure equations for a closed chain | grubler-planar, implicit-param, f-trig | Express the fact that a loop of links must close as equations in the joint angles.
+holonomic | 2.4 | Recognise a holonomic constraint | loop-closure | Identify a constraint on configuration that reduces the dimension of the C-space.
+pfaffian | 2.4 | Write velocity constraints in Pfaffian form | holonomic, f-chain-multi, f-matrix-mult | Differentiate configuration constraints to get a matrix times the velocity equal to zero.
+nonholonomic | 2.4 | Recognise a nonholonomic constraint | pfaffian, f-rolling | Identify a velocity constraint, such as rolling without slipping, that cannot be integrated into a constraint on configuration.
+task-space | 2.5 | Choose a task space for a robot task | dof-concept | Pick the space in which the task is naturally described, independent of the robot that performs it.
+workspace | 2.5 | Describe a robot's workspace | task-space | Describe the set of configurations the end-effector can reach, as fixed by the robot's structure.
+
+@chapter 3 | Rigid-Body Motions
+frames | 3.1 | Attach reference frames to space and to a body | configuration, f-vectors | Use a fixed frame and a body frame, each an origin with perpendicular unit axes, to describe where a body is.
+vector-coords | 3.1 | Express a vector in the coordinates of a chosen frame | frames, f-dot | Distinguish a vector from the column of numbers that represents it in a particular frame.
+right-handed | 3.1 | Use right-handed frames and the right-hand rule for rotation | frames, f-cross | Set up axes so that x crossed with y gives z, and take positive rotation as the curl of the right hand's fingers.
+planar-pose | 3.1 | Describe a planar pose by a rotation matrix and a position vector | vector-coords, f-matrix-mult, f-trig | Write the body frame's axes and origin in fixed-frame coordinates for a body in the plane.
+planar-three-uses | 3.1 | Use a rotation and translation pair in three ways | planar-pose | Use the same pair to represent a pose, to change the frame of a vector, and to move a vector or frame.
+planar-screw | 3.1 | Describe a planar motion as rotation about a centre | planar-three-uses, f-angular-velocity | Replace a combined rotation and translation in the plane by a single rotation about a suitable point.
+rotation-matrix | 3.2 | Write the orientation of a frame as a 3 by 3 rotation matrix | planar-pose, right-handed | Stack the body frame's three unit axes, written in fixed-frame coordinates, as the columns of a matrix.
+so3-properties | 3.2 | Check that a matrix is a rotation matrix | rotation-matrix, f-orthogonal, f-determinant | Test that the columns are perpendicular unit vectors and that the determinant is plus one.
+so3-group | 3.2 | Use the group properties of rotations | so3-properties | Use that products and inverses of rotations are rotations, that the inverse is the transpose, and that order matters.
+rot-represent | 3.2 | Use subscripts to say which frame a rotation is expressed in | rotation-matrix | Write a rotation with two subscripts: the frame being described and the frame it is described in.
+rot-change-frame | 3.2 | Change the frame of a vector or orientation | rot-represent, so3-group | Multiply by a rotation matrix so that matching subscripts cancel and the result is in the new frame.
+rot-operator | 3.2 | Use a rotation matrix to rotate a vector or frame | rot-change-frame | Treat the matrix as an action that turns something, rather than as a description of a frame.
+rot-axis-elementary | 3.2 | Write the rotations about the coordinate axes | rotation-matrix, f-trig | Write the matrices for a turn about x, about y and about z.
+rot-pre-post | 3.2 | Choose between multiplying on the left and on the right | rot-operator, rot-axis-elementary | Multiply on the left to rotate about a fixed-frame axis and on the right to rotate about a body-frame axis.
+ang-vel-vector | 3.2 | Represent angular velocity as a unit axis times a rate | frames, right-handed, f-angular-velocity | Describe how fast and about which line a body is turning by a single three-dimensional vector.
+skew | 3.2 | Write a three-vector as a skew-symmetric matrix | f-cross, f-matrix-mult | Build the matrix that performs a cross product with a given vector.
+so3-algebra | 3.2 | Relate the rate of change of a rotation matrix to angular velocity | ang-vel-vector, skew, f-vector-deriv, rot-change-frame | Show that the derivative of a rotation matrix times its inverse is the skew-symmetric form of the angular velocity.
+ang-vel-frames | 3.2 | Convert angular velocity between the fixed frame and the body frame | so3-algebra | Express the same angular velocity in either frame and convert with the rotation matrix.
+matrix-exponential | 3.2 | Define the matrix exponential by its series | f-taylor, f-matrix-mult | Extend the exponential function to a square matrix by summing powers of the matrix.
+linear-ode-matrix | 3.2 | Solve a linear vector differential equation with the matrix exponential | matrix-exponential, f-ode-vector | Write the solution of a constant-coefficient vector equation as a matrix exponential times the starting state.
+exp-coords-rot | 3.2 | Describe a rotation by an axis and an angle | ang-vel-vector, rot-operator | Represent any orientation by the unit axis to turn about and the angle to turn through, multiplied together as three numbers.
+rodrigues | 3.2 | Compute a rotation matrix with Rodrigues' formula | exp-coords-rot, linear-ode-matrix, skew | Evaluate the matrix exponential of an axis and angle in closed form using sine and cosine.
+matrix-log-rot | 3.2 | Find the axis and angle of a rotation matrix | rodrigues, f-trace | Invert Rodrigues' formula in the ordinary case, using the trace for the angle and the off-diagonal entries for the axis.
+rot-log-special | 3.2 | Handle the rotation logarithm at angles of zero and a half turn | matrix-log-rot | Treat the identity, where the axis is undefined, and a turn of pi, where the ordinary formula divides by zero.
+rot-ball | 3.2 | Picture the set of rotations as a solid ball | matrix-log-rot | Place each rotation at its axis times its angle inside a ball of radius pi, with opposite surface points counted as the same.
+homogeneous | 3.3 | Pack a rotation and a position into a transformation matrix | rotation-matrix | Combine orientation and position of a frame into a single 4 by 4 matrix.
+se3-properties | 3.3 | Invert and compose transformation matrices | homogeneous, so3-group | Multiply transformations, and write the inverse from the transposed rotation and the rotated, negated position.
+homog-coords | 3.3 | Transform a point using homogeneous coordinates | homogeneous | Append a one to a point's coordinates so that one matrix multiplication rotates and shifts it.
+t-change-frame | 3.3 | Change the frame of a vector or frame with a transformation | se3-properties, homog-coords, rot-change-frame | Use subscript cancellation with transformation matrices to re-express a configuration in another frame.
+t-displace | 3.3 | Move a frame with a transformation in the fixed or the body frame | t-change-frame, rot-pre-post | Rotate and then translate a frame, multiplying on the left for fixed-frame axes and on the right for body-frame axes.
+t-chain | 3.3 | Find an unknown transformation by chaining known ones | t-change-frame | Solve for one frame relative to another when several frame relationships around a loop are known.
+twist-concept | 3.3 | Combine angular and linear velocity into a twist | ang-vel-frames | Describe the velocity of a rigid body by six numbers: three of angular velocity and three of linear velocity.
+body-twist | 3.3 | Compute the body twist of a moving frame | twist-concept, se3-properties, f-vector-deriv | Find the velocity of a body expressed in its own frame from the inverse transformation times its time derivative.
+spatial-twist | 3.3 | Compute the spatial twist and interpret its linear part | body-twist | Find the velocity expressed in the fixed frame, whose linear part is the velocity of the body point passing through the fixed origin.
+twist-matrix | 3.3 | Write a twist as a 4 by 4 matrix | body-twist, skew | Arrange the six numbers of a twist as a matrix with a skew-symmetric block, ready for the matrix exponential.
+adjoint | 3.3 | Build the adjoint matrix of a transformation | spatial-twist, twist-matrix | Form the 6 by 6 matrix made from a transformation's rotation and position.
+adjoint-change | 3.3 | Change the frame of a twist with the adjoint map | adjoint | Convert a twist between the body frame and the space frame, or between any two frames.
+screw-axis | 3.3 | Describe a screw axis by a point, a direction and a pitch | planar-screw, ang-vel-vector | Specify a line in space and how far a body advances along it per unit of rotation.
+screw-to-twist | 3.3 | Write a twist as a normalised screw axis times a rate | screw-axis, spatial-twist | Factor a twist into a unit screw axis and a speed, treating pure translation as a separate case.
+exp-coords-se3 | 3.3 | Describe a rigid-body displacement by a screw axis and a distance | screw-to-twist, exp-coords-rot | Represent any configuration by six numbers: a unit screw axis multiplied by how far to move along it.
+chasles-mozzi | 3.3 | State that every rigid-body displacement is a screw motion | exp-coords-se3 | Know that any change of pose can be produced by turning about and sliding along a single fixed line.
+matrix-exp-se3 | 3.3 | Compute a transformation from a screw axis and a distance | exp-coords-se3, rodrigues, twist-matrix | Evaluate the matrix exponential for rigid-body motion in closed form.
+matrix-log-se3 | 3.3 | Find the screw axis and distance of a transformation | matrix-exp-se3, rot-log-special | Invert the exponential to recover the six exponential coordinates of a given configuration.
+wrench | 3.4 | Combine a moment and a force into a wrench | frames, f-torque | Describe the total push and turning effect on a body, in a chosen frame, by six numbers.
+twist-wrench-power | 3.4 | Compute power as a wrench times a twist | wrench, twist-concept, f-power | Multiply the six-vector of force and moment by the six-vector of velocity, and note the result does not depend on the frame.
+wrench-change-frame | 3.4 | Change the frame of a wrench | twist-wrench-power, adjoint-change | Convert a wrench to another frame with the transpose of the adjoint matrix, so that power is preserved.
+wrench-sum | 3.4 | Add wrenches to find the net wrench on a body | wrench-change-frame, f-statics | Express every wrench in one frame, add them, and set the sum to zero for a body at rest.

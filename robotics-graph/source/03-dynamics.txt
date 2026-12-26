@@ -1,0 +1,75 @@
+# Chapters 8 and 9: dynamics of open chains and trajectory generation.
+# Format: id | section | skill name | prerequisite ids | description
+
+@unit Dynamics
+
+@chapter 8 | Dynamics of Open Chains
+dynamics-problem | 8.1 | Distinguish forward dynamics from inverse dynamics | robot-subproblems, f-newton | Ask either for the acceleration that given joint torques cause, or for the torques that a wanted acceleration needs.
+generalized-forces | 8.1 | Identify the generalised force that goes with each coordinate | dof-concept, f-power | Pair each coordinate with the force or torque whose product with its rate of change is power.
+lagrangian | 8.1 | Form a Lagrangian from kinetic and potential energy | generalized-forces, f-work-energy, f-partial | Write the kinetic energy minus the potential energy of a system in terms of its coordinates and their rates.
+euler-lagrange | 8.1 | Derive equations of motion from the Lagrangian | lagrangian, f-chain-multi | Differentiate the Lagrangian with respect to each coordinate and its rate to get one equation per coordinate.
+lagrange-2r | 8.1 | Derive the dynamics of a two-link planar arm | euler-lagrange, jacobian-concept | Carry the Lagrangian method through for two point masses on two revolute links under gravity.
+dyn-terms | 8.1 | Sort the terms of the dynamics by their physical origin | lagrange-2r | Separate terms proportional to acceleration, products of two different joint rates, squared joint rates, and gravity.
+mass-matrix | 8.1 | Write kinetic energy with a configuration-dependent mass matrix | dyn-terms, f-quadratic-form | Collect the acceleration terms into a symmetric positive-definite matrix that changes with the robot's pose.
+christoffel | 8.1 | Compute velocity-product terms from derivatives of the mass matrix | mass-matrix | Form the three-index symbols whose entries multiply pairs of joint rates in the equations of motion.
+coriolis-matrix | 8.1 | Write the velocity-product terms with a Coriolis matrix | christoffel | Arrange the velocity-product terms as a matrix times the joint rates, with the property used in stability proofs.
+mass-matrix-meaning | 8.1 | Interpret the mass matrix as inertia that depends on direction | mass-matrix, manip-ellipsoid | Show that the end-effector feels a different apparent mass in different directions, pictured as an ellipsoid.
+lagrange-vs-ne | 8.1 | Compare the Lagrangian and Newton-Euler approaches | euler-lagrange, dynamics-problem | Weigh a short energy-based derivation for simple robots against an efficient recursive calculation for many joints.
+rigid-body-com | 8.2 | Place a body frame at the centre of mass | frames, f-com | Choose the frame origin so that the mass-weighted positions of the body's particles sum to zero.
+rotational-inertia-matrix | 8.2 | Compute the rotational inertia matrix of a body | rigid-body-com, skew, f-moment-inertia, f-volume-integral | Integrate over the body to get the 3 by 3 matrix of moments and products of inertia.
+euler-rot-eq | 8.2 | Apply Euler's equation for a rotating rigid body | rotational-inertia-matrix, ang-vel-frames, f-ang-momentum | Relate the moment on a body to its angular acceleration plus a term from the turning of its own angular momentum.
+principal-axes | 8.2 | Find the principal axes and moments of inertia | rotational-inertia-matrix, f-eigen | Choose the body-frame orientation that makes the inertia matrix diagonal.
+inertia-rotate | 8.2 | Express an inertia matrix in a rotated frame | rotational-inertia-matrix, rot-change-frame | Transform the inertia matrix by a rotation and its transpose.
+steiner | 8.2 | Shift an inertia matrix to a parallel frame away from the centre of mass | rotational-inertia-matrix | Add the correction that depends on the mass and the offset of the new origin.
+spatial-inertia | 8.2 | Assemble the 6 by 6 spatial inertia matrix | rotational-inertia-matrix, twist-concept | Combine the rotational inertia and the mass into one matrix that acts on a twist.
+body-kinetic-energy | 8.2 | Compute a rigid body's kinetic energy from its twist | spatial-inertia, f-quadratic-form | Evaluate half the twist times the spatial inertia times the twist.
+spatial-momentum | 8.2 | Compute the spatial momentum of a body | spatial-inertia | Multiply the spatial inertia by the twist to get angular and linear momentum together.
+lie-bracket | 8.2 | Compute the Lie bracket of two twists | adjoint | Form the 6 by 6 matrix built from one twist that acts on another, the velocity counterpart of a cross product.
+single-body-eom | 8.2 | Write a rigid body's equation of motion with twists and wrenches | spatial-momentum, lie-bracket, euler-rot-eq, wrench | Relate the wrench on a body to its spatial inertia, the rate of change of its twist, and a velocity-product term.
+inertia-other-frame | 8.2 | Express spatial inertia and the equation of motion in another frame | single-body-eom, adjoint-change, steiner, inertia-rotate | Transform the spatial inertia with adjoint matrices and see that the equation of motion keeps its form.
+ne-link-frames | 8.3 | Set up link frames and screw axes for the recursive algorithm | rigid-body-com, body-screw-axes, fk-link-frames | Put a frame at each link's centre of mass and express each joint's screw axis in the frame of the link it moves.
+ne-forward-twist | 8.3 | Propagate link twists outward from the base | ne-link-frames | Find each link's twist from the previous link's twist plus the motion of the joint between them.
+ne-forward-accel | 8.3 | Propagate link accelerations outward from the base | ne-forward-twist, lie-bracket | Find each link's rate of change of twist from the previous link's, the joint acceleration and a velocity-product term.
+ne-gravity | 8.3 | Model gravity as an acceleration of the base | ne-forward-accel | Include weight by giving the base frame an upward acceleration instead of adding a force to every link.
+ne-backward | 8.3 | Propagate wrenches inward and read off joint torques | ne-forward-accel, single-body-eom, wrench-change-frame | Work from the tip to the base, finding the wrench each link needs and the part of it the joint motor must supply.
+ne-algorithm | 8.3 | Run the Newton-Euler inverse dynamics algorithm | ne-backward, ne-gravity, dynamics-problem, f-algorithm | Carry out the outward and inward passes to get the joint torques for given positions, velocities and accelerations.
+closed-form-dynamics | 8.4 | Assemble the dynamics in closed form | ne-algorithm, coriolis-matrix | Stack the recursion into matrix equations and read off the mass matrix, velocity-product terms and gravity terms.
+tip-wrench-term | 8.4 | Include an end-effector wrench in the dynamics | closed-form-dynamics, statics-jt | Add the Jacobian transpose times the tip wrench to the joint torque equation.
+forward-dyn-setup | 8.5 | Compute the mass matrix and bias forces with inverse dynamics | ne-algorithm, mass-matrix | Call the inverse dynamics with zero acceleration for the bias forces, and with unit accelerations for the mass matrix columns.
+forward-dynamics | 8.5 | Solve for joint accelerations from joint torques | forward-dyn-setup, tip-wrench-term, f-inverse | Subtract the bias and tip forces from the applied torques and solve a linear system with the mass matrix.
+simulate-euler | 8.5 | Simulate a robot's motion by numerical integration | forward-dynamics, f-euler-step, f-ode-vector | Step the joint positions and velocities forward in time from the computed accelerations.
+task-space-dynamics | 8.6 | Rewrite the dynamics in end-effector coordinates | tip-wrench-term, inverse-velocity | Express the equations of motion in terms of the end-effector's twist and the wrench acting on it.
+constrained-dynamics | 8.7 | Add constraint forces to the dynamics with Lagrange multipliers | closed-form-dynamics, pfaffian, lagrange-multiple | Include velocity constraints by adding forces that do no work, written as the constraint matrix transpose times unknown multipliers.
+constraint-solve | 8.7 | Solve for the multipliers and the constrained accelerations | constrained-dynamics, f-inverse | Differentiate the constraints and eliminate to find both the constraint forces and the motion.
+constraint-projection | 8.7 | Project the dynamics onto the directions that produce motion | constraint-solve, f-null-space | Split joint torques into a part that moves the robot along the constraints and a part that only presses against them.
+urdf-inertial | 8.8 | Read a link's mass and inertia from a URDF file | urdf-joint, rotational-inertia-matrix | Find each link's mass, centre-of-mass frame and inertia entries in a robot description file.
+urdf-to-dynamics | 8.8 | Assemble the inputs of the inverse dynamics from a URDF file | urdf-inertial, urdf-to-poe, ne-link-frames | Turn a description file into the link frames, screw axes and spatial inertias the algorithm needs.
+motor-torque-speed | 8.9 | Model a DC motor's torque, back voltage and power | f-dc-motor, f-power | Relate torque to current and generated voltage to speed, and split electrical power into heat and mechanical work.
+speed-torque-curve | 8.9 | Read a motor's speed-torque curve | motor-torque-speed | Find the no-load speed, the stall torque and the region of continuous operation for a given voltage.
+gearing | 8.9 | Trade speed for torque through a gearhead | speed-torque-curve | Multiply torque and divide speed by the gear ratio, less an efficiency loss.
+apparent-inertia | 8.9 | Find the inertia a geared motor adds at the joint | gearing, f-moment-inertia | Multiply the rotor's inertia by the gear ratio squared to see it from the link side.
+high-gear-effect | 8.9 | Explain why high gear ratios make joints nearly independent | apparent-inertia, mass-matrix | Show that large reflected rotor inertias dominate the mass matrix and swamp the coupling between joints.
+ne-with-rotors | 8.9 | Extend the inverse dynamics to include rotors and gears | apparent-inertia, ne-algorithm | Add each spinning rotor as an extra body in the recursion and account for the gear ratio in the motor torque.
+friction-models | 8.9 | Model joint friction | dynamics-problem, f-friction | Describe friction as a mix of a sticking force, a constant sliding force and a force that grows with speed.
+flexibility | 8.9 | Describe the effect of joint and link flexibility | gearing, f-oscillator | Recognise that springy gears and bending links add vibration modes that a rigid-body model leaves out.
+
+@chapter 9 | Trajectory Generation
+path-vs-trajectory | 9.1 | Separate a trajectory into a path and a time scaling | configuration, f-chain-multi | Describe where the robot goes with a parameter from zero to one, and when with a function from time to that parameter.
+traj-derivatives | 9.1 | Find velocity and acceleration along a time-scaled path | path-vs-trajectory | Apply the chain rule to get joint velocity and acceleration from the path's shape and the time scaling's rates.
+straight-joint-path | 9.2 | Write a straight-line path in joint space | path-vs-trajectory | Blend the start and end joint values linearly with the path parameter.
+straight-task-path | 9.2 | Write a straight-line path in task-space coordinates | straight-joint-path, task-space | Blend a minimal set of end-effector coordinates linearly, and check the path stays reachable.
+screw-path | 9.2 | Write a constant-screw path between two end-effector frames | straight-task-path, matrix-log-se3 | Move from the start frame to the end frame along the single screw motion that joins them.
+decoupled-path | 9.2 | Separate rotation from straight-line translation in a path | screw-path | Move the frame's origin along a straight line while its orientation turns about a fixed axis.
+cubic-scaling | 9.2 | Design a third-order polynomial time scaling | traj-derivatives, f-polynomial-fit | Choose a cubic that starts and ends at rest in a given time.
+scaling-peak | 9.2 | Find peak velocity and acceleration and pick the motion time | cubic-scaling | Compute the largest joint rate and acceleration a time scaling demands, and lengthen the time until limits are met.
+quintic-scaling | 9.2 | Design a fifth-order polynomial time scaling | cubic-scaling | Add the conditions that acceleration is zero at both ends, so the motion starts and stops smoothly.
+trapezoid-scaling | 9.2 | Design a trapezoidal velocity profile | traj-derivatives | Accelerate at a constant rate, cruise, then decelerate, and find which of the speed, acceleration and time fix the others.
+s-curve-scaling | 9.2 | Design an S-curve time scaling | trapezoid-scaling | Round the corners of a trapezoidal profile with periods of constant jerk to avoid sudden changes in acceleration.
+via-points | 9.3 | Interpolate through via points with cubic polynomials | cubic-scaling | Join a sequence of points with cubic segments that match position and velocity at each point and time.
+via-velocity-choice | 9.3 | Shape a via-point path through the chosen velocities and times | via-points | See how the velocities and times assigned at the via points change the path between them.
+path-dynamics | 9.4 | Rewrite the dynamics along a fixed path | closed-form-dynamics, traj-derivatives | Substitute the path into the equations of motion to get torque in terms of the path parameter and its rates.
+accel-limits-s | 9.4 | Turn actuator limits into limits on path acceleration | path-dynamics | Find, at each point and speed along the path, the smallest and largest acceleration the actuators allow.
+phase-plane | 9.4 | Draw motion cones and the velocity limit curve | accel-limits-s | Plot path speed against path position, with the range of feasible slopes at each state and the speed above which no motion is possible.
+bang-bang | 9.4 | Explain why the fastest motion switches between extreme accelerations | phase-plane | Argue that the area under the speed curve is largest when the robot always accelerates or decelerates as hard as it can.
+time-optimal-algorithm | 9.4 | Run the time-optimal time-scaling algorithm | bang-bang, f-euler-step, f-algorithm | Integrate forward from the start and backward from the end, and search for the switch points where the curves touch the limit.
+time-optimal-caveats | 9.4 | State the assumptions and weak points of time-optimal scaling | time-optimal-algorithm | Note the cases the basic algorithm misses and why running actuators at their limits leaves no margin for feedback.

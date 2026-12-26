@@ -1,0 +1,38 @@
+# Appendices A to D. Some of these are prerequisites of skills in the chapters
+# (roll-pitch-yaw for URDF, Euler angles for wrist inverse kinematics, Lagrange multipliers for constrained dynamics).
+# Format: id | section | skill name | prerequisite ids | description
+
+@unit Appendices
+
+@chapter A | Summary of Useful Formulas
+formula-analogy | A | Match each rotation formula with its rigid-body counterpart | matrix-log-se3, adjoint-change, wrench-change-frame | Line up rotation matrices with transformations, angular velocities with twists and moments with wrenches, and see the formulas mirror each other.
+formula-reference | A | Pick the right formula for a kinematics or dynamics calculation | formula-analogy, body-jacobian, closed-form-dynamics | Find the formula a task calls for among those for frames, velocities, Jacobians and equations of motion.
+
+@chapter B | Other Representations of Rotations
+euler-zyx | B | Describe an orientation with three Euler angles | rot-pre-post | Build a rotation from three successive turns about axes of the moving frame.
+euler-zyx-inverse | B | Find Euler angles from a rotation matrix | euler-zyx, f-atan2 | Recover the three angles from the matrix entries, choosing quadrants correctly.
+euler-singularity | B | Recognise where Euler angles break down | euler-zyx-inverse, explicit-param | Identify the orientation at which two of the three turns act about the same line and the angles are no longer unique.
+euler-other | B | Use other Euler-angle conventions | euler-zyx | Work with a different order of axes, such as z then y then z, and adjust the ranges of the angles.
+rpy | B | Describe an orientation with roll, pitch and yaw | euler-zyx | Build a rotation from three turns about the fixed frame's axes, and relate it to Euler angles taken in the reverse order.
+quaternion | B | Describe a rotation with a unit quaternion | exp-coords-rot | Represent a rotation by four numbers of unit length built from the half angle and the axis.
+quaternion-convert | B | Convert between a rotation matrix and a unit quaternion | quaternion, rodrigues | Compute either representation from the other.
+quaternion-product | B | Compose rotations by multiplying quaternions | quaternion | Combine two unit quaternions to get the one for the first rotation followed by the second.
+quaternion-double-cover | B | Explain why two quaternions describe each rotation | quaternion-convert | See that a quaternion and its negative give the same rotation, and that four numbers avoid any breakdown.
+cayley-rodrigues | B | Describe a rotation with Cayley-Rodrigues parameters | exp-coords-rot, skew | Represent a rotation by three numbers built from the axis and the tangent of the half angle.
+cayley-composition | B | Compose rotations and find angular velocity with Cayley-Rodrigues parameters | cayley-rodrigues, so3-algebra | Use the rational formulas that combine two parameter sets and relate their rates to angular velocity.
+
+@chapter C | Denavit-Hartenberg Parameters
+dh-frames | C | Assign link frames by the Denavit-Hartenberg rules | fk-link-frames | Put each frame's z axis along its joint axis and its x axis along the common perpendicular to the next.
+dh-parameters | C | Read off the four parameters of a link | dh-frames | Measure link length, link twist, link offset and joint angle between successive frames.
+dh-why-four | C | Explain why four parameters are enough | dh-parameters, dof-rigid-spatial | Show that the frame-assignment rules remove two of the six freedoms between neighbouring frames.
+dh-special-cases | C | Assign frames when joint axes are parallel or intersect | dh-frames | Resolve the choices left open when there is no unique common perpendicular.
+dh-link-transform | C | Write a link's transformation from its four parameters | dh-parameters, t-displace, rot-axis-elementary | Multiply a rotation and translation about x by a translation and rotation about z.
+dh-fk | C | Compute forward kinematics from a table of Denavit-Hartenberg parameters | dh-link-transform | Multiply the link transformations from base to tip.
+dh-prismatic | C | Include a sliding joint in a Denavit-Hartenberg table | dh-fk | Let the link offset, not the joint angle, be the joint variable.
+dh-vs-poe | C | Convert a Denavit-Hartenberg description into a product of exponentials | dh-fk, poe-space | Rewrite each link transformation as a matrix exponential and compare what each method requires.
+dh-conventions | C | Recognise differing Denavit-Hartenberg conventions | dh-parameters | Check which frame numbering and parameter order a source uses before trusting its table.
+
+@chapter D | Optimization and Lagrange Multipliers
+optimisation-necessary | D | State the conditions for an unconstrained minimum | f-optimise, f-symmetric-pd | Require a zero gradient and a positive second-derivative matrix at a local minimum.
+lagrange-multiplier | D | Minimise subject to one equality constraint | optimisation-necessary | Require the gradient of the cost to be a multiple of the gradient of the constraint, and solve for the point and the multiplier.
+lagrange-multiple | D | Minimise subject to several equality constraints | lagrange-multiplier, f-jacobian-matrix | Use one multiplier per constraint, with the cost gradient a combination of the constraint gradients.

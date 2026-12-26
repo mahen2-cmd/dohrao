@@ -1,0 +1,73 @@
+# Chapters 4 to 7: forward kinematics, velocity kinematics and statics, inverse kinematics, closed chains.
+# Format: id | section | skill name | prerequisite ids | description
+
+@unit Kinematics
+
+@chapter 4 | Forward Kinematics
+fk-problem | 4.1 | State the forward kinematics problem | joint-types, homogeneous | Ask for the end-effector frame's position and orientation given the joint values.
+fk-planar-trig | 4.1 | Find the pose of a planar arm's tip by trigonometry | fk-problem, f-trig | Add up link lengths and joint angles to get the tip position and angle of a flat arm.
+fk-link-frames | 4.1 | Find forward kinematics by multiplying link-frame transformations | fk-problem, t-change-frame | Attach a frame to every link and multiply the transformations from each link to the next.
+home-config | 4.1 | Choose a home position and write the end-effector matrix there | fk-problem | Pick the configuration where every joint reads zero and record the end-effector frame in it.
+space-screw-axes | 4.1 | Write each joint's screw axis in the space frame | home-config, screw-to-twist | With the robot at home, describe each joint by the screw motion it would produce, expressed in the fixed frame.
+poe-space | 4.1 | Apply the space-form product of exponentials formula | space-screw-axes, matrix-exp-se3, t-displace | Multiply one matrix exponential per joint, in order from the base, onto the home matrix.
+poe-revolute-arm | 4.1 | Work the product of exponentials for an all-revolute arm | poe-space | Read off the axis direction and a point on each axis, and assemble the formula for an arm with only rotating joints.
+poe-prismatic | 4.1 | Include sliding joints in the product of exponentials | poe-space | Give a prismatic joint a screw axis with no rotation and a unit direction of travel.
+poe-6r | 4.1 | Model a six-joint industrial arm with the product of exponentials | poe-revolute-arm | Carry the method through for a full six-axis robot of a common commercial layout.
+body-screw-axes | 4.1 | Write the joint screw axes in the end-effector frame | space-screw-axes, adjoint-change | Express each joint's screw axis, at home, in the end-effector frame instead of the fixed frame.
+poe-body | 4.1 | Apply the body-form product of exponentials formula | body-screw-axes, poe-space | Multiply the home matrix on the right by one exponential per joint, using end-effector-frame axes.
+urdf-structure | 4.2 | Read the links and joints of a URDF robot description | fk-link-frames | Follow the tree of links and joints in a robot description file.
+urdf-joint | 4.2 | Read a URDF joint element | urdf-structure, rpy | Find a joint's parent and child links, the pose of its frame given as a position and roll, pitch and yaw, and its axis.
+urdf-to-poe | 4.2 | Extract the home matrix and screw axes from a URDF file | urdf-joint, poe-space | Turn the joint frames in a description file into the inputs of the product of exponentials formula.
+
+@chapter 5 | Velocity Kinematics and Statics
+jacobian-concept | 5.1 | Relate joint rates to tip velocity with a Jacobian | fk-planar-trig, f-jacobian-matrix, f-chain-multi | Differentiate the forward kinematics to get a matrix that turns joint velocities into end-effector velocity.
+jacobian-columns | 5.1 | Read a Jacobian column as the motion caused by one joint | jacobian-concept | Interpret each column as the end-effector velocity when that joint moves at unit speed and the others are still.
+space-jacobian | 5.1 | Build the space Jacobian | jacobian-columns, poe-space, adjoint-change | Take each column as that joint's screw axis, carried to the current configuration and expressed in the fixed frame.
+space-jacobian-inspect | 5.1 | Write Jacobian columns by inspecting the robot's current pose | space-jacobian | Read each joint's present axis direction and a point on it straight from a drawing of the robot.
+body-jacobian | 5.1 | Build the body Jacobian | space-jacobian, poe-body | Take each column as that joint's screw axis expressed in the end-effector frame, for the current configuration.
+jacobian-convert | 5.1 | Convert between the space and body Jacobians | body-jacobian | Apply the adjoint of the end-effector transformation to change one Jacobian into the other.
+analytic-jacobian | 5.1 | Form a Jacobian for a chosen set of task coordinates | body-jacobian, exp-coords-rot | Relate joint rates to the rates of a minimal coordinate set, and connect it to the geometric Jacobian.
+jacobian-inverse-preview | 5.1 | Find joint rates for a desired twist when the Jacobian is square | space-jacobian, f-inverse | Invert the Jacobian of a six-joint robot to get the joint velocities that produce a wanted end-effector twist.
+static-power | 5.2 | Use conservation of power to link joint torques and tip wrench | jacobian-concept, twist-wrench-power | Equate the power at the joints to the power at the end-effector for a robot in equilibrium.
+statics-jt | 5.2 | Compute holding torques from the Jacobian transpose | static-power, body-jacobian, wrench-change-frame | Find the joint torques that balance a given wrench applied at the end-effector.
+statics-inverse | 5.2 | Find which tip wrenches the structure resists without joint torque | statics-jt, f-null-space | Use the null space of the Jacobian transpose to find wrenches that need no torque, and solve for the wrench a set of torques produces.
+singularity-concept | 5.3 | Define a kinematic singularity | space-jacobian, f-lin-indep | Identify a configuration where the Jacobian loses rank, so the end-effector cannot move in some direction.
+singularity-invariance | 5.3 | Show that singularities do not depend on the choice of frames | singularity-concept, jacobian-convert | Argue that the rank of the Jacobian is the same for the space and body forms and for any fixed or end-effector frame.
+singularity-cases | 5.3 | Recognise common singular arrangements of joint axes | singularity-concept | Spot collinear revolute axes, coplanar parallel axes and several axes meeting at a point as causes of lost motion.
+manip-ellipsoid | 5.4 | Construct the manipulability ellipsoid | singularity-concept, f-quadratic-form | Map a unit sphere of joint rates through the Jacobian and find the ellipsoid of tip velocities from its axes.
+manip-split | 5.4 | Build separate ellipsoids for angular and linear velocity | manip-ellipsoid, body-jacobian | Split the Jacobian into its rotational and translational halves so that units are not mixed.
+manip-measures | 5.4 | Score closeness to a singularity with a single number | manip-ellipsoid | Use the ratio of the longest to shortest axis, or the ellipsoid's volume, to measure how well conditioned a pose is.
+force-ellipsoid | 5.4 | Construct the force ellipsoid | manip-ellipsoid, statics-jt | Map a unit sphere of joint torques to tip forces and see that the robot is strong where it is slow.
+
+@chapter 6 | Inverse Kinematics
+ik-problem | 6.1 | State the inverse kinematics problem and count its solutions | poe-space, workspace | Ask for joint values that reach a given end-effector frame, and expect none, one, several or infinitely many.
+ik-2r | 6.1 | Solve the planar two-link arm in closed form | ik-problem, f-cosine-law, f-atan2 | Find the two joint-angle pairs, elbow up and elbow down, that put the tip at a point.
+ik-decoupling | 6.1 | Split a six-joint arm into a position problem and an orientation problem | ik-problem | Use a wrist whose three axes meet at a point so that the first three joints set the wrist position alone.
+ik-6r-position | 6.1 | Solve the first three joints of an elbow-type arm | ik-decoupling, ik-2r | Find the waist, shoulder and elbow angles that place the wrist centre at a required point.
+ik-multiple | 6.1 | Enumerate the arm postures that reach the same pose | ik-6r-position | Count the left and right shoulder and the elbow-up and elbow-down solutions, and the cases where solutions merge or vanish.
+ik-6r-orientation | 6.1 | Solve the wrist joints as a set of Euler angles | ik-decoupling, euler-zyx-inverse | Find the last three joint angles from the rotation that remains once the first three joints are known.
+ik-stanford | 6.1 | Solve an arm whose third joint slides | ik-6r-position | Adapt the position solution when the elbow is replaced by a prismatic joint.
+newton-raphson-vector | 6.2 | Apply the Newton-Raphson method to several equations | f-newton-root, f-jacobian-matrix, f-inverse | Improve a guess for the solution of a set of nonlinear equations by solving a linearised set, and repeat.
+ik-numerical-coords | 6.2 | Iterate inverse kinematics on a coordinate vector | newton-raphson-vector, analytic-jacobian, ik-problem | Step the joint values toward a solution using the Jacobian and the remaining error in task coordinates.
+ik-pinv | 6.2 | Use the pseudoinverse when the Jacobian is not square | ik-numerical-coords, f-pseudoinverse | Replace the inverse by the pseudoinverse for robots with more or fewer joints than task coordinates.
+ik-numerical-twist | 6.2 | Iterate inverse kinematics with a twist error | ik-pinv, matrix-log-se3, body-jacobian | Measure the remaining error as the body twist that would carry the current frame to the goal in unit time.
+ik-convergence | 6.2 | Choose a starting guess and stopping tolerances | ik-numerical-twist | Start near the answer, stop when the angular and linear errors are small, and expect failure from a poor guess.
+inverse-velocity | 6.3 | Find joint velocities for a desired end-effector twist | jacobian-inverse-preview, f-pseudoinverse | Solve for joint rates directly from the Jacobian, with the pseudoinverse when it is not square or nearly singular.
+redundancy-weighted | 6.3 | Choose among a redundant robot's joint velocities | inverse-velocity, f-symmetric-pd, f-optimise | Pick the joint rates that minimise a weighted cost, such as kinetic energy, while still producing the wanted twist.
+ik-closed-loop | 6.4 | Explain why a closed tip path need not close in joint space | inverse-velocity | Recognise that a redundant robot tracing a loop with its tip can return with different joint angles.
+
+@chapter 7 | Kinematics of Closed Chains
+parallel-anatomy | 7.1 | Describe a parallel mechanism | open-vs-closed, grubler-spatial | Identify the fixed base, moving platform, legs, and which joints are driven and which are passive.
+closed-ik-fk-contrast | 7.1 | Contrast the forward and inverse problems for closed chains | parallel-anatomy, ik-problem | Explain why finding leg lengths from the platform pose is easy while the reverse has many solutions.
+rpr-ik | 7.1 | Solve the inverse kinematics of a planar three-legged platform | closed-ik-fk-contrast, planar-pose, loop-closure | Find each leg's length from the platform's position and angle.
+rpr-fk | 7.1 | Set up the forward kinematics of a planar three-legged platform | rpr-ik | Reduce the leg-length equations to a polynomial in one unknown by a half-angle substitution.
+stewart-ik | 7.1 | Solve the inverse kinematics of the Stewart-Gough platform | rpr-ik, t-change-frame | Find the six leg lengths from the pose of the moving platform.
+stewart-fk | 7.1 | Set up the forward kinematics of the Stewart-Gough platform | stewart-ik, so3-properties, newton-raphson-vector | Write the leg-length and rotation-matrix constraints as a set of equations to be solved numerically.
+general-parallel-kin | 7.1 | Write loop equations for a general parallel mechanism | stewart-ik, poe-space | Equate the forward kinematics of every leg, since all legs must reach the same platform frame.
+stewart-jacobian | 7.2 | Derive the Stewart-Gough Jacobian from a force balance | stewart-ik, statics-jt | Build the inverse Jacobian row by row from the wrench each leg's force applies to the platform.
+closed-constraint-jacobian | 7.2 | Derive the constraint Jacobian of a general closed chain | general-parallel-kin, body-jacobian, pfaffian | Differentiate the loop equations to get the relations that joint velocities in different legs must satisfy.
+actuated-passive | 7.2 | Solve for passive joint rates from the driven ones | closed-constraint-jacobian, f-inverse | Split the velocity constraints into driven and passive parts and solve for the passive joint velocities.
+closed-forward-jacobian | 7.2 | Compute the platform twist from the driven joint rates | actuated-passive | Combine one leg's Jacobian with the passive-joint solution to get the Jacobian from actuators to end-effector.
+closed-config-singularity | 7.3 | Identify a configuration-space singularity of a closed chain | actuated-passive, singularity-concept | Find a configuration where the constraint matrix loses rank and the mechanism's branches of motion meet.
+actuator-singularity | 7.3 | Identify an actuator singularity | closed-config-singularity | Find a configuration where the chosen driven joints cannot control the motion, or lock against each other.
+end-effector-singularity | 7.3 | Identify an end-effector singularity of a closed chain | closed-forward-jacobian, singularity-concept | Find a configuration where the platform loses a direction of motion whichever joints are driven.

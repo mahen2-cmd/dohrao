@@ -1,0 +1,68 @@
+# Chapters 12 and 13: grasping and manipulation, wheeled mobile robots.
+# Format: id | section | skill name | prerequisite ids | description
+
+@unit Manipulation and mobility
+
+@chapter 12 | Grasping and Manipulation
+contact-first-order | 12.1 | Write the first-order condition for two bodies in contact | spatial-twist, f-taylor | Use the rate of change of the distance between two touching bodies to say whether they are separating, staying together or penetrating.
+contact-impenetrability | 12.1 | Write the impenetrability constraint with the contact normal | contact-first-order, twist-wrench-power | Require that the wrench of a unit force along the contact normal, multiplied by the relative twist, is not negative.
+contact-labels | 12.1 | Classify a contact as breaking, rolling or sliding | contact-impenetrability | Label a contact by whether the bodies part, stay in contact without slip, or stay in contact while slipping.
+rolling-constraint | 12.1 | Write the constraints of a rolling contact | contact-labels, f-rolling | Require the two bodies' contact points to share the same velocity, which adds equality constraints on the twist.
+contact-types-other | 12.1 | Model frictionless, frictional and soft point contacts | contact-labels | Describe each kind of contact by the relative motions it prevents and the forces it can pass.
+positive-span | 12.1 | Find the positive span and convex hull of a set of vectors | f-lin-indep | Describe everything reachable by adding the vectors with non-negative weights, and test whether that covers the whole space.
+contact-modes | 12.1 | Enumerate the contact modes of a body with several contacts | contact-labels | List the combinations of breaking, rolling and sliding across all contacts and find the twists consistent with each.
+polyhedral-cone | 12.1 | Describe the feasible twists of a constrained body as a cone | contact-modes, positive-span | Intersect the half-spaces allowed by each contact to get the set of permitted velocities.
+multi-body-contacts | 12.1 | Stack contact constraints for several bodies | contact-modes | Write the constraints for an assembly as conditions on the combined twists of all its bodies.
+planar-cor | 12.1 | Represent a planar twist as a labelled centre of rotation | contact-impenetrability, planar-screw | Mark the point a flat body turns about, with a sign for the direction of turning.
+cor-regions | 12.1 | Find graphically the centres of rotation a planar body is allowed | planar-cor, contact-modes | Shade the regions of plus and minus centres each contact permits and intersect them.
+form-closure-def | 12.1 | Define first-order form closure | polyhedral-cone | State that a body is immobilised when stationary contacts leave it no feasible twist.
+form-closure-count | 12.1 | Find the fewest contacts needed for form closure | form-closure-def | Show that at least four point contacts are needed in the plane and seven in space.
+form-closure-lp | 12.1 | Test form closure with a linear program | form-closure-count | Check that the contact wrenches have full rank and that a strictly positive combination of them sums to zero.
+form-closure-graphical | 12.1 | Test planar form closure graphically | form-closure-def, cor-regions | Confirm that no labelled centre of rotation survives all the contact constraints.
+grasp-metric | 12.1 | Score a grasp with a quality measure | form-closure-lp | Rate a grasp by the largest disturbance wrench it resists in every direction with bounded contact forces.
+coulomb-cone | 12.2 | Describe the contact forces friction allows as a cone | f-friction | Bound the tangential force by the friction coefficient times the normal force, giving a cone about the contact normal.
+friction-pyramid | 12.2 | Approximate a friction cone by a pyramid | coulomb-cone | Replace the circular cone by a few edge forces so that contact forces are positive combinations of a finite set.
+wrench-cone | 12.2 | Map contact forces to a cone of wrenches on a body | friction-pyramid, wrench-change-frame, positive-span | Convert each edge of a friction cone to a wrench and take the positive span over all contacts.
+moment-labeling | 12.2 | Represent a planar wrench cone by moment labels | wrench-cone, planar-cor | Mark the points about which every available contact force gives a moment of the same sign.
+force-closure-def | 12.2 | Define and test force closure | wrench-cone, form-closure-lp | Check that frictional contact forces can balance any external wrench on the body.
+force-closure-planar | 12.2 | Decide whether two frictional fingers hold a planar object | force-closure-def, moment-labeling | Test that the line joining the two contacts lies inside both friction cones.
+force-closure-spatial | 12.2 | State when frictional fingers hold a spatial object | force-closure-def | Reduce the three-finger case to a planar test and know that suitable contacts exist on any object.
+force-motion-duality | 12.2 | Relate the freedoms of motion to the freedoms of force at a contact | wrench-cone, polyhedral-cone, contact-types-other | See that the directions a contact can push in are the ones it does not let the bodies move in, and count each.
+manip-statics | 12.3 | Solve for contact forces in a manipulation task | wrench-cone, contact-modes, single-body-eom, wrench-sum | Assume a contact mode, solve the force balance or equations of motion, and check the forces lie in their friction cones.
+manip-inertial | 12.3 | Find how hard a hand can accelerate an object without slip | manip-statics | Compare the wrench the motion demands with the wrenches the contacts can supply.
+manip-stability | 12.3 | Decide whether an assembly of bodies can stand | manip-statics, multi-body-contacts | Look for contact forces within the friction cones that hold every body in equilibrium under gravity.
+jamming-wedging | 12.3 | Recognise jamming and wedging in an insertion task | manip-statics, force-closure-def | Tell a part stuck because the applied force is balanced by contacts from a part held by friction even after the force is removed.
+
+@chapter 13 | Wheeled Mobile Robots
+wheel-types | 13.1 | Distinguish conventional wheels from omniwheels and mecanum wheels | robot-anatomy, f-rolling | Tell a wheel that cannot slide sideways from one whose rim rollers allow sideways motion.
+wmr-classes | 13.1 | Classify a mobile robot as omnidirectional or nonholonomic | wheel-types, nonholonomic | Decide whether the chassis can move instantly in any direction or is limited by wheels that cannot slip sideways.
+chassis-config | 13.2 | Describe a chassis by its position and heading | planar-pose, f-vector-deriv | Use three coordinates for a robot on a flat floor and convert its velocity between the floor frame and the chassis frame.
+omni-wheel-model | 13.2 | Relate a wheel's driving speed to the velocity of its centre | wheel-types, chassis-config | Project the wheel-centre velocity onto the driving direction, allowing free sliding along the rollers.
+omni-h-matrix | 13.2 | Assemble the matrix from chassis velocity to wheel speeds | omni-wheel-model, f-matrix-mult | Stack one row per wheel for a three-omniwheel or four-mecanum-wheel robot.
+omni-wheel-limits | 13.2 | Map wheel speed limits to limits on chassis velocity | omni-h-matrix | Find the many-sided region of chassis velocities reachable when each wheel's speed is bounded.
+omni-planning | 13.2 | Plan motions for an omnidirectional robot | omni-h-matrix, cubic-scaling | Reuse trajectory generation for a system that can follow any path in its three coordinates.
+omni-control | 13.2 | Control an omnidirectional robot along a trajectory | omni-planning, ff-fb-vel | Apply feedforward plus proportional-integral feedback to the chassis configuration and convert to wheel speeds.
+unicycle-model | 13.3 | Model a single upright rolling wheel | chassis-config, wmr-classes, pfaffian | Write the motion of a wheel that rolls forward and steers, and its no-sideways-slip constraint.
+diff-drive-model | 13.3 | Model a differential-drive robot | unicycle-model | Relate the two wheel speeds to the forward speed and turning rate of the chassis.
+car-model | 13.3 | Model a car-like robot | unicycle-model | Relate forward speed and steering angle to the chassis motion, with a smallest turning radius.
+canonical-model | 13.3 | Reduce wheeled robots to one model with forward and turning speed | diff-drive-model, car-model | Use the same two-control equations for the unicycle, differential drive and car, differing only in their control limits.
+vector-fields | 13.3 | Write a robot's motion as a sum of control vector fields | canonical-model, f-ode-vector | Express the state's rate of change as each control multiplied by a direction field over the configuration space.
+controllability-def | 13.3 | Distinguish the kinds of controllability | vector-fields | Tell reaching anywhere eventually from reaching a neighbourhood in a short time while staying nearby.
+lie-bracket-vf | 13.3 | Compute the Lie bracket of two vector fields | vector-fields, f-jacobian-matrix | Combine two direction fields and their derivative matrices into a third field.
+lie-bracket-meaning | 13.3 | Interpret a Lie bracket as the net motion of a back-and-forth manoeuvre | lie-bracket-vf, f-taylor | Show that following two fields forward and then backward in turn leaves a small displacement in the bracket direction.
+larc | 13.3 | Apply the Lie algebra rank condition | lie-bracket-meaning, controllability-def, f-lin-indep | Test whether the control fields and their repeated brackets span every direction at a state.
+wmr-controllability | 13.3 | Show that wheeled robots can reach any nearby configuration | larc | Apply the rank test to the unicycle, differential drive and car, and connect it to parallel parking.
+integrability-brackets | 13.3 | Decide whether velocity constraints are integrable using Lie brackets | larc | Conclude a constraint is nonholonomic when brackets of the permitted motions escape the constraint.
+shortest-paths-car | 13.3 | Find shortest paths for a car without obstacles | wmr-controllability | Build shortest paths from straight lines and tightest turns, for a car that only drives forward and for one that can reverse.
+diff-drive-optimal | 13.3 | Find fastest motions for a differential-drive robot | shortest-paths-car | Build fastest motions from straight runs and turns on the spot.
+wmr-plan-obstacles | 13.3 | Plan for a car among obstacles | shortest-paths-car, grid-control-lattice, rrt-parts | Use a control lattice, a sampling planner with car-like connections, or a free path converted to feasible manoeuvres.
+wmr-stabilisation-limit | 13.3 | Explain why a smooth fixed feedback law cannot park a nonholonomic robot | wmr-controllability | State that no continuous time-invariant state feedback holds such a robot at a configuration, although one can track a moving reference.
+wmr-point-control | 13.3 | Control a point ahead of the axle | canonical-model, p-control-vel | Steer a reference point that is off the wheel axis, which can be commanded in any direction.
+wmr-trajectory-tracking | 13.3 | Track a reference trajectory with a nonholonomic robot | wmr-stabilisation-limit, ff-fb-vel | Use a nonlinear feedforward plus feedback law on the error expressed in the robot's own frame.
+odometry-wheel | 13.4 | Estimate wheel motion from encoder readings | omni-h-matrix | Take the change in wheel angle over a time step as the wheel's speed, assuming no slip.
+odometry-twist | 13.4 | Estimate the chassis twist from wheel motions | odometry-wheel, diff-drive-model, f-pseudoinverse | Invert the wheel-speed relation, with the pseudoinverse for omnidirectional robots and a fixed matrix for nonholonomic ones.
+odometry-integrate | 13.4 | Update the chassis configuration from an estimated twist | odometry-twist, matrix-exp-se3 | Assume the twist is constant over the step and apply its matrix exponential to the previous configuration.
+odometry-drift | 13.4 | Explain why odometry errors grow | odometry-integrate | Recognise that slip and integration error accumulate, so the estimate needs correction from other sensors.
+mobile-manip-kin | 13.5 | Write the end-effector frame of an arm on a mobile base | chassis-config, poe-body | Multiply the chassis frame, the fixed offset to the arm's base, and the arm's forward kinematics.
+mobile-manip-jacobian | 13.5 | Build the Jacobian of a mobile manipulator | mobile-manip-kin, body-jacobian, odometry-twist | Combine a base Jacobian for the wheels with the arm's body Jacobian into one matrix.
+mobile-manip-control | 13.5 | Control the end-effector of a mobile manipulator | mobile-manip-jacobian, task-space-vel | Apply feedforward plus feedback on the end-effector frame and solve for wheel and joint speeds together.

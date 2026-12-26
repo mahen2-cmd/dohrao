@@ -1,0 +1,71 @@
+# Format: id | section | skill name | prerequisite ids (comma separated) | short description
+# Lines starting with @unit / @chapter set the unit and chapter for the skills below them.
+# Foundations are what the book assumes: first-year physics, linear algebra, calculus,
+# ordinary differential equations and a little computing.
+# calculus-links.txt, physics-links.txt and probability-links.txt point each one at the graph that teaches it.
+
+@unit Foundations
+
+@chapter FA | Algebra, trigonometry and vectors
+f-algebra | FA | Manipulate algebra and solve simultaneous equations | | Rearrange formulas and solve a small set of equations for their unknowns.
+f-trig | FA | Use trigonometric functions and identities | f-algebra | Work with sine, cosine and tangent of any angle in radians, and with the angle-sum identities.
+f-atan2 | FA | Find an angle with the two-argument arctangent | f-trig | Recover an angle in the correct quadrant from a sine-like and a cosine-like quantity.
+f-cosine-law | FA | Apply the law of cosines | f-trig | Find a side or an angle of a triangle that has no right angle.
+f-complex | FA | Use complex numbers and Euler's formula | f-trig | Write a complex number by real and imaginary parts, and turn a complex exponential into a sine and a cosine.
+f-vectors | FA | Add, scale and resolve vectors in components | f-trig | Treat a vector as a column of components and move between its components and its length and direction.
+f-dot | FA | Compute a dot product and the length of a vector | f-vectors | Multiply two vectors into a number, and use it for lengths, angles and projections.
+f-cross | FA | Compute a cross product | f-vectors | Multiply two three-dimensional vectors into a third that is perpendicular to both, with the right-hand rule for its sense.
+
+@chapter FL | Linear algebra
+f-matrix-mult | FL | Multiply and transpose matrices | f-vectors | Multiply a matrix into a column or another matrix, and know that the order of multiplication matters.
+f-trace | FL | Compute the trace of a matrix | f-matrix-mult | Add the diagonal entries of a square matrix.
+f-determinant | FL | Compute a determinant | f-matrix-mult | Expand the determinant of a small square matrix and read zero as a sign the matrix cannot be inverted.
+f-inverse | FL | Invert a matrix and solve a linear system | f-determinant, f-algebra | Solve a square set of linear equations, by elimination or with the inverse matrix.
+f-lin-indep | FL | Test vectors for linear independence and find the rank of a matrix | f-matrix-mult, f-algebra | Decide whether one vector is a combination of others, and count the independent columns of a matrix.
+f-null-space | FL | Find the null space and column space of a matrix | f-lin-indep | Describe the inputs a matrix sends to zero and the outputs it can reach.
+f-orthogonal | FL | Recognise an orthogonal matrix | f-matrix-mult, f-dot | Check that the columns are unit length and mutually perpendicular, so the transpose is the inverse.
+f-eigen | FL | Find eigenvalues and eigenvectors | f-determinant, f-inverse | Find the directions a matrix only stretches, and the stretch factors.
+f-symmetric-pd | FL | Recognise symmetric and positive-definite matrices | f-eigen | Check that a matrix equals its transpose and that all its eigenvalues are positive.
+f-quadratic-form | FL | Evaluate a quadratic form and picture it as an ellipsoid | f-symmetric-pd | Compute a vector times a matrix times the same vector, and read the principal axes from the eigenvectors.
+f-pseudoinverse | FL | Solve a non-square linear system with the pseudoinverse | f-inverse, f-null-space | Find the least-squares answer when there are too many equations and the smallest answer when there are too few.
+
+@chapter FC | Calculus
+f-derivative | FC | Differentiate functions of one variable | f-trig | Apply the power, product and chain rules to polynomial and trigonometric functions.
+f-integral | FC | Integrate functions of one variable | f-derivative | Find antiderivatives of standard functions and evaluate definite integrals.
+f-partial | FC | Take partial derivatives and form a gradient | f-derivative | Differentiate with respect to one variable while holding the others fixed, and collect the results in a vector.
+f-chain-multi | FC | Apply the chain rule to variables that change with time | f-partial | Find the time rate of a function of several variables by adding one term per variable.
+f-taylor | FC | Expand a function in a Taylor series | f-derivative | Approximate a function near a point by the first few terms of its power series.
+f-vector-deriv | FC | Differentiate a vector or matrix that depends on time | f-derivative, f-matrix-mult | Differentiate entry by entry, and apply the product rule to a product of matrices.
+f-jacobian-matrix | FC | Form the matrix of partial derivatives of a vector function | f-partial, f-matrix-mult | Arrange the partial derivatives of several outputs with respect to several inputs as a matrix that gives the best linear approximation.
+f-optimise | FC | Find a minimum by setting derivatives to zero | f-partial | Locate the stationary points of a function of several variables.
+f-newton-root | FC | Approximate a root with Newton's method | f-derivative | Improve a guess for where a function is zero by following its tangent line, and repeat.
+f-polynomial-fit | FC | Fit a polynomial to conditions at its two ends | f-derivative, f-inverse | Choose polynomial coefficients so that the value and some derivatives match at the start and at the end.
+f-volume-integral | FC | Integrate a density over a volume | f-integral, f-partial | Add up a quantity spread through a solid with a triple integral.
+
+@chapter FD | Differential equations
+f-ode-first | FD | Solve a first-order linear differential equation | f-integral | Find the exponential solution of an equation that sets a rate of change proportional to the quantity itself.
+f-ode-second | FD | Solve a linear second-order equation with constant coefficients | f-ode-first, f-complex | Find the roots of the characteristic equation and write the decaying or oscillating solution.
+f-ode-vector | FD | Write differential equations in first-order vector form | f-ode-first, f-matrix-mult | Turn a higher-order equation, or several coupled ones, into one first-order equation for a state vector.
+f-euler-step | FD | Integrate a differential equation numerically in small steps | f-ode-first | Advance a solution by repeatedly adding the current rate of change times a short time step.
+
+@chapter FP | Mechanics
+f-newton | FP | Apply Newton's laws to a particle | f-vectors, f-derivative | Relate the net force on a mass to its acceleration and pair every force with its reaction.
+f-work-energy | FP | Use work, kinetic energy and potential energy | f-newton, f-integral | Compute kinetic energy and gravitational potential energy, and the work a force does along a path.
+f-power | FP | Calculate mechanical power | f-work-energy, f-dot | Find the rate of doing work as force times velocity, or torque times angular velocity.
+f-angular-velocity | FP | Describe rotation about a fixed axis | f-derivative, f-trig | Use angle, angular velocity and angular acceleration, and relate them to the speed of a point on the body.
+f-torque | FP | Compute the moment of a force | f-cross, f-newton | Find the turning effect of a force about a point as lever arm crossed with force.
+f-moment-inertia | FP | Use moment of inertia and Newton's second law for rotation | f-torque, f-angular-velocity | Relate the torque about a fixed axis to angular acceleration through the moment of inertia.
+f-ang-momentum | FP | Use the angular momentum of a rotating body | f-moment-inertia | Relate angular momentum to angular velocity and its rate of change to the applied torque.
+f-com | FP | Locate a centre of mass | f-newton | Find the mass-weighted average position of a body and treat the net force as acting there.
+f-statics | FP | Solve rigid-body equilibrium | f-torque | Balance both the forces and the moments on a body at rest.
+f-friction | FP | Apply the Coulomb model of friction | f-newton | Bound the friction force by a coefficient times the normal force, for sticking and for sliding.
+f-rolling | FP | Apply the rolling-without-slipping condition | f-angular-velocity | Relate the speed of a wheel's centre to its spin rate and radius.
+f-oscillator | FP | Analyse a mass on a spring with a damper | f-newton, f-ode-second | Find the natural frequency and the decay of a mass-spring-damper system.
+
+@chapter FE | Electricity and motors
+f-circuit | FE | Use voltage, current, resistance and electrical power | f-algebra | Apply Ohm's law and compute the power delivered to a circuit element.
+f-dc-motor | FE | Explain how a direct-current motor turns current into torque | f-circuit, f-torque | Describe the force on a current-carrying coil in a magnetic field and the voltage the spinning coil generates.
+
+@chapter FS | Computing and random numbers
+f-algorithm | FS | Follow an algorithm written as steps and loops | f-algebra | Trace a procedure that repeats a set of steps until a stopping test is met.
+f-random-sample | FS | Draw uniform random samples | f-algebra | Pick values so that every part of a range is equally likely.
