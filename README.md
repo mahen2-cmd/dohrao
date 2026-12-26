@@ -247,7 +247,7 @@ On a wide screen the deck's page shows the reserve in a column of its own, on th
 
 - **Add reversed cards** by ticking cards in the deck's list and pressing **Add reversed**. Each ticked card gets a copy with its front and back swapped, placed at the end of the reserve with a schedule of its own, and left ticked so you can move the copies straight away. A card that already has a reversed version in the deck is skipped. A reversed card is read aloud in the right language on each side, and auto-play follows the language rather than the side.
 
-Pulled cards become ordinary new cards, so they are introduced at the deck's new cards per day; raise that setting to study more of them at once. To put cards back, tick them in the deck's list, whether new, learning or due, and press **Back to reserve**; they join the end of the reserve. A card that has already been studied loses its progress and starts over as a new card when pulled in again, so you are asked first.
+Pulled cards become ordinary new cards, so they are introduced at the deck's new cards per day; raise that setting to study more of them at once. To put cards back, tick them in the deck's list, whether new, learning or due, and press **Back to reserve**. Each goes back to the place it was pulled in from, even if you have pulled in or moved other cards since; a card that was never on the reserve joins the end. A card that has already been studied loses its progress and starts over as a new card when pulled in again, so you are asked first.
 
 ## Topics
 

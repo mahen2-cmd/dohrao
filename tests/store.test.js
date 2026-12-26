@@ -306,10 +306,114 @@ test('the reserve can be rearranged, and is pulled and studied in that order', (
   }
   assert.deepEqual(studied, ['new', 'e', 'a']);
 
-  // A card taken off the reserve and put back goes to the end.
+  // A card taken off the reserve in the editor and put back there returns to its place.
   store.updateCard(id.b, { reserved: undefined });
+  assert.equal(order(), 'dcf');
   store.updateCard(id.b, { reserved: true });
-  assert.equal(order(), 'dcfb');
+  assert.equal(order(), 'bdcf');
+});
+
+test('cards put back on the reserve return to the place they were pulled from', () => {
+  const deck = setup();
+  store.addCards(deck.id, [...'abcdef'].map((f) => [f, '-']), T0, { reserved: true });
+  const id = Object.fromEntries(store.cardsIn(deck.id).map((c) => [c.front, c.id]));
+  const order = () => store.reserveIn(deck.id).map((c) => c.front).join('');
+  const back = (cards) => store.returnToReserve([...cards].map((f) => id[f]), T0 + DAY);
+
+  // From the front and the middle, put back in any order and a few at a time.
+  store.pullFromReserve(deck.id, 2, T0 + 100);
+  store.pullCards([id.d], T0 + 200);
+  assert.equal(order(), 'cef');
+  back('d');
+  assert.equal(order(), 'cdef');
+  back('b');
+  assert.equal(order(), 'bcdef');
+  back('a');
+  assert.equal(order(), 'abcdef');
+
+  // Studied, edited and through a backup, it still knows its place.
+  store.pullCards([id.c], T0 + 300);
+  store.answerCard(id.c, Rating.Easy, T0 + 400);
+  store.updateCard(id.c, { front: 'C', reserved: undefined });
+  store.importData(store.exportData());
+  back('c');
+  assert.equal(order(), 'abCdef');
+  assert.deepEqual([store.card(id.c).state, store.card(id.c).pulled], [State.New, undefined]);
+
+  // A card never on the reserve joins the end, and later additions wait behind it.
+  id.n = store.addCard(deck.id, 'n', '-', T0 - 5).id;
+  store.pullCards([id.a], T0 + 500);
+  store.returnToReserve([id.n, id.a], T0 + DAY);
+  assert.equal(order(), 'abCdefn');
+  store.addCard(deck.id, 'z', '-', T0 + DAY, { reserved: true });
+  assert.equal(order(), 'abCdefnz');
+});
+
+test('rearranging the reserve leaves pulled cards alone and keeps their places', () => {
+  const deck = setup();
+  store.addCards(deck.id, [...'abcde'].map((f) => [f, '-']), T0, { reserved: true });
+  const id = Object.fromEntries(store.cardsIn(deck.id).map((c) => [c.front, c.id]));
+  const order = () => store.reserveIn(deck.id).map((c) => c.front).join('');
+  store.pullCards([id.c], T0 + 100);
+  const pulled = structuredClone(store.card(id.c));
+
+  // Third in line when pulled, third in line again, whatever moved around it.
+  store.moveInReserve(deck.id, [id.e], { before: id.a });
+  assert.equal(order(), 'eabd');
+  store.reverseReserve(deck.id);
+  assert.equal(order(), 'dbae');
+  assert.deepEqual(store.card(id.c), pulled);
+  store.returnToReserve([id.c], T0 + DAY);
+  assert.equal(order(), 'dbcae');
+});
+
+test('cards pulled before places were kept, and cards that changed deck, find a place', () => {
+  const deck = setup();
+  store.addCards(deck.id, [...'abc'].map((f) => [f, '-']), T0, { reserved: true });
+  const id = Object.fromEntries(store.cardsIn(deck.id).map((c) => [c.front, c.id]));
+  const order = (d = deck) => store.reserveIn(d.id).map((c) => c.front).join('');
+
+  // An older version dropped the place: in a reserve never rearranged the card's age gives it.
+  store.pullCards([id.b], T0 + 100);
+  delete store.card(id.b).order;
+  store.returnToReserve([id.b], T0 + DAY);
+  assert.equal(order(), 'abc');
+
+  // In one numbered from 0, as older versions did, the holes left in the numbers give it.
+  const renumber = () => store.reserveIn(deck.id).forEach((c, i) => (store.card(c.id).order = i));
+  const oldPull = (f, at) => {
+    store.pullCards([id[f]], at);
+    delete store.card(id[f]).order;
+  };
+  renumber();
+  oldPull('a', T0 + 200);
+  oldPull('b', T0 + 210);
+  store.returnToReserve([id.b], T0 + DAY);
+  assert.equal(order(), 'bc');
+  store.updateCard(id.a, { reserved: true });
+  assert.equal(order(), 'abc');
+
+  // Renumbered since, a card pulled earlier has no hole and joins the end; a later one has.
+  oldPull('a', T0 + 220);
+  renumber();
+  oldPull('b', T0 + 230);
+  store.returnToReserve([id.a, id.b], T0 + DAY);
+  assert.equal(order(), 'bca');
+
+  // The place belongs to the deck: in another one the card goes to the end.
+  const other = store.createDeck({ name: 'Other' });
+  store.addCards(other.id, [['x', '-'], ['y', '-']], T0 + 50, { reserved: true });
+  store.pullCards([id.b], T0 + 300);
+  store.updateCard(id.b, { deckId: other.id });
+  store.returnToReserve([id.b], T0 + DAY);
+  assert.equal(order(other), 'xyb');
+});
+
+test('cards added at the same moment can still be rearranged', () => {
+  const deck = setup();
+  for (const f of 'abc') store.addCard(deck.id, f, '-', T0, { reserved: true });
+  store.reverseReserve(deck.id);
+  assert.equal(store.reserveIn(deck.id).map((c) => c.front).join(''), 'cba');
 });
 
 test('the whole reserve can be reversed, and reversed back', () => {

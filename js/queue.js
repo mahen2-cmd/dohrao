@@ -7,6 +7,15 @@ import { inFilter, resolveFilter } from './topics.js';
 /** New cards a deck introduces each day unless it says otherwise. */
 export const DEFAULT_NEW_PER_DAY = 20;
 
+/**
+ * A card's place in its deck's reserve: the lowest comes first. A card never moved has no `order`
+ * and stands by its age. A card pulled in keeps its place, to go back to.
+ */
+export const reservePlace = (c) => c.order ?? c.created ?? 0;
+
+/** Sorts reserve cards into the order they are pulled in. */
+export const byReserveOrder = (a, b) => reservePlace(a) - reservePlace(b) || a.created - b.created;
+
 const isLearning = (c) => c.state === State.Learning || c.state === State.Relearning;
 
 /**

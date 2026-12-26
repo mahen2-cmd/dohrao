@@ -5,7 +5,7 @@ import { overlay } from './overlay.js';
 import { CardBook } from './cardbook.js';
 import { readHead, readCards, writeParts, deleteCopy, lastUser, setLastUser, getItem, setItem, removeItem } from './localcopy.js';
 import { dayKey, streakOf } from './progress.js';
-import { DEFAULT_NEW_PER_DAY, queueOf } from './queue.js';
+import { DEFAULT_NEW_PER_DAY, byReserveOrder, queueOf, reservePlace } from './queue.js';
 import { readableTopicName, prefixGroup, resolveFilter, inFilter, effectiveTopic } from './topics.js';
 import { URDU_FIELDS } from './urdu.js';
 import { DAY, State, dayStart, newSchedule, nextDayAt, preview } from './fsrs.js';
@@ -1529,9 +1529,12 @@ export function importAnkiDecks(imported, now = Date.now(), { reserved = false, 
       created?.add(d.id);
     }
     const topicOf = topicPlacer(d, now);
+    // Behind a reserve that was rearranged, whatever the cards' age; otherwise by age.
+    let end = reserved && cardsIn(d.id).some((c) => c.order !== undefined) ? endOfReserve(d.id) : null;
     for (const { history = [], tagTopic, ...c } of fresh) {
       const place = topics && tagTopic ? { topic: topicOf(tagTopic), topicBy: 'file', topicAt: now } : {};
       const card = { ...newSchedule(now), ...c, ...place, id: uid(), deckId: d.id, ...reserveFlag(reserved && c.state === State.New) };
+      if (card.reserved && end !== null) card.order = end++;
       insert(card);
       // Anki's answers to the card join the review log.
       for (const h of history) {
@@ -1599,21 +1602,40 @@ export function ankiDuplicates(imported) {
   return [...counts].map(([deckId, cards]) => ({ deck: state.decks.find((d) => d.id === deckId)?.name ?? 'a deleted deck', cards }));
 }
 
+/** After an edit that may have taken a card off its reserve or put it on: `was` it on before? */
+function keepPlace(c, was) {
+  if (was === Boolean(c.reserved)) return;
+  if (was) {
+    c.order = reservePlace(c);
+    return;
+  }
+  if (c.order === undefined) {
+    // Looked up as it was before the edit, still off the reserve.
+    c.reserved = undefined;
+    const place = c.pulled === undefined ? endOfReserve(c.deckId, c) : lostPlaces(c.deckId).get(c);
+    c.reserved = true;
+    if (place !== undefined) c.order = place;
+  }
+  delete c.pulled;
+}
+
 export function updateCard(id, patch) {
   const c = card(id);
   if (!cardEditable(c)) {
     // The owner's card in a given deck: only this person's copy of its sides changes, where it is.
     if (('deckId' in patch && patch.deckId !== c.deckId) || URDU_FIELDS.some((key) => key in patch)) mustEditCard(c);
+    const was = Boolean(c.reserved);
     touch(c);
     for (const [side, key] of Object.entries(OWN_SIDES)) {
       if (side in patch && patch[side] !== c[side]) c[key] = patch[side];
     }
     Object.assign(c, patch);
-    if (!c.reserved) delete c.order;
+    keepPlace(c, was);
     saveCards();
     return;
   }
   const from = c.deckId;
+  const was = Boolean(c.reserved);
   const moved = patch.deckId && patch.deckId !== from;
   touch(c);
   Object.assign(c, patch, { updated: Date.now() });
@@ -1622,24 +1644,58 @@ export function updateCard(id, patch) {
     Object.assign(c, mineFlag(c.deckId));
     book.moved(c, from);
   }
-  // A place in the reserve does not outlast leaving it, or changing deck.
-  if (!c.reserved || moved) delete c.order;
+  // Its place was in the old deck's reserve; in the new one it goes to the end.
+  if (moved && hasPlace(c)) c.order = endOfReserve(c.deckId, c);
+  keepPlace(c, was);
   saveCards();
 }
 
-// Once a reserve has been rearranged its cards carry their place in `order`. Cards added
-// after that have none, and wait behind the rest, oldest first.
-const byReserveOrder = (a, b) => {
-  const placed = (a.order ?? Infinity) - (b.order ?? Infinity);
-  return placed || a.created - b.created;
-};
+/** Whether a card is on the reserve or was before, and so has a place in it. */
+const hasPlace = (c) => Boolean(c.reserved) || c.order !== undefined || c.pulled !== undefined;
 
-/** Number cards by their place in `list`. */
-function number(list) {
+/** The first place behind every card that has one in a deck's reserve, `except` for one card. */
+function endOfReserve(deckId, except) {
+  let end = -1;
+  for (const c of cardsIn(deckId)) if (c !== except && hasPlace(c)) end = Math.max(end, reservePlace(c));
+  return end + 1;
+}
+
+/**
+ * Give back the places of a deck's cards that were pulled in by versions before 26 December 2026,
+ * which dropped them. Those numbered a reserve 0, 1, 2…, so each pulled card left a hole; the
+ * holes go to the cards in the order they were pulled in. When there are fewer holes than cards,
+ * the reserve was renumbered since, and only the cards pulled last left one. Returns card → place.
+ */
+function lostPlaces(deckId) {
+  const lost = [];
+  const taken = new Set();
+  let last = -1;
+  for (const c of cardsIn(deckId)) {
+    if (!c.reserved && c.order === undefined && c.pulled !== undefined) lost.push(c);
+    // Larger numbers are places by age, in milliseconds.
+    if (c.order === undefined || c.order > 1e9) continue;
+    taken.add(c.order);
+    last = Math.max(last, c.order);
+  }
+  const holes = [];
+  if (lost.length) for (let i = 0; i < last; i++) if (!taken.has(i)) holes.push(i);
+  lost.sort((a, b) => a.pulled - b.pulled);
+  return new Map(lost.slice(-holes.length || lost.length).map((c, i) => [c, holes[i]]));
+}
+
+/**
+ * Put the reserve cards in `list` in that order. They share out the places they already hold, so
+ * the places kept for cards pulled in stay right, and those cards, whose progress another device
+ * may be changing, are not touched.
+ */
+function arrange(list) {
+  const places = list.map(reservePlace).sort((a, b) => a - b);
+  // Two cards can hold the same place; a sliver between them keeps the order given.
+  for (let i = 1; i < places.length; i++) if (places[i] <= places[i - 1]) places[i] = places[i - 1] + 2 ** -10;
   list.forEach((c, i) => {
-    if (c.order === i) return;
+    if (reservePlace(c) === places[i]) return;
     touch(c);
-    c.order = i;
+    c.order = places[i];
   });
 }
 
@@ -1659,7 +1715,7 @@ export function moveInReserve(deckId, ids, { before, after } = {}) {
   const rest = all.filter((c) => !moving.has(c.id));
   const anchor = rest.findIndex((c) => c.id === (before ?? after));
   rest.splice(anchor < 0 ? rest.length : anchor + (before ? 0 : 1), 0, ...moved);
-  number(rest);
+  arrange(rest);
   save();
   return moved.length;
 }
@@ -1667,7 +1723,7 @@ export function moveInReserve(deckId, ids, { before, after } = {}) {
 /** Turn a deck's whole reserve around, so the last card is pulled in first. Returns how many cards it holds. */
 export function reverseReserve(deckId) {
   const all = reserveIn(deckId).reverse();
-  number(all);
+  arrange(all);
   save();
   return all.length;
 }
@@ -1696,8 +1752,8 @@ export function pullCards(ids, now = Date.now()) {
 function pullIn(pulled, now) {
   pulled.forEach((c, i) => {
     touch(c);
+    c.order = reservePlace(c); // kept, for returnToReserve
     delete c.reserved;
-    delete c.order;
     c.pulled = now + i;
   });
   if (pulled.length) saveCards();
@@ -1705,24 +1761,31 @@ function pullIn(pulled, now) {
 }
 
 /**
- * Put the cards named back on their deck's reserve, at the end of it in the order given.
+ * Put the cards named back on their deck's reserve: each in the place it was pulled in from, or,
+ * if it was never on the reserve, at the end in the order given.
  * A card already studied starts over as a new card, since the reserve holds only those.
  * Cards already on reserve are skipped. Returns how many went back.
  */
 export function returnToReserve(ids, now = Date.now()) {
   const back = ids.map(card).filter((c) => c && !c.reserved);
+  const ends = new Map();
+  const lost = new Map();
+  for (const c of back) {
+    if (c.order === undefined && c.pulled !== undefined && !lost.has(c.deckId)) lost.set(c.deckId, lostPlaces(c.deckId));
+    if (!hasPlace(c) && !ends.has(c.deckId)) ends.set(c.deckId, endOfReserve(c.deckId));
+  }
   for (const c of back) {
     touch(c);
+    if (!hasPlace(c)) {
+      c.order = ends.get(c.deckId);
+      ends.set(c.deckId, c.order + 1);
+    }
+    const place = c.order === undefined ? lost.get(c.deckId)?.get(c) : undefined;
+    if (place !== undefined) c.order = place;
     if (c.state !== State.New) Object.assign(c, newSchedule(now));
     delete c.pulled;
     c.reserved = true;
     c.updated = now;
-  }
-  // Number them behind the rest of each reserve, so they wait at the end, whatever their age.
-  for (const deckId of new Set(back.map((c) => c.deckId))) {
-    const all = reserveIn(deckId).filter((c) => !back.includes(c));
-    all.push(...back.filter((c) => c.deckId === deckId));
-    number(all);
   }
   if (back.length) save();
   return back.length;

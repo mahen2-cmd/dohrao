@@ -3441,7 +3441,7 @@ function cardList(deck, view, { filters, filtering, hasTopics, now, column = nul
             unreserved.length > 0 &&
               h(
                 'button',
-                { class: 'btn', type: 'button', title: 'Take the ticked cards out of study and put them at the end of the reserve', 'data-short': 'To reserve', onclick: () => returnCardsToReserve(unreserved) },
+                { class: 'btn', type: 'button', title: 'Take the ticked cards out of study and put them back in their place on the reserve', 'data-short': 'To reserve', onclick: () => returnCardsToReserve(unreserved) },
                 icon('box'),
                 'Back to reserve',
               ),

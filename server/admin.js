@@ -1,6 +1,7 @@
 // Admin actions: listing people, and giving decks to them and taking them back.
 import { newSchedule } from '../js/fsrs.js';
 import { cardStatus, deckProgress } from '../js/progress.js';
+import { byReserveOrder } from '../js/queue.js';
 import { buildView } from './sync.js';
 import { remindersOn } from './reminders.js';
 import { FRONTS, switchedFront } from '../js/urdu.js';
@@ -37,8 +38,7 @@ export function ownerOrder(db, ownerId, deckId) {
     WHERE c.deck_id = ? AND c.owner_id IS NULL ORDER BY c.rowid`).all(ownerId, deckId)
     .map((r) => ({ id: r.id, created: parse(r.data).created ?? 0, ...parse(r.progress) }));
   const studied = rows.filter((c) => !c.reserved).sort((a, b) => a.created - b.created);
-  const reserve = rows.filter((c) => c.reserved).sort(
-    (a, b) => ((a.order ?? Infinity) - (b.order ?? Infinity)) || a.created - b.created);
+  const reserve = rows.filter((c) => c.reserved).sort(byReserveOrder);
   return [...studied, ...reserve].map((c) => c.id);
 }
 

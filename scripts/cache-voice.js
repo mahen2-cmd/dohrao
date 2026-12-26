@@ -10,6 +10,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { speechText } from '../js/content.js';
+import { byReserveOrder } from '../js/queue.js';
 import { DECK_DEFAULTS } from '../js/store.js';
 import { createTts } from '../tts.js';
 
@@ -24,7 +25,7 @@ const MAX_MISSES = 3;
  */
 export function speechRequests({ decks = [], cards = [] }) {
   const byId = new Map(decks.map((d) => [d.id, { ...DECK_DEFAULTS, ...d }]));
-  const reserve = cards.filter((c) => c.reserved).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.created - b.created);
+  const reserve = cards.filter((c) => c.reserved).sort(byReserveOrder);
   const seen = new Set();
   const requests = [];
   for (const card of [...cards.filter((c) => !c.reserved), ...reserve]) {

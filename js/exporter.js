@@ -1,6 +1,7 @@
 // Writes a deck out for other programs: its cards in order, each one's topic as a tag, and a
 // CSV file. The server uses the same order and tags when it makes an Anki package.
 
+import { byReserveOrder } from './queue.js';
 import { effectiveTopic } from './topics.js';
 
 // Tags are separated by spaces, and `::` divides a group from its topic.
@@ -21,11 +22,9 @@ export function topicTag(deck, card) {
 
 /** A deck's cards in the order they are studied new: oldest first, then the reserve in its order. */
 export function exportOrder(cards) {
-  const place = (c) => (c.reserved ? (c.order ?? Infinity) : -1);
   return [...cards].sort((a, b) => {
     if (Boolean(a.reserved) !== Boolean(b.reserved)) return a.reserved ? 1 : -1;
-    const [x, y] = [place(a), place(b)];
-    return x === y ? a.created - b.created : x - y;
+    return a.reserved ? byReserveOrder(a, b) : a.created - b.created;
   });
 }
 
