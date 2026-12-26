@@ -4899,3 +4899,148 @@ table.upcoming {
   fill: var(--bg);
   stroke: var(--fc-line);
 }
+
+/* ---- Knowledge graphs ---- */
+/* The colours the graphs' own pages give their areas, in the same order. */
+:root {
+  --graph-0: #5b6478;
+  --graph-1: #2f63d1;
+  --graph-2: #0b8a8a;
+  --graph-3: #c4502a;
+  --graph-4: #a8780c;
+  --graph-5: #7a4cc2;
+  --graph-6: #1d7b4d;
+  --graph-7: #b3327a;
+}
+:root[data-theme='dark'] {
+  --graph-0: #a5adc4;
+  --graph-1: #7fb0ff;
+  --graph-2: #4fd0cf;
+  --graph-3: #ff906b;
+  --graph-4: #e0b765;
+  --graph-5: #b99cff;
+  --graph-6: #5fd19a;
+  --graph-7: #ff8fc4;
+}
+.graph-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.graph-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  transition: border-color 0.15s;
+}
+.graph-tile:hover {
+  border-color: var(--border-strong);
+}
+.graph-tile.joined {
+  grid-column: 1 / -1;
+}
+.graph-map {
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.graph-map svg {
+  display: block;
+  width: 100%;
+  height: 130px;
+}
+.graph-tile.joined .graph-map svg {
+  height: 170px;
+}
+.graph-text {
+  flex: 1;
+  padding: 18px 22px;
+}
+.graph-text h2 {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.graph-text h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+/* The whole tile opens the graph; its Share button sits above this. */
+.graph-text h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.graph-text h2 a:focus-visible {
+  outline: none;
+}
+.graph-text h2 a:focus-visible::after {
+  outline: 2px solid var(--link);
+  outline-offset: -3px;
+}
+.graph-meta {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.graph-areas {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.graph-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 22px 18px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.graph-foot .btn {
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+.share-head {
+  margin: 22px 0 4px;
+  font-size: 15px;
+  font-weight: 650;
+}
+form > .share-head:first-child {
+  margin-top: 0;
+}
+.share-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.share-link input {
+  flex: 1 1 200px;
+  min-width: 0;
+  width: auto;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.share-link input:focus {
+  outline: none;
+  border-color: var(--link);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}

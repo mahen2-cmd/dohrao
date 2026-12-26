@@ -38,6 +38,7 @@ A small, fast flashcard app with Anki's scheduling and a cleaner interface, host
 - **What is shared and what is not.** The admin's cards and topics come from the admin and follow the admin's changes; the people given the deck cannot change those for anyone else, or delete them. Everything else is each person's own: their schedule on every card, the reserve order, new cards per day, the scheduler, retention and the voice settings.
 - **Making a given deck your own.** In **Deck settings**, a person can also change a given deck's name, its front and back languages, and whether its audio is saved. In their copy they can add cards, one at a time, from Excel or CSV, or with **Add reversed**. Those cards are marked **Yours**, and they can edit, move and delete them. They can also edit the front or back of the admin's cards; a side they changed keeps their text, and a side they did not still follows the admin's. None of this changes the admin's deck or anyone else's copy. A name or language they have not changed keeps following the admin's; setting one back to the admin's value makes it follow again. Cards people add are not sorted by AI or translated into Urdu. Like any card a person has started, the admin can see them on that person's progress page.
 - **Taking a deck back** hides it from that person and keeps their progress, so giving it again picks up where they left off. **Deleting** a deck the admin has given removes it, and everyone's progress on it, after a warning that says how many people have it. Cards people added to it themselves are kept, with their progress, in a new deck of their own.
+- **Knowledge graphs.** **Knowledge graphs** in the account menu lists every graph on a tile that shows its shape, and opens it in a new tab. The admin sees them all, and **Share** on a tile gives its link, which anyone can open without an account, and chooses which people have it on their own Knowledge graphs page. Taking a graph back removes it from that page; the link still works.
 - **Forgotten passwords.** There is no reset email. The admin sets a new password with **Reset password** on the Admin screen.
 - Everyone can still make their own decks and import from Excel or Anki; those stay private to them.
 
@@ -424,6 +425,7 @@ server/auth.js      accounts, password hashing, sessions and invite codes
 server/sync.js      each person's view of the data, and applying their changes to it
 server/fields.js    which deck and card fields are shared and which are each person's own
 server/admin.js     listing people, and giving decks and taking them back
+server/graphs.js    what the Knowledge graphs page lists, and who each graph is shared with
 server/backup.js    the daily copy of the database
 anki.js             reads an Anki package into decks and cards, with their images
 ankiexport.js       writes a deck as an Anki package

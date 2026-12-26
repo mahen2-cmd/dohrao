@@ -36,6 +36,8 @@ export function speechErrorMessage(status) {
 export const me = () => call('GET', 'api/me');
 /** When the signed-in user first answered each card: `{ cardId: at }`. */
 export const firstAnswers = () => call('GET', 'api/first-answers');
+/** The knowledge graphs on the person's page; for the admin, with who each is shared with. */
+export const graphs = () => call('GET', 'api/graphs');
 export const logIn = (username, password) => call('POST', 'api/login', { username, password });
 export const signUp = ({ code, username, name, password }) => call('POST', 'api/signup', { code, username, name, password });
 /** Log out; with this device's push `endpoint`, the server also stops reminding it. */
@@ -72,6 +74,7 @@ export const admin = {
   propose: (deckId) => call('POST', `api/admin/decks/${part(deckId)}/propose`),
   proposal: (deckId) => call('GET', `api/admin/decks/${part(deckId)}/proposal`),
   approve: (deckId, body) => call('POST', `api/admin/decks/${part(deckId)}/proposal/approve`, body),
+  shareGraph: (id, userIds) => call('PUT', `api/admin/graphs/${part(id)}/people`, { userIds }),
   progress: () => call('GET', 'api/admin/progress'),
   personProgress: (userId) => call('GET', `api/admin/progress/${part(userId)}`),
 };

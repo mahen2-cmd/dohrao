@@ -25,6 +25,7 @@ import { overlay } from './js/overlay.js';
 import { FIT_MIN_ANSWERS, runFit, usableReviews } from './server/fit.js';
 import { folderRecipients, giveFolder, takeFolderBack } from './server/give-folder.js';
 import { listUsers, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from './server/admin.js';
+import { listGraphs, shareGraph } from './server/graphs.js';
 import { backupDb } from './server/backup.js';
 import { loadSorter } from './server/sorter.js';
 import { ownedDeck, unsortedCards, sortDeck, proposeForDeck, approveProposal } from './server/topics.js';
@@ -522,6 +523,16 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
       revokeInvite(db, m[1]);
       return noContent(res);
     }
+    if (method === 'PUT' && (m = path.match(/^\/api\/admin\/graphs\/([^/]+)\/people$/))) {
+      if (!GRAPH_DIRS.includes(m[1])) throw new HttpError(404, 'not-found');
+      const { userIds } = await readJson(req, MAX_FORM);
+      const known = db.prepare('SELECT 1 FROM users WHERE id = ?');
+      if (!Array.isArray(userIds) || !userIds.every((id) => typeof id === 'string' && known.get(id))) {
+        throw new HttpError(400, 'bad-request');
+      }
+      shareGraph(db, m[1], userIds);
+      return noContent(res);
+    }
     if (method === 'GET' && path === '/api/admin/decks') return sendJson(res, 200, ownedDecks(db, user.id));
     if (method === 'GET' && path === '/api/admin/progress') return sendJson(res, 200, peopleProgress(db, Date.now()));
     if (method === 'GET' && (m = path.match(/^\/api\/admin\/progress\/([^/]+)$/))) {
@@ -712,6 +723,7 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     if (path.startsWith('/api/reminders')) return reminders(req, res, user, path);
     if (method === 'GET' && path === '/api/me') return sendJson(res, 200, { user });
     if ((method === 'GET' || method === 'POST') && path === '/api/state') return state(req, res, user);
+    if (method === 'GET' && path === '/api/graphs') return sendJson(res, 200, await listGraphs(db, user, ROOT, GRAPH_DIRS));
     if (method === 'GET' && path === '/api/first-answers') return sendJson(res, 200, firstAnswers(db, user.id));
     if (method === 'POST' && path === '/api/sync') return sync(req, res, user);
     if (method === 'GET' && path === '/api/tts') return speech(req, res, user);

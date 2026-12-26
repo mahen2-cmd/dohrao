@@ -4,6 +4,7 @@ import { DAY, MINUTE, Rating, State, dayStart } from './fsrs.js';
 import { HELP, HELP_LANGS, HELP_LANG_KEY, initialHelpLang, isHelpKey } from './help.js';
 import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
+import { mapBars } from './graphs.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview, tickOne, tickRange } from './deckpage.js';
 import { mergeAnkiResults } from './ankibatch.js';
 import { deckCsv, exportFileName } from './exporter.js';
@@ -2146,7 +2147,7 @@ async function logOut() {
   render();
 }
 
-/** The signed-in user's name, opening Admin and the knowledge graphs (for admins), Export backup on phones, and Log out. */
+/** The signed-in user's name, opening Admin (for admins), the knowledge graphs, Export backup on phones, and Log out. */
 function accountMenu() {
   const name = account?.name ?? 'Account';
   const el = h(
@@ -2158,14 +2159,7 @@ function accountMenu() {
       { class: 'menu-items', onclick: () => el.removeAttribute('open') },
       account?.username && h('div', { class: 'menu-who' }, h('b', null, account.name), h('span', null, account.username)),
       account?.role === 'admin' && h('a', { href: '#/admin' }, icon('shield'), 'Admin'),
-      // Pages of their own beside the app (see physics-graph/, calculus-graph/, probability-graph/, knowledge-graph/, portuguese-graph/, electrodynamics-graph/ and robotics-graph/), so they open in a new tab.
-      account?.role === 'admin' && h('a', { href: 'physics-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Physics graph'),
-      account?.role === 'admin' && h('a', { href: 'calculus-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Calculus graph'),
-      account?.role === 'admin' && h('a', { href: 'probability-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Probability graph'),
-      account?.role === 'admin' && h('a', { href: 'knowledge-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Combined graph'),
-      account?.role === 'admin' && h('a', { href: 'portuguese-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Portuguese graph'),
-      account?.role === 'admin' && h('a', { href: 'electrodynamics-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Electrodynamics graph'),
-      account?.role === 'admin' && h('a', { href: 'robotics-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Robotics graph'),
+      h('a', { href: '#/graphs' }, icon('graph'), 'Knowledge graphs'),
       h('button', { class: 'phone-only', type: 'button', onclick: exportBackup }, icon('download'), 'Export backup'),
       h('a', { href: '#/reminders' }, icon('bell'), 'Reminders'),
       h('a', { href: '#/help' }, icon('help'), 'How it works'),
@@ -6618,6 +6612,140 @@ function renderAdmin() {
   );
 }
 
+// ---- Knowledge graphs -----------------------------------------------------
+// Every graph on a tile of its own, opening the graph's page (a page beside the app, so in a new
+// tab). The admin sees them all and shares them; anyone else sees the ones shared with them.
+
+const graphsScreen = { data: null, fresh: false, error: false };
+
+async function loadGraphs() {
+  graphsScreen.fresh = true;
+  try {
+    const [graphs, users] = await Promise.all([api.graphs(), account.role === 'admin' ? api.admin.users() : []]);
+    graphsScreen.data = { graphs, people: users.filter((u) => u.id !== account.id) };
+    graphsScreen.error = false;
+  } catch (error) {
+    if (error.message === 'signed-out') return location.reload();
+    graphsScreen.error = isNetworkError(error) ? 'network' : true;
+  }
+  if (route().view === 'graphs' && !document.querySelector('dialog[open]')) render();
+}
+
+const graphUrl = (graph) => new URL(`${graph.id}/`, location.href).href;
+
+/** A graph's shape in small: a coloured row for each area, running right as skills build on others. */
+function graphMap(graph) {
+  const [width, height] = graph.joined ? [960, 170] : [440, 130];
+  const bars = mapBars(graph.lanes, width, height);
+  const el = h('div', { class: 'graph-map', 'aria-hidden': 'true' });
+  el.innerHTML = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">${bars
+    .map((b) => `<rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" rx="1.5" style="fill:var(--graph-${b.color})"/>`)
+    .join('')}</svg>`;
+  return el;
+}
+
+function graphTile(graph, people) {
+  const shared = people.filter((p) => graph.people?.includes(p.id)).map((p) => p.name);
+  return h(
+    'li',
+    { class: `graph-tile${graph.joined ? ' joined' : ''}` },
+    graphMap(graph),
+    h(
+      'div',
+      { class: 'graph-text' },
+      h('h2', null, h('a', { href: `${graph.id}/`, target: '_blank', rel: 'noopener' }, graph.name)),
+      h('p', { class: 'graph-meta' }, `${plural(graph.skills, 'skill')} in ${plural(graph.lanes.length, graph.joined ? 'subject' : 'area')}`),
+      h('p', { class: 'graph-areas' }, graph.lanes.map((lane) => lane.name).join(' · ')),
+    ),
+    account.role === 'admin' &&
+      h(
+        'div',
+        { class: 'graph-foot' },
+        h('span', null, shared.length ? `Shared with ${listFormat.format(shared)}` : 'Not shared with anyone yet'),
+        h('button', { class: 'btn', type: 'button', 'aria-label': `Share ${graph.name}`, onclick: () => openShareGraph(graph, people) }, icon('share'), 'Share'),
+      ),
+  );
+}
+
+/** Share a graph: its link, for anyone, and which people here have it on their own page. */
+function openShareGraph(graph, people) {
+  const url = graphUrl(graph);
+  const link = h('input', { type: 'text', readOnly: true, value: url, 'aria-label': 'Link', onfocus: () => link.select() });
+  const copy = () =>
+    (navigator.clipboard?.writeText(url) ?? Promise.reject()).then(
+      () => toast('Link copied'),
+      () => {
+        link.focus();
+        toast('Could not copy. The link is selected, to copy yourself.');
+      },
+    );
+  const send = () => navigator.share({ title: `${graph.name} knowledge graph`, url }).catch(() => {});
+  const boxes = people.map((p) => h('input', { type: 'checkbox', value: p.id, checked: graph.people.includes(p.id) }));
+  const save = h('button', { class: 'btn primary', type: 'submit' }, 'Save');
+  const form = h(
+    'form',
+    {
+      onsubmit: async (e) => {
+        e.preventDefault();
+        const now = boxes.filter((box) => box.checked).map((box) => box.value);
+        save.disabled = true;
+        try {
+          await api.admin.shareGraph(graph.id, now);
+        } catch (error) {
+          save.disabled = false;
+          if (!needsConnection(error)) toast('Could not save that. Try again.');
+          return;
+        }
+        dialog.close();
+        const names = people.filter((p) => now.includes(p.id)).map((p) => p.name);
+        toast(names.length ? `${graph.name} is shared with ${listFormat.format(names)}` : `${graph.name} is not shared with anyone here`);
+        await loadGraphs();
+      },
+    },
+    h('h3', { class: 'share-head' }, 'Send a link'),
+    h('p', { class: 'message' }, 'Anyone who has the link can open this graph, without an account.'),
+    h(
+      'div',
+      { class: 'share-link' },
+      link,
+      h('button', { class: 'btn', type: 'button', onclick: copy }, 'Copy link'),
+      navigator.share && h('button', { class: 'btn', type: 'button', onclick: send }, 'Send…'),
+    ),
+    h('h3', { class: 'share-head' }, 'Share with people on Dohrao'),
+    people.length
+      ? [
+          h('p', { class: 'message' }, 'It appears on their Knowledge graphs page. Unticking someone takes it off that page; the link still works.'),
+          h('div', { class: 'give-list' }, people.map((p, i) => h('div', { class: 'give-row' }, h('label', { class: 'check' }, boxes[i], h('span', null, p.name, ' ', h('span', { class: 'give-user' }, p.username)))))),
+        ]
+      : h('p', { class: 'message' }, 'No one else has an account yet.'),
+    h('div', { class: 'modal-foot' }, h('button', { class: 'btn', type: 'button', onclick: () => dialog.close() }, people.length ? 'Cancel' : 'Close'), people.length > 0 && save),
+  );
+  const dialog = modal(`Share “${graph.name}”`, form, { narrow: true, onclose: render });
+}
+
+function renderGraphs() {
+  if (!graphsScreen.fresh) loadGraphs();
+  const d = graphsScreen.data;
+  const admin = account.role === 'admin';
+  const empty = (title, ...rest) => h('div', { class: 'empty' }, h('h2', null, title), rest);
+  const body = graphsScreen.error
+    ? empty(graphsScreen.error === 'network' ? NEEDS_CONNECTION : 'Could not load this page', h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: loadGraphs }, 'Try again')))
+    : !d
+      ? h('p', { class: 'admin-empty' }, 'Loading…')
+      : d.graphs.length
+        ? h('ul', { class: 'graph-tiles' }, d.graphs.map((g) => graphTile(g, d.people)))
+        : empty('No graphs yet', h('p', null, 'When someone shares a knowledge graph with you, it appears here.'));
+  app.replaceChildren(
+    h(
+      'div',
+      { class: 'page' },
+      topbar(),
+      h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Knowledge graphs'), h('p', { class: 'sub' }, admin ? 'Maps of what to learn, and what each skill rests on. Open one, or share it.' : 'Maps of what to learn, and what each skill rests on.'))),
+      body,
+    ),
+  );
+}
+
 // ---- Routing and shortcuts ------------------------------------------------
 
 function route() {
@@ -6692,6 +6820,7 @@ function render() {
   if (picking.on && location.hash !== picking.hash) endPicking();
   if (view !== 'admin') adminState.fresh = false;
   if (view !== 'reminders') remindersScreen.fresh = false;
+  if (view !== 'graphs') graphsScreen.fresh = false;
   if (view !== 'admin' || !id) personState.id = null;
   tip.hidden = true;
   if (view === 'admin' && account.role !== 'admin') {
@@ -6705,6 +6834,7 @@ function render() {
   else if (view === 'stats') renderStats(deck);
   else if (view === 'upcoming') renderUpcoming(deck);
   else if (view === 'reminders') renderReminders();
+  else if (view === 'graphs') renderGraphs();
   else renderHome();
 }
 

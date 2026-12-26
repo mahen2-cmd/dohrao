@@ -90,6 +90,11 @@ CREATE TABLE IF NOT EXISTS reminders (
   first_pushed TEXT,
   followup_sent TEXT
 );
+CREATE TABLE IF NOT EXISTS graph_shares (
+  graph TEXT NOT NULL,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  PRIMARY KEY (graph, user_id)
+);
 CREATE INDEX IF NOT EXISTS cards_deck ON cards(deck_id);
 CREATE INDEX IF NOT EXISTS push_subscriptions_user ON push_subscriptions(user_id);
 CREATE INDEX IF NOT EXISTS reviews_user_at ON reviews(user_id, at);

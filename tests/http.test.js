@@ -383,6 +383,27 @@ test('the robotics knowledge graph is served, pointing into the calculus, physic
   }
 });
 
+test('the admin shares a graph, and it joins that person\'s list', async (t) => {
+  const { port, invite } = await start(t);
+  assert.equal((await call(port, 'GET', 'api/graphs')).status, 401);
+  const admin = (await logIn(port, 'admin', 'admin-password')).cookie;
+  const ben = await signUp(port, invite);
+  const all = (await call(port, 'GET', 'api/graphs', { cookie: admin })).json;
+  assert.ok(all.length >= 7 && all.every((g) => g.skills > 100 && g.people.length === 0));
+  // Each one listed opens.
+  for (const g of all) assert.equal((await call(port, 'GET', `${g.id}/`)).status, 200);
+  assert.deepEqual((await call(port, 'GET', 'api/graphs', { cookie: ben.cookie })).json, []);
+
+  const share = (id, body, cookie = admin) => call(port, 'PUT', `api/admin/graphs/${id}/people`, { cookie, body });
+  assert.equal((await share('physics-graph', { userIds: [ben.json.user.id] })).status, 204);
+  assert.deepEqual((await call(port, 'GET', 'api/graphs', { cookie: ben.cookie })).json.map((g) => g.name), ['Physics']);
+  assert.equal((await share('no-graph', { userIds: [] })).status, 404);
+  for (const body of [{}, { userIds: 'x' }, { userIds: ['nobody'] }]) assert.equal((await share('physics-graph', body)).status, 400);
+  assert.equal((await share('physics-graph', { userIds: [] }, ben.cookie)).status, 403);
+  assert.equal((await share('physics-graph', { userIds: [] })).status, 204);
+  assert.deepEqual((await call(port, 'GET', 'api/graphs', { cookie: ben.cookie })).json, []);
+});
+
 test('the electrodynamics knowledge graph is served, pointing into the calculus and physics graphs', async (t) => {
   const { port } = await start(t);
   const page = await call(port, 'GET', 'electrodynamics-graph/');
