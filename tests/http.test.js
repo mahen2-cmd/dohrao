@@ -323,6 +323,24 @@ test('the probability knowledge graph is served, and the graphs link to each oth
   assert.ok(pointers > 100);
 });
 
+test('the combined knowledge graph is served, holding all three subjects', async (t) => {
+  const { port } = await start(t);
+  const page = await call(port, 'GET', 'knowledge-graph/');
+  assert.equal(page.status, 200);
+  assert.match(page.text, /<title>Knowledge graph: calculus, probability and physics<\/title>/);
+  assert.equal((await call(port, 'GET', 'knowledge-graph')).status, 301);
+  assert.equal((await call(port, 'GET', 'knowledge-graph/build.cjs')).status, 404);
+  assert.equal((await call(port, 'GET', 'knowledge-graph/graph-data.js')).status, 200);
+  const graph = JSON.parse((await call(port, 'GET', 'knowledge-graph/graph.json')).text);
+  assert.deepEqual(graph.subjects.map((s) => s.id), ['calculus', 'probability', 'physics']);
+  const ids = new Set(graph.nodes.map((n) => n.id));
+  assert.ok(ids.size > 1000);
+  assert.ok(graph.nodes.every((n) => n.prerequisites.every((p) => ids.has(p))));
+  // A physics skill leans on calculus directly: the subjects really are joined.
+  const subject = new Map(graph.nodes.map((n) => [n.id, n.subject]));
+  assert.ok(graph.nodes.some((n) => n.subject === 'physics' && n.prerequisites.some((p) => subject.get(p) === 'calculus')));
+});
+
 test('phones can add the app to the home screen with a proper icon', async (t) => {
   const { port } = await start(t);
   const page = (await call(port, 'GET', '')).text;

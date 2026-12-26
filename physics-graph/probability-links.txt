@@ -3,7 +3,6 @@
 # build.cjs copies these onto the physics skills; check.cjs fails if any id does not exist.
 
 m-probability | sample-mean, rv-continuous, expectation-continuous
-m-graph-line | scatter, least-squares
 sig-figs | sample-variance, ci-concept
 kinetic-temperature | expectation-function
 mean-free-path | exponential-rv, poisson-process
