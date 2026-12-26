@@ -18,9 +18,9 @@ diminutives | A2 | Form and understand diminutives | gender-nouns, plural-regula
 @chapter A2-pronouns | Pronouns
 direct-object-pronouns | A2 | Use direct object pronouns | subject-pronouns, word-order-basic | Replace a noun with o, a, os, as, and use me, te, nos.
 indirect-object-pronouns | A2 | Use indirect object pronouns | direct-object-pronouns, prep-basic | Use me, te, lhe, nos, lhes for the person receiving.
-pronoun-placement-basic | A2 | Place an object pronoun in a simple sentence | direct-object-pronouns, negation-nao | Put it after the verb with a hyphen (PT) or before the verb (BR), and before the verb after não.
+pronoun-placement-basic | A2 | Place an object pronoun in a simple sentence | direct-object-pronouns, negation-nao | Put it after the verb with a hyphen (vejo-o), and before the verb after não.
 pronoun-lo-no | A2 | Use the forms -lo and -no | pronoun-placement-basic | Change o, a to -lo, -la after r, s, z and to -no, -na after a nasal ending.
-prepositional-pronouns | A2 | Use pronouns after prepositions | prep-basic, subject-pronouns | Use mim, ti, si, ele, and comigo, contigo, connosco (conosco in BR).
+prepositional-pronouns | A2 | Use pronouns after prepositions | prep-basic, subject-pronouns | Use mim, ti, si, ele, and comigo, contigo, consigo, connosco.
 possessive-dele | A2 | Use dele and dela | possessives, contractions-de-em | Avoid the ambiguity of seu by saying o carro dele.
 
 @chapter A2-verbs | Verbs

@@ -129,9 +129,9 @@ for (const L of LINKS) {
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 
 const graph = {
-  title: 'Portuguese knowledge graph',
+  title: 'European Portuguese knowledge graph',
   related,
-  source: 'Portuguese from beginner to advanced, arranged by the levels of the Common European Framework (A1 to C1). It covers European and Brazilian Portuguese and says where they differ. It follows no single textbook; the placing of a skill at a level is a judgement.',
+  source: 'European Portuguese (the Portuguese of Portugal) from beginner to advanced, arranged by the levels of the Common European Framework (A1 to C1). It follows no single textbook; the placing of a skill at a level is a judgement.',
   units, chapters, nodes,
 };
 const json = JSON.stringify(graph, null, 1);

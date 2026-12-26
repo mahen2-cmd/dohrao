@@ -12,7 +12,7 @@ subj-relative | B2 | Use the subjunctive in relative clauses | subj-present-irre
 subj-concessive | B2 | Concede a point with the subjunctive | subj-conjunctions-present, subj-future-form | Use ainda que, mesmo que, por mais que, quer ... quer, seja qual for.
 subj-sequence | B2 | Match subjunctive tenses to the main verb | subj-imperfect-form, subj-perfect, reported-questions-commands | Choose present, imperfect or compound subjunctive by the time of the main clause.
 pluperfect-simple | B2 | Recognise the simple pluperfect | pluperfect-compound, preterite-irregular | Read fizera and fora in written narrative.
-double-participles | B2 | Choose between two participles of one verb | past-participle-irregular, passive-ser, present-perfect-pt | Use aceitado with ter and aceite (aceito in BR) with ser; pago, ganho, entregue.
+double-participles | B2 | Choose between two participles of one verb | past-participle-irregular, passive-ser, present-perfect-pt | Use aceitado with ter and aceite with ser; pago, ganho, entregue.
 passive-advanced | B2 | Vary the passive | passive-ser, estar-participle, se-impersonal | Use it in compound tenses, with ficar, and leave out the agent.
 infinitive-compound | B2 | Use the compound infinitive | personal-infinitive-uses, past-participle-irregular | Say Depois de terem chegado and por ter faltado.
 gerund-clauses | B2 | Use gerund clauses | gerund, infinitive-compound | Say Chegando a casa and Tendo acabado.
@@ -25,7 +25,7 @@ mesoclisis | B2 | Recognise a pronoun placed inside the verb | future-simple, co
 @chapter B2-pronouns | Pronouns
 relative-cujo | B2 | Use cujo | relative-quem-onde, possessive-dele | Say o autor cujo livro li, with agreement.
 relative-o-qual | B2 | Use o qual after prepositions | relative-quem-onde, contractions-demonstrative | Say a razão pela qual and os amigos com os quais.
-pronoun-placement-advanced | B2 | Place pronouns in verb chains and compound tenses | pronoun-placement-triggers, pronoun-contraction, present-perfect-pt | Handle Quero vê-lo, Tenho-o visto, and the BR preference for placing it before the main verb.
+pronoun-placement-advanced | B2 | Place pronouns in verb chains and compound tenses | pronoun-placement-triggers, pronoun-contraction, present-perfect-pt | Handle Quero vê-lo, Tenho-o visto and Não o tenho visto.
 se-functions | B2 | Tell the uses of se apart | se-impersonal, if-real | Distinguish reflexive, reciprocal, passive, impersonal and conditional se.
 
 @chapter B2-sentences | Sentences and style
@@ -37,12 +37,11 @@ word-order-inversion | B2 | Invert subject and verb | pronoun-placement-triggers
 comparatives-advanced | B2 | Build complex comparisons | comparatives-irregular, subj-imperfect-form | Use quanto mais ... mais, tanto ... quanto, como se.
 prepositions-advanced | B2 | Use formal prepositions and prepositional phrases | por-para-extended | Use perante, mediante, após, sob, a respeito de, em vez de.
 
-@chapter B2-words | Words and varieties
+@chapter B2-words | Words and register
 collocations-light-verbs | B2 | Use set phrases with dar, fazer, ter and pôr | verbs-with-prepositions | Say dar um passeio, fazer falta, ter jeito, pôr em causa.
 idioms-common | B2 | Understand and use common idioms | collocations-light-verbs, ficar-uses | Use everyday expressions that cannot be read word for word.
 word-families | B2 | Work out a word from its family | prefixes-word-building, suffixes-word-building | Guess the meaning from a known root.
 register-formal-informal | B2 | Match your language to the situation | tu-voce, formal-email, imperative-pronouns | Move between tu, você, o senhor and formal titles, and between colloquial and formal wording.
-pt-br-grammar-words | B2 | Know the main grammar and vocabulary differences between Portugal and Brazil | pt-br-pronunciation, pronoun-placement-advanced, gerund | Recognise both and stay consistent in your own.
 hyphen-spelling | B2 | Apply the hyphen and current spelling rules | accents-rules, pronoun-placement-basic, prefixes-word-building | Follow the 1990 spelling agreement for hyphens, prefixes and silent consonants.
 
 @chapter B2-communication | Communication
@@ -52,7 +51,7 @@ speculate | B2 | Speculate about the present and the past | future-perfect, subj
 write-essay | B2 | Write an opinion essay | argue-position, nominalisation | Organise an introduction, arguments and a conclusion.
 write-report | B2 | Write a formal report | passive-advanced, connectors-formal, formal-email | Present facts and recommendations impersonally.
 summarise-text | B2 | Summarise an article | reported-speech-advanced, understand-news-simple, nominalisation | Give the main points in your own words.
-follow-media | B2 | Follow television, radio and podcasts | pt-br-grammar-words, idioms-common, understand-news-simple | Understand natural-speed speech in either variety.
+follow-media | B2 | Follow television, radio and podcasts | vowel-dropping, idioms-common, understand-news-simple | Understand Portuguese broadcasts at natural speed.
 debate | B2 | Take part in a debate | argue-position, cleft-emphasis | Interrupt politely, rebut and hold the floor.
 negotiate | B2 | Negotiate a solution | complain-resolve, if-mixed, register-formal-informal | Make proposals, set conditions and reach agreement.
 presentations | B2 | Give a clear presentation | argue-position, future-plans-predictions | Structure a talk and signpost its parts.

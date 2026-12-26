@@ -1,8 +1,7 @@
-# Portuguese knowledge graph
+# European Portuguese knowledge graph
 
-A map of Portuguese skills from beginner to advanced (CEFR levels A1 to C1) and
-what each one needs first. It covers European and Brazilian Portuguese and says
-in a skill's description where they differ.
+A map of European Portuguese skills (the Portuguese of Portugal) from beginner
+to advanced (CEFR levels A1 to C1) and what each one needs first.
 
 Open `index.html` in a browser. Add `#` and a skill id to open on that skill,
 for example `index.html#subj-future-uses`.
