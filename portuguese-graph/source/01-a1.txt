@@ -1,7 +1,7 @@
 # Format: id | level | skill name | prerequisite ids (comma separated) | short description
 # Lines starting with @unit / @chapter set the level and strand for the skills below them.
-# Levels follow the Common European Framework (A1 to C1). The map covers both European (PT)
-# and Brazilian (BR) Portuguese; where they differ, the description says so.
+# Levels follow the Common European Framework (A1 to C1). The map is for European Portuguese
+# (the Portuguese of Portugal): its pronunciation, forms of address, grammar and spelling.
 
 @unit A1 Beginner
 
@@ -12,22 +12,22 @@ vowels-nasal | A1 | Pronounce nasal vowels | vowels-oral | Say vowels before m o
 diphthongs-nasal | A1 | Pronounce the nasal diphthongs | vowels-nasal | Say ão, ãe and õe, as in pão, mãe, limões.
 consonants-special | A1 | Pronounce ch, lh, nh, ç and x | alphabet | Read the letter pairs and letters whose sound differs from English.
 r-sounds | A1 | Pronounce the two r sounds | alphabet | Tell the tapped r of caro from the strong r of carro and rua.
-s-z-sounds | A1 | Pronounce s and z in each position | alphabet | Read s between vowels as z, and the end-of-word s as sh (PT, Rio) or s (most of BR).
+s-z-sounds | A1 | Pronounce s and z in each position | alphabet | Read s between vowels as z, and s at the end of a word or before a consonant as sh.
 stress-rules | A1 | Place the stress in a word with no accent mark | vowels-oral | Stress the second-last syllable, or the last if the word ends in l, r, z, i or u.
 accent-marks | A1 | Read the accent marks | stress-rules, vowels-nasal | Use the acute, circumflex, tilde and grave accents to find stress and vowel quality.
-vowel-reduction | A1 | Recognise weakened unstressed vowels | stress-rules | Hear final o as u and final e as a faint sound (PT) or i (BR).
+vowel-reduction | A1 | Recognise weakened unstressed vowels | stress-rules | Hear final o as u, and unstressed e as a faint sound that often all but disappears.
 
 @chapter A1-nouns | Nouns, articles and adjectives
 gender-nouns | A1 | Identify the gender of a noun | alphabet | Use the ending (-o, -a, -ção, -dade, -ema) to tell masculine from feminine.
 articles-indefinite | A1 | Use um, uma, uns, umas | gender-nouns | Choose the indefinite article that matches the noun.
 plural-regular | A1 | Form regular plurals | gender-nouns | Add -s after a vowel and -es after r, s or z.
 plural-m-l | A1 | Form plurals of words ending in -m and -l | plural-regular | Change -m to -ns and -al, -el, -ol, -ul to -ais, -éis, -óis, -uis.
-articles-definite | A1 | Use o, a, os, as | gender-nouns, plural-regular | Choose the definite article, including before names and possessives where the variety uses it.
+articles-definite | A1 | Use o, a, os, as | gender-nouns, plural-regular | Choose the definite article, including before names and possessives: o João, a minha casa.
 adjective-agreement | A1 | Make adjectives agree with the noun | plural-regular, articles-definite | Match gender and number, including adjectives in -e and in a consonant.
 adjective-position | A1 | Place an adjective after its noun | adjective-agreement | Put most adjectives after the noun, and a few common ones (bom, grande) before.
 demonstratives | A1 | Use este, esse and aquele | adjective-agreement | Point to things near the speaker, near the listener and far from both; use isto, isso, aquilo.
-subject-pronouns | A1 | Use the subject pronouns | | Use eu, tu, você, ele, ela, nós, vocês, eles, elas (and a gente in speech), and drop them when clear.
-tu-voce | A1 | Choose between tu, você and o senhor | subject-pronouns | Pick the form of address that fits the person and the variety, with its verb form.
+subject-pronouns | A1 | Use the subject pronouns | | Use eu, tu, você, ele, ela, nós, vocês, eles, elas, and drop them when the verb makes them clear.
+tu-voce | A1 | Choose between tu, você and o senhor | subject-pronouns | Use tu with friends and family, o senhor or a senhora or the person's name with the third person for respect, and você with care.
 possessives | A1 | Use meu, teu, seu and nosso | adjective-agreement, subject-pronouns | Make the possessive agree with the thing owned.
 numbers-0-100 | A1 | Count from 0 to 100 | alphabet | Say and understand numbers, including um/uma and dois/duas.
 numbers-large | A1 | Use hundreds and thousands | numbers-0-100, gender-nouns | Say cem and cento, duzentos/duzentas, mil and years.
@@ -38,7 +38,7 @@ ser-present | A1 | Conjugate ser in the present | subject-pronouns | Say who or 
 estar-present | A1 | Conjugate estar in the present | subject-pronouns | Say how or where someone is: estou, estás, está, estamos, estão.
 ser-vs-estar | A1 | Choose between ser and estar | ser-present, estar-present, adjective-agreement | Use ser for identity and lasting traits, estar for states and passing conditions.
 ter-present | A1 | Conjugate ter in the present | subject-pronouns | Express possession and age: tenho, tens, tem, temos, têm.
-haver-existence | A1 | Say that something exists | ter-present | Use há (and tem in BR speech) for "there is" and "there are".
+haver-existence | A1 | Say that something exists | ter-present | Use há for "there is" and "there are".
 present-ar | A1 | Conjugate regular -ar verbs in the present | subject-pronouns, stress-rules | Use the endings -o, -as, -a, -amos, -am.
 present-er-ir | A1 | Conjugate regular -er and -ir verbs in the present | present-ar | Use the endings of comer and partir.
 ir-present | A1 | Conjugate ir in the present | subject-pronouns | Use vou, vais, vai, vamos, vão.
@@ -46,7 +46,7 @@ future-ir | A1 | Talk about the future with ir and an infinitive | ir-present, p
 present-irregular-common | A1 | Conjugate the common irregular verbs in the present | present-er-ir | Use fazer, dizer, poder, querer, saber, ver, vir, dar and pôr.
 modal-basic | A1 | Use poder, querer, ter de and precisar de | present-irregular-common, ter-present | Express ability, wish, obligation (ter de or ter que) and need with an infinitive.
 gostar-de | A1 | Use gostar de | present-ar, contractions-de-em | Say what you like, with a noun or an infinitive.
-estar-progressive | A1 | Say what is happening now | estar-present, present-ar | Use estar a fazer (PT) or estar fazendo (BR).
+estar-progressive | A1 | Say what is happening now | estar-present, present-ar | Use estar a with an infinitive: estou a estudar.
 reflexive-present | A1 | Use reflexive verbs in the present | present-ar, subject-pronouns | Use chamar-se, levantar-se, sentar-se with me, te, se, nos.
 
 @chapter A1-sentences | Sentences and small words

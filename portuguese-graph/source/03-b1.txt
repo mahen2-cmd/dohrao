@@ -2,7 +2,7 @@
 
 @chapter B1-sounds | Sounds and spelling
 accents-rules | B1 | Decide when a word needs a written accent | accent-marks, open-closed-eo | Apply the rules for words stressed on the last, second-last and third-last syllable.
-pt-br-pronunciation | B1 | Recognise how Portugal and Brazil sound different | vowel-reduction, s-z-sounds, r-sounds, linking | Follow swallowed vowels in PT and the tchi and dji of BR.
+vowel-dropping | B1 | Follow the dropped vowels of everyday speech | vowel-reduction, s-z-sounds, r-sounds, linking | Understand words whose unstressed vowels all but vanish, as in telefone, pequeno and desculpe.
 
 @chapter B1-verbs | Verbs
 ser-estar-extended | B1 | Use ser and estar where the choice changes the meaning | ser-vs-estar, ficar-uses | Tell ser bom from estar bom, and place events with ser and movable things with estar.
@@ -29,13 +29,13 @@ subj-future-uses | B1 | Use the future subjunctive after quando, se and enquanto
 if-real | B1 | Talk about real conditions | subj-future-uses | Say Se puder, vou.
 personal-infinitive-form | B1 | Form the personal infinitive | present-er-ir, prepositional-pronouns | Add endings to the infinitive: fazeres, fazermos, fazerem.
 personal-infinitive-uses | B1 | Use the personal infinitive after prepositions | personal-infinitive-form, prep-time | Say para eles saberem, antes de sairmos, sem me dizeres, É melhor irmos.
-gerund | B1 | Form and use the gerund | estar-progressive | Use falando, comendo, partindo, and know that PT prefers a plus the infinitive for ongoing action.
+gerund | B1 | Form and use the gerund | estar-progressive | Use falando, comendo, partindo for manner and in writing, keeping a plus the infinitive for ongoing action.
 periphrases-aspect | B1 | Use verb phrases that shade an action | periphrases-basic, gerund | Use andar a, voltar a, deixar de, acabar por, chegar a, ir fazendo.
 verbs-with-prepositions | B1 | Use verbs with their fixed preposition | gostar-de, prepositional-pronouns | Say pensar em, precisar de, lembrar-se de, sonhar com, depender de.
 imperative-pronouns | B1 | Give commands with pronouns | imperative-tu, pronoun-lo-no | Say Dá-me, Diga-lhe, Não mo digas.
 
 @chapter B1-pronouns | Pronouns
-pronoun-contraction | B1 | Combine two object pronouns | indirect-object-pronouns, pronoun-lo-no | Understand mo, to, lho (mostly PT and written).
+pronoun-contraction | B1 | Combine two object pronouns | indirect-object-pronouns, pronoun-lo-no | Understand and use mo, to, lho: Dá-mo.
 pronoun-placement-triggers | B1 | Place a pronoun before the verb when a word attracts it | pronoun-placement-basic, relative-que, indefinites | Move it after negatives, question words, que, and adverbs such as já and também.
 relative-quem-onde | B1 | Use quem, onde and o que as relatives | relative-que, prep-basic | Say a pessoa com quem falei, a casa onde moro, o que disseste.
 todo-tudo | B1 | Choose among todo, tudo, cada, qualquer and ambos | indefinites | Tell todo o dia from todos os dias and tudo.

@@ -1,7 +1,7 @@
 {
- "title": "Portuguese knowledge graph",
+ "title": "European Portuguese knowledge graph",
  "related": {},
- "source": "Portuguese from beginner to advanced, arranged by the levels of the Common European Framework (A1 to C1). It covers European and Brazilian Portuguese and says where they differ. It follows no single textbook; the placing of a skill at a level is a judgement.",
+ "source": "European Portuguese (the Portuguese of Portugal) from beginner to advanced, arranged by the levels of the Common European Framework (A1 to C1). It follows no single textbook; the placing of a skill at a level is a judgement.",
  "units": [
   {
    "id": "a-beginner",
@@ -122,7 +122,7 @@
   },
   {
    "id": "B2-words",
-   "title": "Words and varieties",
+   "title": "Words and register",
    "unit": "b-upper-intermediate"
   },
   {
@@ -142,7 +142,7 @@
   },
   {
    "id": "C1-words",
-   "title": "Words and varieties",
+   "title": "Words and accents",
    "unit": "c-advanced"
   },
   {
@@ -222,7 +222,7 @@
    "unit": "a-beginner",
    "chapter": "A1-sounds",
    "section": "A1",
-   "description": "Read s between vowels as z, and the end-of-word s as sh (PT, Rio) or s (most of BR).",
+   "description": "Read s between vowels as z, and s at the end of a word or before a consonant as sh.",
    "prerequisites": [
     "alphabet"
    ]
@@ -256,7 +256,7 @@
    "unit": "a-beginner",
    "chapter": "A1-sounds",
    "section": "A1",
-   "description": "Hear final o as u and final e as a faint sound (PT) or i (BR).",
+   "description": "Hear final o as u, and unstressed e as a faint sound that often all but disappears.",
    "prerequisites": [
     "stress-rules"
    ]
@@ -311,7 +311,7 @@
    "unit": "a-beginner",
    "chapter": "A1-nouns",
    "section": "A1",
-   "description": "Choose the definite article, including before names and possessives where the variety uses it.",
+   "description": "Choose the definite article, including before names and possessives: o João, a minha casa.",
    "prerequisites": [
     "plural-regular"
    ]
@@ -355,7 +355,7 @@
    "unit": "a-beginner",
    "chapter": "A1-nouns",
    "section": "A1",
-   "description": "Use eu, tu, você, ele, ela, nós, vocês, eles, elas (and a gente in speech), and drop them when clear.",
+   "description": "Use eu, tu, você, ele, ela, nós, vocês, eles, elas, and drop them when the verb makes them clear.",
    "prerequisites": []
   },
   {
@@ -364,7 +364,7 @@
    "unit": "a-beginner",
    "chapter": "A1-nouns",
    "section": "A1",
-   "description": "Pick the form of address that fits the person and the variety, with its verb form.",
+   "description": "Use tu with friends and family, o senhor or a senhora or the person's name with the third person for respect, and você with care.",
    "prerequisites": [
     "subject-pronouns"
    ]
@@ -467,7 +467,7 @@
    "unit": "a-beginner",
    "chapter": "A1-verbs",
    "section": "A1",
-   "description": "Use há (and tem in BR speech) for \"there is\" and \"there are\".",
+   "description": "Use há for \"there is\" and \"there are\".",
    "prerequisites": [
     "ter-present"
    ]
@@ -559,7 +559,7 @@
    "unit": "a-beginner",
    "chapter": "A1-verbs",
    "section": "A1",
-   "description": "Use estar a fazer (PT) or estar fazendo (BR).",
+   "description": "Use estar a with an infinitive: estou a estudar.",
    "prerequisites": [
     "estar-present",
     "present-ar"
@@ -1032,7 +1032,7 @@
    "unit": "a-elementary",
    "chapter": "A2-pronouns",
    "section": "A2",
-   "description": "Put it after the verb with a hyphen (PT) or before the verb (BR), and before the verb after não.",
+   "description": "Put it after the verb with a hyphen (vejo-o), and before the verb after não.",
    "prerequisites": [
     "direct-object-pronouns",
     "negation-nao"
@@ -1055,7 +1055,7 @@
    "unit": "a-elementary",
    "chapter": "A2-pronouns",
    "section": "A2",
-   "description": "Use mim, ti, si, ele, and comigo, contigo, connosco (conosco in BR).",
+   "description": "Use mim, ti, si, ele, and comigo, contigo, consigo, connosco.",
    "prerequisites": [
     "prep-basic"
    ]
@@ -1520,12 +1520,12 @@
    ]
   },
   {
-   "id": "pt-br-pronunciation",
-   "name": "Recognise how Portugal and Brazil sound different",
+   "id": "vowel-dropping",
+   "name": "Follow the dropped vowels of everyday speech",
    "unit": "b-intermediate",
    "chapter": "B1-sounds",
    "section": "B1",
-   "description": "Follow swallowed vowels in PT and the tchi and dji of BR.",
+   "description": "Understand words whose unstressed vowels all but vanish, as in telefone, pequeno and desculpe.",
    "prerequisites": [
     "r-sounds",
     "linking"
@@ -1819,7 +1819,7 @@
    "unit": "b-intermediate",
    "chapter": "B1-verbs",
    "section": "B1",
-   "description": "Use falando, comendo, partindo, and know that PT prefers a plus the infinitive for ongoing action.",
+   "description": "Use falando, comendo, partindo for manner and in writing, keeping a plus the infinitive for ongoing action.",
    "prerequisites": [
     "estar-progressive"
    ]
@@ -1866,7 +1866,7 @@
    "unit": "b-intermediate",
    "chapter": "B1-pronouns",
    "section": "B1",
-   "description": "Understand mo, to, lho (mostly PT and written).",
+   "description": "Understand and use mo, to, lho: Dá-mo.",
    "prerequisites": [
     "indirect-object-pronouns",
     "pronoun-lo-no"
@@ -2290,7 +2290,7 @@
    "unit": "b-upper-intermediate",
    "chapter": "B2-verbs",
    "section": "B2",
-   "description": "Use aceitado with ter and aceite (aceito in BR) with ser; pago, ganho, entregue.",
+   "description": "Use aceitado with ter and aceite with ser; pago, ganho, entregue.",
    "prerequisites": [
     "passive-ser",
     "present-perfect-pt"
@@ -2422,7 +2422,7 @@
    "unit": "b-upper-intermediate",
    "chapter": "B2-pronouns",
    "section": "B2",
-   "description": "Handle Quero vê-lo, Tenho-o visto, and the BR preference for placing it before the main verb.",
+   "description": "Handle Quero vê-lo, Tenho-o visto and Não o tenho visto.",
    "prerequisites": [
     "pronoun-placement-triggers",
     "pronoun-contraction",
@@ -2571,19 +2571,6 @@
    ]
   },
   {
-   "id": "pt-br-grammar-words",
-   "name": "Know the main grammar and vocabulary differences between Portugal and Brazil",
-   "unit": "b-upper-intermediate",
-   "chapter": "B2-words",
-   "section": "B2",
-   "description": "Recognise both and stay consistent in your own.",
-   "prerequisites": [
-    "pt-br-pronunciation",
-    "pronoun-placement-advanced",
-    "gerund"
-   ]
-  },
-  {
    "id": "hyphen-spelling",
    "name": "Apply the hyphen and current spelling rules",
    "unit": "b-upper-intermediate",
@@ -2676,9 +2663,9 @@
    "unit": "b-upper-intermediate",
    "chapter": "B2-communication",
    "section": "B2",
-   "description": "Understand natural-speed speech in either variety.",
+   "description": "Understand Portuguese broadcasts at natural speed.",
    "prerequisites": [
-    "pt-br-grammar-words",
+    "vowel-dropping",
     "idioms-common",
     "understand-news-simple"
    ]
@@ -2742,7 +2729,7 @@
    "description": "Signal contrast, irony and doubt with pitch and stress.",
    "prerequisites": [
     "cleft-emphasis",
-    "pt-br-pronunciation"
+    "vowel-dropping"
    ]
   },
   {
@@ -2849,7 +2836,7 @@
    "unit": "c-advanced",
    "chapter": "C1-grammar",
    "section": "C1",
-   "description": "Produce mesoclisis and avoid placements that are wrong for the register and variety.",
+   "description": "Produce mesoclisis and avoid placements that are wrong for the register.",
    "prerequisites": [
     "mesoclisis",
     "pronoun-placement-advanced"
@@ -2984,19 +2971,19 @@
    "unit": "c-advanced",
    "chapter": "C1-words",
    "section": "C1",
-   "description": "Follow informal talk in Portugal and Brazil and know what not to use formally.",
+   "description": "Follow informal talk in Portugal and know what not to use formally.",
    "prerequisites": [
-    "pt-br-grammar-words",
-    "discourse-particles"
+    "discourse-particles",
+    "register-formal-informal"
    ]
   },
   {
    "id": "regional-varieties",
-   "name": "Recognise regional and African varieties",
+   "name": "Recognise regional accents and other varieties of Portuguese",
    "unit": "c-advanced",
    "chapter": "C1-words",
    "section": "C1",
-   "description": "Follow accents from across Portugal, Brazil, Angola, Mozambique and Cape Verde.",
+   "description": "Follow speakers from the north, the Alentejo, the Azores and Madeira, and recognise Brazilian and African Portuguese when you meet them.",
    "prerequisites": [
     "follow-media"
    ]
@@ -3046,7 +3033,7 @@
    "unit": "c-advanced",
    "chapter": "C1-communication",
    "section": "C1",
-   "description": "Read Eça de Queirós, Machado de Assis and Pessoa with their older syntax and vocabulary.",
+   "description": "Read Eça de Queirós, Camões and Pessoa with their older syntax and vocabulary.",
    "prerequisites": [
     "pluperfect-simple-use",
     "participle-clauses",

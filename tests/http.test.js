@@ -345,7 +345,7 @@ test('the Portuguese knowledge graph is served, with no skill resting on a highe
   const { port } = await start(t);
   const page = await call(port, 'GET', 'portuguese-graph/');
   assert.equal(page.status, 200);
-  assert.match(page.text, /<title>Portuguese knowledge graph<\/title>/);
+  assert.match(page.text, /<title>European Portuguese knowledge graph<\/title>/);
   assert.equal((await call(port, 'GET', 'portuguese-graph')).status, 301);
   assert.equal((await call(port, 'GET', 'portuguese-graph/source/01-a1.txt')).status, 404);
   assert.equal((await call(port, 'GET', 'portuguese-graph/graph-data.js')).status, 200);

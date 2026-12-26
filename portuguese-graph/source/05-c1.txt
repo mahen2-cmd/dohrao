@@ -1,7 +1,7 @@
 @unit C1 Advanced
 
 @chapter C1-sounds | Sounds
-prosody-emphasis | C1 | Use intonation for emphasis and attitude | linking, cleft-emphasis, pt-br-pronunciation | Signal contrast, irony and doubt with pitch and stress.
+prosody-emphasis | C1 | Use intonation for emphasis and attitude | linking, cleft-emphasis, vowel-dropping | Signal contrast, irony and doubt with pitch and stress.
 fast-speech | C1 | Understand reduced forms in fast speech | prosody-emphasis, follow-media | Follow tá, pra, 'tou, né and swallowed syllables.
 
 @chapter C1-grammar | Grammar and style
@@ -12,7 +12,7 @@ tense-stylistic | C1 | Use tenses for effect | future-perfect, conditional-perfe
 pluperfect-simple-use | C1 | Use the simple pluperfect and its fixed phrases | pluperfect-simple | Write fizera in formal narrative and use Quem me dera and Tomara que.
 infinitive-fine | C1 | Decide when the personal infinitive is required, optional or wrong | personal-infinitive-advanced, infinitive-compound | Choose with confidence in long sentences.
 participle-clauses | C1 | Use absolute participle clauses | passive-advanced, gerund-clauses | Write Terminada a reunião, saíram.
-clitic-formal | C1 | Place pronouns correctly in formal writing | mesoclisis, pronoun-placement-advanced | Produce mesoclisis and avoid placements that are wrong for the register and variety.
+clitic-formal | C1 | Place pronouns correctly in formal writing | mesoclisis, pronoun-placement-advanced | Produce mesoclisis and avoid placements that are wrong for the register.
 relative-advanced | C1 | Use the full range of relative clauses | relative-cujo, relative-o-qual, subj-relative | Use free relatives, quanto, aonde and donde, and cujo after a preposition.
 agreement-tricky | C1 | Get agreement right in hard cases | passive-advanced, se-functions, todo-tudo | Handle a maioria de, percentages, impersonal haver and the se passive.
 regency-nominal | C1 | Use nouns and adjectives with their fixed preposition | verbs-regency-advanced, prepositions-advanced, contractions-a | Say ansioso por, apto a, and decide when a takes the grave accent.
@@ -20,19 +20,19 @@ discourse-particles | C1 | Use the small words that steer a conversation | cleft
 cohesion-devices | C1 | Hold a long text together | connectors-formal, relative-o-qual, nominalisation | Use reference words, substitution and ellipsis: este último, tal, o mesmo.
 hedging-stance | C1 | Soften a claim and show your stance | tense-stylistic, subj-nuance | Use ao que parece, diria que, porventura, de certo modo.
 
-@chapter C1-words | Words and varieties
+@chapter C1-words | Words and accents
 idioms-proverbs | C1 | Use a wide range of idioms and proverbs | idioms-common | Understand and place them naturally.
 collocations-academic | C1 | Use academic and professional collocations | collocations-light-verbs, nominalisation | Say levar a cabo, pôr em prática, tecer considerações.
 learned-vocabulary | C1 | Use learned and technical vocabulary | word-families, register-formal-informal | Draw on Latin and Greek roots and pick the word that fits the register.
 connotation-synonyms | C1 | Choose among near-synonyms | learned-vocabulary, idioms-proverbs | Pick a word for its tone and associations.
-slang-colloquial | C1 | Understand colloquial speech and slang | pt-br-grammar-words, discourse-particles | Follow informal talk in Portugal and Brazil and know what not to use formally.
-regional-varieties | C1 | Recognise regional and African varieties | pt-br-grammar-words, follow-media | Follow accents from across Portugal, Brazil, Angola, Mozambique and Cape Verde.
+slang-colloquial | C1 | Understand colloquial speech and slang | discourse-particles, register-formal-informal | Follow informal talk in Portugal and know what not to use formally.
+regional-varieties | C1 | Recognise regional accents and other varieties of Portuguese | follow-media | Follow speakers from the north, the Alentejo, the Azores and Madeira, and recognise Brazilian and African Portuguese when you meet them.
 figurative-language | C1 | Understand figurative language | idioms-proverbs, read-literature-modern | Read metaphor, irony and understatement.
 
 @chapter C1-communication | Communication
 write-academic | C1 | Write an academic essay | write-essay, cohesion-devices, collocations-academic, hedging-stance | Build a sustained argument with sources.
 write-formal-correspondence | C1 | Write official letters and applications | write-report, register-formal-informal, clitic-formal | Use the set formulas of formal and administrative Portuguese.
-read-literature-classic | C1 | Read classic literature | read-literature-modern, pluperfect-simple-use, participle-clauses, figurative-language | Read Eça de Queirós, Machado de Assis and Pessoa with their older syntax and vocabulary.
+read-literature-classic | C1 | Read classic literature | read-literature-modern, pluperfect-simple-use, participle-clauses, figurative-language | Read Eça de Queirós, Camões and Pessoa with their older syntax and vocabulary.
 read-specialised | C1 | Read long specialised texts | subj-future-formal, cohesion-devices, learned-vocabulary | Follow legal, technical and academic writing outside your field.
 understand-implicit | C1 | Catch implied meaning and humour | figurative-language, fast-speech, slang-colloquial | Understand what is hinted, joked about or left unsaid.
 follow-lectures | C1 | Follow lectures and debates | follow-media, cohesion-devices | Keep up with long, loosely structured talk on abstract topics.
