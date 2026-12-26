@@ -1,6 +1,6 @@
 # Robotics knowledge graph
 
-A map of every skill in *Modern Robotics: Mechanics, Planning, and Control* (Kevin M. Lynch and Frank C. Park, Cambridge University Press, first edition, 2017) and what each one needs first. It stands alone: nothing in the Dohrao app loads it.
+A map of every skill in *Modern Robotics: Mechanics, Planning, and Control* (Kevin M. Lynch and Frank C. Park, Cambridge University Press, first edition, 2017) and what each one needs first. It stands alone: nothing in the Dohrao app loads it. The combined map in `knowledge-graph/` includes it as its fifth subject.
 
 ## Open it
 
@@ -40,6 +40,8 @@ node build.cjs
 node check.cjs
 ```
 
-Build the calculus, physics and probability graphs first if their skills have changed, since the pointers are checked against them.
+Build the calculus, physics and probability graphs first if their skills have changed, since the pointers are checked against them. Then run `node knowledge-graph/build.cjs` and `node knowledge-graph/check.cjs`, because the combined map is built from this one.
+
+In the combined map a foundation skill that points into another graph is removed and replaced by the skills it points to, so everything that needed it then needs all of those. Point a foundation skill only at skills it really requires; put looser connections on a chapter skill, where they are only listed as related.
 
 Skill names and descriptions are written from scratch; only chapter, section and appendix numbers refer to the book.

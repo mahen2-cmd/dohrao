@@ -27,6 +27,7 @@ const SUBJECTS = [
   { id: 'probability', prefix: 'prob', name: 'Probability and statistics', foundations: ['foundations'] },
   { id: 'physics', prefix: 'phys', name: 'Physics', foundations: ['mathematics'] },
   { id: 'electrodynamics', prefix: 'ed', name: 'Electrodynamics', foundations: ['foundations'], deepens: ['physics'] },
+  { id: 'robotics', prefix: 'rob', name: 'Robotics', foundations: ['foundations'] },
 ];
 const rank = new Map(SUBJECTS.map((s, i) => [s.id, i]));
 const prefixOf = new Map(SUBJECTS.map(s => [s.id, s.prefix]));

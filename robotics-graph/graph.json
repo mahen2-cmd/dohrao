@@ -1215,11 +1215,6 @@
      "graph": "physics",
      "id": "dc-motor",
      "name": "Explain the direct-current motor"
-    },
-    {
-     "graph": "physics",
-     "id": "motional-emf",
-     "name": "Calculate motional emf"
     }
    ]
   },
@@ -1243,18 +1238,6 @@
    "description": "Pick values so that every part of a range is equally likely.",
    "prerequisites": [
     "f-algebra"
-   ],
-   "related": [
-    {
-     "graph": "probability",
-     "id": "uniform-rv",
-     "name": "Use a uniform random variable"
-    },
-    {
-     "graph": "probability",
-     "id": "random-numbers",
-     "name": "Use random numbers"
-    }
    ]
   },
   {
@@ -4010,6 +3993,18 @@
     "mp-properties",
     "path-collision-check",
     "f-random-sample"
+   ],
+   "related": [
+    {
+     "graph": "probability",
+     "id": "uniform-rv",
+     "name": "Use a uniform random variable"
+    },
+    {
+     "graph": "probability",
+     "id": "random-numbers",
+     "name": "Use random numbers"
+    }
    ]
   },
   {

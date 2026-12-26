@@ -2,7 +2,9 @@
 # Format: skill id | probability skill ids (comma separated)
 # build.cjs copies these onto the skills; check.cjs fails if any id does not exist.
 # The book uses very little probability: random sampling in the sampling planners, and matrices (which that graph also teaches).
+# The sampling pointer sits on a book skill, not on the foundation skill, so that in the combined graph it is listed as
+# related: drawing a random sample does not need a course in probability first.
 
 f-matrix-mult | f-matrix
 f-inverse | f-matrix-inverse
-f-random-sample | uniform-rv, random-numbers
+sampling-idea | uniform-rv, random-numbers

@@ -309,7 +309,7 @@ test('the probability knowledge graph is served, and the graphs link to each oth
   assert.equal((await call(port, 'GET', 'probability-graph/calculus-links.txt')).status, 404);
   // Every pointer from one graph into another names a page that is served and a skill that exists there.
   const graphs = {};
-  for (const name of ['physics', 'calculus', 'probability', 'electrodynamics']) graphs[name] = JSON.parse((await call(port, 'GET', `${name}-graph/graph.json`)).text);
+  for (const name of ['physics', 'calculus', 'probability', 'electrodynamics', 'robotics']) graphs[name] = JSON.parse((await call(port, 'GET', `${name}-graph/graph.json`)).text);
   let pointers = 0;
   for (const graph of Object.values(graphs)) {
     for (const node of graph.nodes) {
@@ -323,16 +323,16 @@ test('the probability knowledge graph is served, and the graphs link to each oth
   assert.ok(pointers > 100);
 });
 
-test('the combined knowledge graph is served, holding all four subjects', async (t) => {
+test('the combined knowledge graph is served, holding all five subjects', async (t) => {
   const { port } = await start(t);
   const page = await call(port, 'GET', 'knowledge-graph/');
   assert.equal(page.status, 200);
-  assert.match(page.text, /<title>Knowledge graph: calculus, probability, physics and electrodynamics<\/title>/);
+  assert.match(page.text, /<title>Knowledge graph: calculus, probability, physics, electrodynamics and robotics<\/title>/);
   assert.equal((await call(port, 'GET', 'knowledge-graph')).status, 301);
   assert.equal((await call(port, 'GET', 'knowledge-graph/build.cjs')).status, 404);
   assert.equal((await call(port, 'GET', 'knowledge-graph/graph-data.js')).status, 200);
   const graph = JSON.parse((await call(port, 'GET', 'knowledge-graph/graph.json')).text);
-  assert.deepEqual(graph.subjects.map((s) => s.id), ['calculus', 'probability', 'physics', 'electrodynamics']);
+  assert.deepEqual(graph.subjects.map((s) => s.id), ['calculus', 'probability', 'physics', 'electrodynamics', 'robotics']);
   const ids = new Set(graph.nodes.map((n) => n.id));
   assert.ok(ids.size > 1000);
   assert.ok(graph.nodes.every((n) => n.prerequisites.every((p) => ids.has(p))));
@@ -342,6 +342,9 @@ test('the combined knowledge graph is served, holding all four subjects', async 
   // Electrodynamics leans on physics, and never the other way round: the first course does not wait for the advanced one.
   assert.ok(graph.nodes.some((n) => n.subject === 'electrodynamics' && n.prerequisites.some((p) => subject.get(p) === 'physics')));
   assert.ok(graph.nodes.every((n) => n.subject === 'electrodynamics' || n.prerequisites.every((p) => subject.get(p) !== 'electrodynamics')));
+  // Robotics leans on calculus and physics, and no other subject leans on robotics.
+  for (const other of ['calculus', 'physics']) assert.ok(graph.nodes.some((n) => n.subject === 'robotics' && n.prerequisites.some((p) => subject.get(p) === other)));
+  assert.ok(graph.nodes.every((n) => n.subject === 'robotics' || n.prerequisites.every((p) => subject.get(p) !== 'robotics')));
 });
 
 test('the Portuguese knowledge graph is served, with no skill resting on a higher level', async (t) => {

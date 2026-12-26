@@ -1,6 +1,6 @@
 {
  "title": "Knowledge graph",
- "source": "Combines 4 maps: Calculus (Calculus, 9th edition (James Stewart)); Probability and statistics (Introduction to Probability and Statistics for Engineers and Scientists, 6th edition (Sheldon M. Ross)); Physics (University Physics with Modern Physics, 13th edition (Young and Freedman)); Electrodynamics (Introduction to Electrodynamics, 5th edition (David J. Griffiths)). Skill names and descriptions are original; only chapter and section numbers refer to the books.",
+ "source": "Combines 5 maps: Calculus (Calculus, 9th edition (James Stewart)); Probability and statistics (Introduction to Probability and Statistics for Engineers and Scientists, 6th edition (Sheldon M. Ross)); Physics (University Physics with Modern Physics, 13th edition (Young and Freedman)); Electrodynamics (Introduction to Electrodynamics, 5th edition (David J. Griffiths)); Robotics (Modern Robotics: Mechanics, Planning, and Control (Kevin M. Lynch and Frank C. Park, Cambridge University Press, 2017)). Skill names and descriptions are original; only chapter and section numbers refer to the books.",
  "subjects": [
   {
    "id": "calculus",
@@ -21,6 +21,11 @@
    "id": "electrodynamics",
    "name": "Electrodynamics",
    "book": "Introduction to Electrodynamics, 5th edition (David J. Griffiths)"
+  },
+  {
+   "id": "robotics",
+   "name": "Robotics",
+   "book": "Modern Robotics: Mechanics, Planning, and Control (Kevin M. Lynch and Frank C. Park, Cambridge University Press, 2017)"
   }
  ],
  "units": [
@@ -231,6 +236,55 @@
    "id": "electrodynamics-relativity",
    "name": "Relativity",
    "subject": "electrodynamics",
+   "light": "#1d7b4d",
+   "dark": "#5fd19a"
+  },
+  {
+   "id": "robotics-foundations",
+   "name": "Foundations",
+   "subject": "robotics",
+   "light": "#5b6478",
+   "dark": "#a5adc4"
+  },
+  {
+   "id": "robotics-rigid-body-motion",
+   "name": "Rigid-body motion",
+   "subject": "robotics",
+   "light": "#2f63d1",
+   "dark": "#7fb0ff"
+  },
+  {
+   "id": "robotics-kinematics",
+   "name": "Kinematics",
+   "subject": "robotics",
+   "light": "#a8780c",
+   "dark": "#e0b765"
+  },
+  {
+   "id": "robotics-dynamics",
+   "name": "Dynamics",
+   "subject": "robotics",
+   "light": "#0b8a8a",
+   "dark": "#4fd0cf"
+  },
+  {
+   "id": "robotics-planning-and-control",
+   "name": "Planning and control",
+   "subject": "robotics",
+   "light": "#c4502a",
+   "dark": "#ff906b"
+  },
+  {
+   "id": "robotics-manipulation-and-mobility",
+   "name": "Manipulation and mobility",
+   "subject": "robotics",
+   "light": "#7a4cc2",
+   "dark": "#b99cff"
+  },
+  {
+   "id": "robotics-appendices",
+   "name": "Appendices",
+   "subject": "robotics",
    "light": "#1d7b4d",
    "dark": "#5fd19a"
   }
@@ -942,6 +996,153 @@
    "title": "Electrodynamics and Relativity",
    "unit": "electrodynamics-relativity",
    "subject": "electrodynamics"
+  },
+  {
+   "id": "robotics:FL",
+   "number": null,
+   "title": "Linear algebra",
+   "unit": "robotics-foundations",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:FC",
+   "number": null,
+   "title": "Calculus",
+   "unit": "robotics-foundations",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:FD",
+   "number": null,
+   "title": "Differential equations",
+   "unit": "robotics-foundations",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:FS",
+   "number": null,
+   "title": "Computing and random numbers",
+   "unit": "robotics-foundations",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:1",
+   "number": "1",
+   "title": "Preview",
+   "unit": "robotics-rigid-body-motion",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:2",
+   "number": "2",
+   "title": "Configuration Space",
+   "unit": "robotics-rigid-body-motion",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:3",
+   "number": "3",
+   "title": "Rigid-Body Motions",
+   "unit": "robotics-rigid-body-motion",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:4",
+   "number": "4",
+   "title": "Forward Kinematics",
+   "unit": "robotics-kinematics",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:5",
+   "number": "5",
+   "title": "Velocity Kinematics and Statics",
+   "unit": "robotics-kinematics",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:6",
+   "number": "6",
+   "title": "Inverse Kinematics",
+   "unit": "robotics-kinematics",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:7",
+   "number": "7",
+   "title": "Kinematics of Closed Chains",
+   "unit": "robotics-kinematics",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:8",
+   "number": "8",
+   "title": "Dynamics of Open Chains",
+   "unit": "robotics-dynamics",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:9",
+   "number": "9",
+   "title": "Trajectory Generation",
+   "unit": "robotics-dynamics",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:10",
+   "number": "10",
+   "title": "Motion Planning",
+   "unit": "robotics-planning-and-control",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:11",
+   "number": "11",
+   "title": "Robot Control",
+   "unit": "robotics-planning-and-control",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:12",
+   "number": "12",
+   "title": "Grasping and Manipulation",
+   "unit": "robotics-manipulation-and-mobility",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:13",
+   "number": "13",
+   "title": "Wheeled Mobile Robots",
+   "unit": "robotics-manipulation-and-mobility",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:A",
+   "number": null,
+   "title": "Summary of Useful Formulas",
+   "unit": "robotics-appendices",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:B",
+   "number": null,
+   "title": "Other Representations of Rotations",
+   "unit": "robotics-appendices",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:C",
+   "number": null,
+   "title": "Denavit-Hartenberg Parameters",
+   "unit": "robotics-appendices",
+   "subject": "robotics"
+  },
+  {
+   "id": "robotics:D",
+   "number": null,
+   "title": "Optimization and Lagrange Multipliers",
+   "unit": "robotics-appendices",
+   "subject": "robotics"
   }
  ],
  "nodes": [
@@ -4339,6 +4540,9 @@
    "prerequisites": [
     "calc-rectilinear-motion",
     "calc-vector-integral"
+   ],
+   "related": [
+    "rob-traj-derivatives"
    ]
   },
   {
@@ -4584,6 +4788,9 @@
     "calc-second-deriv-test",
     "calc-partial-higher",
     "calc-multi-critical"
+   ],
+   "related": [
+    "rob-optimisation-necessary"
    ]
   },
   {
@@ -4610,6 +4817,9 @@
    "prerequisites": [
     "calc-gradient-level",
     "calc-multi-critical"
+   ],
+   "related": [
+    "rob-lagrange-multiplier"
    ]
   },
   {
@@ -4622,6 +4832,9 @@
    "description": "Use two multipliers.",
    "prerequisites": [
     "calc-lagrange"
+   ],
+   "related": [
+    "rob-lagrange-multiple"
    ]
   },
   {
@@ -6226,6 +6439,9 @@
    "description": "Model a value equally likely to fall anywhere in an interval.",
    "prerequisites": [
     "prob-variance-rv"
+   ],
+   "related": [
+    "rob-sampling-idea"
    ]
   },
   {
@@ -7943,6 +8159,9 @@
    "prerequisites": [
     "prob-uniform-rv",
     "prob-simulation-idea"
+   ],
+   "related": [
+    "rob-sampling-idea"
    ]
   },
   {
@@ -9123,6 +9342,9 @@
    "prerequisites": [
     "phys-m-proportion",
     "phys-dyn-1d"
+   ],
+   "related": [
+    "rob-friction-models"
    ]
   },
   {
@@ -9463,6 +9685,9 @@
    "prerequisites": [
     "calc-gradient",
     "phys-force-from-pe-1d"
+   ],
+   "related": [
+    "rob-potential-attractive"
    ]
   },
   {
@@ -9686,6 +9911,9 @@
    "prerequisites": [
     "phys-cross-product",
     "phys-angular-velocity"
+   ],
+   "related": [
+    "rob-ang-vel-vector"
    ]
   },
   {
@@ -9750,6 +9978,9 @@
    "prerequisites": [
     "phys-linear-angular",
     "phys-moment-inertia"
+   ],
+   "related": [
+    "rob-body-kinetic-energy"
    ]
   },
   {
@@ -9777,6 +10008,9 @@
    "prerequisites": [
     "phys-center-of-mass",
     "phys-moi-table"
+   ],
+   "related": [
+    "rob-steiner"
    ]
   },
   {
@@ -9793,6 +10027,9 @@
     "calc-work-variable",
     "calc-cylindrical",
     "phys-moment-inertia"
+   ],
+   "related": [
+    "rob-rotational-inertia-matrix"
    ]
   },
   {
@@ -9931,6 +10168,9 @@
     "phys-angular-vector",
     "phys-rot-newton-2",
     "phys-ang-momentum-particle"
+   ],
+   "related": [
+    "rob-spatial-momentum"
    ]
   },
   {
@@ -9956,6 +10196,9 @@
    "description": "Show how a torque perpendicular to the spin changes the axis direction, and find the precession rate.",
    "prerequisites": [
     "phys-ang-momentum-rigid"
+   ],
+   "related": [
+    "rob-euler-rot-eq"
    ]
   },
   {
@@ -19167,6 +19410,4934 @@
     "ed-lorenz-gauge",
     "ed-maxwell-tensor-form"
    ]
+  },
+  {
+   "id": "rob-f-trace",
+   "name": "Compute the trace of a matrix",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FL",
+   "section": "FL",
+   "description": "Add the diagonal entries of a square matrix.",
+   "prerequisites": [
+    "calc-d-trig-values",
+    "calc-d-trig-identities",
+    "calc-vector-components",
+    "prob-f-matrix",
+    "phys-vec-add-components"
+   ]
+  },
+  {
+   "id": "rob-f-determinant",
+   "name": "Compute a determinant",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FL",
+   "section": "FL",
+   "description": "Expand the determinant of a small square matrix and read zero as a sign the matrix cannot be inverted.",
+   "prerequisites": [
+    "calc-d-trig-values",
+    "calc-d-trig-identities",
+    "calc-vector-components",
+    "prob-f-matrix",
+    "phys-vec-add-components"
+   ]
+  },
+  {
+   "id": "rob-f-lin-indep",
+   "name": "Test vectors for linear independence and find the rank of a matrix",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FL",
+   "section": "FL",
+   "description": "Decide whether one vector is a combination of others, and count the independent columns of a matrix.",
+   "prerequisites": [
+    "calc-d-trig-values",
+    "calc-d-trig-identities",
+    "calc-vector-components",
+    "prob-f-matrix",
+    "phys-vec-add-components"
+   ]
+  },
+  {
+   "id": "rob-f-null-space",
+   "name": "Find the null space and column space of a matrix",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FL",
+   "section": "FL",
+   "description": "Describe the inputs a matrix sends to zero and the outputs it can reach.",
+   "prerequisites": [
+    "rob-f-lin-indep"
+   ]
+  },
+  {
+   "id": "rob-f-orthogonal",
+   "name": "Recognise an orthogonal matrix",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FL",
+   "section": "FL",
+   "description": "Check that the columns are unit length and mutually perpendicular, so the transpose is the inverse.",
+   "prerequisites": [
+    "calc-d-trig-identities",
+    "calc-projections",
+    "prob-f-matrix",
+    "phys-dot-angle"
+   ]
+  },
+  {
+   "id": "rob-f-eigen",
+   "name": "Find eigenvalues and eigenvectors",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FL",
+   "section": "FL",
+   "description": "Find the directions a matrix only stretches, and the stretch factors.",
+   "prerequisites": [
+    "prob-f-matrix-inverse",
+    "rob-f-determinant"
+   ]
+  },
+  {
+   "id": "rob-f-symmetric-pd",
+   "name": "Recognise symmetric and positive-definite matrices",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FL",
+   "section": "FL",
+   "description": "Check that a matrix equals its transpose and that all its eigenvalues are positive.",
+   "prerequisites": [
+    "rob-f-eigen"
+   ]
+  },
+  {
+   "id": "rob-f-quadratic-form",
+   "name": "Evaluate a quadratic form and picture it as an ellipsoid",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FL",
+   "section": "FL",
+   "description": "Compute a vector times a matrix times the same vector, and read the principal axes from the eigenvectors.",
+   "prerequisites": [
+    "rob-f-symmetric-pd"
+   ]
+  },
+  {
+   "id": "rob-f-pseudoinverse",
+   "name": "Solve a non-square linear system with the pseudoinverse",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FL",
+   "section": "FL",
+   "description": "Find the least-squares answer when there are too many equations and the smallest answer when there are too few.",
+   "prerequisites": [
+    "prob-f-matrix-inverse",
+    "rob-f-determinant",
+    "rob-f-null-space"
+   ]
+  },
+  {
+   "id": "rob-f-polynomial-fit",
+   "name": "Fit a polynomial to conditions at its two ends",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FC",
+   "section": "FC",
+   "description": "Choose polynomial coefficients so that the value and some derivatives match at the start and at the end.",
+   "prerequisites": [
+    "calc-tangent-line",
+    "calc-rate-of-change",
+    "calc-chain-rule-combo",
+    "prob-f-matrix-inverse",
+    "rob-f-determinant"
+   ]
+  },
+  {
+   "id": "rob-f-ode-vector",
+   "name": "Write differential equations in first-order vector form",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FD",
+   "section": "FD",
+   "description": "Turn a higher-order equation, or several coupled ones, into one first-order equation for a state vector.",
+   "prerequisites": [
+    "calc-rate-of-change",
+    "calc-integral-area-interpret",
+    "calc-separable",
+    "calc-linear-de",
+    "calc-vector-components",
+    "prob-f-matrix",
+    "phys-vec-add-components"
+   ]
+  },
+  {
+   "id": "rob-f-algorithm",
+   "name": "Follow an algorithm written as steps and loops",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FS",
+   "section": "FS",
+   "description": "Trace a procedure that repeats a set of steps until a stopping test is met.",
+   "prerequisites": [
+    "calc-p-expand",
+    "calc-p-systems"
+   ]
+  },
+  {
+   "id": "rob-f-random-sample",
+   "name": "Draw uniform random samples",
+   "subject": "robotics",
+   "unit": "robotics-foundations",
+   "chapter": "robotics:FS",
+   "section": "FS",
+   "description": "Pick values so that every part of a range is equally likely.",
+   "prerequisites": [
+    "calc-p-expand",
+    "calc-p-systems"
+   ]
+  },
+  {
+   "id": "rob-robot-anatomy",
+   "name": "Name the parts of a robot mechanism",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:1",
+   "section": "1",
+   "description": "Identify links, joints, actuators, sensors and the end-effector of a robot.",
+   "prerequisites": []
+  },
+  {
+   "id": "rob-open-vs-closed",
+   "name": "Tell open-chain from closed-chain mechanisms",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:1",
+   "section": "1",
+   "description": "Decide whether a mechanism is a single string of links or contains a loop.",
+   "prerequisites": [
+    "rob-robot-anatomy"
+   ]
+  },
+  {
+   "id": "rob-robot-subproblems",
+   "name": "Distinguish kinematics, dynamics, planning and control",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:1",
+   "section": "1",
+   "description": "Say which question each part of robotics answers: where things are, what forces move them, what motion to make, and how to make it happen.",
+   "prerequisites": [
+    "rob-robot-anatomy"
+   ]
+  },
+  {
+   "id": "rob-configuration",
+   "name": "Define the configuration of a robot",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.1",
+   "description": "State that a configuration fixes the position of every point of the robot.",
+   "prerequisites": [
+    "rob-robot-anatomy"
+   ]
+  },
+  {
+   "id": "rob-dof-concept",
+   "name": "Define degrees of freedom and configuration space",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.1",
+   "description": "Count the fewest numbers that pin down a configuration, and call the set of all configurations the C-space.",
+   "prerequisites": [
+    "rob-configuration"
+   ]
+  },
+  {
+   "id": "rob-dof-counting-rule",
+   "name": "Count freedoms as variables minus independent constraints",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.1",
+   "description": "Find degrees of freedom by subtracting the number of independent equations from the number of coordinates.",
+   "prerequisites": [
+    "calc-p-expand",
+    "calc-p-systems",
+    "rob-dof-concept"
+   ]
+  },
+  {
+   "id": "rob-dof-rigid-planar",
+   "name": "Count the degrees of freedom of a rigid body in the plane",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.1",
+   "description": "Show that a flat rigid body needs three numbers: two for position and one for angle.",
+   "prerequisites": [
+    "calc-d-trig-values",
+    "calc-d-trig-identities",
+    "calc-vector-components",
+    "phys-vec-add-components",
+    "rob-dof-counting-rule"
+   ]
+  },
+  {
+   "id": "rob-dof-rigid-spatial",
+   "name": "Count the degrees of freedom of a rigid body in space",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.1",
+   "description": "Show that a rigid body in three dimensions needs six numbers: three for position and three for orientation.",
+   "prerequisites": [
+    "rob-dof-rigid-planar"
+   ]
+  },
+  {
+   "id": "rob-joint-types",
+   "name": "Identify the common joint types and their freedoms",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.2",
+   "description": "Recognise revolute, prismatic, helical, cylindrical, universal and spherical joints and how many freedoms each allows.",
+   "prerequisites": [
+    "rob-dof-rigid-spatial"
+   ]
+  },
+  {
+   "id": "rob-joint-constraints",
+   "name": "Count the constraints a joint places between two bodies",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.2",
+   "description": "Find how many freedoms a joint removes as the body's freedoms minus the joint's.",
+   "prerequisites": [
+    "rob-joint-types"
+   ]
+  },
+  {
+   "id": "rob-grubler",
+   "name": "Apply Grübler's formula to a mechanism",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.2",
+   "description": "Find a mechanism's degrees of freedom from its numbers of links and joints and the freedoms of each joint.",
+   "prerequisites": [
+    "rob-open-vs-closed",
+    "rob-joint-constraints"
+   ]
+  },
+  {
+   "id": "rob-grubler-planar",
+   "name": "Find the freedoms of planar linkages",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.2",
+   "description": "Apply the formula to four-bar, slider-crank and other flat linkages, counting overlapping joints correctly.",
+   "prerequisites": [
+    "rob-grubler"
+   ]
+  },
+  {
+   "id": "rob-grubler-spatial",
+   "name": "Find the freedoms of spatial mechanisms",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.2",
+   "description": "Apply the formula to three-dimensional mechanisms such as the Stewart platform and the Delta robot.",
+   "prerequisites": [
+    "rob-grubler"
+   ]
+  },
+  {
+   "id": "rob-grubler-fail",
+   "name": "Recognise when Grübler's formula gives the wrong answer",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.2",
+   "description": "Spot mechanisms whose constraints are not independent, where the formula only gives a lower bound.",
+   "prerequisites": [
+    "rob-grubler-planar"
+   ]
+  },
+  {
+   "id": "rob-cspace-topology",
+   "name": "Tell configuration spaces apart by their shape",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.3",
+   "description": "Distinguish a line, a circle, a plane, a sphere and a torus as different kinds of space even when they have the same dimension.",
+   "prerequisites": [
+    "rob-dof-concept"
+   ]
+  },
+  {
+   "id": "rob-cspace-product",
+   "name": "Build a configuration space as a product of simpler spaces",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.3",
+   "description": "Describe the C-space of a multi-joint robot or a planar body by combining lines, circles and spheres.",
+   "prerequisites": [
+    "rob-joint-types",
+    "rob-cspace-topology"
+   ]
+  },
+  {
+   "id": "rob-explicit-param",
+   "name": "Represent a configuration space with a minimum set of coordinates",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.3",
+   "description": "Use as many numbers as there are freedoms, and recognise where such coordinates break down.",
+   "prerequisites": [
+    "rob-cspace-topology"
+   ]
+  },
+  {
+   "id": "rob-implicit-param",
+   "name": "Represent a configuration space as a constrained surface in a larger space",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.3",
+   "description": "Use more numbers than freedoms together with constraint equations, avoiding breakdowns at the cost of extra variables.",
+   "prerequisites": [
+    "rob-explicit-param"
+   ]
+  },
+  {
+   "id": "rob-loop-closure",
+   "name": "Write loop-closure equations for a closed chain",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.4",
+   "description": "Express the fact that a loop of links must close as equations in the joint angles.",
+   "prerequisites": [
+    "rob-grubler-planar",
+    "rob-implicit-param"
+   ]
+  },
+  {
+   "id": "rob-holonomic",
+   "name": "Recognise a holonomic constraint",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.4",
+   "description": "Identify a constraint on configuration that reduces the dimension of the C-space.",
+   "prerequisites": [
+    "rob-loop-closure"
+   ]
+  },
+  {
+   "id": "rob-pfaffian",
+   "name": "Write velocity constraints in Pfaffian form",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.4",
+   "description": "Differentiate configuration constraints to get a matrix times the velocity equal to zero.",
+   "prerequisites": [
+    "calc-tangent-line",
+    "calc-rate-of-change",
+    "calc-multi-chain",
+    "calc-gradient",
+    "prob-f-matrix",
+    "phys-unit-vectors",
+    "rob-holonomic"
+   ]
+  },
+  {
+   "id": "rob-nonholonomic",
+   "name": "Recognise a nonholonomic constraint",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.4",
+   "description": "Identify a velocity constraint, such as rolling without slipping, that cannot be integrated into a constraint on configuration.",
+   "prerequisites": [
+    "phys-rolling-kinematics",
+    "rob-pfaffian"
+   ]
+  },
+  {
+   "id": "rob-task-space",
+   "name": "Choose a task space for a robot task",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.5",
+   "description": "Pick the space in which the task is naturally described, independent of the robot that performs it.",
+   "prerequisites": [
+    "rob-dof-concept"
+   ]
+  },
+  {
+   "id": "rob-workspace",
+   "name": "Describe a robot's workspace",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:2",
+   "section": "2.5",
+   "description": "Describe the set of configurations the end-effector can reach, as fixed by the robot's structure.",
+   "prerequisites": [
+    "rob-task-space"
+   ]
+  },
+  {
+   "id": "rob-frames",
+   "name": "Attach reference frames to space and to a body",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.1",
+   "description": "Use a fixed frame and a body frame, each an origin with perpendicular unit axes, to describe where a body is.",
+   "prerequisites": [
+    "calc-p-systems",
+    "calc-d-trig-values",
+    "calc-d-trig-identities",
+    "calc-vector-components",
+    "phys-vec-add-components",
+    "rob-configuration"
+   ]
+  },
+  {
+   "id": "rob-vector-coords",
+   "name": "Express a vector in the coordinates of a chosen frame",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.1",
+   "description": "Distinguish a vector from the column of numbers that represents it in a particular frame.",
+   "prerequisites": [
+    "calc-projections",
+    "phys-dot-angle",
+    "rob-frames"
+   ]
+  },
+  {
+   "id": "rob-right-handed",
+   "name": "Use right-handed frames and the right-hand rule for rotation",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.1",
+   "description": "Set up axes so that x crossed with y gives z, and take positive rotation as the curl of the right hand's fingers.",
+   "prerequisites": [
+    "calc-cross-geometry",
+    "phys-cross-components",
+    "rob-frames"
+   ]
+  },
+  {
+   "id": "rob-planar-pose",
+   "name": "Describe a planar pose by a rotation matrix and a position vector",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.1",
+   "description": "Write the body frame's axes and origin in fixed-frame coordinates for a body in the plane.",
+   "prerequisites": [
+    "prob-f-matrix",
+    "rob-vector-coords"
+   ]
+  },
+  {
+   "id": "rob-planar-three-uses",
+   "name": "Use a rotation and translation pair in three ways",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.1",
+   "description": "Use the same pair to represent a pose, to change the frame of a vector, and to move a vector or frame.",
+   "prerequisites": [
+    "rob-planar-pose"
+   ]
+  },
+  {
+   "id": "rob-planar-screw",
+   "name": "Describe a planar motion as rotation about a centre",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.1",
+   "description": "Replace a combined rotation and translation in the plane by a single rotation about a suitable point.",
+   "prerequisites": [
+    "phys-linear-angular",
+    "rob-planar-three-uses"
+   ]
+  },
+  {
+   "id": "rob-rotation-matrix",
+   "name": "Write the orientation of a frame as a 3 by 3 rotation matrix",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Stack the body frame's three unit axes, written in fixed-frame coordinates, as the columns of a matrix.",
+   "prerequisites": [
+    "rob-right-handed",
+    "rob-planar-pose"
+   ]
+  },
+  {
+   "id": "rob-so3-properties",
+   "name": "Check that a matrix is a rotation matrix",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Test that the columns are perpendicular unit vectors and that the determinant is plus one.",
+   "prerequisites": [
+    "rob-f-determinant",
+    "rob-f-orthogonal",
+    "rob-rotation-matrix"
+   ]
+  },
+  {
+   "id": "rob-so3-group",
+   "name": "Use the group properties of rotations",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Use that products and inverses of rotations are rotations, that the inverse is the transpose, and that order matters.",
+   "prerequisites": [
+    "rob-so3-properties"
+   ]
+  },
+  {
+   "id": "rob-rot-represent",
+   "name": "Use subscripts to say which frame a rotation is expressed in",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Write a rotation with two subscripts: the frame being described and the frame it is described in.",
+   "prerequisites": [
+    "rob-rotation-matrix"
+   ]
+  },
+  {
+   "id": "rob-rot-change-frame",
+   "name": "Change the frame of a vector or orientation",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Multiply by a rotation matrix so that matching subscripts cancel and the result is in the new frame.",
+   "prerequisites": [
+    "rob-so3-group",
+    "rob-rot-represent"
+   ]
+  },
+  {
+   "id": "rob-rot-operator",
+   "name": "Use a rotation matrix to rotate a vector or frame",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Treat the matrix as an action that turns something, rather than as a description of a frame.",
+   "prerequisites": [
+    "rob-rot-change-frame"
+   ]
+  },
+  {
+   "id": "rob-rot-axis-elementary",
+   "name": "Write the rotations about the coordinate axes",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Write the matrices for a turn about x, about y and about z.",
+   "prerequisites": [
+    "rob-rotation-matrix"
+   ]
+  },
+  {
+   "id": "rob-rot-pre-post",
+   "name": "Choose between multiplying on the left and on the right",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Multiply on the left to rotate about a fixed-frame axis and on the right to rotate about a body-frame axis.",
+   "prerequisites": [
+    "rob-rot-operator",
+    "rob-rot-axis-elementary"
+   ]
+  },
+  {
+   "id": "rob-ang-vel-vector",
+   "name": "Represent angular velocity as a unit axis times a rate",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Describe how fast and about which line a body is turning by a single three-dimensional vector.",
+   "prerequisites": [
+    "phys-linear-angular",
+    "rob-right-handed"
+   ],
+   "related": [
+    "phys-angular-vector"
+   ]
+  },
+  {
+   "id": "rob-skew",
+   "name": "Write a three-vector as a skew-symmetric matrix",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Build the matrix that performs a cross product with a given vector.",
+   "prerequisites": [
+    "calc-d-trig-identities",
+    "calc-cross-geometry",
+    "prob-f-matrix",
+    "phys-cross-components"
+   ]
+  },
+  {
+   "id": "rob-so3-algebra",
+   "name": "Relate the rate of change of a rotation matrix to angular velocity",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Show that the derivative of a rotation matrix times its inverse is the skew-symmetric form of the angular velocity.",
+   "prerequisites": [
+    "calc-vector-deriv",
+    "rob-rot-change-frame",
+    "rob-ang-vel-vector",
+    "rob-skew"
+   ]
+  },
+  {
+   "id": "rob-ang-vel-frames",
+   "name": "Convert angular velocity between the fixed frame and the body frame",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Express the same angular velocity in either frame and convert with the rotation matrix.",
+   "prerequisites": [
+    "rob-so3-algebra"
+   ]
+  },
+  {
+   "id": "rob-matrix-exponential",
+   "name": "Define the matrix exponential by its series",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Extend the exponential function to a square matrix by summing powers of the matrix.",
+   "prerequisites": [
+    "calc-rate-of-change",
+    "calc-maclaurin-standard",
+    "calc-vector-components",
+    "prob-f-matrix",
+    "phys-vec-add-components"
+   ]
+  },
+  {
+   "id": "rob-linear-ode-matrix",
+   "name": "Solve a linear vector differential equation with the matrix exponential",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Write the solution of a constant-coefficient vector equation as a matrix exponential times the starting state.",
+   "prerequisites": [
+    "rob-f-ode-vector",
+    "rob-matrix-exponential"
+   ]
+  },
+  {
+   "id": "rob-exp-coords-rot",
+   "name": "Describe a rotation by an axis and an angle",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Represent any orientation by the unit axis to turn about and the angle to turn through, multiplied together as three numbers.",
+   "prerequisites": [
+    "rob-rot-operator",
+    "rob-ang-vel-vector"
+   ]
+  },
+  {
+   "id": "rob-rodrigues",
+   "name": "Compute a rotation matrix with Rodrigues' formula",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Evaluate the matrix exponential of an axis and angle in closed form using sine and cosine.",
+   "prerequisites": [
+    "rob-skew",
+    "rob-linear-ode-matrix",
+    "rob-exp-coords-rot"
+   ]
+  },
+  {
+   "id": "rob-matrix-log-rot",
+   "name": "Find the axis and angle of a rotation matrix",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Invert Rodrigues' formula in the ordinary case, using the trace for the angle and the off-diagonal entries for the axis.",
+   "prerequisites": [
+    "rob-f-trace",
+    "rob-rodrigues"
+   ]
+  },
+  {
+   "id": "rob-rot-log-special",
+   "name": "Handle the rotation logarithm at angles of zero and a half turn",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Treat the identity, where the axis is undefined, and a turn of pi, where the ordinary formula divides by zero.",
+   "prerequisites": [
+    "rob-matrix-log-rot"
+   ]
+  },
+  {
+   "id": "rob-rot-ball",
+   "name": "Picture the set of rotations as a solid ball",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.2",
+   "description": "Place each rotation at its axis times its angle inside a ball of radius pi, with opposite surface points counted as the same.",
+   "prerequisites": [
+    "rob-matrix-log-rot"
+   ]
+  },
+  {
+   "id": "rob-homogeneous",
+   "name": "Pack a rotation and a position into a transformation matrix",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Combine orientation and position of a frame into a single 4 by 4 matrix.",
+   "prerequisites": [
+    "rob-rotation-matrix"
+   ]
+  },
+  {
+   "id": "rob-se3-properties",
+   "name": "Invert and compose transformation matrices",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Multiply transformations, and write the inverse from the transposed rotation and the rotated, negated position.",
+   "prerequisites": [
+    "rob-so3-group",
+    "rob-homogeneous"
+   ]
+  },
+  {
+   "id": "rob-homog-coords",
+   "name": "Transform a point using homogeneous coordinates",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Append a one to a point's coordinates so that one matrix multiplication rotates and shifts it.",
+   "prerequisites": [
+    "rob-homogeneous"
+   ]
+  },
+  {
+   "id": "rob-t-change-frame",
+   "name": "Change the frame of a vector or frame with a transformation",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Use subscript cancellation with transformation matrices to re-express a configuration in another frame.",
+   "prerequisites": [
+    "rob-rot-change-frame",
+    "rob-se3-properties",
+    "rob-homog-coords"
+   ]
+  },
+  {
+   "id": "rob-t-displace",
+   "name": "Move a frame with a transformation in the fixed or the body frame",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Rotate and then translate a frame, multiplying on the left for fixed-frame axes and on the right for body-frame axes.",
+   "prerequisites": [
+    "rob-rot-pre-post",
+    "rob-t-change-frame"
+   ]
+  },
+  {
+   "id": "rob-t-chain",
+   "name": "Find an unknown transformation by chaining known ones",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Solve for one frame relative to another when several frame relationships around a loop are known.",
+   "prerequisites": [
+    "rob-t-change-frame"
+   ]
+  },
+  {
+   "id": "rob-twist-concept",
+   "name": "Combine angular and linear velocity into a twist",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Describe the velocity of a rigid body by six numbers: three of angular velocity and three of linear velocity.",
+   "prerequisites": [
+    "rob-ang-vel-frames"
+   ]
+  },
+  {
+   "id": "rob-body-twist",
+   "name": "Compute the body twist of a moving frame",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Find the velocity of a body expressed in its own frame from the inverse transformation times its time derivative.",
+   "prerequisites": [
+    "rob-se3-properties",
+    "rob-twist-concept"
+   ]
+  },
+  {
+   "id": "rob-spatial-twist",
+   "name": "Compute the spatial twist and interpret its linear part",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Find the velocity expressed in the fixed frame, whose linear part is the velocity of the body point passing through the fixed origin.",
+   "prerequisites": [
+    "rob-body-twist"
+   ]
+  },
+  {
+   "id": "rob-twist-matrix",
+   "name": "Write a twist as a 4 by 4 matrix",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Arrange the six numbers of a twist as a matrix with a skew-symmetric block, ready for the matrix exponential.",
+   "prerequisites": [
+    "rob-body-twist"
+   ]
+  },
+  {
+   "id": "rob-adjoint",
+   "name": "Build the adjoint matrix of a transformation",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Form the 6 by 6 matrix made from a transformation's rotation and position.",
+   "prerequisites": [
+    "rob-spatial-twist",
+    "rob-twist-matrix"
+   ]
+  },
+  {
+   "id": "rob-adjoint-change",
+   "name": "Change the frame of a twist with the adjoint map",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Convert a twist between the body frame and the space frame, or between any two frames.",
+   "prerequisites": [
+    "rob-adjoint"
+   ]
+  },
+  {
+   "id": "rob-screw-axis",
+   "name": "Describe a screw axis by a point, a direction and a pitch",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Specify a line in space and how far a body advances along it per unit of rotation.",
+   "prerequisites": [
+    "rob-planar-screw",
+    "rob-ang-vel-vector"
+   ]
+  },
+  {
+   "id": "rob-screw-to-twist",
+   "name": "Write a twist as a normalised screw axis times a rate",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Factor a twist into a unit screw axis and a speed, treating pure translation as a separate case.",
+   "prerequisites": [
+    "rob-spatial-twist",
+    "rob-screw-axis"
+   ]
+  },
+  {
+   "id": "rob-exp-coords-se3",
+   "name": "Describe a rigid-body displacement by a screw axis and a distance",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Represent any configuration by six numbers: a unit screw axis multiplied by how far to move along it.",
+   "prerequisites": [
+    "rob-exp-coords-rot",
+    "rob-screw-to-twist"
+   ]
+  },
+  {
+   "id": "rob-chasles-mozzi",
+   "name": "State that every rigid-body displacement is a screw motion",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Know that any change of pose can be produced by turning about and sliding along a single fixed line.",
+   "prerequisites": [
+    "rob-exp-coords-se3"
+   ]
+  },
+  {
+   "id": "rob-matrix-exp-se3",
+   "name": "Compute a transformation from a screw axis and a distance",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Evaluate the matrix exponential for rigid-body motion in closed form.",
+   "prerequisites": [
+    "rob-rodrigues",
+    "rob-twist-matrix",
+    "rob-exp-coords-se3"
+   ]
+  },
+  {
+   "id": "rob-matrix-log-se3",
+   "name": "Find the screw axis and distance of a transformation",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.3",
+   "description": "Invert the exponential to recover the six exponential coordinates of a given configuration.",
+   "prerequisites": [
+    "rob-rot-log-special",
+    "rob-matrix-exp-se3"
+   ]
+  },
+  {
+   "id": "rob-wrench",
+   "name": "Combine a moment and a force into a wrench",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.4",
+   "description": "Describe the total push and turning effect on a body, in a chosen frame, by six numbers.",
+   "prerequisites": [
+    "calc-cross-geometry",
+    "phys-fbd",
+    "phys-torque-vector",
+    "rob-frames"
+   ]
+  },
+  {
+   "id": "rob-twist-wrench-power",
+   "name": "Compute power as a wrench times a twist",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.4",
+   "description": "Multiply the six-vector of force and moment by the six-vector of velocity, and note the result does not depend on the frame.",
+   "prerequisites": [
+    "calc-work-variable",
+    "phys-grav-pe",
+    "phys-rot-work-power",
+    "rob-twist-concept",
+    "rob-wrench"
+   ]
+  },
+  {
+   "id": "rob-wrench-change-frame",
+   "name": "Change the frame of a wrench",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.4",
+   "description": "Convert a wrench to another frame with the transpose of the adjoint matrix, so that power is preserved.",
+   "prerequisites": [
+    "rob-adjoint-change",
+    "rob-twist-wrench-power"
+   ]
+  },
+  {
+   "id": "rob-wrench-sum",
+   "name": "Add wrenches to find the net wrench on a body",
+   "subject": "robotics",
+   "unit": "robotics-rigid-body-motion",
+   "chapter": "robotics:3",
+   "section": "3.4",
+   "description": "Express every wrench in one frame, add them, and set the sum to zero for a body at rest.",
+   "prerequisites": [
+    "phys-rigid-equil-solve",
+    "rob-wrench-change-frame"
+   ]
+  },
+  {
+   "id": "rob-fk-problem",
+   "name": "State the forward kinematics problem",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Ask for the end-effector frame's position and orientation given the joint values.",
+   "prerequisites": [
+    "rob-joint-types",
+    "rob-homogeneous"
+   ]
+  },
+  {
+   "id": "rob-fk-planar-trig",
+   "name": "Find the pose of a planar arm's tip by trigonometry",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Add up link lengths and joint angles to get the tip position and angle of a flat arm.",
+   "prerequisites": [
+    "rob-fk-problem"
+   ]
+  },
+  {
+   "id": "rob-fk-link-frames",
+   "name": "Find forward kinematics by multiplying link-frame transformations",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Attach a frame to every link and multiply the transformations from each link to the next.",
+   "prerequisites": [
+    "rob-t-change-frame",
+    "rob-fk-problem"
+   ]
+  },
+  {
+   "id": "rob-home-config",
+   "name": "Choose a home position and write the end-effector matrix there",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Pick the configuration where every joint reads zero and record the end-effector frame in it.",
+   "prerequisites": [
+    "rob-fk-problem"
+   ]
+  },
+  {
+   "id": "rob-space-screw-axes",
+   "name": "Write each joint's screw axis in the space frame",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "With the robot at home, describe each joint by the screw motion it would produce, expressed in the fixed frame.",
+   "prerequisites": [
+    "rob-screw-to-twist",
+    "rob-home-config"
+   ]
+  },
+  {
+   "id": "rob-poe-space",
+   "name": "Apply the space-form product of exponentials formula",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Multiply one matrix exponential per joint, in order from the base, onto the home matrix.",
+   "prerequisites": [
+    "rob-t-displace",
+    "rob-matrix-exp-se3",
+    "rob-space-screw-axes"
+   ]
+  },
+  {
+   "id": "rob-poe-revolute-arm",
+   "name": "Work the product of exponentials for an all-revolute arm",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Read off the axis direction and a point on each axis, and assemble the formula for an arm with only rotating joints.",
+   "prerequisites": [
+    "rob-poe-space"
+   ]
+  },
+  {
+   "id": "rob-poe-prismatic",
+   "name": "Include sliding joints in the product of exponentials",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Give a prismatic joint a screw axis with no rotation and a unit direction of travel.",
+   "prerequisites": [
+    "rob-poe-space"
+   ]
+  },
+  {
+   "id": "rob-poe-6r",
+   "name": "Model a six-joint industrial arm with the product of exponentials",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Carry the method through for a full six-axis robot of a common commercial layout.",
+   "prerequisites": [
+    "rob-poe-revolute-arm"
+   ]
+  },
+  {
+   "id": "rob-body-screw-axes",
+   "name": "Write the joint screw axes in the end-effector frame",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Express each joint's screw axis, at home, in the end-effector frame instead of the fixed frame.",
+   "prerequisites": [
+    "rob-adjoint-change",
+    "rob-space-screw-axes"
+   ]
+  },
+  {
+   "id": "rob-poe-body",
+   "name": "Apply the body-form product of exponentials formula",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.1",
+   "description": "Multiply the home matrix on the right by one exponential per joint, using end-effector-frame axes.",
+   "prerequisites": [
+    "rob-poe-space",
+    "rob-body-screw-axes"
+   ]
+  },
+  {
+   "id": "rob-urdf-structure",
+   "name": "Read the links and joints of a URDF robot description",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.2",
+   "description": "Follow the tree of links and joints in a robot description file.",
+   "prerequisites": [
+    "rob-fk-link-frames"
+   ]
+  },
+  {
+   "id": "rob-urdf-joint",
+   "name": "Read a URDF joint element",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.2",
+   "description": "Find a joint's parent and child links, the pose of its frame given as a position and roll, pitch and yaw, and its axis.",
+   "prerequisites": [
+    "rob-urdf-structure",
+    "rob-rpy"
+   ]
+  },
+  {
+   "id": "rob-urdf-to-poe",
+   "name": "Extract the home matrix and screw axes from a URDF file",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:4",
+   "section": "4.2",
+   "description": "Turn the joint frames in a description file into the inputs of the product of exponentials formula.",
+   "prerequisites": [
+    "rob-poe-space",
+    "rob-urdf-joint"
+   ]
+  },
+  {
+   "id": "rob-jacobian-concept",
+   "name": "Relate joint rates to tip velocity with a Jacobian",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.1",
+   "description": "Differentiate the forward kinematics to get a matrix that turns joint velocities into end-effector velocity.",
+   "prerequisites": [
+    "calc-rate-of-change",
+    "calc-total-differential",
+    "calc-multi-chain",
+    "calc-gradient",
+    "rob-fk-planar-trig"
+   ]
+  },
+  {
+   "id": "rob-jacobian-columns",
+   "name": "Read a Jacobian column as the motion caused by one joint",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.1",
+   "description": "Interpret each column as the end-effector velocity when that joint moves at unit speed and the others are still.",
+   "prerequisites": [
+    "rob-jacobian-concept"
+   ]
+  },
+  {
+   "id": "rob-space-jacobian",
+   "name": "Build the space Jacobian",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.1",
+   "description": "Take each column as that joint's screw axis, carried to the current configuration and expressed in the fixed frame.",
+   "prerequisites": [
+    "rob-adjoint-change",
+    "rob-poe-space",
+    "rob-jacobian-columns"
+   ]
+  },
+  {
+   "id": "rob-space-jacobian-inspect",
+   "name": "Write Jacobian columns by inspecting the robot's current pose",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.1",
+   "description": "Read each joint's present axis direction and a point on it straight from a drawing of the robot.",
+   "prerequisites": [
+    "rob-space-jacobian"
+   ]
+  },
+  {
+   "id": "rob-body-jacobian",
+   "name": "Build the body Jacobian",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.1",
+   "description": "Take each column as that joint's screw axis expressed in the end-effector frame, for the current configuration.",
+   "prerequisites": [
+    "rob-poe-body",
+    "rob-space-jacobian"
+   ]
+  },
+  {
+   "id": "rob-jacobian-convert",
+   "name": "Convert between the space and body Jacobians",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.1",
+   "description": "Apply the adjoint of the end-effector transformation to change one Jacobian into the other.",
+   "prerequisites": [
+    "rob-body-jacobian"
+   ]
+  },
+  {
+   "id": "rob-analytic-jacobian",
+   "name": "Form a Jacobian for a chosen set of task coordinates",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.1",
+   "description": "Relate joint rates to the rates of a minimal coordinate set, and connect it to the geometric Jacobian.",
+   "prerequisites": [
+    "rob-body-jacobian"
+   ]
+  },
+  {
+   "id": "rob-jacobian-inverse-preview",
+   "name": "Find joint rates for a desired twist when the Jacobian is square",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.1",
+   "description": "Invert the Jacobian of a six-joint robot to get the joint velocities that produce a wanted end-effector twist.",
+   "prerequisites": [
+    "prob-f-matrix-inverse",
+    "rob-space-jacobian"
+   ]
+  },
+  {
+   "id": "rob-static-power",
+   "name": "Use conservation of power to link joint torques and tip wrench",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.2",
+   "description": "Equate the power at the joints to the power at the end-effector for a robot in equilibrium.",
+   "prerequisites": [
+    "rob-twist-wrench-power",
+    "rob-jacobian-concept"
+   ]
+  },
+  {
+   "id": "rob-statics-jt",
+   "name": "Compute holding torques from the Jacobian transpose",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.2",
+   "description": "Find the joint torques that balance a given wrench applied at the end-effector.",
+   "prerequisites": [
+    "rob-wrench-change-frame",
+    "rob-body-jacobian",
+    "rob-static-power"
+   ]
+  },
+  {
+   "id": "rob-statics-inverse",
+   "name": "Find which tip wrenches the structure resists without joint torque",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.2",
+   "description": "Use the null space of the Jacobian transpose to find wrenches that need no torque, and solve for the wrench a set of torques produces.",
+   "prerequisites": [
+    "rob-f-null-space",
+    "rob-statics-jt"
+   ]
+  },
+  {
+   "id": "rob-singularity-concept",
+   "name": "Define a kinematic singularity",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.3",
+   "description": "Identify a configuration where the Jacobian loses rank, so the end-effector cannot move in some direction.",
+   "prerequisites": [
+    "rob-f-lin-indep",
+    "rob-space-jacobian"
+   ]
+  },
+  {
+   "id": "rob-singularity-invariance",
+   "name": "Show that singularities do not depend on the choice of frames",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.3",
+   "description": "Argue that the rank of the Jacobian is the same for the space and body forms and for any fixed or end-effector frame.",
+   "prerequisites": [
+    "rob-jacobian-convert",
+    "rob-singularity-concept"
+   ]
+  },
+  {
+   "id": "rob-singularity-cases",
+   "name": "Recognise common singular arrangements of joint axes",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.3",
+   "description": "Spot collinear revolute axes, coplanar parallel axes and several axes meeting at a point as causes of lost motion.",
+   "prerequisites": [
+    "rob-singularity-concept"
+   ]
+  },
+  {
+   "id": "rob-manip-ellipsoid",
+   "name": "Construct the manipulability ellipsoid",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.4",
+   "description": "Map a unit sphere of joint rates through the Jacobian and find the ellipsoid of tip velocities from its axes.",
+   "prerequisites": [
+    "rob-f-quadratic-form",
+    "rob-singularity-concept"
+   ]
+  },
+  {
+   "id": "rob-manip-split",
+   "name": "Build separate ellipsoids for angular and linear velocity",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.4",
+   "description": "Split the Jacobian into its rotational and translational halves so that units are not mixed.",
+   "prerequisites": [
+    "rob-body-jacobian",
+    "rob-manip-ellipsoid"
+   ]
+  },
+  {
+   "id": "rob-manip-measures",
+   "name": "Score closeness to a singularity with a single number",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.4",
+   "description": "Use the ratio of the longest to shortest axis, or the ellipsoid's volume, to measure how well conditioned a pose is.",
+   "prerequisites": [
+    "rob-manip-ellipsoid"
+   ]
+  },
+  {
+   "id": "rob-force-ellipsoid",
+   "name": "Construct the force ellipsoid",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:5",
+   "section": "5.4",
+   "description": "Map a unit sphere of joint torques to tip forces and see that the robot is strong where it is slow.",
+   "prerequisites": [
+    "rob-statics-jt",
+    "rob-manip-ellipsoid"
+   ]
+  },
+  {
+   "id": "rob-ik-problem",
+   "name": "State the inverse kinematics problem and count its solutions",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.1",
+   "description": "Ask for joint values that reach a given end-effector frame, and expect none, one, several or infinitely many.",
+   "prerequisites": [
+    "rob-workspace",
+    "rob-poe-space"
+   ]
+  },
+  {
+   "id": "rob-ik-2r",
+   "name": "Solve the planar two-link arm in closed form",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.1",
+   "description": "Find the two joint-angle pairs, elbow up and elbow down, that put the tip at a point.",
+   "prerequisites": [
+    "phys-m-sine-cosine-law",
+    "rob-ik-problem"
+   ]
+  },
+  {
+   "id": "rob-ik-decoupling",
+   "name": "Split a six-joint arm into a position problem and an orientation problem",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.1",
+   "description": "Use a wrist whose three axes meet at a point so that the first three joints set the wrist position alone.",
+   "prerequisites": [
+    "rob-ik-problem"
+   ]
+  },
+  {
+   "id": "rob-ik-6r-position",
+   "name": "Solve the first three joints of an elbow-type arm",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.1",
+   "description": "Find the waist, shoulder and elbow angles that place the wrist centre at a required point.",
+   "prerequisites": [
+    "rob-ik-2r",
+    "rob-ik-decoupling"
+   ]
+  },
+  {
+   "id": "rob-ik-multiple",
+   "name": "Enumerate the arm postures that reach the same pose",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.1",
+   "description": "Count the left and right shoulder and the elbow-up and elbow-down solutions, and the cases where solutions merge or vanish.",
+   "prerequisites": [
+    "rob-ik-6r-position"
+   ]
+  },
+  {
+   "id": "rob-ik-6r-orientation",
+   "name": "Solve the wrist joints as a set of Euler angles",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.1",
+   "description": "Find the last three joint angles from the rotation that remains once the first three joints are known.",
+   "prerequisites": [
+    "rob-ik-decoupling",
+    "rob-euler-zyx-inverse"
+   ]
+  },
+  {
+   "id": "rob-ik-stanford",
+   "name": "Solve an arm whose third joint slides",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.1",
+   "description": "Adapt the position solution when the elbow is replaced by a prismatic joint.",
+   "prerequisites": [
+    "rob-ik-6r-position"
+   ]
+  },
+  {
+   "id": "rob-newton-raphson-vector",
+   "name": "Apply the Newton-Raphson method to several equations",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.2",
+   "description": "Improve a guess for the solution of a set of nonlinear equations by solving a linearised set, and repeat.",
+   "prerequisites": [
+    "calc-rate-of-change",
+    "calc-newton-method",
+    "calc-total-differential",
+    "calc-gradient",
+    "prob-f-matrix-inverse",
+    "phys-unit-vectors",
+    "rob-f-determinant"
+   ]
+  },
+  {
+   "id": "rob-ik-numerical-coords",
+   "name": "Iterate inverse kinematics on a coordinate vector",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.2",
+   "description": "Step the joint values toward a solution using the Jacobian and the remaining error in task coordinates.",
+   "prerequisites": [
+    "rob-analytic-jacobian",
+    "rob-ik-problem",
+    "rob-newton-raphson-vector"
+   ]
+  },
+  {
+   "id": "rob-ik-pinv",
+   "name": "Use the pseudoinverse when the Jacobian is not square",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.2",
+   "description": "Replace the inverse by the pseudoinverse for robots with more or fewer joints than task coordinates.",
+   "prerequisites": [
+    "rob-f-pseudoinverse",
+    "rob-ik-numerical-coords"
+   ]
+  },
+  {
+   "id": "rob-ik-numerical-twist",
+   "name": "Iterate inverse kinematics with a twist error",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.2",
+   "description": "Measure the remaining error as the body twist that would carry the current frame to the goal in unit time.",
+   "prerequisites": [
+    "rob-matrix-log-se3",
+    "rob-ik-pinv"
+   ]
+  },
+  {
+   "id": "rob-ik-convergence",
+   "name": "Choose a starting guess and stopping tolerances",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.2",
+   "description": "Start near the answer, stop when the angular and linear errors are small, and expect failure from a poor guess.",
+   "prerequisites": [
+    "rob-ik-numerical-twist"
+   ]
+  },
+  {
+   "id": "rob-inverse-velocity",
+   "name": "Find joint velocities for a desired end-effector twist",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.3",
+   "description": "Solve for joint rates directly from the Jacobian, with the pseudoinverse when it is not square or nearly singular.",
+   "prerequisites": [
+    "rob-f-pseudoinverse",
+    "rob-jacobian-inverse-preview"
+   ]
+  },
+  {
+   "id": "rob-redundancy-weighted",
+   "name": "Choose among a redundant robot's joint velocities",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.3",
+   "description": "Pick the joint rates that minimise a weighted cost, such as kinetic energy, while still producing the wanted twist.",
+   "prerequisites": [
+    "calc-multi-critical",
+    "rob-f-symmetric-pd",
+    "rob-inverse-velocity"
+   ]
+  },
+  {
+   "id": "rob-ik-closed-loop",
+   "name": "Explain why a closed tip path need not close in joint space",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:6",
+   "section": "6.4",
+   "description": "Recognise that a redundant robot tracing a loop with its tip can return with different joint angles.",
+   "prerequisites": [
+    "rob-inverse-velocity"
+   ]
+  },
+  {
+   "id": "rob-parallel-anatomy",
+   "name": "Describe a parallel mechanism",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.1",
+   "description": "Identify the fixed base, moving platform, legs, and which joints are driven and which are passive.",
+   "prerequisites": [
+    "rob-grubler-spatial"
+   ]
+  },
+  {
+   "id": "rob-closed-ik-fk-contrast",
+   "name": "Contrast the forward and inverse problems for closed chains",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.1",
+   "description": "Explain why finding leg lengths from the platform pose is easy while the reverse has many solutions.",
+   "prerequisites": [
+    "rob-ik-problem",
+    "rob-parallel-anatomy"
+   ]
+  },
+  {
+   "id": "rob-rpr-ik",
+   "name": "Solve the inverse kinematics of a planar three-legged platform",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.1",
+   "description": "Find each leg's length from the platform's position and angle.",
+   "prerequisites": [
+    "rob-loop-closure",
+    "rob-closed-ik-fk-contrast"
+   ]
+  },
+  {
+   "id": "rob-rpr-fk",
+   "name": "Set up the forward kinematics of a planar three-legged platform",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.1",
+   "description": "Reduce the leg-length equations to a polynomial in one unknown by a half-angle substitution.",
+   "prerequisites": [
+    "rob-rpr-ik"
+   ]
+  },
+  {
+   "id": "rob-stewart-ik",
+   "name": "Solve the inverse kinematics of the Stewart-Gough platform",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.1",
+   "description": "Find the six leg lengths from the pose of the moving platform.",
+   "prerequisites": [
+    "rob-rpr-ik"
+   ]
+  },
+  {
+   "id": "rob-stewart-fk",
+   "name": "Set up the forward kinematics of the Stewart-Gough platform",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.1",
+   "description": "Write the leg-length and rotation-matrix constraints as a set of equations to be solved numerically.",
+   "prerequisites": [
+    "rob-newton-raphson-vector",
+    "rob-stewart-ik"
+   ]
+  },
+  {
+   "id": "rob-general-parallel-kin",
+   "name": "Write loop equations for a general parallel mechanism",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.1",
+   "description": "Equate the forward kinematics of every leg, since all legs must reach the same platform frame.",
+   "prerequisites": [
+    "rob-stewart-ik"
+   ]
+  },
+  {
+   "id": "rob-stewart-jacobian",
+   "name": "Derive the Stewart-Gough Jacobian from a force balance",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.2",
+   "description": "Build the inverse Jacobian row by row from the wrench each leg's force applies to the platform.",
+   "prerequisites": [
+    "rob-statics-jt",
+    "rob-stewart-ik"
+   ]
+  },
+  {
+   "id": "rob-closed-constraint-jacobian",
+   "name": "Derive the constraint Jacobian of a general closed chain",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.2",
+   "description": "Differentiate the loop equations to get the relations that joint velocities in different legs must satisfy.",
+   "prerequisites": [
+    "rob-pfaffian",
+    "rob-body-jacobian",
+    "rob-general-parallel-kin"
+   ]
+  },
+  {
+   "id": "rob-actuated-passive",
+   "name": "Solve for passive joint rates from the driven ones",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.2",
+   "description": "Split the velocity constraints into driven and passive parts and solve for the passive joint velocities.",
+   "prerequisites": [
+    "prob-f-matrix-inverse",
+    "rob-closed-constraint-jacobian"
+   ]
+  },
+  {
+   "id": "rob-closed-forward-jacobian",
+   "name": "Compute the platform twist from the driven joint rates",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.2",
+   "description": "Combine one leg's Jacobian with the passive-joint solution to get the Jacobian from actuators to end-effector.",
+   "prerequisites": [
+    "rob-actuated-passive"
+   ]
+  },
+  {
+   "id": "rob-closed-config-singularity",
+   "name": "Identify a configuration-space singularity of a closed chain",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.3",
+   "description": "Find a configuration where the constraint matrix loses rank and the mechanism's branches of motion meet.",
+   "prerequisites": [
+    "rob-singularity-concept",
+    "rob-actuated-passive"
+   ]
+  },
+  {
+   "id": "rob-actuator-singularity",
+   "name": "Identify an actuator singularity",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.3",
+   "description": "Find a configuration where the chosen driven joints cannot control the motion, or lock against each other.",
+   "prerequisites": [
+    "rob-closed-config-singularity"
+   ]
+  },
+  {
+   "id": "rob-end-effector-singularity",
+   "name": "Identify an end-effector singularity of a closed chain",
+   "subject": "robotics",
+   "unit": "robotics-kinematics",
+   "chapter": "robotics:7",
+   "section": "7.3",
+   "description": "Find a configuration where the platform loses a direction of motion whichever joints are driven.",
+   "prerequisites": [
+    "rob-singularity-concept",
+    "rob-closed-forward-jacobian"
+   ]
+  },
+  {
+   "id": "rob-dynamics-problem",
+   "name": "Distinguish forward dynamics from inverse dynamics",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Ask either for the acceleration that given joint torques cause, or for the torques that a wanted acceleration needs.",
+   "prerequisites": [
+    "calc-p-systems",
+    "calc-vector-components",
+    "phys-fbd",
+    "rob-robot-subproblems"
+   ]
+  },
+  {
+   "id": "rob-generalized-forces",
+   "name": "Identify the generalised force that goes with each coordinate",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Pair each coordinate with the force or torque whose product with its rate of change is power.",
+   "prerequisites": [
+    "calc-p-systems",
+    "calc-work-variable",
+    "calc-projections",
+    "phys-dot-angle",
+    "phys-grav-pe",
+    "phys-rot-work-power",
+    "rob-dof-concept"
+   ]
+  },
+  {
+   "id": "rob-lagrangian",
+   "name": "Form a Lagrangian from kinetic and potential energy",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Write the kinetic energy minus the potential energy of a system in terms of its coordinates and their rates.",
+   "prerequisites": [
+    "calc-gradient",
+    "rob-generalized-forces"
+   ]
+  },
+  {
+   "id": "rob-euler-lagrange",
+   "name": "Derive equations of motion from the Lagrangian",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Differentiate the Lagrangian with respect to each coordinate and its rate to get one equation per coordinate.",
+   "prerequisites": [
+    "calc-multi-chain",
+    "rob-lagrangian"
+   ]
+  },
+  {
+   "id": "rob-lagrange-2r",
+   "name": "Derive the dynamics of a two-link planar arm",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Carry the Lagrangian method through for two point masses on two revolute links under gravity.",
+   "prerequisites": [
+    "rob-jacobian-concept",
+    "rob-euler-lagrange"
+   ]
+  },
+  {
+   "id": "rob-dyn-terms",
+   "name": "Sort the terms of the dynamics by their physical origin",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Separate terms proportional to acceleration, products of two different joint rates, squared joint rates, and gravity.",
+   "prerequisites": [
+    "rob-lagrange-2r"
+   ]
+  },
+  {
+   "id": "rob-mass-matrix",
+   "name": "Write kinetic energy with a configuration-dependent mass matrix",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Collect the acceleration terms into a symmetric positive-definite matrix that changes with the robot's pose.",
+   "prerequisites": [
+    "rob-f-quadratic-form",
+    "rob-dyn-terms"
+   ]
+  },
+  {
+   "id": "rob-christoffel",
+   "name": "Compute velocity-product terms from derivatives of the mass matrix",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Form the three-index symbols whose entries multiply pairs of joint rates in the equations of motion.",
+   "prerequisites": [
+    "rob-mass-matrix"
+   ]
+  },
+  {
+   "id": "rob-coriolis-matrix",
+   "name": "Write the velocity-product terms with a Coriolis matrix",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Arrange the velocity-product terms as a matrix times the joint rates, with the property used in stability proofs.",
+   "prerequisites": [
+    "rob-christoffel"
+   ]
+  },
+  {
+   "id": "rob-mass-matrix-meaning",
+   "name": "Interpret the mass matrix as inertia that depends on direction",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Show that the end-effector feels a different apparent mass in different directions, pictured as an ellipsoid.",
+   "prerequisites": [
+    "rob-manip-ellipsoid",
+    "rob-mass-matrix"
+   ]
+  },
+  {
+   "id": "rob-lagrange-vs-ne",
+   "name": "Compare the Lagrangian and Newton-Euler approaches",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.1",
+   "description": "Weigh a short energy-based derivation for simple robots against an efficient recursive calculation for many joints.",
+   "prerequisites": [
+    "rob-dynamics-problem",
+    "rob-euler-lagrange"
+   ]
+  },
+  {
+   "id": "rob-rigid-body-com",
+   "name": "Place a body frame at the centre of mass",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Choose the frame origin so that the mass-weighted positions of the body's particles sum to zero.",
+   "prerequisites": [
+    "phys-fbd",
+    "phys-cm-motion",
+    "rob-frames"
+   ]
+  },
+  {
+   "id": "rob-rotational-inertia-matrix",
+   "name": "Compute the rotational inertia matrix of a body",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Integrate over the body to get the 3 by 3 matrix of moments and products of inertia.",
+   "prerequisites": [
+    "calc-gradient",
+    "calc-triple-apps",
+    "phys-linear-angular",
+    "phys-moi-table",
+    "phys-torque-vector",
+    "phys-rot-newton-2",
+    "rob-skew",
+    "rob-rigid-body-com"
+   ],
+   "related": [
+    "phys-moi-integrate"
+   ]
+  },
+  {
+   "id": "rob-euler-rot-eq",
+   "name": "Apply Euler's equation for a rotating rigid body",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Relate the moment on a body to its angular acceleration plus a term from the turning of its own angular momentum.",
+   "prerequisites": [
+    "phys-ang-momentum-rigid",
+    "rob-ang-vel-frames",
+    "rob-rotational-inertia-matrix"
+   ],
+   "related": [
+    "phys-gyroscope"
+   ]
+  },
+  {
+   "id": "rob-principal-axes",
+   "name": "Find the principal axes and moments of inertia",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Choose the body-frame orientation that makes the inertia matrix diagonal.",
+   "prerequisites": [
+    "rob-f-eigen",
+    "rob-rotational-inertia-matrix"
+   ]
+  },
+  {
+   "id": "rob-inertia-rotate",
+   "name": "Express an inertia matrix in a rotated frame",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Transform the inertia matrix by a rotation and its transpose.",
+   "prerequisites": [
+    "rob-rot-change-frame",
+    "rob-rotational-inertia-matrix"
+   ]
+  },
+  {
+   "id": "rob-steiner",
+   "name": "Shift an inertia matrix to a parallel frame away from the centre of mass",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Add the correction that depends on the mass and the offset of the new origin.",
+   "prerequisites": [
+    "rob-rotational-inertia-matrix"
+   ],
+   "related": [
+    "phys-parallel-axis"
+   ]
+  },
+  {
+   "id": "rob-spatial-inertia",
+   "name": "Assemble the 6 by 6 spatial inertia matrix",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Combine the rotational inertia and the mass into one matrix that acts on a twist.",
+   "prerequisites": [
+    "rob-twist-concept",
+    "rob-rotational-inertia-matrix"
+   ]
+  },
+  {
+   "id": "rob-body-kinetic-energy",
+   "name": "Compute a rigid body's kinetic energy from its twist",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Evaluate half the twist times the spatial inertia times the twist.",
+   "prerequisites": [
+    "rob-f-quadratic-form",
+    "rob-spatial-inertia"
+   ],
+   "related": [
+    "phys-rot-ke"
+   ]
+  },
+  {
+   "id": "rob-spatial-momentum",
+   "name": "Compute the spatial momentum of a body",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Multiply the spatial inertia by the twist to get angular and linear momentum together.",
+   "prerequisites": [
+    "rob-spatial-inertia"
+   ],
+   "related": [
+    "phys-ang-momentum-rigid"
+   ]
+  },
+  {
+   "id": "rob-lie-bracket",
+   "name": "Compute the Lie bracket of two twists",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Form the 6 by 6 matrix built from one twist that acts on another, the velocity counterpart of a cross product.",
+   "prerequisites": [
+    "rob-adjoint"
+   ]
+  },
+  {
+   "id": "rob-single-body-eom",
+   "name": "Write a rigid body's equation of motion with twists and wrenches",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Relate the wrench on a body to its spatial inertia, the rate of change of its twist, and a velocity-product term.",
+   "prerequisites": [
+    "rob-wrench",
+    "rob-euler-rot-eq",
+    "rob-spatial-momentum",
+    "rob-lie-bracket"
+   ]
+  },
+  {
+   "id": "rob-inertia-other-frame",
+   "name": "Express spatial inertia and the equation of motion in another frame",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.2",
+   "description": "Transform the spatial inertia with adjoint matrices and see that the equation of motion keeps its form.",
+   "prerequisites": [
+    "rob-adjoint-change",
+    "rob-inertia-rotate",
+    "rob-steiner",
+    "rob-single-body-eom"
+   ]
+  },
+  {
+   "id": "rob-ne-link-frames",
+   "name": "Set up link frames and screw axes for the recursive algorithm",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.3",
+   "description": "Put a frame at each link's centre of mass and express each joint's screw axis in the frame of the link it moves.",
+   "prerequisites": [
+    "rob-fk-link-frames",
+    "rob-body-screw-axes",
+    "rob-rigid-body-com"
+   ]
+  },
+  {
+   "id": "rob-ne-forward-twist",
+   "name": "Propagate link twists outward from the base",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.3",
+   "description": "Find each link's twist from the previous link's twist plus the motion of the joint between them.",
+   "prerequisites": [
+    "rob-ne-link-frames"
+   ]
+  },
+  {
+   "id": "rob-ne-forward-accel",
+   "name": "Propagate link accelerations outward from the base",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.3",
+   "description": "Find each link's rate of change of twist from the previous link's, the joint acceleration and a velocity-product term.",
+   "prerequisites": [
+    "rob-lie-bracket",
+    "rob-ne-forward-twist"
+   ]
+  },
+  {
+   "id": "rob-ne-gravity",
+   "name": "Model gravity as an acceleration of the base",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.3",
+   "description": "Include weight by giving the base frame an upward acceleration instead of adding a force to every link.",
+   "prerequisites": [
+    "rob-ne-forward-accel"
+   ]
+  },
+  {
+   "id": "rob-ne-backward",
+   "name": "Propagate wrenches inward and read off joint torques",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.3",
+   "description": "Work from the tip to the base, finding the wrench each link needs and the part of it the joint motor must supply.",
+   "prerequisites": [
+    "rob-wrench-change-frame",
+    "rob-single-body-eom",
+    "rob-ne-forward-accel"
+   ]
+  },
+  {
+   "id": "rob-ne-algorithm",
+   "name": "Run the Newton-Euler inverse dynamics algorithm",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.3",
+   "description": "Carry out the outward and inward passes to get the joint torques for given positions, velocities and accelerations.",
+   "prerequisites": [
+    "rob-f-algorithm",
+    "rob-dynamics-problem",
+    "rob-ne-gravity",
+    "rob-ne-backward"
+   ]
+  },
+  {
+   "id": "rob-closed-form-dynamics",
+   "name": "Assemble the dynamics in closed form",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.4",
+   "description": "Stack the recursion into matrix equations and read off the mass matrix, velocity-product terms and gravity terms.",
+   "prerequisites": [
+    "rob-coriolis-matrix",
+    "rob-ne-algorithm"
+   ]
+  },
+  {
+   "id": "rob-tip-wrench-term",
+   "name": "Include an end-effector wrench in the dynamics",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.4",
+   "description": "Add the Jacobian transpose times the tip wrench to the joint torque equation.",
+   "prerequisites": [
+    "rob-statics-jt",
+    "rob-closed-form-dynamics"
+   ]
+  },
+  {
+   "id": "rob-forward-dyn-setup",
+   "name": "Compute the mass matrix and bias forces with inverse dynamics",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.5",
+   "description": "Call the inverse dynamics with zero acceleration for the bias forces, and with unit accelerations for the mass matrix columns.",
+   "prerequisites": [
+    "rob-mass-matrix",
+    "rob-ne-algorithm"
+   ]
+  },
+  {
+   "id": "rob-forward-dynamics",
+   "name": "Solve for joint accelerations from joint torques",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.5",
+   "description": "Subtract the bias and tip forces from the applied torques and solve a linear system with the mass matrix.",
+   "prerequisites": [
+    "rob-tip-wrench-term",
+    "rob-forward-dyn-setup"
+   ]
+  },
+  {
+   "id": "rob-simulate-euler",
+   "name": "Simulate a robot's motion by numerical integration",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.5",
+   "description": "Step the joint positions and velocities forward in time from the computed accelerations.",
+   "prerequisites": [
+    "calc-euler-method",
+    "rob-forward-dynamics"
+   ]
+  },
+  {
+   "id": "rob-task-space-dynamics",
+   "name": "Rewrite the dynamics in end-effector coordinates",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.6",
+   "description": "Express the equations of motion in terms of the end-effector's twist and the wrench acting on it.",
+   "prerequisites": [
+    "rob-inverse-velocity",
+    "rob-tip-wrench-term"
+   ]
+  },
+  {
+   "id": "rob-constrained-dynamics",
+   "name": "Add constraint forces to the dynamics with Lagrange multipliers",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.7",
+   "description": "Include velocity constraints by adding forces that do no work, written as the constraint matrix transpose times unknown multipliers.",
+   "prerequisites": [
+    "rob-pfaffian",
+    "rob-closed-form-dynamics",
+    "rob-lagrange-multiple"
+   ]
+  },
+  {
+   "id": "rob-constraint-solve",
+   "name": "Solve for the multipliers and the constrained accelerations",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.7",
+   "description": "Differentiate the constraints and eliminate to find both the constraint forces and the motion.",
+   "prerequisites": [
+    "rob-constrained-dynamics"
+   ]
+  },
+  {
+   "id": "rob-constraint-projection",
+   "name": "Project the dynamics onto the directions that produce motion",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.7",
+   "description": "Split joint torques into a part that moves the robot along the constraints and a part that only presses against them.",
+   "prerequisites": [
+    "rob-f-null-space",
+    "rob-constraint-solve"
+   ]
+  },
+  {
+   "id": "rob-urdf-inertial",
+   "name": "Read a link's mass and inertia from a URDF file",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.8",
+   "description": "Find each link's mass, centre-of-mass frame and inertia entries in a robot description file.",
+   "prerequisites": [
+    "rob-urdf-joint",
+    "rob-rotational-inertia-matrix"
+   ]
+  },
+  {
+   "id": "rob-urdf-to-dynamics",
+   "name": "Assemble the inputs of the inverse dynamics from a URDF file",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.8",
+   "description": "Turn a description file into the link frames, screw axes and spatial inertias the algorithm needs.",
+   "prerequisites": [
+    "rob-urdf-to-poe",
+    "rob-ne-link-frames",
+    "rob-urdf-inertial"
+   ]
+  },
+  {
+   "id": "rob-motor-torque-speed",
+   "name": "Model a DC motor's torque, back voltage and power",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.9",
+   "description": "Relate torque to current and generated voltage to speed, and split electrical power into heat and mechanical work.",
+   "prerequisites": [
+    "calc-p-systems",
+    "calc-work-variable",
+    "calc-projections",
+    "calc-cross-geometry",
+    "phys-dot-angle",
+    "phys-rot-work-power",
+    "phys-dc-motor"
+   ]
+  },
+  {
+   "id": "rob-speed-torque-curve",
+   "name": "Read a motor's speed-torque curve",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.9",
+   "description": "Find the no-load speed, the stall torque and the region of continuous operation for a given voltage.",
+   "prerequisites": [
+    "rob-motor-torque-speed"
+   ]
+  },
+  {
+   "id": "rob-gearing",
+   "name": "Trade speed for torque through a gearhead",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.9",
+   "description": "Multiply torque and divide speed by the gear ratio, less an efficiency loss.",
+   "prerequisites": [
+    "rob-speed-torque-curve"
+   ]
+  },
+  {
+   "id": "rob-apparent-inertia",
+   "name": "Find the inertia a geared motor adds at the joint",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.9",
+   "description": "Multiply the rotor's inertia by the gear ratio squared to see it from the link side.",
+   "prerequisites": [
+    "phys-moi-table",
+    "rob-gearing"
+   ]
+  },
+  {
+   "id": "rob-high-gear-effect",
+   "name": "Explain why high gear ratios make joints nearly independent",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.9",
+   "description": "Show that large reflected rotor inertias dominate the mass matrix and swamp the coupling between joints.",
+   "prerequisites": [
+    "rob-mass-matrix",
+    "rob-apparent-inertia"
+   ]
+  },
+  {
+   "id": "rob-ne-with-rotors",
+   "name": "Extend the inverse dynamics to include rotors and gears",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.9",
+   "description": "Add each spinning rotor as an extra body in the recursion and account for the gear ratio in the motor torque.",
+   "prerequisites": [
+    "rob-ne-algorithm",
+    "rob-apparent-inertia"
+   ]
+  },
+  {
+   "id": "rob-friction-models",
+   "name": "Model joint friction",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.9",
+   "description": "Describe friction as a mix of a sticking force, a constant sliding force and a force that grows with speed.",
+   "prerequisites": [
+    "phys-friction-static",
+    "rob-dynamics-problem"
+   ],
+   "related": [
+    "phys-fluid-resistance"
+   ]
+  },
+  {
+   "id": "rob-flexibility",
+   "name": "Describe the effect of joint and link flexibility",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:8",
+   "section": "8.9",
+   "description": "Recognise that springy gears and bending links add vibration modes that a rigid-body model leaves out.",
+   "prerequisites": [
+    "calc-separable",
+    "calc-linear-de",
+    "phys-m-complex",
+    "phys-forced-resonance",
+    "rob-gearing"
+   ]
+  },
+  {
+   "id": "rob-path-vs-trajectory",
+   "name": "Separate a trajectory into a path and a time scaling",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.1",
+   "description": "Describe where the robot goes with a parameter from zero to one, and when with a function from time to that parameter.",
+   "prerequisites": [
+    "calc-p-systems",
+    "calc-tangent-line",
+    "calc-rate-of-change",
+    "calc-multi-chain",
+    "calc-gradient",
+    "phys-unit-vectors",
+    "rob-configuration"
+   ]
+  },
+  {
+   "id": "rob-traj-derivatives",
+   "name": "Find velocity and acceleration along a time-scaled path",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.1",
+   "description": "Apply the chain rule to get joint velocity and acceleration from the path's shape and the time scaling's rates.",
+   "prerequisites": [
+    "rob-path-vs-trajectory"
+   ],
+   "related": [
+    "calc-space-motion"
+   ]
+  },
+  {
+   "id": "rob-straight-joint-path",
+   "name": "Write a straight-line path in joint space",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.2",
+   "description": "Blend the start and end joint values linearly with the path parameter.",
+   "prerequisites": [
+    "rob-path-vs-trajectory"
+   ]
+  },
+  {
+   "id": "rob-straight-task-path",
+   "name": "Write a straight-line path in task-space coordinates",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.2",
+   "description": "Blend a minimal set of end-effector coordinates linearly, and check the path stays reachable.",
+   "prerequisites": [
+    "rob-task-space",
+    "rob-straight-joint-path"
+   ]
+  },
+  {
+   "id": "rob-screw-path",
+   "name": "Write a constant-screw path between two end-effector frames",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.2",
+   "description": "Move from the start frame to the end frame along the single screw motion that joins them.",
+   "prerequisites": [
+    "rob-matrix-log-se3",
+    "rob-straight-task-path"
+   ]
+  },
+  {
+   "id": "rob-decoupled-path",
+   "name": "Separate rotation from straight-line translation in a path",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.2",
+   "description": "Move the frame's origin along a straight line while its orientation turns about a fixed axis.",
+   "prerequisites": [
+    "rob-screw-path"
+   ]
+  },
+  {
+   "id": "rob-cubic-scaling",
+   "name": "Design a third-order polynomial time scaling",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.2",
+   "description": "Choose a cubic that starts and ends at rest in a given time.",
+   "prerequisites": [
+    "rob-f-polynomial-fit",
+    "rob-traj-derivatives"
+   ]
+  },
+  {
+   "id": "rob-scaling-peak",
+   "name": "Find peak velocity and acceleration and pick the motion time",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.2",
+   "description": "Compute the largest joint rate and acceleration a time scaling demands, and lengthen the time until limits are met.",
+   "prerequisites": [
+    "rob-cubic-scaling"
+   ]
+  },
+  {
+   "id": "rob-quintic-scaling",
+   "name": "Design a fifth-order polynomial time scaling",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.2",
+   "description": "Add the conditions that acceleration is zero at both ends, so the motion starts and stops smoothly.",
+   "prerequisites": [
+    "rob-cubic-scaling"
+   ]
+  },
+  {
+   "id": "rob-trapezoid-scaling",
+   "name": "Design a trapezoidal velocity profile",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.2",
+   "description": "Accelerate at a constant rate, cruise, then decelerate, and find which of the speed, acceleration and time fix the others.",
+   "prerequisites": [
+    "rob-traj-derivatives"
+   ]
+  },
+  {
+   "id": "rob-s-curve-scaling",
+   "name": "Design an S-curve time scaling",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.2",
+   "description": "Round the corners of a trapezoidal profile with periods of constant jerk to avoid sudden changes in acceleration.",
+   "prerequisites": [
+    "rob-trapezoid-scaling"
+   ]
+  },
+  {
+   "id": "rob-via-points",
+   "name": "Interpolate through via points with cubic polynomials",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.3",
+   "description": "Join a sequence of points with cubic segments that match position and velocity at each point and time.",
+   "prerequisites": [
+    "rob-cubic-scaling"
+   ]
+  },
+  {
+   "id": "rob-via-velocity-choice",
+   "name": "Shape a via-point path through the chosen velocities and times",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.3",
+   "description": "See how the velocities and times assigned at the via points change the path between them.",
+   "prerequisites": [
+    "rob-via-points"
+   ]
+  },
+  {
+   "id": "rob-path-dynamics",
+   "name": "Rewrite the dynamics along a fixed path",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.4",
+   "description": "Substitute the path into the equations of motion to get torque in terms of the path parameter and its rates.",
+   "prerequisites": [
+    "rob-closed-form-dynamics",
+    "rob-traj-derivatives"
+   ]
+  },
+  {
+   "id": "rob-accel-limits-s",
+   "name": "Turn actuator limits into limits on path acceleration",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.4",
+   "description": "Find, at each point and speed along the path, the smallest and largest acceleration the actuators allow.",
+   "prerequisites": [
+    "rob-path-dynamics"
+   ]
+  },
+  {
+   "id": "rob-phase-plane",
+   "name": "Draw motion cones and the velocity limit curve",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.4",
+   "description": "Plot path speed against path position, with the range of feasible slopes at each state and the speed above which no motion is possible.",
+   "prerequisites": [
+    "rob-accel-limits-s"
+   ]
+  },
+  {
+   "id": "rob-bang-bang",
+   "name": "Explain why the fastest motion switches between extreme accelerations",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.4",
+   "description": "Argue that the area under the speed curve is largest when the robot always accelerates or decelerates as hard as it can.",
+   "prerequisites": [
+    "rob-phase-plane"
+   ]
+  },
+  {
+   "id": "rob-time-optimal-algorithm",
+   "name": "Run the time-optimal time-scaling algorithm",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.4",
+   "description": "Integrate forward from the start and backward from the end, and search for the switch points where the curves touch the limit.",
+   "prerequisites": [
+    "calc-integral-area-interpret",
+    "calc-euler-method",
+    "calc-separable",
+    "calc-linear-de",
+    "rob-bang-bang"
+   ]
+  },
+  {
+   "id": "rob-time-optimal-caveats",
+   "name": "State the assumptions and weak points of time-optimal scaling",
+   "subject": "robotics",
+   "unit": "robotics-dynamics",
+   "chapter": "robotics:9",
+   "section": "9.4",
+   "description": "Note the cases the basic algorithm misses and why running actuators at their limits leaves no margin for feedback.",
+   "prerequisites": [
+    "rob-time-optimal-algorithm"
+   ]
+  },
+  {
+   "id": "rob-mp-problem",
+   "name": "State the motion planning problem",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.1",
+   "description": "Ask for a motion from a start state to a goal that stays in the collision-free part of the configuration space.",
+   "prerequisites": [
+    "rob-cspace-topology",
+    "rob-path-vs-trajectory"
+   ]
+  },
+  {
+   "id": "rob-mp-types",
+   "name": "Classify motion planning problems",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.1",
+   "description": "Sort problems by whether timing matters, whether motion is constrained, whether the plan is made in advance, and whether it must be the best.",
+   "prerequisites": [
+    "rob-nonholonomic",
+    "rob-mp-problem"
+   ]
+  },
+  {
+   "id": "rob-mp-properties",
+   "name": "Judge a planner by completeness, optimality and cost",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.1",
+   "description": "Ask whether a planner always finds a solution when one exists, how good the solution is, and how much computing it takes.",
+   "prerequisites": [
+    "rob-mp-problem"
+   ]
+  },
+  {
+   "id": "rob-mp-methods",
+   "name": "Survey the families of planning methods",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.1",
+   "description": "Outline complete, grid, sampling, potential-field, optimisation and smoothing methods and what each suits.",
+   "prerequisites": [
+    "rob-mp-properties"
+   ]
+  },
+  {
+   "id": "rob-cspace-obstacle",
+   "name": "Map workspace obstacles into configuration space",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "Find the set of configurations in which some part of the robot touches an obstacle.",
+   "prerequisites": [
+    "rob-cspace-product",
+    "rob-fk-planar-trig",
+    "rob-mp-problem"
+   ]
+  },
+  {
+   "id": "rob-free-space-connectivity",
+   "name": "Decide whether start and goal lie in the same piece of free space",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "See that obstacles can split the free space into separate regions with no path between them.",
+   "prerequisites": [
+    "rob-cspace-obstacle"
+   ]
+  },
+  {
+   "id": "rob-cobs-translating",
+   "name": "Grow obstacles for a robot that only translates",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "Slide the robot around each obstacle to find the enlarged obstacle its reference point must avoid.",
+   "prerequisites": [
+    "rob-cspace-obstacle"
+   ]
+  },
+  {
+   "id": "rob-cobs-rotating",
+   "name": "Build configuration-space obstacles for a robot that also rotates",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "Stack one enlarged obstacle per orientation to get a three-dimensional obstacle.",
+   "prerequisites": [
+    "rob-cobs-translating"
+   ]
+  },
+  {
+   "id": "rob-distance-collision",
+   "name": "Detect collisions with a distance function",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "Compute how far the robot is from an obstacle, for example by covering both with spheres.",
+   "prerequisites": [
+    "rob-cspace-obstacle"
+   ]
+  },
+  {
+   "id": "rob-path-collision-check",
+   "name": "Check a path segment for collisions",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "Test points along a segment closely enough that no collision between them can be missed.",
+   "prerequisites": [
+    "rob-distance-collision"
+   ]
+  },
+  {
+   "id": "rob-graph-tree",
+   "name": "Represent possible motions as a graph or tree",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "Use nodes for configurations and weighted edges for motions between them.",
+   "prerequisites": [
+    "rob-f-algorithm"
+   ]
+  },
+  {
+   "id": "rob-a-star",
+   "name": "Search a graph for a lowest-cost path with A-star",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "Expand nodes in order of cost so far plus estimated cost to go, keeping track of each node's best parent.",
+   "prerequisites": [
+    "rob-graph-tree"
+   ]
+  },
+  {
+   "id": "rob-a-star-heuristic",
+   "name": "Choose an estimate of cost to go that keeps A-star optimal",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "Use an estimate that never exceeds the true remaining cost.",
+   "prerequisites": [
+    "rob-a-star"
+   ]
+  },
+  {
+   "id": "rob-search-variants",
+   "name": "Relate Dijkstra's and breadth-first search to A-star",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.2",
+   "description": "See the other searches as A-star with no estimate or equal edge costs, and inflate the estimate to trade quality for speed.",
+   "prerequisites": [
+    "rob-a-star-heuristic"
+   ]
+  },
+  {
+   "id": "rob-complete-roadmap",
+   "name": "State what a roadmap needs for a complete planner",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.3",
+   "description": "Require that every free point can reach the roadmap and that the roadmap is connected wherever the free space is.",
+   "prerequisites": [
+    "rob-mp-properties",
+    "rob-graph-tree"
+   ]
+  },
+  {
+   "id": "rob-visibility-graph",
+   "name": "Find a shortest path among polygons with a visibility graph",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.3",
+   "description": "Join obstacle corners that can see each other and search the resulting graph.",
+   "prerequisites": [
+    "rob-cobs-translating",
+    "rob-a-star",
+    "rob-complete-roadmap"
+   ]
+  },
+  {
+   "id": "rob-grid-plan",
+   "name": "Plan on a grid over the configuration space",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.4",
+   "description": "Mark grid cells as free or blocked and search from the start cell to the goal cell.",
+   "prerequisites": [
+    "rob-cspace-obstacle",
+    "rob-a-star-heuristic"
+   ]
+  },
+  {
+   "id": "rob-grid-connectivity",
+   "name": "Choose grid neighbours and a matching distance estimate",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.4",
+   "description": "Allow moves along the axes only or diagonals as well, and pair each choice with a suitable cost-to-go estimate.",
+   "prerequisites": [
+    "rob-grid-plan"
+   ]
+  },
+  {
+   "id": "rob-grid-curse",
+   "name": "Explain why grids fail in high dimensions",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.4",
+   "description": "Show that the number of cells grows exponentially with the number of freedoms, and that a grid is complete only up to its resolution.",
+   "prerequisites": [
+    "rob-mp-properties",
+    "rob-grid-plan"
+   ]
+  },
+  {
+   "id": "rob-multires-grid",
+   "name": "Refine a grid only near obstacles",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.4",
+   "description": "Subdivide cells that are partly blocked, as in a quadtree or octree.",
+   "prerequisites": [
+    "rob-grid-curse"
+   ]
+  },
+  {
+   "id": "rob-grid-control-lattice",
+   "name": "Plan on a grid for a robot with motion constraints",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.4",
+   "description": "Apply a small set of control inputs for a short time from each node and record the grid cells they reach.",
+   "prerequisites": [
+    "calc-integral-area-interpret",
+    "calc-euler-method",
+    "calc-separable",
+    "calc-linear-de",
+    "rob-nonholonomic",
+    "rob-grid-plan"
+   ]
+  },
+  {
+   "id": "rob-grid-state-space",
+   "name": "Plan for an arm under dynamics on a grid of positions and velocities",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.4",
+   "description": "Search over states for a fast motion that respects torque limits.",
+   "prerequisites": [
+    "rob-forward-dynamics",
+    "rob-grid-control-lattice"
+   ]
+  },
+  {
+   "id": "rob-sampling-idea",
+   "name": "Explain what sampling planners give up and what they gain",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.5",
+   "description": "Trade a guarantee of finding a path for the ability to handle many freedoms, with success becoming certain only as samples grow.",
+   "prerequisites": [
+    "rob-f-random-sample",
+    "rob-mp-properties",
+    "rob-path-collision-check"
+   ],
+   "related": [
+    "prob-uniform-rv",
+    "prob-random-numbers"
+   ]
+  },
+  {
+   "id": "rob-rrt",
+   "name": "Grow a rapidly exploring random tree",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.5",
+   "description": "Repeatedly pick a random sample, find the nearest tree node, and extend the tree a short step toward the sample.",
+   "prerequisites": [
+    "rob-graph-tree",
+    "rob-sampling-idea"
+   ]
+  },
+  {
+   "id": "rob-rrt-parts",
+   "name": "Choose the sampler, the distance measure and the local planner of an RRT",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.5",
+   "description": "Decide how to pick samples, what nearest means, and how to move from a node toward a sample.",
+   "prerequisites": [
+    "rob-rrt"
+   ]
+  },
+  {
+   "id": "rob-rrt-bidirectional",
+   "name": "Grow trees from both the start and the goal",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.5",
+   "description": "Alternate between two trees and try to connect them.",
+   "prerequisites": [
+    "rob-rrt"
+   ]
+  },
+  {
+   "id": "rob-rrt-star",
+   "name": "Improve path quality by rewiring the tree",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.5",
+   "description": "Reconnect nearby nodes through a new node whenever that shortens their path from the start.",
+   "prerequisites": [
+    "rob-rrt"
+   ]
+  },
+  {
+   "id": "rob-prm",
+   "name": "Build and query a probabilistic roadmap",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.5",
+   "description": "Sample free configurations, join neighbours with collision-free segments, then connect start and goal and search.",
+   "prerequisites": [
+    "rob-a-star",
+    "rob-sampling-idea"
+   ]
+  },
+  {
+   "id": "rob-potential-attractive",
+   "name": "Pull a robot to its goal with an attractive potential",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.6",
+   "description": "Define an energy that is lowest at the goal and move down its gradient.",
+   "prerequisites": [
+    "calc-work-variable",
+    "phys-work-energy-theorem",
+    "phys-grav-pe",
+    "rob-mp-problem"
+   ],
+   "related": [
+    "phys-force-from-pe-3d"
+   ]
+  },
+  {
+   "id": "rob-potential-repulsive",
+   "name": "Push a robot from obstacles with repulsive potentials",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.6",
+   "description": "Add an energy that rises steeply near each obstacle and fades to zero beyond a chosen range.",
+   "prerequisites": [
+    "rob-distance-collision",
+    "rob-potential-attractive"
+   ]
+  },
+  {
+   "id": "rob-potential-local-minima",
+   "name": "Recognise local minima of a potential field",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.6",
+   "description": "See that attraction and repulsion can cancel away from the goal and leave the robot stuck.",
+   "prerequisites": [
+    "rob-potential-repulsive"
+   ]
+  },
+  {
+   "id": "rob-navigation-function",
+   "name": "Describe a potential with a single minimum",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.6",
+   "description": "State the properties of a potential that has no local minima other than the goal, and why one is hard to construct.",
+   "prerequisites": [
+    "rob-potential-local-minima"
+   ]
+  },
+  {
+   "id": "rob-workspace-potential",
+   "name": "Convert forces on points of the robot into joint forces",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.6",
+   "description": "Define potentials on control points in the workspace and map each force to the joints with that point's Jacobian transpose.",
+   "prerequisites": [
+    "rob-statics-jt",
+    "rob-potential-repulsive"
+   ]
+  },
+  {
+   "id": "rob-potential-wheeled",
+   "name": "Follow a potential field with a wheeled robot",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.6",
+   "description": "Project the field's force onto the directions the robot is able to move.",
+   "prerequisites": [
+    "rob-nonholonomic",
+    "rob-potential-repulsive"
+   ]
+  },
+  {
+   "id": "rob-potential-in-planner",
+   "name": "Use a potential as a guide inside a search planner",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.6",
+   "description": "Explore the lowest-potential nodes first and fall back on search to escape a local minimum.",
+   "prerequisites": [
+    "rob-grid-plan",
+    "rob-potential-repulsive"
+   ]
+  },
+  {
+   "id": "rob-planning-optimisation",
+   "name": "Pose motion planning as a constrained optimisation",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.7",
+   "description": "Minimise a cost such as time or effort over trajectories, subject to dynamics, limits and obstacles.",
+   "prerequisites": [
+    "rob-mp-problem",
+    "rob-lagrange-multiple"
+   ]
+  },
+  {
+   "id": "rob-trajectory-parameterise",
+   "name": "Describe a trajectory with a finite set of design variables",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.7",
+   "description": "Parameterise the state history, the control history or both, so that a numerical optimiser can adjust them.",
+   "prerequisites": [
+    "rob-simulate-euler",
+    "rob-planning-optimisation"
+   ]
+  },
+  {
+   "id": "rob-smoothing-nonlinear",
+   "name": "Smooth a planned path by optimisation",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.8",
+   "description": "Start an optimiser from a jerky plan with a cost that penalises rapid change.",
+   "prerequisites": [
+    "rob-planning-optimisation"
+   ]
+  },
+  {
+   "id": "rob-smoothing-shortcut",
+   "name": "Smooth a planned path by subdividing and reconnecting",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:10",
+   "section": "10.8",
+   "description": "Try to replace stretches of the path by direct collision-free segments, and repeat on the pieces.",
+   "prerequisites": [
+    "rob-path-collision-check"
+   ]
+  },
+  {
+   "id": "rob-control-types",
+   "name": "Choose a control objective for a task",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.1",
+   "description": "Decide between controlling motion, force, a mix of the two, or the relation between them.",
+   "prerequisites": [
+    "rob-robot-subproblems",
+    "rob-wrench"
+   ]
+  },
+  {
+   "id": "rob-control-block",
+   "name": "Read a feedback control block diagram",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.1",
+   "description": "Follow the signals between the desired behaviour, the controller, the actuators, the robot and its sensors.",
+   "prerequisites": [
+    "rob-control-types"
+   ]
+  },
+  {
+   "id": "rob-error-def",
+   "name": "Define the control error and its dynamics",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.2",
+   "description": "Take the error as desired minus actual, and describe how it evolves under a controller by a differential equation.",
+   "prerequisites": [
+    "rob-control-block"
+   ]
+  },
+  {
+   "id": "rob-error-response",
+   "name": "Measure a step response",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.2",
+   "description": "Read steady-state error, overshoot and settling time from how the error decays after a sudden change.",
+   "prerequisites": [
+    "rob-error-def"
+   ]
+  },
+  {
+   "id": "rob-linear-error-dynamics",
+   "name": "Write linear error dynamics and the characteristic equation",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.2",
+   "description": "Put the error equation in standard form and find the polynomial whose roots govern the response.",
+   "prerequisites": [
+    "phys-m-complex",
+    "rob-f-ode-vector",
+    "rob-error-def"
+   ]
+  },
+  {
+   "id": "rob-stability-eigen",
+   "name": "Test stability from the roots of the characteristic equation",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.2",
+   "description": "Require every root to have a negative real part so that the error decays to zero.",
+   "prerequisites": [
+    "rob-f-eigen",
+    "rob-linear-error-dynamics"
+   ]
+  },
+  {
+   "id": "rob-first-order-error",
+   "name": "Characterise first-order error dynamics by a time constant",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.2",
+   "description": "Describe exponential decay of the error and the time it takes to fall by a fixed fraction.",
+   "prerequisites": [
+    "rob-linear-error-dynamics"
+   ]
+  },
+  {
+   "id": "rob-second-order-error",
+   "name": "Characterise second-order error dynamics",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.2",
+   "description": "Rewrite the equation with a natural frequency and a damping ratio.",
+   "prerequisites": [
+    "phys-forced-resonance",
+    "rob-linear-error-dynamics"
+   ]
+  },
+  {
+   "id": "rob-damping-cases",
+   "name": "Distinguish overdamped, critically damped and underdamped responses",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.2",
+   "description": "Tell from the damping ratio whether the error creeps, returns as fast as possible without oscillating, or oscillates.",
+   "prerequisites": [
+    "rob-second-order-error"
+   ]
+  },
+  {
+   "id": "rob-second-order-specs",
+   "name": "Compute overshoot and settling time of a second-order response",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.2",
+   "description": "Find the response measures from the damping ratio and natural frequency.",
+   "prerequisites": [
+    "rob-error-response",
+    "rob-damping-cases"
+   ]
+  },
+  {
+   "id": "rob-vel-control-openloop",
+   "name": "Command joint velocities by feedforward alone",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.3",
+   "description": "Send the planned velocity directly and see that errors, once present, are never corrected.",
+   "prerequisites": [
+    "rob-traj-derivatives",
+    "rob-control-block"
+   ]
+  },
+  {
+   "id": "rob-p-control-vel",
+   "name": "Apply proportional control with a velocity input",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.3",
+   "description": "Command a velocity proportional to the position error, giving first-order decay to a fixed target.",
+   "prerequisites": [
+    "rob-first-order-error",
+    "rob-vel-control-openloop"
+   ]
+  },
+  {
+   "id": "rob-p-steady-state-error",
+   "name": "Find the tracking error of proportional control for a moving target",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.3",
+   "description": "Show that a target moving at constant speed leaves a constant lag that shrinks as the gain grows.",
+   "prerequisites": [
+    "rob-p-control-vel"
+   ]
+  },
+  {
+   "id": "rob-pi-control-vel",
+   "name": "Apply proportional-integral control with a velocity input",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.3",
+   "description": "Add a term proportional to the accumulated error to remove the lag, and choose gains for a well-damped response.",
+   "prerequisites": [
+    "rob-damping-cases",
+    "rob-p-steady-state-error"
+   ]
+  },
+  {
+   "id": "rob-ff-fb-vel",
+   "name": "Combine feedforward and feedback velocity control",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.3",
+   "description": "Command the planned velocity plus a correction from the error, so feedback only handles what the plan missed.",
+   "prerequisites": [
+    "rob-pi-control-vel"
+   ]
+  },
+  {
+   "id": "rob-multi-joint-vel",
+   "name": "Control several joints with velocity inputs",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.3",
+   "description": "Apply the single-joint law to every joint independently using gain matrices.",
+   "prerequisites": [
+    "rob-ff-fb-vel"
+   ]
+  },
+  {
+   "id": "rob-task-space-vel",
+   "name": "Control end-effector motion with velocity inputs",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.3",
+   "description": "Express the frame error as a twist, form a commanded twist in the end-effector frame, and convert it to joint rates.",
+   "prerequisites": [
+    "rob-matrix-log-se3",
+    "rob-inverse-velocity",
+    "rob-multi-joint-vel"
+   ]
+  },
+  {
+   "id": "rob-single-joint-dyn",
+   "name": "Model a single joint with inertia, friction and gravity",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.4",
+   "description": "Write the equation of motion of one link turning about a revolute joint.",
+   "prerequisites": [
+    "calc-cross-geometry",
+    "phys-linear-angular",
+    "phys-moi-table",
+    "phys-torque-vector",
+    "phys-rot-newton-2",
+    "rob-friction-models"
+   ]
+  },
+  {
+   "id": "rob-pd-control",
+   "name": "Apply proportional-derivative control with a torque input",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.4",
+   "description": "Command a torque from position error and velocity error, acting like a spring and a damper.",
+   "prerequisites": [
+    "rob-second-order-specs",
+    "rob-single-joint-dyn"
+   ]
+  },
+  {
+   "id": "rob-pid-control",
+   "name": "Apply proportional-integral-derivative control",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.4",
+   "description": "Add an integral term to remove steady error under gravity, and find the limits on gains that keep the loop stable.",
+   "prerequisites": [
+    "rob-stability-eigen",
+    "rob-pd-control"
+   ]
+  },
+  {
+   "id": "rob-pid-practical",
+   "name": "Choose gains within practical limits",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.4",
+   "description": "Allow for torque limits, sensor noise, sampling rate and a growing integral term when picking gains.",
+   "prerequisites": [
+    "rob-pid-control"
+   ]
+  },
+  {
+   "id": "rob-ff-torque",
+   "name": "Command torque by feedforward from a dynamic model",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.4",
+   "description": "Compute the torque the planned motion needs from a model, with no correction for error.",
+   "prerequisites": [
+    "rob-single-joint-dyn"
+   ]
+  },
+  {
+   "id": "rob-computed-torque-1",
+   "name": "Combine model-based feedforward with feedback for one joint",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.4",
+   "description": "Use the model to cancel the joint's dynamics so that the error follows a chosen linear equation.",
+   "prerequisites": [
+    "rob-pid-control",
+    "rob-ff-torque"
+   ]
+  },
+  {
+   "id": "rob-computed-torque",
+   "name": "Apply computed torque control to a multi-joint robot",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.4",
+   "description": "Feed the planned acceleration plus a feedback correction through the model of the mass matrix and bias forces.",
+   "prerequisites": [
+    "rob-closed-form-dynamics",
+    "rob-computed-torque-1"
+   ]
+  },
+  {
+   "id": "rob-decentralized-pid",
+   "name": "Control each joint separately with gravity compensation",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.4",
+   "description": "Run independent loops per joint, adding a modelled gravity torque, when coupling between joints is weak.",
+   "prerequisites": [
+    "rob-high-gear-effect",
+    "rob-pid-control"
+   ]
+  },
+  {
+   "id": "rob-computed-torque-task",
+   "name": "Apply computed torque control in the task space",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.4",
+   "description": "Write the feedback law on the end-effector's twist error and convert the resulting wrench to joint torques.",
+   "prerequisites": [
+    "rob-task-space-dynamics",
+    "rob-task-space-vel",
+    "rob-computed-torque"
+   ]
+  },
+  {
+   "id": "rob-force-control-ff",
+   "name": "Command an end-effector wrench without force feedback",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.5",
+   "description": "Apply joint torques equal to gravity compensation plus the Jacobian transpose times the wanted wrench.",
+   "prerequisites": [
+    "rob-tip-wrench-term",
+    "rob-control-types"
+   ]
+  },
+  {
+   "id": "rob-force-control-pi",
+   "name": "Regulate force with feedback from a force sensor",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.5",
+   "description": "Correct the commanded wrench with proportional and integral terms on the measured force error.",
+   "prerequisites": [
+    "rob-pi-control-vel",
+    "rob-force-control-ff"
+   ]
+  },
+  {
+   "id": "rob-force-control-damping",
+   "name": "Add damping to a force controller for safety",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.5",
+   "description": "Include a velocity-dependent term so the robot does not race away when it loses contact.",
+   "prerequisites": [
+    "rob-force-control-pi"
+   ]
+  },
+  {
+   "id": "rob-natural-artificial",
+   "name": "Split a task into natural and artificial constraints",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.6",
+   "description": "Find the directions the environment fixes motion in and those it leaves free, and specify motion or force accordingly.",
+   "prerequisites": [
+    "rob-pfaffian",
+    "rob-twist-wrench-power",
+    "rob-control-types"
+   ]
+  },
+  {
+   "id": "rob-hybrid-projection",
+   "name": "Build the projection that separates motion directions from force directions",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.6",
+   "description": "Use the constraint matrix and the task-space mass matrix to split a wrench into its two parts.",
+   "prerequisites": [
+    "rob-task-space-dynamics",
+    "rob-constraint-projection",
+    "rob-natural-artificial"
+   ]
+  },
+  {
+   "id": "rob-hybrid-controller",
+   "name": "Combine a motion controller and a force controller",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.6",
+   "description": "Run each controller on its own subspace and add the results.",
+   "prerequisites": [
+    "rob-computed-torque-task",
+    "rob-force-control-pi",
+    "rob-hybrid-projection"
+   ]
+  },
+  {
+   "id": "rob-impedance-concept",
+   "name": "Describe a robot's behaviour as a mass, spring and damper",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.7",
+   "description": "Specify how the end-effector's force should respond to being displaced, instead of specifying motion or force alone.",
+   "prerequisites": [
+    "calc-separable",
+    "calc-linear-de",
+    "phys-m-complex",
+    "phys-forced-resonance",
+    "rob-control-types"
+   ]
+  },
+  {
+   "id": "rob-impedance-vs-admittance",
+   "name": "Tell impedance from admittance",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.7",
+   "description": "Distinguish a system that takes motion in and returns force from one that takes force in and returns motion.",
+   "prerequisites": [
+    "rob-impedance-concept"
+   ]
+  },
+  {
+   "id": "rob-impedance-algorithm",
+   "name": "Implement impedance control by commanding force",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.7",
+   "description": "Measure the end-effector's motion and command the joint torques that create the wanted spring and damper force.",
+   "prerequisites": [
+    "rob-task-space-dynamics",
+    "rob-impedance-vs-admittance"
+   ]
+  },
+  {
+   "id": "rob-admittance-algorithm",
+   "name": "Implement admittance control by commanding motion",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.7",
+   "description": "Measure the applied force and command the acceleration a virtual mass, spring and damper would have.",
+   "prerequisites": [
+    "rob-task-space-vel",
+    "rob-impedance-vs-admittance"
+   ]
+  },
+  {
+   "id": "rob-current-control",
+   "name": "Control joint torque through motor current",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.8",
+   "description": "Command a current proportional to the wanted torque and accept errors from friction in the gears.",
+   "prerequisites": [
+    "rob-gearing",
+    "rob-control-block"
+   ]
+  },
+  {
+   "id": "rob-torque-sensing",
+   "name": "Close a torque loop with a joint torque sensor",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.8",
+   "description": "Measure the torque delivered after the gearing and adjust the current to correct it.",
+   "prerequisites": [
+    "rob-friction-models",
+    "rob-current-control"
+   ]
+  },
+  {
+   "id": "rob-series-elastic",
+   "name": "Control torque with a series elastic actuator",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.8",
+   "description": "Put a spring between gearhead and link and control its measured deflection.",
+   "prerequisites": [
+    "rob-flexibility",
+    "rob-torque-sensing"
+   ]
+  },
+  {
+   "id": "rob-robust-adaptive",
+   "name": "Describe robust, adaptive and learning control",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.9",
+   "description": "Outline controllers that tolerate model error, estimate model parameters while running, or improve over repeated trials.",
+   "prerequisites": [
+    "rob-computed-torque"
+   ]
+  },
+  {
+   "id": "rob-compliant-actuation",
+   "name": "Describe passive compliance and variable-impedance actuators",
+   "subject": "robotics",
+   "unit": "robotics-planning-and-control",
+   "chapter": "robotics:11",
+   "section": "11.9",
+   "description": "Outline actuators whose mechanical stiffness, rather than their control law, sets how they respond to contact.",
+   "prerequisites": [
+    "rob-impedance-concept",
+    "rob-series-elastic"
+   ]
+  },
+  {
+   "id": "rob-contact-first-order",
+   "name": "Write the first-order condition for two bodies in contact",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Use the rate of change of the distance between two touching bodies to say whether they are separating, staying together or penetrating.",
+   "prerequisites": [
+    "calc-maclaurin-standard",
+    "rob-spatial-twist"
+   ]
+  },
+  {
+   "id": "rob-contact-impenetrability",
+   "name": "Write the impenetrability constraint with the contact normal",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Require that the wrench of a unit force along the contact normal, multiplied by the relative twist, is not negative.",
+   "prerequisites": [
+    "rob-twist-wrench-power",
+    "rob-contact-first-order"
+   ]
+  },
+  {
+   "id": "rob-contact-labels",
+   "name": "Classify a contact as breaking, rolling or sliding",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Label a contact by whether the bodies part, stay in contact without slip, or stay in contact while slipping.",
+   "prerequisites": [
+    "rob-contact-impenetrability"
+   ]
+  },
+  {
+   "id": "rob-rolling-constraint",
+   "name": "Write the constraints of a rolling contact",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Require the two bodies' contact points to share the same velocity, which adds equality constraints on the twist.",
+   "prerequisites": [
+    "phys-rolling-kinematics",
+    "rob-contact-labels"
+   ]
+  },
+  {
+   "id": "rob-contact-types-other",
+   "name": "Model frictionless, frictional and soft point contacts",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Describe each kind of contact by the relative motions it prevents and the forces it can pass.",
+   "prerequisites": [
+    "rob-contact-labels"
+   ]
+  },
+  {
+   "id": "rob-positive-span",
+   "name": "Find the positive span and convex hull of a set of vectors",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Describe everything reachable by adding the vectors with non-negative weights, and test whether that covers the whole space.",
+   "prerequisites": [
+    "rob-f-lin-indep"
+   ]
+  },
+  {
+   "id": "rob-contact-modes",
+   "name": "Enumerate the contact modes of a body with several contacts",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "List the combinations of breaking, rolling and sliding across all contacts and find the twists consistent with each.",
+   "prerequisites": [
+    "rob-contact-labels"
+   ]
+  },
+  {
+   "id": "rob-polyhedral-cone",
+   "name": "Describe the feasible twists of a constrained body as a cone",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Intersect the half-spaces allowed by each contact to get the set of permitted velocities.",
+   "prerequisites": [
+    "rob-positive-span",
+    "rob-contact-modes"
+   ]
+  },
+  {
+   "id": "rob-multi-body-contacts",
+   "name": "Stack contact constraints for several bodies",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Write the constraints for an assembly as conditions on the combined twists of all its bodies.",
+   "prerequisites": [
+    "rob-contact-modes"
+   ]
+  },
+  {
+   "id": "rob-planar-cor",
+   "name": "Represent a planar twist as a labelled centre of rotation",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Mark the point a flat body turns about, with a sign for the direction of turning.",
+   "prerequisites": [
+    "rob-planar-screw",
+    "rob-contact-impenetrability"
+   ]
+  },
+  {
+   "id": "rob-cor-regions",
+   "name": "Find graphically the centres of rotation a planar body is allowed",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Shade the regions of plus and minus centres each contact permits and intersect them.",
+   "prerequisites": [
+    "rob-contact-modes",
+    "rob-planar-cor"
+   ]
+  },
+  {
+   "id": "rob-form-closure-def",
+   "name": "Define first-order form closure",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "State that a body is immobilised when stationary contacts leave it no feasible twist.",
+   "prerequisites": [
+    "rob-polyhedral-cone"
+   ]
+  },
+  {
+   "id": "rob-form-closure-count",
+   "name": "Find the fewest contacts needed for form closure",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Show that at least four point contacts are needed in the plane and seven in space.",
+   "prerequisites": [
+    "rob-form-closure-def"
+   ]
+  },
+  {
+   "id": "rob-form-closure-lp",
+   "name": "Test form closure with a linear program",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Check that the contact wrenches have full rank and that a strictly positive combination of them sums to zero.",
+   "prerequisites": [
+    "rob-form-closure-count"
+   ]
+  },
+  {
+   "id": "rob-form-closure-graphical",
+   "name": "Test planar form closure graphically",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Confirm that no labelled centre of rotation survives all the contact constraints.",
+   "prerequisites": [
+    "rob-cor-regions",
+    "rob-form-closure-def"
+   ]
+  },
+  {
+   "id": "rob-grasp-metric",
+   "name": "Score a grasp with a quality measure",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.1",
+   "description": "Rate a grasp by the largest disturbance wrench it resists in every direction with bounded contact forces.",
+   "prerequisites": [
+    "rob-form-closure-lp"
+   ]
+  },
+  {
+   "id": "rob-coulomb-cone",
+   "name": "Describe the contact forces friction allows as a cone",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.2",
+   "description": "Bound the tangential force by the friction coefficient times the normal force, giving a cone about the contact normal.",
+   "prerequisites": [
+    "calc-vector-components",
+    "phys-friction-static"
+   ]
+  },
+  {
+   "id": "rob-friction-pyramid",
+   "name": "Approximate a friction cone by a pyramid",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.2",
+   "description": "Replace the circular cone by a few edge forces so that contact forces are positive combinations of a finite set.",
+   "prerequisites": [
+    "rob-coulomb-cone"
+   ]
+  },
+  {
+   "id": "rob-wrench-cone",
+   "name": "Map contact forces to a cone of wrenches on a body",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.2",
+   "description": "Convert each edge of a friction cone to a wrench and take the positive span over all contacts.",
+   "prerequisites": [
+    "rob-wrench-change-frame",
+    "rob-positive-span",
+    "rob-friction-pyramid"
+   ]
+  },
+  {
+   "id": "rob-moment-labeling",
+   "name": "Represent a planar wrench cone by moment labels",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.2",
+   "description": "Mark the points about which every available contact force gives a moment of the same sign.",
+   "prerequisites": [
+    "rob-planar-cor",
+    "rob-wrench-cone"
+   ]
+  },
+  {
+   "id": "rob-force-closure-def",
+   "name": "Define and test force closure",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.2",
+   "description": "Check that frictional contact forces can balance any external wrench on the body.",
+   "prerequisites": [
+    "rob-form-closure-lp",
+    "rob-wrench-cone"
+   ]
+  },
+  {
+   "id": "rob-force-closure-planar",
+   "name": "Decide whether two frictional fingers hold a planar object",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.2",
+   "description": "Test that the line joining the two contacts lies inside both friction cones.",
+   "prerequisites": [
+    "rob-moment-labeling",
+    "rob-force-closure-def"
+   ]
+  },
+  {
+   "id": "rob-force-closure-spatial",
+   "name": "State when frictional fingers hold a spatial object",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.2",
+   "description": "Reduce the three-finger case to a planar test and know that suitable contacts exist on any object.",
+   "prerequisites": [
+    "rob-force-closure-def"
+   ]
+  },
+  {
+   "id": "rob-force-motion-duality",
+   "name": "Relate the freedoms of motion to the freedoms of force at a contact",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.2",
+   "description": "See that the directions a contact can push in are the ones it does not let the bodies move in, and count each.",
+   "prerequisites": [
+    "rob-contact-types-other",
+    "rob-polyhedral-cone",
+    "rob-wrench-cone"
+   ]
+  },
+  {
+   "id": "rob-manip-statics",
+   "name": "Solve for contact forces in a manipulation task",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.3",
+   "description": "Assume a contact mode, solve the force balance or equations of motion, and check the forces lie in their friction cones.",
+   "prerequisites": [
+    "rob-wrench-sum",
+    "rob-single-body-eom",
+    "rob-contact-modes",
+    "rob-wrench-cone"
+   ]
+  },
+  {
+   "id": "rob-manip-inertial",
+   "name": "Find how hard a hand can accelerate an object without slip",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.3",
+   "description": "Compare the wrench the motion demands with the wrenches the contacts can supply.",
+   "prerequisites": [
+    "rob-manip-statics"
+   ]
+  },
+  {
+   "id": "rob-manip-stability",
+   "name": "Decide whether an assembly of bodies can stand",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.3",
+   "description": "Look for contact forces within the friction cones that hold every body in equilibrium under gravity.",
+   "prerequisites": [
+    "rob-multi-body-contacts",
+    "rob-manip-statics"
+   ]
+  },
+  {
+   "id": "rob-jamming-wedging",
+   "name": "Recognise jamming and wedging in an insertion task",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:12",
+   "section": "12.3",
+   "description": "Tell a part stuck because the applied force is balanced by contacts from a part held by friction even after the force is removed.",
+   "prerequisites": [
+    "rob-force-closure-def",
+    "rob-manip-statics"
+   ]
+  },
+  {
+   "id": "rob-wheel-types",
+   "name": "Distinguish conventional wheels from omniwheels and mecanum wheels",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.1",
+   "description": "Tell a wheel that cannot slide sideways from one whose rim rollers allow sideways motion.",
+   "prerequisites": [
+    "calc-p-systems",
+    "phys-rolling-kinematics",
+    "rob-robot-anatomy"
+   ]
+  },
+  {
+   "id": "rob-wmr-classes",
+   "name": "Classify a mobile robot as omnidirectional or nonholonomic",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.1",
+   "description": "Decide whether the chassis can move instantly in any direction or is limited by wheels that cannot slip sideways.",
+   "prerequisites": [
+    "rob-nonholonomic",
+    "rob-wheel-types"
+   ]
+  },
+  {
+   "id": "rob-chassis-config",
+   "name": "Describe a chassis by its position and heading",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.2",
+   "description": "Use three coordinates for a robot on a flat floor and convert its velocity between the floor frame and the chassis frame.",
+   "prerequisites": [
+    "calc-tangent-line",
+    "calc-rate-of-change",
+    "calc-vector-deriv",
+    "rob-planar-pose"
+   ]
+  },
+  {
+   "id": "rob-omni-wheel-model",
+   "name": "Relate a wheel's driving speed to the velocity of its centre",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.2",
+   "description": "Project the wheel-centre velocity onto the driving direction, allowing free sliding along the rollers.",
+   "prerequisites": [
+    "rob-wheel-types",
+    "rob-chassis-config"
+   ]
+  },
+  {
+   "id": "rob-omni-h-matrix",
+   "name": "Assemble the matrix from chassis velocity to wheel speeds",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.2",
+   "description": "Stack one row per wheel for a three-omniwheel or four-mecanum-wheel robot.",
+   "prerequisites": [
+    "rob-omni-wheel-model"
+   ]
+  },
+  {
+   "id": "rob-omni-wheel-limits",
+   "name": "Map wheel speed limits to limits on chassis velocity",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.2",
+   "description": "Find the many-sided region of chassis velocities reachable when each wheel's speed is bounded.",
+   "prerequisites": [
+    "rob-omni-h-matrix"
+   ]
+  },
+  {
+   "id": "rob-omni-planning",
+   "name": "Plan motions for an omnidirectional robot",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.2",
+   "description": "Reuse trajectory generation for a system that can follow any path in its three coordinates.",
+   "prerequisites": [
+    "rob-cubic-scaling",
+    "rob-omni-h-matrix"
+   ]
+  },
+  {
+   "id": "rob-omni-control",
+   "name": "Control an omnidirectional robot along a trajectory",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.2",
+   "description": "Apply feedforward plus proportional-integral feedback to the chassis configuration and convert to wheel speeds.",
+   "prerequisites": [
+    "rob-ff-fb-vel",
+    "rob-omni-planning"
+   ]
+  },
+  {
+   "id": "rob-unicycle-model",
+   "name": "Model a single upright rolling wheel",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Write the motion of a wheel that rolls forward and steers, and its no-sideways-slip constraint.",
+   "prerequisites": [
+    "rob-wmr-classes",
+    "rob-chassis-config"
+   ]
+  },
+  {
+   "id": "rob-diff-drive-model",
+   "name": "Model a differential-drive robot",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Relate the two wheel speeds to the forward speed and turning rate of the chassis.",
+   "prerequisites": [
+    "rob-unicycle-model"
+   ]
+  },
+  {
+   "id": "rob-car-model",
+   "name": "Model a car-like robot",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Relate forward speed and steering angle to the chassis motion, with a smallest turning radius.",
+   "prerequisites": [
+    "rob-unicycle-model"
+   ]
+  },
+  {
+   "id": "rob-canonical-model",
+   "name": "Reduce wheeled robots to one model with forward and turning speed",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Use the same two-control equations for the unicycle, differential drive and car, differing only in their control limits.",
+   "prerequisites": [
+    "rob-diff-drive-model",
+    "rob-car-model"
+   ]
+  },
+  {
+   "id": "rob-vector-fields",
+   "name": "Write a robot's motion as a sum of control vector fields",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Express the state's rate of change as each control multiplied by a direction field over the configuration space.",
+   "prerequisites": [
+    "rob-f-ode-vector",
+    "rob-canonical-model"
+   ]
+  },
+  {
+   "id": "rob-controllability-def",
+   "name": "Distinguish the kinds of controllability",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Tell reaching anywhere eventually from reaching a neighbourhood in a short time while staying nearby.",
+   "prerequisites": [
+    "rob-vector-fields"
+   ]
+  },
+  {
+   "id": "rob-lie-bracket-vf",
+   "name": "Compute the Lie bracket of two vector fields",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Combine two direction fields and their derivative matrices into a third field.",
+   "prerequisites": [
+    "calc-total-differential",
+    "rob-vector-fields"
+   ]
+  },
+  {
+   "id": "rob-lie-bracket-meaning",
+   "name": "Interpret a Lie bracket as the net motion of a back-and-forth manoeuvre",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Show that following two fields forward and then backward in turn leaves a small displacement in the bracket direction.",
+   "prerequisites": [
+    "calc-maclaurin-standard",
+    "rob-lie-bracket-vf"
+   ]
+  },
+  {
+   "id": "rob-larc",
+   "name": "Apply the Lie algebra rank condition",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Test whether the control fields and their repeated brackets span every direction at a state.",
+   "prerequisites": [
+    "rob-f-lin-indep",
+    "rob-controllability-def",
+    "rob-lie-bracket-meaning"
+   ]
+  },
+  {
+   "id": "rob-wmr-controllability",
+   "name": "Show that wheeled robots can reach any nearby configuration",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Apply the rank test to the unicycle, differential drive and car, and connect it to parallel parking.",
+   "prerequisites": [
+    "rob-larc"
+   ]
+  },
+  {
+   "id": "rob-integrability-brackets",
+   "name": "Decide whether velocity constraints are integrable using Lie brackets",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Conclude a constraint is nonholonomic when brackets of the permitted motions escape the constraint.",
+   "prerequisites": [
+    "rob-larc"
+   ]
+  },
+  {
+   "id": "rob-shortest-paths-car",
+   "name": "Find shortest paths for a car without obstacles",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Build shortest paths from straight lines and tightest turns, for a car that only drives forward and for one that can reverse.",
+   "prerequisites": [
+    "rob-wmr-controllability"
+   ]
+  },
+  {
+   "id": "rob-diff-drive-optimal",
+   "name": "Find fastest motions for a differential-drive robot",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Build fastest motions from straight runs and turns on the spot.",
+   "prerequisites": [
+    "rob-shortest-paths-car"
+   ]
+  },
+  {
+   "id": "rob-wmr-plan-obstacles",
+   "name": "Plan for a car among obstacles",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Use a control lattice, a sampling planner with car-like connections, or a free path converted to feasible manoeuvres.",
+   "prerequisites": [
+    "rob-grid-control-lattice",
+    "rob-rrt-parts",
+    "rob-shortest-paths-car"
+   ]
+  },
+  {
+   "id": "rob-wmr-stabilisation-limit",
+   "name": "Explain why a smooth fixed feedback law cannot park a nonholonomic robot",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "State that no continuous time-invariant state feedback holds such a robot at a configuration, although one can track a moving reference.",
+   "prerequisites": [
+    "rob-wmr-controllability"
+   ]
+  },
+  {
+   "id": "rob-wmr-point-control",
+   "name": "Control a point ahead of the axle",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Steer a reference point that is off the wheel axis, which can be commanded in any direction.",
+   "prerequisites": [
+    "rob-p-control-vel",
+    "rob-canonical-model"
+   ]
+  },
+  {
+   "id": "rob-wmr-trajectory-tracking",
+   "name": "Track a reference trajectory with a nonholonomic robot",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.3",
+   "description": "Use a nonlinear feedforward plus feedback law on the error expressed in the robot's own frame.",
+   "prerequisites": [
+    "rob-ff-fb-vel",
+    "rob-wmr-stabilisation-limit"
+   ]
+  },
+  {
+   "id": "rob-odometry-wheel",
+   "name": "Estimate wheel motion from encoder readings",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.4",
+   "description": "Take the change in wheel angle over a time step as the wheel's speed, assuming no slip.",
+   "prerequisites": [
+    "rob-omni-h-matrix"
+   ]
+  },
+  {
+   "id": "rob-odometry-twist",
+   "name": "Estimate the chassis twist from wheel motions",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.4",
+   "description": "Invert the wheel-speed relation, with the pseudoinverse for omnidirectional robots and a fixed matrix for nonholonomic ones.",
+   "prerequisites": [
+    "rob-f-pseudoinverse",
+    "rob-diff-drive-model",
+    "rob-odometry-wheel"
+   ]
+  },
+  {
+   "id": "rob-odometry-integrate",
+   "name": "Update the chassis configuration from an estimated twist",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.4",
+   "description": "Assume the twist is constant over the step and apply its matrix exponential to the previous configuration.",
+   "prerequisites": [
+    "rob-matrix-exp-se3",
+    "rob-odometry-twist"
+   ]
+  },
+  {
+   "id": "rob-odometry-drift",
+   "name": "Explain why odometry errors grow",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.4",
+   "description": "Recognise that slip and integration error accumulate, so the estimate needs correction from other sensors.",
+   "prerequisites": [
+    "rob-odometry-integrate"
+   ]
+  },
+  {
+   "id": "rob-mobile-manip-kin",
+   "name": "Write the end-effector frame of an arm on a mobile base",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.5",
+   "description": "Multiply the chassis frame, the fixed offset to the arm's base, and the arm's forward kinematics.",
+   "prerequisites": [
+    "rob-poe-body",
+    "rob-chassis-config"
+   ]
+  },
+  {
+   "id": "rob-mobile-manip-jacobian",
+   "name": "Build the Jacobian of a mobile manipulator",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.5",
+   "description": "Combine a base Jacobian for the wheels with the arm's body Jacobian into one matrix.",
+   "prerequisites": [
+    "rob-body-jacobian",
+    "rob-odometry-twist",
+    "rob-mobile-manip-kin"
+   ]
+  },
+  {
+   "id": "rob-mobile-manip-control",
+   "name": "Control the end-effector of a mobile manipulator",
+   "subject": "robotics",
+   "unit": "robotics-manipulation-and-mobility",
+   "chapter": "robotics:13",
+   "section": "13.5",
+   "description": "Apply feedforward plus feedback on the end-effector frame and solve for wheel and joint speeds together.",
+   "prerequisites": [
+    "rob-task-space-vel",
+    "rob-mobile-manip-jacobian"
+   ]
+  },
+  {
+   "id": "rob-formula-analogy",
+   "name": "Match each rotation formula with its rigid-body counterpart",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:A",
+   "section": "A",
+   "description": "Line up rotation matrices with transformations, angular velocities with twists and moments with wrenches, and see the formulas mirror each other.",
+   "prerequisites": [
+    "rob-matrix-log-se3",
+    "rob-wrench-change-frame"
+   ]
+  },
+  {
+   "id": "rob-formula-reference",
+   "name": "Pick the right formula for a kinematics or dynamics calculation",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:A",
+   "section": "A",
+   "description": "Find the formula a task calls for among those for frames, velocities, Jacobians and equations of motion.",
+   "prerequisites": [
+    "rob-body-jacobian",
+    "rob-closed-form-dynamics",
+    "rob-formula-analogy"
+   ]
+  },
+  {
+   "id": "rob-euler-zyx",
+   "name": "Describe an orientation with three Euler angles",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Build a rotation from three successive turns about axes of the moving frame.",
+   "prerequisites": [
+    "rob-rot-pre-post"
+   ]
+  },
+  {
+   "id": "rob-euler-zyx-inverse",
+   "name": "Find Euler angles from a rotation matrix",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Recover the three angles from the matrix entries, choosing quadrants correctly.",
+   "prerequisites": [
+    "rob-euler-zyx"
+   ]
+  },
+  {
+   "id": "rob-euler-singularity",
+   "name": "Recognise where Euler angles break down",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Identify the orientation at which two of the three turns act about the same line and the angles are no longer unique.",
+   "prerequisites": [
+    "rob-explicit-param",
+    "rob-euler-zyx-inverse"
+   ]
+  },
+  {
+   "id": "rob-euler-other",
+   "name": "Use other Euler-angle conventions",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Work with a different order of axes, such as z then y then z, and adjust the ranges of the angles.",
+   "prerequisites": [
+    "rob-euler-zyx"
+   ]
+  },
+  {
+   "id": "rob-rpy",
+   "name": "Describe an orientation with roll, pitch and yaw",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Build a rotation from three turns about the fixed frame's axes, and relate it to Euler angles taken in the reverse order.",
+   "prerequisites": [
+    "rob-euler-zyx"
+   ]
+  },
+  {
+   "id": "rob-quaternion",
+   "name": "Describe a rotation with a unit quaternion",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Represent a rotation by four numbers of unit length built from the half angle and the axis.",
+   "prerequisites": [
+    "rob-exp-coords-rot"
+   ]
+  },
+  {
+   "id": "rob-quaternion-convert",
+   "name": "Convert between a rotation matrix and a unit quaternion",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Compute either representation from the other.",
+   "prerequisites": [
+    "rob-rodrigues",
+    "rob-quaternion"
+   ]
+  },
+  {
+   "id": "rob-quaternion-product",
+   "name": "Compose rotations by multiplying quaternions",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Combine two unit quaternions to get the one for the first rotation followed by the second.",
+   "prerequisites": [
+    "rob-quaternion"
+   ]
+  },
+  {
+   "id": "rob-quaternion-double-cover",
+   "name": "Explain why two quaternions describe each rotation",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "See that a quaternion and its negative give the same rotation, and that four numbers avoid any breakdown.",
+   "prerequisites": [
+    "rob-quaternion-convert"
+   ]
+  },
+  {
+   "id": "rob-cayley-rodrigues",
+   "name": "Describe a rotation with Cayley-Rodrigues parameters",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Represent a rotation by three numbers built from the axis and the tangent of the half angle.",
+   "prerequisites": [
+    "rob-skew",
+    "rob-exp-coords-rot"
+   ]
+  },
+  {
+   "id": "rob-cayley-composition",
+   "name": "Compose rotations and find angular velocity with Cayley-Rodrigues parameters",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:B",
+   "section": "B",
+   "description": "Use the rational formulas that combine two parameter sets and relate their rates to angular velocity.",
+   "prerequisites": [
+    "rob-so3-algebra",
+    "rob-cayley-rodrigues"
+   ]
+  },
+  {
+   "id": "rob-dh-frames",
+   "name": "Assign link frames by the Denavit-Hartenberg rules",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:C",
+   "section": "C",
+   "description": "Put each frame's z axis along its joint axis and its x axis along the common perpendicular to the next.",
+   "prerequisites": [
+    "rob-fk-link-frames"
+   ]
+  },
+  {
+   "id": "rob-dh-parameters",
+   "name": "Read off the four parameters of a link",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:C",
+   "section": "C",
+   "description": "Measure link length, link twist, link offset and joint angle between successive frames.",
+   "prerequisites": [
+    "rob-dh-frames"
+   ]
+  },
+  {
+   "id": "rob-dh-why-four",
+   "name": "Explain why four parameters are enough",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:C",
+   "section": "C",
+   "description": "Show that the frame-assignment rules remove two of the six freedoms between neighbouring frames.",
+   "prerequisites": [
+    "rob-dh-parameters"
+   ]
+  },
+  {
+   "id": "rob-dh-special-cases",
+   "name": "Assign frames when joint axes are parallel or intersect",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:C",
+   "section": "C",
+   "description": "Resolve the choices left open when there is no unique common perpendicular.",
+   "prerequisites": [
+    "rob-dh-frames"
+   ]
+  },
+  {
+   "id": "rob-dh-link-transform",
+   "name": "Write a link's transformation from its four parameters",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:C",
+   "section": "C",
+   "description": "Multiply a rotation and translation about x by a translation and rotation about z.",
+   "prerequisites": [
+    "rob-t-displace",
+    "rob-dh-parameters"
+   ]
+  },
+  {
+   "id": "rob-dh-fk",
+   "name": "Compute forward kinematics from a table of Denavit-Hartenberg parameters",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:C",
+   "section": "C",
+   "description": "Multiply the link transformations from base to tip.",
+   "prerequisites": [
+    "rob-dh-link-transform"
+   ]
+  },
+  {
+   "id": "rob-dh-prismatic",
+   "name": "Include a sliding joint in a Denavit-Hartenberg table",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:C",
+   "section": "C",
+   "description": "Let the link offset, not the joint angle, be the joint variable.",
+   "prerequisites": [
+    "rob-dh-fk"
+   ]
+  },
+  {
+   "id": "rob-dh-vs-poe",
+   "name": "Convert a Denavit-Hartenberg description into a product of exponentials",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:C",
+   "section": "C",
+   "description": "Rewrite each link transformation as a matrix exponential and compare what each method requires.",
+   "prerequisites": [
+    "rob-poe-space",
+    "rob-dh-fk"
+   ]
+  },
+  {
+   "id": "rob-dh-conventions",
+   "name": "Recognise differing Denavit-Hartenberg conventions",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:C",
+   "section": "C",
+   "description": "Check which frame numbering and parameter order a source uses before trusting its table.",
+   "prerequisites": [
+    "rob-dh-parameters"
+   ]
+  },
+  {
+   "id": "rob-optimisation-necessary",
+   "name": "State the conditions for an unconstrained minimum",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:D",
+   "section": "D",
+   "description": "Require a zero gradient and a positive second-derivative matrix at a local minimum.",
+   "prerequisites": [
+    "calc-tangent-line",
+    "calc-rate-of-change",
+    "calc-gradient",
+    "calc-multi-critical",
+    "phys-unit-vectors",
+    "rob-f-symmetric-pd"
+   ],
+   "related": [
+    "calc-second-deriv-test-2d"
+   ]
+  },
+  {
+   "id": "rob-lagrange-multiplier",
+   "name": "Minimise subject to one equality constraint",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:D",
+   "section": "D",
+   "description": "Require the gradient of the cost to be a multiple of the gradient of the constraint, and solve for the point and the multiplier.",
+   "prerequisites": [
+    "rob-optimisation-necessary"
+   ],
+   "related": [
+    "calc-lagrange"
+   ]
+  },
+  {
+   "id": "rob-lagrange-multiple",
+   "name": "Minimise subject to several equality constraints",
+   "subject": "robotics",
+   "unit": "robotics-appendices",
+   "chapter": "robotics:D",
+   "section": "D",
+   "description": "Use one multiplier per constraint, with the cost gradient a combination of the constraint gradients.",
+   "prerequisites": [
+    "calc-total-differential",
+    "rob-lagrange-multiplier"
+   ],
+   "related": [
+    "calc-lagrange-two"
+   ]
   }
  ],
  "merged": [
@@ -19869,6 +25040,419 @@
     "phys-relativity-postulates",
     "phys-time-dilation",
     "phys-length-contraction"
+   ]
+  },
+  {
+   "id": "rob-f-algebra",
+   "name": "Manipulate algebra and solve simultaneous equations",
+   "by": [
+    "calc-p-systems",
+    "calc-p-expand",
+    "calc-p-linear",
+    "calc-p-fractions",
+    "calc-p-exponents"
+   ]
+  },
+  {
+   "id": "rob-f-trig",
+   "name": "Use trigonometric functions and identities",
+   "by": [
+    "calc-d-radians",
+    "calc-d-trig-def",
+    "calc-d-trig-identities",
+    "calc-d-trig-values",
+    "calc-p-geometry",
+    "calc-b-distance",
+    "phys-m-angles",
+    "calc-p-exponents",
+    "calc-p-fractions"
+   ]
+  },
+  {
+   "id": "rob-f-atan2",
+   "name": "Find an angle with the two-argument arctangent",
+   "by": [
+    "calc-inverse-trig",
+    "calc-d-trig-def",
+    "calc-p-geometry",
+    "calc-b-distance",
+    "phys-m-angles",
+    "calc-p-exponents",
+    "calc-p-fractions"
+   ]
+  },
+  {
+   "id": "rob-f-cosine-law",
+   "name": "Apply the law of cosines",
+   "by": [
+    "phys-m-sine-cosine-law"
+   ]
+  },
+  {
+   "id": "rob-f-complex",
+   "name": "Use complex numbers and Euler's formula",
+   "by": [
+    "phys-m-complex"
+   ]
+  },
+  {
+   "id": "rob-f-vectors",
+   "name": "Add, scale and resolve vectors in components",
+   "by": [
+    "calc-vector-concept",
+    "calc-vector-components",
+    "phys-vec-components",
+    "phys-vec-add-components"
+   ]
+  },
+  {
+   "id": "rob-f-dot",
+   "name": "Compute a dot product and the length of a vector",
+   "by": [
+    "calc-dot-product",
+    "calc-dot-angle",
+    "calc-projections",
+    "phys-dot-product",
+    "phys-dot-angle"
+   ]
+  },
+  {
+   "id": "rob-f-cross",
+   "name": "Compute a cross product",
+   "by": [
+    "calc-cross-product",
+    "calc-cross-geometry",
+    "phys-cross-product",
+    "phys-cross-components"
+   ]
+  },
+  {
+   "id": "rob-f-matrix-mult",
+   "name": "Multiply and transpose matrices",
+   "by": [
+    "prob-f-matrix"
+   ]
+  },
+  {
+   "id": "rob-f-inverse",
+   "name": "Invert a matrix and solve a linear system",
+   "by": [
+    "prob-f-matrix-inverse"
+   ]
+  },
+  {
+   "id": "rob-f-derivative",
+   "name": "Differentiate functions of one variable",
+   "by": [
+    "calc-product-rule",
+    "calc-chain-rule",
+    "calc-deriv-trig",
+    "calc-deriv-at-point",
+    "calc-tangent-line",
+    "calc-rate-of-change",
+    "calc-limit-intuitive",
+    "calc-fn-concept",
+    "calc-fn-representations",
+    "calc-b-slope",
+    "calc-b-line-eq",
+    "calc-p-linear",
+    "calc-p-fractions",
+    "calc-chain-rule-combo",
+    "calc-power-rule",
+    "calc-deriv-linearity"
+   ]
+  },
+  {
+   "id": "rob-f-integral",
+   "name": "Integrate functions of one variable",
+   "by": [
+    "calc-indefinite-integral",
+    "calc-ftc-2"
+   ]
+  },
+  {
+   "id": "rob-f-partial",
+   "name": "Take partial derivatives and form a gradient",
+   "by": [
+    "calc-partial-deriv",
+    "calc-gradient",
+    "calc-product-rule",
+    "calc-chain-rule",
+    "calc-chain-rule-combo",
+    "calc-power-rule",
+    "calc-deriv-linearity",
+    "calc-deriv-at-point",
+    "calc-tangent-line",
+    "calc-rate-of-change",
+    "calc-limit-intuitive",
+    "calc-fn-concept",
+    "calc-fn-representations",
+    "calc-b-slope",
+    "calc-b-line-eq",
+    "calc-p-linear",
+    "calc-p-fractions",
+    "phys-unit-vectors"
+   ]
+  },
+  {
+   "id": "rob-f-chain-multi",
+   "name": "Apply the chain rule to variables that change with time",
+   "by": [
+    "calc-multi-chain"
+   ]
+  },
+  {
+   "id": "rob-f-taylor",
+   "name": "Expand a function in a Taylor series",
+   "by": [
+    "calc-taylor-series",
+    "calc-maclaurin-standard"
+   ]
+  },
+  {
+   "id": "rob-f-vector-deriv",
+   "name": "Differentiate a vector or matrix that depends on time",
+   "by": [
+    "calc-vector-deriv"
+   ]
+  },
+  {
+   "id": "rob-f-jacobian-matrix",
+   "name": "Form the matrix of partial derivatives of a vector function",
+   "by": [
+    "calc-multi-linear-approx",
+    "calc-total-differential"
+   ]
+  },
+  {
+   "id": "rob-f-optimise",
+   "name": "Find a minimum by setting derivatives to zero",
+   "by": [
+    "calc-multi-critical"
+   ]
+  },
+  {
+   "id": "rob-f-newton-root",
+   "name": "Approximate a root with Newton's method",
+   "by": [
+    "calc-newton-method"
+   ]
+  },
+  {
+   "id": "rob-f-volume-integral",
+   "name": "Integrate a density over a volume",
+   "by": [
+    "calc-triple-integral",
+    "calc-triple-apps"
+   ]
+  },
+  {
+   "id": "rob-f-ode-first",
+   "name": "Solve a first-order linear differential equation",
+   "by": [
+    "calc-separable",
+    "calc-linear-de",
+    "calc-exp-growth-de",
+    "calc-substitution",
+    "calc-integral-exp",
+    "calc-integral-1-x",
+    "calc-riemann-sum",
+    "calc-integral-area-interpret",
+    "calc-ftc-2",
+    "calc-antiderivative",
+    "calc-power-rule",
+    "calc-deriv-linearity",
+    "calc-deriv-at-point",
+    "calc-tangent-line",
+    "calc-rate-of-change",
+    "calc-limit-intuitive",
+    "calc-fn-concept",
+    "calc-fn-representations",
+    "calc-b-slope",
+    "calc-b-line-eq",
+    "calc-p-linear",
+    "calc-p-fractions",
+    "calc-deriv-trig",
+    "calc-deriv-exp",
+    "calc-deriv-log",
+    "calc-product-rule",
+    "calc-chain-rule",
+    "calc-chain-rule-combo",
+    "calc-d-trig-def",
+    "calc-d-trig-values",
+    "calc-p-geometry",
+    "calc-b-distance",
+    "phys-m-angles",
+    "calc-p-exponents",
+    "calc-d-radians",
+    "calc-log-function",
+    "calc-log-laws",
+    "calc-log-equations",
+    "calc-exp-function",
+    "calc-number-e"
+   ]
+  },
+  {
+   "id": "rob-f-ode-second",
+   "name": "Solve a linear second-order equation with constant coefficients",
+   "by": [
+    "calc-de-concept",
+    "calc-deriv-trig",
+    "calc-deriv-exp",
+    "calc-deriv-log",
+    "calc-product-rule",
+    "calc-chain-rule",
+    "calc-chain-rule-combo",
+    "calc-power-rule",
+    "calc-deriv-linearity",
+    "calc-deriv-at-point",
+    "calc-tangent-line",
+    "calc-rate-of-change",
+    "calc-limit-intuitive",
+    "calc-fn-concept",
+    "calc-fn-representations",
+    "calc-b-slope",
+    "calc-b-line-eq",
+    "calc-p-linear",
+    "calc-p-fractions",
+    "calc-d-trig-def",
+    "calc-d-trig-values",
+    "calc-p-geometry",
+    "calc-b-distance",
+    "phys-m-angles",
+    "calc-p-exponents",
+    "calc-d-radians",
+    "calc-log-function",
+    "calc-log-laws",
+    "calc-log-equations",
+    "calc-exp-function",
+    "calc-number-e",
+    "calc-higher-derivs",
+    "calc-concavity"
+   ]
+  },
+  {
+   "id": "rob-f-euler-step",
+   "name": "Integrate a differential equation numerically in small steps",
+   "by": [
+    "calc-euler-method"
+   ]
+  },
+  {
+   "id": "rob-f-newton",
+   "name": "Apply Newton's laws to a particle",
+   "by": [
+    "phys-newton-2",
+    "phys-newton-3",
+    "phys-fbd"
+   ]
+  },
+  {
+   "id": "rob-f-work-energy",
+   "name": "Use work, kinetic energy and potential energy",
+   "by": [
+    "calc-work-variable",
+    "phys-kinetic-energy",
+    "phys-grav-pe",
+    "phys-work-energy-theorem"
+   ]
+  },
+  {
+   "id": "rob-f-power",
+   "name": "Calculate mechanical power",
+   "by": [
+    "phys-power",
+    "phys-rot-work-power"
+   ]
+  },
+  {
+   "id": "rob-f-angular-velocity",
+   "name": "Describe rotation about a fixed axis",
+   "by": [
+    "phys-angular-velocity",
+    "phys-angular-accel",
+    "phys-linear-angular"
+   ]
+  },
+  {
+   "id": "rob-f-torque",
+   "name": "Compute the moment of a force",
+   "by": [
+    "phys-torque",
+    "phys-torque-vector"
+   ]
+  },
+  {
+   "id": "rob-f-moment-inertia",
+   "name": "Use moment of inertia and Newton's second law for rotation",
+   "by": [
+    "phys-moment-inertia",
+    "phys-moi-table",
+    "phys-rot-newton-2"
+   ]
+  },
+  {
+   "id": "rob-f-ang-momentum",
+   "name": "Use the angular momentum of a rotating body",
+   "by": [
+    "phys-ang-momentum-particle",
+    "phys-ang-momentum-rigid"
+   ]
+  },
+  {
+   "id": "rob-f-com",
+   "name": "Locate a centre of mass",
+   "by": [
+    "phys-center-of-mass",
+    "phys-cm-motion"
+   ]
+  },
+  {
+   "id": "rob-f-statics",
+   "name": "Solve rigid-body equilibrium",
+   "by": [
+    "phys-rigid-equil-conditions",
+    "phys-rigid-equil-solve"
+   ]
+  },
+  {
+   "id": "rob-f-friction",
+   "name": "Apply the Coulomb model of friction",
+   "by": [
+    "phys-friction-static",
+    "phys-friction-kinetic"
+   ]
+  },
+  {
+   "id": "rob-f-rolling",
+   "name": "Apply the rolling-without-slipping condition",
+   "by": [
+    "phys-rolling-kinematics"
+   ]
+  },
+  {
+   "id": "rob-f-oscillator",
+   "name": "Analyse a mass on a spring with a damper",
+   "by": [
+    "phys-shm-omega",
+    "phys-damped-osc",
+    "phys-forced-resonance"
+   ]
+  },
+  {
+   "id": "rob-f-circuit",
+   "name": "Use voltage, current, resistance and electrical power",
+   "by": [
+    "phys-ohm-law",
+    "phys-electric-power"
+   ]
+  },
+  {
+   "id": "rob-f-dc-motor",
+   "name": "Explain how a direct-current motor turns current into torque",
+   "by": [
+    "phys-loop-torque",
+    "phys-dc-motor"
    ]
   }
  ]

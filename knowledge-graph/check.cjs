@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const g = read(path.join(__dirname, 'graph.json'));
-const PREFIX = { calculus: 'calc', probability: 'prob', physics: 'phys', electrodynamics: 'ed' };
+const PREFIX = { calculus: 'calc', probability: 'prob', physics: 'phys', electrodynamics: 'ed', robotics: 'rob' };
 const problems = [];
 
 const byId = new Map();

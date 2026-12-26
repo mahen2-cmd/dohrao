@@ -27,7 +27,7 @@ f-friction | friction-static, friction-kinetic
 f-rolling | rolling-kinematics
 f-oscillator | shm-omega, damped-osc, forced-resonance
 f-circuit | ohm-law, electric-power
-f-dc-motor | loop-torque, dc-motor, motional-emf
+f-dc-motor | loop-torque, dc-motor
 ang-vel-vector | angular-vector
 wrench | torque-vector
 twist-wrench-power | power, rot-work-power
