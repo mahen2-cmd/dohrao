@@ -1,0 +1,78 @@
+@unit Limits and Derivatives
+
+@chapter 1 | Functions and Limits
+fn-concept | 1.1 | Identify a function, its domain and its range | a-intervals | Treat a function as a rule giving exactly one output for each allowed input.
+fn-representations | 1.1 | Move between the four ways of representing a function | fn-concept | Translate between a description in words, a table, a graph and a formula.
+fn-vertical-line | 1.1 | Apply the vertical line test | fn-representations | Decide whether a curve is the graph of a function.
+fn-domain | 1.1 | Find the domain of a formula | fn-concept, a-inequalities | Exclude inputs that give a zero denominator or an even root of a negative number.
+fn-piecewise | 1.1 | Work with piecewise and absolute-value functions | fn-domain, a-abs | Evaluate and graph a function given by different formulas on different intervals.
+fn-symmetry | 1.1 | Test a function for even or odd symmetry | fn-representations | Use f(-x) to detect symmetry about the y-axis or the origin.
+fn-increasing | 1.1 | Say where a function is increasing or decreasing | fn-representations | Read rising and falling intervals from a graph.
+model-linear | 1.2 | Build a linear model | fn-concept, b-line-eq | Fit a straight line to a situation and interpret its slope and intercept.
+fn-catalog | 1.2 | Recognise polynomial, power, root and rational functions | fn-domain, c-parabola-graph | Know the shapes and basic behaviour of the standard algebraic families.
+fn-trig | 1.2 | Treat sine, cosine and tangent as functions | fn-concept, d-trig-graphs | Use their domains, ranges and periodic behaviour.
+fn-transform | 1.3 | Transform a graph by shifting, stretching and reflecting | fn-catalog | Predict the new graph from changes made inside or outside the function.
+fn-combine | 1.3 | Combine functions by arithmetic | fn-domain | Form sums, differences, products and quotients and find their domains.
+fn-compose | 1.3 | Compose functions | fn-combine | Feed one function into another, and split a complicated function into simpler layers.
+tangent-problem | 1.4 | Estimate the slope of a tangent from secant lines | b-slope, fn-representations | Approach the tangent slope by taking the second point closer and closer.
+velocity-problem | 1.4 | Estimate instantaneous velocity from average velocities | tangent-problem | Shrink the time interval to find the velocity at an instant.
+limit-intuitive | 1.5 | Estimate a limit from a table or graph | tangent-problem, fn-piecewise | Say what value a function approaches near a point, whatever happens at the point itself.
+limit-one-sided | 1.5 | Find one-sided limits | limit-intuitive | Approach from the left or right, and decide whether the two-sided limit exists.
+limit-infinite | 1.5 | Find infinite limits and vertical asymptotes | limit-one-sided, p-rational-expr | Describe unbounded growth near a point and locate vertical asymptotes.
+limit-laws | 1.6 | Apply the limit laws | limit-intuitive, fn-combine | Break the limit of a sum, product, quotient, power or root into simpler limits.
+limit-direct-sub | 1.6 | Evaluate a limit by direct substitution | limit-laws | Plug in for polynomials and for rational functions with non-zero denominator.
+limit-algebra | 1.6 | Evaluate a limit by algebraic simplification | limit-direct-sub, p-rationalize, p-rational-expr | Factor and cancel, or rationalise, to remove a zero-over-zero form.
+limit-squeeze | 1.6 | Apply the squeeze theorem | limit-laws, a-inequalities | Trap a function between two others that share the same limit.
+limit-epsilon-delta | 1.7 | State the precise definition of a limit | limit-intuitive, a-abs | Express "arbitrarily close" with epsilon and delta.
+limit-prove | 1.7 | Prove a limit with epsilon and delta | limit-epsilon-delta, limit-laws | Find a delta that works for every epsilon, for linear and simple quadratic functions.
+continuity-point | 1.8 | Test continuity at a point | limit-one-sided, limit-direct-sub | Check the three conditions and classify removable, jump and infinite discontinuities.
+continuity-interval | 1.8 | Determine where a function is continuous | continuity-point, fn-compose, fn-trig | Use the continuity of the standard families and of their combinations and compositions.
+ivt | 1.8 | Apply the intermediate value theorem | continuity-interval | Show that an equation has a root in an interval.
+
+@chapter 2 | Derivatives
+deriv-at-point | 2.1 | Find the derivative at a point from the definition | limit-algebra, velocity-problem | Evaluate the limit of the difference quotient at a given number.
+tangent-line | 2.1 | Write the equation of a tangent line | deriv-at-point, b-line-eq | Use the derivative as slope together with the point of tangency.
+rate-of-change | 2.1 | Interpret a derivative as a rate of change | deriv-at-point | Give the meaning and units of a derivative in context.
+deriv-function | 2.2 | Find a derivative function from the definition | deriv-at-point | Carry out the limit with x left as a variable.
+deriv-graph | 2.2 | Sketch the derivative from a function's graph | deriv-function, fn-increasing | Turn slopes of the original graph into heights of the derivative graph.
+differentiability | 2.2 | Decide where a function fails to be differentiable | deriv-function, continuity-point, fn-piecewise | Spot corners, jumps and vertical tangents, and know differentiable implies continuous.
+higher-derivs | 2.2 | Find and interpret higher derivatives | deriv-function | Differentiate repeatedly and read the second derivative as acceleration.
+power-rule | 2.3 | Apply the power rule | deriv-function, p-binomial | Differentiate any power of x, including roots and reciprocals.
+deriv-linearity | 2.3 | Differentiate sums and constant multiples | power-rule | Differentiate any polynomial term by term.
+product-rule | 2.3 | Apply the product rule | deriv-linearity | Differentiate a product of two functions.
+quotient-rule | 2.3 | Apply the quotient rule | product-rule, p-rational-expr | Differentiate a ratio of two functions.
+limit-sinx-x | 2.4 | Evaluate limits built on sin x over x | limit-squeeze, fn-trig | Use the basic trigonometric limit to find related limits.
+deriv-trig | 2.4 | Differentiate the trigonometric functions | limit-sinx-x, quotient-rule, d-trig-identities | Know the derivatives of all six trig functions.
+chain-rule | 2.5 | Apply the chain rule | fn-compose, deriv-linearity | Differentiate a function of a function, working from the outside in.
+chain-rule-combo | 2.5 | Combine the chain rule with other rules | chain-rule, deriv-trig | Differentiate nested products, quotients, powers and trig functions.
+implicit-diff | 2.6 | Differentiate implicitly | chain-rule-combo, c-circle | Find dy/dx from an equation that is not solved for y.
+implicit-second | 2.6 | Find a second derivative implicitly | implicit-diff, higher-derivs | Differentiate again and substitute the first derivative.
+rates-science | 2.7 | Apply rates of change in the sciences | rate-of-change, higher-derivs, deriv-linearity | Model velocity and acceleration, density, current, reaction rate and marginal cost.
+related-rates | 2.8 | Solve related-rates problems | implicit-diff, rate-of-change, p-geometry | Link quantities by an equation, differentiate in time and solve for the unknown rate.
+linear-approx | 2.9 | Approximate with a tangent line | tangent-line, chain-rule | Use the linearisation of a function near a point to estimate values.
+differentials | 2.9 | Use differentials to estimate change and error | linear-approx | Estimate how an input error propagates to the output.
+
+@chapter 3 | Applications of Differentiation
+extrema-def | 3.1 | Distinguish absolute and local extreme values | continuity-interval, fn-increasing | Identify maxima and minima and know when the extreme value theorem guarantees them.
+critical-numbers | 3.1 | Find critical numbers | extrema-def, differentiability, chain-rule-combo | Locate points where the derivative is zero or does not exist.
+closed-interval-method | 3.1 | Find absolute extrema on a closed interval | critical-numbers | Compare values at critical numbers and endpoints.
+rolle | 3.2 | Apply Rolle's theorem | extrema-def, differentiability | Show a horizontal tangent exists between two equal function values.
+mvt | 3.2 | Apply the mean value theorem | rolle, tangent-problem | Find where the instantaneous rate equals the average rate over an interval.
+mvt-consequences | 3.2 | Use consequences of the mean value theorem | mvt | Show a function with zero derivative is constant, and bound how much a function can change.
+inc-dec-test | 3.3 | Find intervals of increase and decrease | mvt, critical-numbers, a-inequalities | Use the sign of the first derivative.
+first-deriv-test | 3.3 | Classify extrema with the first derivative test | inc-dec-test | Use a sign change of the derivative to identify a local maximum or minimum.
+concavity | 3.3 | Find concavity and inflection points | inc-dec-test, higher-derivs | Use the sign of the second derivative.
+second-deriv-test | 3.3 | Classify extrema with the second derivative test | concavity | Use the second derivative's sign at a critical number.
+limit-at-infinity | 3.4 | Interpret limits at infinity and horizontal asymptotes | limit-infinite, limit-laws | Describe a function's end behaviour.
+limit-infinity-compute | 3.4 | Calculate limits at infinity | limit-at-infinity, limit-algebra | Divide by the highest power for rational and root expressions, including infinite limits at infinity.
+limit-infinity-precise | 3.4 | State precise definitions of limits involving infinity | limit-at-infinity, limit-epsilon-delta | Write and use the formal definitions.
+curve-sketch | 3.5 | Sketch a curve using calculus | first-deriv-test, second-deriv-test, limit-infinity-compute, fn-symmetry | Combine domain, intercepts, symmetry, asymptotes, extrema and concavity.
+slant-asymptote | 3.5 | Find a slant asymptote | curve-sketch, p-poly-division | Use division to find the line a rational function approaches.
+graph-technology | 3.6 | Combine calculus with graphing technology | curve-sketch | Choose viewing windows that reveal all features and study families of curves.
+optimization-setup | 3.7 | Set up an optimisation problem | closed-interval-method, p-geometry | Turn a description into a function of one variable with its domain.
+optimization-solve | 3.7 | Solve an optimisation problem | optimization-setup, first-deriv-test | Find the best value and justify that it is the absolute extreme.
+optimization-business | 3.7 | Optimise cost, revenue and profit | optimization-solve, rates-science | Use marginal analysis to maximise profit.
+newton-method | 3.8 | Approximate a root with Newton's method | tangent-line, ivt | Iterate with tangent lines and recognise when the method fails.
+antiderivative | 3.9 | Find a general antiderivative | deriv-trig, mvt-consequences | Reverse the basic derivative formulas, including the arbitrary constant.
+antideriv-initial | 3.9 | Find a particular antiderivative from given conditions | antiderivative | Use initial values to fix the constants.
+rectilinear-motion | 3.9 | Recover position from acceleration or velocity | antideriv-initial, rates-science | Antidifferentiate twice with initial position and velocity.

@@ -2144,7 +2144,7 @@ async function logOut() {
   render();
 }
 
-/** The signed-in user's name, opening Admin and the physics graph (for admins), Export backup on phones, and Log out. */
+/** The signed-in user's name, opening Admin and the knowledge graphs (for admins), Export backup on phones, and Log out. */
 function accountMenu() {
   const name = account?.name ?? 'Account';
   const el = h(
@@ -2156,8 +2156,9 @@ function accountMenu() {
       { class: 'menu-items', onclick: () => el.removeAttribute('open') },
       account?.username && h('div', { class: 'menu-who' }, h('b', null, account.name), h('span', null, account.username)),
       account?.role === 'admin' && h('a', { href: '#/admin' }, icon('shield'), 'Admin'),
-      // A page of its own beside the app (see physics-graph/), so it opens in a new tab.
+      // Pages of their own beside the app (see physics-graph/ and calculus-graph/), so they open in a new tab.
       account?.role === 'admin' && h('a', { href: 'physics-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Physics graph'),
+      account?.role === 'admin' && h('a', { href: 'calculus-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Calculus graph'),
       h('button', { class: 'phone-only', type: 'button', onclick: exportBackup }, icon('download'), 'Export backup'),
       h('a', { href: '#/reminders' }, icon('bell'), 'Reminders'),
       h('a', { href: '#/help' }, icon('help'), 'How it works'),
