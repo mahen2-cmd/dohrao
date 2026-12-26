@@ -1,0 +1,44 @@
+# Which calculus-graph skills cover each physics Mathematics skill in more detail.
+# Format: physics skill id | calculus skill ids (comma separated)
+# build.cjs copies these onto the physics skills; check.cjs fails if any id does not exist.
+# Physics maths skills with no calculus counterpart are simply left out
+# (m-sci-notation, m-proportion, m-angles, m-sine-cosine-law, m-complex).
+
+m-arith | p-fractions
+m-exponents | p-exponents
+m-linear-eq | p-linear
+m-rearrange | p-linear
+m-simultaneous | p-systems
+m-quadratic | p-quadratic
+m-graph-line | b-slope, b-line-eq
+m-functions | fn-concept, fn-representations
+m-binomial | p-binomial, binomial-series
+m-geometry | p-geometry
+m-pythagoras | p-geometry, b-distance
+m-radians | d-radians
+m-trig-ratios | d-trig-def
+m-inverse-trig | inverse-trig
+m-trig-unit-circle | d-trig-def, d-trig-values
+m-trig-identities | d-trig-identities
+m-small-angle | limit-sinx-x, linear-approx
+m-trig-graphs | d-trig-graphs, fn-transform
+m-exp | exp-function, number-e
+m-log | log-function, log-laws, log-equations
+m-limits | limit-intuitive
+m-deriv | deriv-at-point, tangent-line, rate-of-change
+m-deriv-rules | power-rule, deriv-linearity
+m-second-deriv | higher-derivs, concavity
+m-chain-rule | product-rule, chain-rule, chain-rule-combo
+m-deriv-trig-exp | deriv-trig, deriv-exp, deriv-log
+m-extrema | critical-numbers, first-deriv-test, second-deriv-test
+m-antideriv | antiderivative
+m-definite-int | riemann-sum, integral-area-interpret, ftc-2
+m-int-techniques | substitution, integral-exp, integral-1-x
+m-int-sum | volume-slicing, work-variable
+m-multi-int | double-general, triple-integral, cylindrical
+m-partial | partial-deriv
+m-gradient | gradient
+m-line-surface-int | line-integral-vector, flux
+m-de-first | exp-growth-de, separable
+m-de-shm | de-concept
+m-probability | pdf, pdf-mean

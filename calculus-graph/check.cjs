@@ -62,6 +62,30 @@ if (!problems.some(p => p.startsWith('cycle'))) {
   var ancCount = g.nodes.map(n => [ancestors(n.id).size, n.id]).sort((a, b) => b[0] - a[0]);
 }
 
+// Pointers into the other knowledge graphs: every one must name a skill that exists there, by its current name.
+const pointing = g.nodes.filter(n => n.related !== undefined);
+const others = new Map();
+const otherGraph = key => {
+  if (!others.has(key)) {
+    const file = path.join(__dirname, '..', `${key}-graph`, 'graph.json');
+    others.set(key, fs.existsSync(file) ? new Map(JSON.parse(fs.readFileSync(file, 'utf8')).nodes.map(n => [n.id, n])) : null);
+    if (!others.get(key)) problems.push(`skills point into the ${key} graph, but ${key}-graph/graph.json is missing`);
+  }
+  return others.get(key);
+};
+let pointers = 0;
+for (const n of pointing) {
+  if (!Array.isArray(n.related) || !n.related.length) { problems.push(`${n.id}: related is not a non-empty list`); continue; }
+  for (const r of n.related) {
+    pointers++;
+    if (!g.related || !g.related[r.graph]) { problems.push(`${n.id}: points into "${r.graph}", which the graph does not describe`); continue; }
+    const other = otherGraph(r.graph);
+    if (!other) continue;
+    if (!other.has(r.id)) problems.push(`${n.id}: points to ${r.graph} skill "${r.id}", which does not exist`);
+    else if (other.get(r.id).name !== r.name) problems.push(`${n.id}: ${r.graph} skill "${r.id}" has been renamed; run build.cjs again`);
+  }
+}
+
 // Coverage of the book: every chapter present, and which sections have no skill.
 const covered = new Set(g.nodes.map(n => n.section));
 const missingSections = [];
@@ -87,4 +111,5 @@ console.log(`Starting points (no prerequisites): ${roots.length} -> ${roots.map(
 console.log(`End points (nothing builds on them): ${g.nodes.filter(n => !hasChild.has(n.id)).length}`);
 console.log(`Longest prerequisite chain: ${Math.max(...depth.values()) + 1} skills deep`);
 console.log(`Most prerequisites overall: ${ancCount.slice(0, 3).map(([c, id]) => `${id} (${c})`).join(', ')}`);
+console.log(`Pointers into other graphs (${Object.keys(g.related || {}).join(', ') || 'none'}): ${pointers}, from ${pointing.length} skills.`);
 console.log(`Book sections with no skill of their own (${missingSections.length}): ${missingSections.join(', ') || 'none'}`);

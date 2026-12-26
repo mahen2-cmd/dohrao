@@ -1,0 +1,116 @@
+@unit Descriptive Statistics
+
+@chapter 1 | Introduction to Statistics
+stat-purpose | 1.1 | Say what statistics is for | | Describe statistics as the art of learning from data.
+data-collection | 1.2 | Plan how data are collected and described | stat-purpose | Explain why treatment and control groups are chosen at random, and what descriptive statistics does.
+inferential-idea | 1.3 | Explain inference and probability models | data-collection | Say why drawing conclusions from data needs assumptions about chance.
+population-sample | 1.4 | Distinguish a population from a sample | inferential-idea | Explain why a sample must be representative and how random selection achieves that.
+stat-history | 1.5 | Outline the history of statistics | stat-purpose | Trace the subject from state record-keeping to modern inference.
+
+@chapter 2 | Descriptive Statistics
+data-types | 2.1 | Recognise the kind of data in a data set | population-sample | Tell numerical from categorical data and single values from pairs.
+freq-table | 2.2 | Build a frequency table and graph | data-types, f-arith | Count how often each value occurs and show it as a line, bar or frequency-polygon graph.
+rel-freq | 2.2 | Use relative frequencies and pie charts | freq-table | Turn counts into proportions of the whole.
+histogram | 2.2 | Group data and draw a histogram | rel-freq | Choose class intervals and plot frequencies as adjoining bars.
+ogive | 2.2 | Plot cumulative frequencies | histogram | Draw and read a cumulative frequency (ogive) plot.
+stem-leaf | 2.2 | Make a stem-and-leaf plot | freq-table | Organise small and medium data sets while keeping every value visible.
+sample-mean | 2.3 | Calculate a sample mean | freq-table, f-sigma | Average the data, directly or from a frequency table.
+mean-linear | 2.3 | Find the mean after shifting and scaling data | sample-mean | Use the effect of adding a constant and multiplying by a constant.
+sample-median | 2.3 | Find the sample median and mode | freq-table | Find the middle value and the most frequent value, and compare them with the mean.
+sample-variance | 2.3 | Calculate sample variance and standard deviation | sample-mean, f-exponents | Measure spread about the mean, dividing by one less than the sample size.
+variance-shortcut | 2.3 | Use the shortcut and scaling rules for variance | sample-variance, mean-linear | Compute variance from the sum of squares and see how it changes under shifting and scaling.
+percentiles | 2.3 | Find sample percentiles and quartiles | sample-median | Locate the value below which a given share of the data falls.
+box-plot | 2.3 | Draw a box plot | percentiles | Summarise a data set by its quartiles, range and interquartile range.
+chebyshev-data | 2.4 | Apply Chebyshev's inequality to data | sample-variance, f-inequalities | Bound the share of data lying more than k standard deviations from the mean.
+normal-data | 2.5 | Recognise a normal data set and use the empirical rule | histogram, chebyshev-data, sample-median | Use the 68-95-99.7 rule for bell-shaped data and describe skew and bimodality.
+scatter | 2.6 | Draw a scatter diagram of paired data | data-types, f-functions | Plot pairs of values to look for a relationship.
+sample-correlation | 2.6 | Calculate the sample correlation coefficient | scatter, sample-variance | Measure how closely paired data follow a straight line.
+correlation-properties | 2.6 | Interpret a correlation coefficient | sample-correlation | Use its range from -1 to 1 and its invariance to scaling, and separate association from causation.
+lorenz | 2.7 | Draw a Lorenz curve | ogive, percentiles | Plot the share of total income earned by the lowest-earning fraction of a population.
+gini | 2.7 | Calculate a Gini index | lorenz, f-integral | Measure inequality as the area between the Lorenz curve and the line of equality.
+r-descriptive | 2.8 | Summarise data with R | variance-shortcut, histogram, sample-correlation | Use R commands for means, variances, correlations and plots.
+
+@unit Probability
+
+@chapter 3 | Elements of Probability
+prob-interpret | 3.1 | Interpret a probability | inferential-idea | Compare the long-run-frequency view with the personal-belief view.
+sample-space | 3.2 | Describe a sample space and events | prob-interpret, f-sets | List all possible outcomes of an experiment and treat events as sets of outcomes.
+event-algebra | 3.3 | Combine events with unions, intersections and complements | sample-space | Use Venn diagrams and De Morgan's laws.
+axioms | 3.4 | State the axioms of probability | event-algebra | Give the three rules every assignment of probabilities must obey.
+prob-rules | 3.4 | Use the complement and addition rules | axioms | Find the probability of "not A" and of "A or B".
+odds | 3.4 | Convert between probability and odds | prob-rules | Express a probability as the ratio of chances for to chances against.
+equally-likely | 3.5 | Find probabilities with equally likely outcomes | prob-rules | Divide the number of favourable outcomes by the total number.
+counting-principle | 3.5 | Apply the basic principle of counting | equally-likely | Multiply the number of choices at each stage.
+permutations | 3.5 | Count ordered arrangements | counting-principle, f-factorial | Count the ways to arrange objects in a row.
+combinations | 3.5 | Count unordered selections | permutations | Use binomial coefficients to count ways of choosing a group.
+counting-probability | 3.5 | Solve probability problems by counting | combinations | Handle committees, card hands and shared birthdays.
+conditional-prob | 3.6 | Calculate a conditional probability | prob-rules | Find the probability of one event given that another has occurred.
+multiplication-rule | 3.6 | Apply the multiplication rule | conditional-prob | Find the probability that several events all occur by chaining conditional probabilities.
+total-probability | 3.7 | Apply the law of total probability | multiplication-rule | Split an event according to whether a second event occurs.
+bayes | 3.7 | Apply Bayes' formula | total-probability | Reverse a conditional probability.
+bayes-updating | 3.7 | Update a belief with new evidence | bayes | Go from prior to posterior probability, as for a medical test result.
+independence | 3.8 | Test whether two events are independent | multiplication-rule | Check whether knowing one event changes the probability of the other.
+independence-many | 3.8 | Use independence of several events | independence | Find the reliability of systems of components in series and in parallel.
+
+@chapter 4 | Random Variables and Expectation
+rv-concept | 4.1 | Define a random variable | sample-space, f-functions | Attach a number to each outcome of an experiment.
+cdf | 4.1 | Use a cumulative distribution function | rv-concept, prob-rules | Get the probability of any interval from the distribution function.
+rv-discrete | 4.2 | Work with a probability mass function | cdf, f-sigma | Describe a discrete random variable by the probability of each value.
+rv-continuous | 4.2 | Work with a probability density function | cdf, f-integral | Find probabilities as areas under a density and relate density to distribution function.
+joint-discrete | 4.3 | Use a joint probability mass function | rv-discrete, conditional-prob | Describe two discrete random variables together and find each one's marginal distribution.
+joint-continuous | 4.3 | Use a joint probability density function | joint-discrete, rv-continuous, f-double-int | Find probabilities by double integration and recover marginal densities.
+rv-independent | 4.3 | Test random variables for independence | joint-continuous, independence | Check whether the joint distribution factors into the marginals.
+conditional-dist | 4.3 | Find a conditional distribution | joint-continuous | Find the distribution of one random variable given the value of another.
+expectation-discrete | 4.4 | Calculate the expected value of a discrete random variable | rv-discrete | Take the probability-weighted average of the possible values.
+expectation-continuous | 4.4 | Calculate the expected value of a continuous random variable | expectation-discrete, rv-continuous, f-improper | Integrate value times density.
+expectation-function | 4.5 | Find the expected value of a function of a random variable | expectation-continuous | Average g(X) directly without first finding its distribution.
+expectation-linear | 4.5 | Use linearity of expectation for one variable | expectation-function | Find the expected value of aX + b.
+expectation-sum | 4.5 | Find the expected value of a sum | expectation-linear, joint-continuous | Add expected values, whether or not the variables are independent.
+variance-rv | 4.6 | Calculate the variance of a random variable | expectation-function, sample-variance | Use the mean of the square minus the square of the mean, and the rule for aX + b.
+covariance | 4.7 | Calculate a covariance | variance-rv, expectation-sum | Measure how two random variables vary together.
+variance-sum | 4.7 | Find the variance of a sum | covariance, rv-independent | Add variances for independent variables and include covariances otherwise.
+correlation-rv | 4.7 | Calculate the correlation of two random variables | covariance | Scale covariance to a number between -1 and 1.
+mgf | 4.8 | Use a moment generating function | expectation-function, f-deriv | Get moments by differentiating at zero.
+mgf-sums | 4.8 | Use moment generating functions for sums | mgf, rv-independent | Multiply the functions of independent variables to identify the distribution of their sum.
+markov | 4.9 | Apply Markov's inequality | expectation-continuous, f-inequalities | Bound the chance that a non-negative variable is large using only its mean.
+chebyshev-rv | 4.9 | Apply Chebyshev's inequality | markov, variance-rv, chebyshev-data | Bound the chance of being far from the mean using only the variance.
+wlln | 4.9 | State the weak law of large numbers | chebyshev-rv, variance-sum | Explain why an average of many independent values settles near the mean.
+
+@unit Distributions
+
+@chapter 5 | Special Random Variables
+bernoulli | 5.1 | Use a Bernoulli random variable | variance-rv | Model a single trial that succeeds with probability p.
+binomial-pmf | 5.1 | Calculate binomial probabilities | bernoulli, combinations, independence-many | Find the chance of k successes in n independent trials.
+binomial-moments | 5.1 | Find the mean and variance of a binomial | binomial-pmf, variance-sum | Treat it as a sum of independent Bernoulli variables.
+binomial-compute | 5.1 | Compute the binomial distribution function | binomial-pmf | Build cumulative probabilities recursively or with R.
+poisson-pmf | 5.2 | Calculate Poisson probabilities | rv-discrete, f-exp-series | Model counts of rare events with a single rate parameter.
+poisson-moments | 5.2 | Find the mean and variance of a Poisson | poisson-pmf, mgf | Show both equal the rate parameter.
+poisson-approx | 5.2 | Approximate a binomial by a Poisson | poisson-pmf, binomial-pmf, f-limits | Use it when there are many trials each with a small success probability.
+poisson-sum | 5.2 | Add independent Poisson variables | poisson-moments, mgf-sums | Show the sum is again Poisson, and compute probabilities with R.
+hypergeometric | 5.3 | Use the hypergeometric distribution | binomial-moments | Model sampling without replacement and relate it to the binomial.
+uniform-rv | 5.4 | Use a uniform random variable | rv-continuous, variance-rv | Model a value equally likely to fall anywhere in an interval.
+normal-rv | 5.5 | Describe a normal random variable | mgf, normal-data, f-improper | Use the bell-shaped density with its mean and variance parameters.
+standardize | 5.5 | Standardise a normal variable and use the normal table | normal-rv, expectation-linear | Convert to a standard normal to find any normal probability.
+normal-percentiles | 5.5 | Find percentiles of the standard normal | standardize | Find the value cut off by a given upper-tail probability.
+normal-sum | 5.5 | Add independent normal variables | normal-rv, mgf-sums | Show a sum of independent normals is normal, with means and variances added.
+exponential-rv | 5.6 | Use an exponential random variable | rv-continuous, variance-rv, f-improper | Model waiting times with a constant rate.
+memoryless | 5.6 | Use the memoryless property | exponential-rv, conditional-prob | Show the remaining wait does not depend on how long one has already waited.
+exponential-min | 5.6 | Find the distribution of the smallest of several exponentials | memoryless, rv-independent | Show the minimum is exponential with the rates added.
+poisson-process | 5.6 | Model events with a Poisson process | exponential-rv, poisson-pmf, independence-many | Link Poisson counts in an interval to exponential gaps between events.
+pareto | 5.6 | Use the Pareto distribution | exponential-rv, f-log | Model heavy-tailed quantities such as incomes.
+gamma-dist | 5.7 | Use the gamma distribution | exponential-rv, mgf-sums, f-int-parts | Describe the waiting time for several events, using the gamma function.
+chi-square | 5.8 | Use the chi-square distribution | gamma-dist, standardize | Describe a sum of squared standard normals and read its percentiles.
+t-dist | 5.8 | Use the t-distribution | chi-square | Describe a standard normal divided by the root of a scaled chi-square.
+f-dist | 5.8 | Use the F-distribution | chi-square | Describe a ratio of two scaled chi-squares.
+logistic-dist | 5.9 | Use the logistic distribution | rv-continuous, f-log | Work with its S-shaped distribution function.
+r-distributions | 5.10 | Compute distribution values with R | binomial-compute, normal-percentiles, t-dist | Use R's functions for probabilities and percentiles of the standard distributions.
+
+@chapter 6 | Distributions of Sampling Statistics
+sample-as-rv | 6.1 | Treat a sample as independent random variables | population-sample, rv-independent | Model data as draws from one distribution and define a statistic.
+sample-mean-dist | 6.2 | Find the mean and variance of the sample mean | sample-as-rv, variance-sum, sample-mean | Show its variance shrinks in proportion to the sample size.
+clt | 6.3 | Apply the central limit theorem | sample-mean-dist, normal-sum, wlln | Approximate a sum of many independent variables by a normal.
+normal-approx-binomial | 6.3 | Approximate a binomial by a normal | clt, binomial-moments | Use the normal curve, with a continuity correction, for large numbers of trials.
+clt-sample-mean | 6.3 | Approximate the distribution of a sample mean | clt | Find probabilities for an average and judge how large a sample is needed.
+sample-variance-dist | 6.4 | Find the expected value of the sample variance | sample-as-rv, variance-shortcut, variance-rv | Show the sample variance is centred on the population variance.
+normal-sampling | 6.5 | Use the sampling distributions for a normal population | sample-mean-dist, sample-variance-dist, t-dist, normal-sum | Use the normal mean, the chi-square variance, their independence, and the t statistic.
+finite-population | 6.6 | Analyse sampling from a finite population | hypergeometric, normal-approx-binomial | Find the distribution of a sample proportion.

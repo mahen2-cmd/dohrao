@@ -1,0 +1,8 @@
+# Which probability-graph skills take a calculus skill's probability content further.
+# Format: calculus skill id | probability skill ids (comma separated)
+# build.cjs copies these onto the skills; check.cjs fails if any id does not exist.
+
+pdf | rv-continuous, cdf
+pdf-mean | expectation-continuous, exponential-rv
+normal-dist | normal-rv, standardize
+joint-probability | joint-continuous, rv-independent, expectation-sum

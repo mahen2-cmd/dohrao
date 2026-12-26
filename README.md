@@ -434,6 +434,7 @@ scripts/            the voice setup, the audio pre-cacher, and the one-off move 
 deploy/             the server setup, deploy script, systemd unit, Caddyfile and runbook
 physics-graph/      a map of physics skills and their prerequisites, served at /physics-graph/ (its own README)
 calculus-graph/     the same for calculus, served at /calculus-graph/ (its own README)
+probability-graph/  the same for probability and statistics, served at /probability-graph/ (its own README)
 tests/              tests for the scheduler, the store, the importers and the server
 ```
 

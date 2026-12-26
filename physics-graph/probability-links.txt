@@ -1,0 +1,18 @@
+# Which probability-graph skills cover the probability and statistics behind a physics skill.
+# Format: physics skill id | probability skill ids (comma separated)
+# build.cjs copies these onto the physics skills; check.cjs fails if any id does not exist.
+
+m-probability | sample-mean, rv-continuous, expectation-continuous
+m-graph-line | scatter, least-squares
+sig-figs | sample-variance, ci-concept
+kinetic-temperature | expectation-function
+mean-free-path | exponential-rv, poisson-process
+maxwell-boltzmann | rv-continuous, expectation-function, normal-rv
+entropy-microscopic | equally-likely, counting-principle, combinations
+wave-particle-duality | prob-interpret
+uncertainty-photon | variance-rv
+uncertainty-matter | variance-rv
+wave-function-qm | rv-continuous, expectation-continuous
+box-probability | rv-continuous
+hydrogen-probability | joint-continuous, expectation-continuous
+half-life | exponential-rv, memoryless, poisson-process

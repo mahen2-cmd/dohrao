@@ -21,6 +21,7 @@ Double-click `index.html`. It needs no internet and no server.
 | `source/*.txt` | Where the skills are written, one per line. Edit these. |
 | `build.cjs` | Turns `source/` into `graph.json` and `graph-data.js`. Stops if there is a loop or an unknown id, and drops any link a longer chain already implies. |
 | `check.cjs` | Checks `graph.json` on its own: no loops, no broken links, only direct prerequisites, every chapter present. |
+| `calculus-links.txt`, `probability-links.txt` | Which skills in the calculus and probability graphs cover a skill here in more detail. The page links to them; the build and check fail if one does not exist. |
 | `index.html` | The viewer. |
 
 ## Change the graph

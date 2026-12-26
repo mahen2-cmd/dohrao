@@ -1,0 +1,48 @@
+@unit Statistical Inference
+
+@chapter 7 | Parameter Estimation
+estimator-concept | 7.1 | Distinguish an estimator from an estimate | sample-as-rv | Separate the rule for using data (a random variable) from the number it produces.
+likelihood | 7.2 | Write a likelihood function | estimator-concept, f-log | Express the chance of the observed data as a function of the unknown parameter, and take its log.
+mle-method | 7.2 | Find a maximum likelihood estimator | likelihood, f-optimize | Choose the parameter value that makes the observed data most likely.
+mle-bernoulli-poisson | 7.2 | Estimate a Bernoulli or Poisson parameter by maximum likelihood | mle-method, binomial-moments, poisson-moments | Show the estimator is the sample proportion or the sample mean.
+mle-normal | 7.2 | Estimate the mean and variance of a normal population by maximum likelihood | mle-method, normal-rv, f-partial | Maximise over both parameters at once.
+mle-uniform | 7.2 | Estimate the range of a uniform distribution by maximum likelihood | mle-method, uniform-rv | Handle a case where the maximum is not found by differentiating.
+mle-life | 7.2 | Estimate a life distribution by maximum likelihood | mle-method, exponential-rv | Estimate an exponential mean lifetime from observed lifetimes.
+ci-concept | 7.3 | Interpret a confidence interval | estimator-concept, normal-percentiles, sample-mean-dist | Explain what "95 percent confidence" does and does not mean.
+ci-mean-known | 7.3 | Find a confidence interval for a normal mean with known variance | ci-concept, normal-sum | Build a two-sided interval round the sample mean from normal percentiles.
+ci-one-sided | 7.3 | Find a one-sided confidence bound | ci-mean-known | Give an upper or lower bound that holds with stated confidence.
+ci-sample-size | 7.3 | Choose a sample size for a required interval width | ci-mean-known | Work back from the precision wanted to the number of observations.
+ci-mean-unknown | 7.3 | Find a confidence interval for a normal mean with unknown variance | ci-mean-known, normal-sampling | Replace the normal percentile with a t percentile and the variance with its estimate.
+prediction-interval | 7.3 | Find a prediction interval for a future observation | ci-mean-unknown | Bound the next value, rather than the mean, with stated confidence.
+ci-variance | 7.3 | Find a confidence interval for a normal variance | ci-concept, normal-sampling | Use chi-square percentiles.
+ci-two-means | 7.4 | Estimate a difference of two normal means with known variances | ci-mean-known | Build an interval for the difference from two independent samples.
+ci-two-means-pooled | 7.4 | Estimate a difference of two means with a pooled variance | ci-two-means, ci-mean-unknown | Combine the two sample variances when the population variances are equal but unknown.
+ci-proportion | 7.5 | Find an approximate confidence interval for a proportion | ci-mean-known, normal-approx-binomial | Use the normal approximation for a Bernoulli mean.
+ci-proportion-size | 7.5 | Choose a sample size for estimating a proportion | ci-proportion, ci-sample-size | Use a pilot sample or the worst case to guarantee a margin of error.
+ci-exponential | 7.6 | Find a confidence interval for an exponential mean | ci-concept, chi-square, mle-life | Use the chi-square distribution of a scaled sum of exponentials.
+mse | 7.7 | Evaluate an estimator by its mean square error | estimator-concept, variance-rv | Measure the average squared distance between estimator and parameter.
+unbiased | 7.7 | Find the bias of an estimator | mse | Split mean square error into variance plus squared bias, and recognise unbiased estimators.
+combine-estimators | 7.7 | Combine independent unbiased estimators | unbiased, variance-sum | Weight each in inverse proportion to its variance.
+bayes-estimator | 7.8 | Find a Bayes estimator | mle-method, conditional-dist, bayes-updating | Treat the parameter as random with a prior and estimate it by its posterior mean.
+bayes-conjugate | 7.8 | Find Bayes estimators for Bernoulli and normal data | bayes-estimator, mle-normal, mle-bernoulli-poisson | Work with a uniform or beta prior for a proportion and a normal prior for a mean.
+
+@chapter 8 | Hypothesis Testing
+hypothesis-concept | 8.1 | State a null and an alternative hypothesis | estimator-concept | Turn a claim about a population into a statement about a parameter.
+significance-level | 8.2 | Set a significance level and critical region | hypothesis-concept, cdf | Distinguish type I from type II errors and fix the chance of wrongly rejecting.
+z-test | 8.3 | Test a normal mean with known variance | significance-level, ci-mean-known | Reject when the standardised sample mean is too far from the claimed value.
+p-value | 8.3 | Calculate and interpret a p-value | z-test | Find the smallest significance level at which the data reject the hypothesis.
+power-oc | 8.3 | Find the power of a test | z-test | Compute the chance of accepting when the hypothesis is false, and read an operating characteristic curve.
+test-sample-size | 8.3 | Choose a sample size for a required power | power-oc | Control both kinds of error at once.
+one-sided-test | 8.3 | Carry out a one-sided test | z-test | Test a hypothesis that the mean is at most, or at least, a stated value.
+t-test | 8.3 | Carry out a t-test for a mean | p-value, one-sided-test, ci-mean-unknown | Test a normal mean when the variance must be estimated.
+two-sample-z | 8.4 | Test equality of two means with known variances | z-test, ci-two-means | Compare two independent samples with a normal test statistic.
+two-sample-t | 8.4 | Test equality of two means with a pooled t-test | two-sample-z, t-test, ci-two-means-pooled | Compare two samples with unknown but equal variances.
+welch | 8.4 | Test equality of two means with unequal unknown variances | two-sample-t | Use an approximate test when the variances cannot be pooled.
+paired-t | 8.4 | Carry out a paired t-test | t-test | Test before-and-after or matched data by working with the differences.
+variance-test | 8.5 | Test a hypothesis about a normal variance | significance-level, ci-variance | Use a chi-square test statistic.
+f-test-variances | 8.5 | Test equality of two variances | variance-test, f-dist | Compare two sample variances by their ratio.
+proportion-test | 8.6 | Test a proportion with the binomial distribution | p-value, binomial-compute | Find an exact p-value for a claimed success probability.
+proportion-test-normal | 8.6 | Test a proportion with the normal approximation | proportion-test, normal-approx-binomial | Use a normal test statistic for large samples.
+two-proportions | 8.6 | Test equality of two proportions | proportion-test, hypergeometric | Apply the Fisher-Irwin test, conditioning on the total number of successes.
+poisson-test | 8.7 | Test the mean of a Poisson distribution | p-value, poisson-sum | Find a p-value from the Poisson distribution of the total count.
+two-poisson | 8.7 | Compare two Poisson means | poisson-test, proportion-test | Condition on the total count to reduce the problem to a binomial test.

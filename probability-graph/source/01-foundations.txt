@@ -1,0 +1,36 @@
+# Format: id | section | skill name | prerequisite ids (comma separated) | short description
+# Lines starting with @unit / @chapter set the unit and chapter for the skills below them.
+# Foundations are the maths the book assumes; most are covered in detail in the calculus graph
+# (see ../calculus-links.txt).
+
+@unit Foundations
+
+@chapter F1 | Algebra and notation
+f-arith | F1 | Work with fractions, proportions and percentages | | Convert between fractions, decimals and percentages and compare proportions.
+f-exponents | F1 | Use powers and roots | f-arith | Apply the exponent rules and take square roots.
+f-inequalities | F1 | Work with inequalities and absolute values | f-arith | Solve simple inequalities and read an absolute value as a distance.
+f-sigma | F1 | Read and write sigma notation | f-arith | Express sums compactly, split them and pull out constants.
+f-functions | F1 | Read function notation and graphs | f-arith | Treat one quantity as a function of another and read values from its graph.
+f-lines | F1 | Work with the equation of a straight line | f-functions | Use slope and intercept.
+f-systems | F1 | Solve simultaneous linear equations | f-lines | Find several unknowns from the same number of equations.
+f-log | F1 | Use exponential and logarithmic functions | f-exponents, f-functions | Work with e to a power and natural logs, and use the log rules.
+
+@chapter F2 | Sets and counting notation
+f-sets | F2 | Use set notation | | Describe collections with elements, subsets, unions, intersections and complements.
+f-factorial | F2 | Evaluate factorials | f-arith | Compute and simplify ratios of factorials.
+
+@chapter F3 | Calculus
+f-limits | F3 | Evaluate simple limits | f-functions | Find what an expression approaches as a variable grows large or shrinks to zero.
+f-deriv | F3 | Differentiate standard functions | f-limits, f-log | Differentiate powers, exponentials and logs, with the product and chain rules.
+f-optimize | F3 | Find a maximum or minimum with derivatives | f-deriv | Set a derivative to zero and confirm which kind of turning point it is.
+f-partial | F3 | Take partial derivatives | f-optimize | Differentiate in one variable at a time and set them all to zero to optimise.
+f-integral | F3 | Evaluate definite integrals | f-deriv | Find the area under a curve with an antiderivative, using substitution where needed.
+f-int-parts | F3 | Integrate by parts | f-integral | Integrate products such as x times an exponential.
+f-improper | F3 | Evaluate integrals over an infinite range | f-int-parts | Take a limit to integrate out to infinity.
+f-double-int | F3 | Evaluate double integrals | f-integral | Integrate over a region of the plane, one variable at a time.
+f-geometric-series | F3 | Sum a geometric series | f-sigma, f-limits | Use the common ratio to add finitely or infinitely many terms.
+f-exp-series | F3 | Use the power series for the exponential | f-geometric-series, f-factorial, f-log | Recognise the sum of x to the n over n factorial as e to the x.
+
+@chapter F4 | Matrices
+f-matrix | F4 | Multiply and transpose matrices | f-systems, f-sigma | Carry out matrix arithmetic and write a system of equations in matrix form.
+f-matrix-inverse | F4 | Solve a matrix equation with an inverse | f-matrix | Use the inverse of a square matrix to solve a linear system.

@@ -1,0 +1,56 @@
+@unit Regression and Analysis of Variance
+
+@chapter 9 | Regression
+regression-model | 9.1 | Set up a simple linear regression model | scatter, f-lines, expectation-linear, estimator-concept | Describe a response as a straight-line function of an input plus random error.
+least-squares | 9.2 | Find the least squares estimators | regression-model, f-partial | Choose the line that minimises the sum of squared vertical distances.
+ls-distribution | 9.3 | Find the distribution of the least squares estimators | least-squares, normal-sum, unbiased | Show they are unbiased and normal when the errors are normal, and find their variances.
+ss-residual | 9.3 | Estimate the error variance from the residuals | ls-distribution, chi-square | Use the sum of squared residuals, which follows a scaled chi-square.
+slope-inference | 9.4 | Test and estimate the slope | ss-residual, t-test | Test whether the input matters at all and give a confidence interval for the slope.
+regression-to-mean | 9.4 | Recognise regression to the mean | slope-inference | Explain why extreme values tend to be followed by less extreme ones.
+intercept-inference | 9.4 | Find a confidence interval for the intercept | ss-residual, ci-mean-unknown | Use the t-distribution of the estimated intercept.
+mean-response | 9.4 | Estimate the mean response at a given input | slope-inference, intercept-inference | Give a confidence interval for the height of the true line.
+predict-response | 9.4 | Find a prediction interval for a future response | mean-response, prediction-interval | Allow for both the uncertainty in the line and the scatter of a new observation.
+r-squared | 9.5 | Calculate the coefficient of determination | ss-residual, sample-correlation | Find the share of variation explained by the input and relate it to the correlation.
+residual-analysis | 9.6 | Assess a regression model from its residuals | ss-residual, normal-data | Plot standardised residuals to check for a straight line and constant spread.
+transform-linear | 9.7 | Transform a relationship to a straight line | least-squares, f-log | Take logs to fit exponential and power-law relationships.
+weighted-ls | 9.8 | Fit a line by weighted least squares | least-squares, mle-normal | Give less weight to observations with larger error variance.
+polynomial-regression | 9.9 | Fit a polynomial regression | least-squares, f-systems | Solve the normal equations for a curve.
+multiple-regression | 9.10 | Fit a multiple linear regression | polynomial-regression, f-matrix-inverse | Estimate the coefficients of several inputs in matrix form.
+multiple-inference | 9.10 | Test and estimate coefficients in multiple regression | multiple-regression, slope-inference | Use the residual sum of squares and t statistics for each coefficient.
+multiple-predict | 9.10 | Predict a response in multiple regression | multiple-inference, predict-response | Give confidence and prediction intervals at a new set of inputs.
+dummy-variables | 9.10 | Use dummy variables for categories | multiple-regression | Code a yes-or-no characteristic as a 0-1 input.
+logistic-regression | 9.11 | Fit a logistic regression for a binary response | multiple-regression, logistic-dist, odds, mle-method | Model the log-odds of success as a linear function of the inputs.
+
+@chapter 10 | Analysis of Variance
+anova-purpose | 10.1 | Say what analysis of variance is for | two-sample-t | Compare the means of more than two groups in a single test.
+anova-overview | 10.2 | Explain the idea behind analysis of variance | anova-purpose, f-dist | Compare two estimates of the variance, one of which is valid only if the means are equal.
+one-way-ss | 10.3 | Calculate between-group and within-group sums of squares | anova-overview, variance-shortcut | Split total variation into the part between groups and the part within them.
+one-way-test | 10.3 | Carry out a one-way analysis of variance | one-way-ss, f-test-variances | Test equality of several means with an F statistic.
+anova-r | 10.3 | Run an analysis of variance in R | one-way-test, r-descriptive | Use R to produce the sums of squares and the p-value.
+multiple-comparisons | 10.3 | Compare pairs of means after an analysis of variance | one-way-test, ci-two-means-pooled | Build simultaneous confidence intervals for all pairwise differences.
+one-way-unequal | 10.3 | Carry out a one-way analysis with unequal sample sizes | one-way-test | Adjust the sums of squares when groups differ in size.
+two-factor-model | 10.4 | Set up a two-factor model and estimate its parameters | one-way-test | Describe each cell mean as a grand mean plus a row effect plus a column effect.
+two-factor-test | 10.5 | Test for row and column effects | two-factor-model | Use row, column and error sums of squares to test each factor.
+interaction | 10.6 | Test for interaction between two factors | two-factor-test | Use repeated observations per cell to test whether the effects simply add.
+
+@unit Categorical and Nonparametric Methods
+
+@chapter 11 | Goodness of Fit Tests and Categorical Data Analysis
+gof-purpose | 11.1 | Say what a goodness of fit test is for | hypothesis-concept, rv-discrete | Test whether data come from a stated probability model.
+chi-square-gof | 11.2 | Carry out a chi-square goodness of fit test | gof-purpose, chi-square, p-value | Compare observed counts with the expected counts in each category.
+gof-simulation | 11.2 | Find a goodness of fit p-value by simulation | chi-square-gof | Simulate the test statistic when counts are too small for the chi-square approximation.
+gof-estimated | 11.3 | Test goodness of fit with estimated parameters | chi-square-gof, mle-bernoulli-poisson | Reduce the degrees of freedom by one for each parameter estimated.
+contingency-independence | 11.4 | Test independence in a contingency table | gof-estimated, joint-discrete | Test whether two classifications of a population are related.
+contingency-fixed | 11.5 | Test homogeneity when the marginal totals are fixed | contingency-independence | Apply the same test when sample sizes for each group are set in advance.
+ks-test | 11.6 | Carry out a Kolmogorov-Smirnov test | gof-purpose, rv-continuous, p-value | Compare the empirical distribution function of continuous data with a claimed one.
+
+@chapter 12 | Nonparametric Hypothesis Tests
+nonparametric-idea | 12.1 | Explain when a nonparametric test is needed | t-test | Test hypotheses without assuming a particular form for the distribution.
+sign-test | 12.2 | Carry out a sign test for a median | nonparametric-idea, proportion-test, sample-median | Count the values above the claimed median and use the binomial.
+sign-test-paired | 12.2 | Apply the sign test to paired data | sign-test, paired-t | Test for a difference using only the signs of the paired differences.
+signed-rank | 12.3 | Carry out a signed rank test | sign-test | Use the ranks of the distances from the claimed centre as well as their signs.
+signed-rank-normal | 12.3 | Approximate the signed rank test with a normal | signed-rank, clt | Use the mean and variance of the statistic for larger samples.
+rank-sum | 12.4 | Carry out a rank sum test for two samples | nonparametric-idea, two-sample-t | Test whether two samples come from the same distribution using the ranks of one sample.
+rank-sum-normal | 12.4 | Approximate the rank sum test with a normal | rank-sum, clt | Use the mean and variance of the rank sum, or simulation, for larger samples.
+kruskal-wallis | 12.4 | Test equality of several distributions with ranks | rank-sum, one-way-test, chi-square-gof | Apply the Kruskal-Wallis test to more than two samples.
+runs-test | 12.5 | Carry out a runs test for randomness | nonparametric-idea, combinations, p-value | Count runs of like values to test whether data arrive in random order.

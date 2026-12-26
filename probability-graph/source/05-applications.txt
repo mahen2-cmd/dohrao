@@ -1,0 +1,51 @@
+@unit Applied Methods
+
+@chapter 13 | Quality Control
+qc-idea | 13.1 | Distinguish chance variation from assignable causes | normal-data, significance-level | Explain what it means for a process to be in control.
+xbar-chart | 13.2 | Build an X-bar control chart | qc-idea, sample-mean-dist, standardize | Plot subgroup averages against three-sigma limits.
+xbar-chart-unknown | 13.2 | Set control limits when the mean and variance are unknown | xbar-chart, sample-variance-dist | Estimate the limits from the subgroup data themselves.
+s-chart | 13.3 | Build an S control chart | xbar-chart-unknown, chi-square | Monitor the spread of a process through subgroup standard deviations.
+p-chart | 13.4 | Build a control chart for the fraction defective | xbar-chart, normal-approx-binomial | Monitor the proportion of faulty items.
+c-chart | 13.5 | Build a control chart for the number of defects | xbar-chart, poisson-moments | Monitor Poisson counts of flaws.
+moving-average-chart | 13.6 | Build a moving-average control chart | xbar-chart | Detect small shifts by averaging the most recent subgroups.
+ewma-chart | 13.6 | Build an exponentially weighted moving-average chart | moving-average-chart, f-geometric-series | Weight recent subgroups more heavily than older ones.
+cusum-chart | 13.6 | Build a cumulative sum control chart | moving-average-chart | Accumulate deviations from the target to detect a sustained shift.
+
+@chapter 14 | Life Testing
+life-testing-idea | 14.1 | Say what life testing is for | exponential-rv, estimator-concept | Estimate how long items last from tests that may be stopped early.
+hazard-rate | 14.2 | Find a hazard rate function | life-testing-idea, conditional-prob, f-deriv | Give the instantaneous failure rate of an item that has survived so far.
+hazard-to-dist | 14.2 | Recover a life distribution from its hazard rate | hazard-rate, f-log | Integrate the hazard rate to get the survival probability, and recognise increasing and decreasing failure rates.
+life-stop-rth | 14.3 | Estimate mean life when testing stops at the r-th failure | mle-life, exponential-min, ci-exponential | Use the total time on test for estimates, intervals and tests.
+life-sequential | 14.3 | Estimate mean life from sequential testing | life-stop-rth, poisson-process | Replace each failed item at once and treat failures as a Poisson process.
+life-fixed-time | 14.3 | Estimate mean life when testing stops at a fixed time | life-stop-rth | Handle a random number of failures by the stopping time.
+life-bayes | 14.3 | Estimate a failure rate by the Bayesian approach | life-stop-rth, bayes-estimator, gamma-dist | Update a gamma prior for the rate with the test results.
+life-two-sample | 14.4 | Compare the mean lives of two kinds of item | life-stop-rth, f-test-variances | Test equality of two exponential means with an F statistic.
+weibull | 14.5 | Use the Weibull distribution in life testing | hazard-to-dist, mle-method | Model lifetimes whose failure rate rises or falls with age.
+weibull-ls | 14.5 | Estimate Weibull parameters by least squares | weibull, transform-linear | Take logs twice to turn the survival function into a straight line.
+
+@chapter 15 | Simulation, Bootstrap Statistical Methods, and Permutation Tests
+simulation-idea | 15.1 | Say what simulation is for | wlln, sample-as-rv | Estimate a quantity that is hard to calculate by generating random outcomes.
+random-numbers | 15.2 | Use random numbers | simulation-idea, uniform-rv | Treat computer-generated values as independent uniform draws on the unit interval.
+monte-carlo | 15.2 | Estimate an expected value by Monte Carlo simulation | random-numbers, expectation-function | Average a function of many simulated values.
+bootstrap | 15.3 | Estimate the accuracy of an estimator with the bootstrap | monte-carlo, mse | Resample from the data themselves to approximate a variance or mean square error.
+bootstrap-ci | 15.3 | Find a bootstrap confidence interval | bootstrap, ci-concept | Use resampled values of a statistic to bracket a parameter.
+permutation-test | 15.4 | Carry out a permutation test | monte-carlo, p-value, permutations | Find a p-value by treating every ordering of the data as equally likely.
+permutation-normal | 15.4 | Approximate a permutation test with a normal | permutation-test, clt | Use the mean and variance of the test statistic under random ordering.
+permutation-two-sample | 15.4 | Carry out a two-sample permutation test | permutation-test, rank-sum | Test whether two samples share a distribution by reshuffling group labels.
+generate-discrete | 15.5 | Generate a discrete random variable | random-numbers, rv-discrete | Turn a random number into a value with a given mass function.
+inverse-transform | 15.6 | Generate a continuous random variable by inverse transform | generate-discrete, exponential-rv | Apply the inverse of the distribution function to a random number.
+generate-normal | 15.6 | Generate a normal random variable | inverse-transform, normal-rv, joint-continuous | Produce standard normals from pairs of random numbers.
+simulation-runs | 15.7 | Decide how many simulation runs are needed | monte-carlo, ci-mean-unknown | Stop when the confidence interval for the estimate is narrow enough.
+
+@chapter 16 | Machine Learning and Big Data
+ml-idea | 16.1 | Say what machine learning estimates | estimator-concept, data-types | Predict an outcome for a new case from many past cases with known characteristics.
+late-flight | 16.2 | Estimate a probability from matching past cases | ml-idea, conditional-prob, ci-proportion | Use the share of earlier cases with the same characteristics, and see why exact matches run out.
+naive-bayes | 16.3 | Apply the naive Bayes approach | late-flight, bayes, independence-many | Treat characteristics as independent given the outcome to combine their evidence.
+naive-bayes-variant | 16.3 | Apply a variation of naive Bayes | naive-bayes | Relax the independence assumption for part of the characterising vector.
+knn | 16.4 | Estimate a probability from the k nearest neighbours | late-flight, f-exponents | Use the past cases closest to the new one under a chosen distance.
+knn-weighted | 16.4 | Weight neighbours by distance | knn | Let closer cases count for more.
+knn-component | 16.4 | Weight the components of a distance | knn-weighted | Let more informative characteristics count for more.
+assess-predictors | 16.5 | Compare prediction methods on held-out data | naive-bayes, knn, mse | Score each method's probabilities against what actually happened.
+knn-quantitative | 16.6 | Use nearest neighbour rules with quantitative characteristics | knn, standardize | Scale numerical characteristics before measuring distance.
+logistic-ml | 16.6 | Predict a probability with logistic regression | logistic-regression, assess-predictors | Fit a logistic model to quantitative characterising vectors.
+bandit | 16.7 | Choose among options with unknown success probabilities | ml-idea, bayes-conjugate, random-numbers | Balance trying options against using the best so far by sampling from each posterior.

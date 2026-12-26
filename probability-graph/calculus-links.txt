@@ -1,0 +1,30 @@
+# Which calculus-graph skills cover each skill here in more detail.
+# Format: skill id | calculus skill ids (comma separated)
+# build.cjs copies these onto the skills; check.cjs fails if any id does not exist.
+# Skills with no calculus counterpart are simply left out (f-sets, f-factorial, f-matrix, f-matrix-inverse).
+
+f-arith | p-fractions
+f-exponents | p-exponents
+f-inequalities | a-inequalities, a-abs
+f-sigma | e-sigma
+f-functions | fn-concept, fn-representations
+f-lines | b-slope, b-line-eq
+f-systems | p-systems
+f-log | exp-function, log-function, log-laws
+f-limits | limit-intuitive, limit-infinity-compute, e-as-limit
+f-deriv | power-rule, product-rule, chain-rule, deriv-exp, deriv-log
+f-optimize | critical-numbers, second-deriv-test
+f-partial | partial-deriv
+f-integral | ftc-2, substitution, integral-exp
+f-int-parts | parts
+f-improper | improper-infinite
+f-double-int | iterated-integral, double-general
+f-geometric-series | geometric-series
+f-exp-series | maclaurin-standard
+
+# Probability topics that the calculus book also touches.
+gini | area-between-x
+rv-continuous | pdf
+expectation-continuous | pdf-mean
+joint-continuous | joint-probability
+normal-rv | normal-dist
