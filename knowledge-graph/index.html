@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Knowledge graph: calculus, probability and physics</title>
+<title>Knowledge graph: calculus, probability, physics and electrodynamics</title>
 <style>
 :root {
   --ground: #f6f2e8; --surface: #fffdf7; --sunk: #ebe5d6; --wash: #f0ebde;
@@ -146,7 +146,7 @@ details details summary { font-size: 13.5px; padding: 7px 4px; }
 </header>
 <main>
   <div id="stage">
-    <canvas id="c" aria-label="Map of calculus, probability and physics skills and their prerequisites"></canvas>
+    <canvas id="c" aria-label="Map of calculus, probability, physics and electrodynamics skills and their prerequisites"></canvas>
     <div id="banner"><span id="bannerText"></span><button id="bannerBtn">Show whole map</button></div>
     <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zfit" class="txt" aria-label="Fit everything on screen">FIT</button></div>
     <canvas id="mini" aria-label="Overview"></canvas>
@@ -589,7 +589,7 @@ function renderPanel() {
   body.innerHTML = h; body.scrollTop = 0;
 }
 function introHtml() {
-  let h = '<div class="intro"><h2>What do I need to learn first?</h2><p class="desc">Calculus, probability and statistics, and physics in one map. Every box is one skill. A line means \u201clearn the left one before the right one\u201d, and lines cross from one subject into another.</p>' +
+  let h = '<div class="intro"><h2>What do I need to learn first?</h2><p class="desc">Calculus, probability and statistics, physics, and electrodynamics in one map. Every box is one skill. A line means \u201clearn the left one before the right one\u201d, and lines cross from one subject into another.</p>' +
     '<ol class="steps"><li>Pick a skill: click it on the map, search above, or browse below.</li><li>Its whole chain of prerequisites lights up, numbered in the order to learn them, whichever subject they belong to.</li><li>Use <b>Show only this path</b> to hide everything else, or the subject buttons above to hide a subject.</li></ol></div>';
   for (const s of G.subjects) {
     h += '<h3>' + esc(s.name) + ' <em>' + nodes.filter(n => n.subject === s.id).length + ' skills</em></h3>';
@@ -603,7 +603,7 @@ function introHtml() {
       h += '</details>';
     }
   }
-  h += '<p class="hint" style="margin-top:16px">' + G.merged.length + ' skills taught in two books appear once, and ' + G.replaced.length + ' summary maths skills have been replaced by the calculus and probability skills they stand for. ' + esc(G.source) + '</p>';
+  h += '<p class="hint" style="margin-top:16px">' + G.merged.length + ' skills taught in two books appear once, and ' + G.replaced.length + ' summary skills, a book\u2019s own recap of what it assumes, have been replaced by the skills of an earlier subject that they stand for. ' + esc(G.source) + '</p>';
   return h;
 }
 body.addEventListener('click', e => {

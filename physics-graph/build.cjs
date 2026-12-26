@@ -102,6 +102,7 @@ for (const n of nodes) {
 const LINKS = [
   { graph: 'calculus', title: 'Calculus knowledge graph' },
   { graph: 'probability', title: 'Probability and statistics knowledge graph' },
+  { graph: 'electrodynamics', title: 'Electrodynamics knowledge graph' },
 ];
 const related = {};
 let linked = 0;
