@@ -139,6 +139,7 @@ const ICONS = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
   logout: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/>',
   shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
+  graph: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>',
   key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
   share: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M18 8v6M15 11h6"/>',
@@ -2143,7 +2144,7 @@ async function logOut() {
   render();
 }
 
-/** The signed-in user's name, opening Admin (for admins), Export backup on phones, and Log out. */
+/** The signed-in user's name, opening Admin and the physics graph (for admins), Export backup on phones, and Log out. */
 function accountMenu() {
   const name = account?.name ?? 'Account';
   const el = h(
@@ -2155,6 +2156,8 @@ function accountMenu() {
       { class: 'menu-items', onclick: () => el.removeAttribute('open') },
       account?.username && h('div', { class: 'menu-who' }, h('b', null, account.name), h('span', null, account.username)),
       account?.role === 'admin' && h('a', { href: '#/admin' }, icon('shield'), 'Admin'),
+      // A page of its own beside the app (see physics-graph/), so it opens in a new tab.
+      account?.role === 'admin' && h('a', { href: 'physics-graph/', target: '_blank', rel: 'noopener' }, icon('graph'), 'Physics graph'),
       h('button', { class: 'phone-only', type: 'button', onclick: exportBackup }, icon('download'), 'Export backup'),
       h('a', { href: '#/reminders' }, icon('bell'), 'Reminders'),
       h('a', { href: '#/help' }, icon('help'), 'How it works'),
