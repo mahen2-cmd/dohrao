@@ -356,6 +356,27 @@ test('the Portuguese knowledge graph is served, with no skill resting on a highe
   assert.ok(graph.nodes.every((n) => n.prerequisites.every((p) => level.get(p) <= level.get(n.id))));
 });
 
+test('the electrodynamics knowledge graph is served, pointing into the calculus and physics graphs', async (t) => {
+  const { port } = await start(t);
+  const page = await call(port, 'GET', 'electrodynamics-graph/');
+  assert.equal(page.status, 200);
+  assert.match(page.text, /<title>Electrodynamics knowledge graph<\/title>/);
+  assert.equal((await call(port, 'GET', 'electrodynamics-graph')).status, 301);
+  assert.equal((await call(port, 'GET', 'electrodynamics-graph/source/02-electrostatics.txt')).status, 404);
+  assert.equal((await call(port, 'GET', 'electrodynamics-graph/graph-data.js')).status, 200);
+  const graph = JSON.parse((await call(port, 'GET', 'electrodynamics-graph/graph.json')).text);
+  assert.ok(graph.nodes.length > 300);
+  const ids = new Set(graph.nodes.map((n) => n.id));
+  assert.ok(graph.nodes.every((n) => n.prerequisites.every((p) => ids.has(p))));
+  // Every pointer names a skill that the other graph really has.
+  for (const other of ['calculus', 'physics']) {
+    const theirs = new Set(JSON.parse((await call(port, 'GET', `${other}-graph/graph.json`)).text).nodes.map((n) => n.id));
+    const pointers = graph.nodes.flatMap((n) => (n.related || []).filter((r) => r.graph === other));
+    assert.ok(pointers.length > 30);
+    assert.ok(pointers.every((r) => theirs.has(r.id)));
+  }
+});
+
 test('phones can add the app to the home screen with a proper icon', async (t) => {
   const { port } = await start(t);
   const page = (await call(port, 'GET', '')).text;

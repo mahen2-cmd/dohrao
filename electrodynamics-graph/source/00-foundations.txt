@@ -1,0 +1,48 @@
+# Format: id | section | skill name | prerequisite ids (comma separated) | short description
+# Lines starting with @unit / @chapter set the unit and chapter for the skills below them.
+# Foundations are what the book assumes: calculus, and a first course in physics.
+# calculus-links.txt and physics-links.txt point each one at the graph that teaches it.
+
+@unit Foundations
+
+@chapter FM | Single-variable calculus
+f-algebra | FM | Manipulate algebra and trigonometry fluently | | Rearrange formulas, simplify expressions and use the standard trigonometric identities without hesitation.
+f-explog | FM | Use exponential, logarithmic and hyperbolic functions | f-algebra | Work with e to a power, natural logs, and sinh and cosh as combinations of exponentials.
+f-derivative | FM | Differentiate functions of one variable | f-explog | Apply the power, product, quotient and chain rules to polynomial, trigonometric and exponential functions.
+f-integral | FM | Integrate functions of one variable | f-derivative | Find antiderivatives of standard functions and evaluate definite integrals between limits.
+f-int-techniques | FM | Integrate by substitution and by parts | f-integral | Change the variable of integration, or trade a derivative from one factor to another, to reach a known integral.
+
+@chapter FV | Several variables
+f-partial | FV | Take partial derivatives | f-derivative | Differentiate a function of several variables with respect to one of them while holding the others fixed.
+f-multi-chain | FV | Apply the chain rule with several variables | f-partial | Differentiate a function whose arguments themselves depend on other variables, adding one term per argument.
+f-multiple-int | FV | Evaluate double and triple integrals | f-int-techniques, f-partial | Integrate over an area or a volume one variable at a time, with the correct limits.
+f-polar | FV | Use plane polar coordinates | f-algebra | Locate a point by distance and angle, and convert to and from x and y.
+f-linear-systems | FV | Solve simultaneous equations and use matrices and determinants | f-algebra | Solve a small set of linear equations, multiply a matrix into a column, and expand a three-by-three determinant.
+
+@chapter FD | Series, complex numbers and differential equations
+f-complex | FD | Use complex numbers and Euler's formula | f-explog | Write a complex number by modulus and phase, and replace sines and cosines by complex exponentials.
+f-taylor | FD | Expand a function in a Taylor series | f-derivative | Approximate a function near a point by the first few terms of its power series.
+f-binomial | FD | Use the binomial expansion for a small quantity | f-taylor | Replace (1 + x) to a power by its leading terms when x is much less than one.
+f-ode-first | FD | Solve a first-order differential equation | f-int-techniques | Separate variables or use an integrating factor to find a function from its rate of change.
+f-ode-second | FD | Solve a linear second-order equation with constant coefficients | f-ode-first, f-complex | Find the exponential or sinusoidal solutions and fit the two constants to the starting conditions.
+
+@chapter FP | Mechanics
+f-newton | FP | Apply Newton's laws of motion | f-derivative | Relate the net force on a body to its acceleration and pair every force with its reaction.
+f-work-energy | FP | Use work, kinetic energy and potential energy | f-newton, f-integral | Compute work as force integrated along a path and use energy conservation for conservative forces.
+f-momentum | FP | Use momentum and its conservation | f-newton | Relate force to rate of change of momentum and conserve total momentum for an isolated system.
+f-circular | FP | Analyse circular motion | f-newton | Relate speed, radius and centripetal force for a body moving in a circle.
+f-torque-angmom | FP | Use torque and angular momentum | f-momentum | Compute torque and angular momentum about a point and relate one to the rate of change of the other.
+f-oscillator | FP | Analyse simple, damped and driven oscillators | f-newton, f-ode-second | Find natural frequency, decay rate and the steady response to a sinusoidal driving force.
+
+@chapter FE | Introductory electricity and magnetism
+f-charge-field | FE | Describe charge, Coulomb's force and the electric field at an introductory level | f-newton | Know that like charges repel with an inverse-square force and that a field is force per unit charge.
+f-intro-potential | FE | Use voltage and electric potential energy at an introductory level | f-charge-field, f-work-energy | Treat potential difference as work per unit charge and follow a charge gaining or losing energy.
+f-circuits | FE | Analyse simple circuits with current, resistance and capacitance | f-intro-potential | Use current as charge per unit time, Ohm's law, the loop and junction rules and Q = CV.
+f-intro-magnetism | FE | Describe magnetic fields and forces at an introductory level | f-charge-field | Know that currents make magnetic fields, that moving charges feel a sideways force, and use the right-hand rule.
+f-intro-induction | FE | Describe electromagnetic induction at an introductory level | f-intro-magnetism, f-circuits | Know that a changing magnetic flux drives a current whose direction opposes the change.
+
+@chapter FW | Waves, optics and relativity
+f-waves | FW | Describe a travelling sinusoidal wave | f-partial | Use amplitude, wavelength, frequency, wave number and speed, and write the wave as a function of position and time.
+f-standing | FW | Superpose waves and describe reflection and standing waves | f-waves | Add waves point by point, and describe what a pulse does on reaching a fixed or free end.
+f-intro-optics | FW | Apply the laws of reflection and refraction | f-waves | Use equal angles on reflection, Snell's law and the index of refraction for a ray at a surface.
+f-intro-relativity | FW | Describe time dilation and length contraction at an introductory level | f-newton | Know the two postulates and that moving clocks run slow and moving rods shorten by the factor gamma.

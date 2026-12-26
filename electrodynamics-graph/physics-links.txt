@@ -1,0 +1,94 @@
+# Which physics-graph skills give the first-course version of a skill here.
+# Format: skill id | physics skill ids (comma separated)
+# build.cjs copies these onto the skills; check.cjs fails if any id does not exist.
+
+f-complex | m-complex
+f-newton | newton-2, newton-3
+f-work-energy | work-energy-theorem, conservative-forces, energy-general
+f-momentum | momentum, momentum-cons
+f-circular | ucm-accel, circ-dynamics
+f-torque-angmom | torque-vector, ang-momentum-particle, ang-momentum-cons
+f-oscillator | shm-xva, damped-osc, forced-resonance
+f-charge-field | charge-concept, coulomb-law, efield-def
+f-intro-potential | potential-def, epe-point
+f-circuits | current-def, ohm-law, kirchhoff-rules, capacitance-def
+f-intro-magnetism | magnetism-basics, magnetic-force-charge, b-straight-wire
+f-intro-induction | faraday-law, lenz-law
+f-waves | wave-k-omega, wave-function
+f-standing | superposition, wave-reflection, standing-string
+f-intro-optics | law-of-reflection, refractive-index, snell-law
+f-intro-relativity | relativity-postulates, time-dilation, length-contraction
+coulomb-law | coulomb-law
+efield-discrete | efield-superposition
+efield-line | efield-continuous
+field-lines | field-lines
+eflux | eflux-calc
+gauss-integral | gauss-law
+gauss-sphere | gauss-sphere
+gauss-cylinder | gauss-cylinder
+gauss-plane | gauss-plane
+potential-def | potential-from-field
+field-from-potential | potential-gradient
+potential-continuous | potential-continuous
+energy-point-charges | epe-system
+energy-field | efield-energy-density
+conductor-properties | conductor-charges
+capacitance | cap-parallel-plate, cap-geometries
+capacitor-energy | cap-energy
+dipole-torque | dipole-torque
+dipole-field | dipole-field
+bound-charges | induced-charge-model
+displacement-d | gauss-dielectric
+capacitor-dielectric | dielectric
+lorentz-force | magnetic-force-charge
+cyclotron-motion | cyclotron-motion, helical-motion
+line-current | force-on-wire
+biot-savart | biot-savart
+b-straight-wire | b-straight-wire
+b-loop-axis | b-loop
+force-between-wires | force-parallel-wires
+ampere-law | ampere-law
+ampere-wire | ampere-conductor
+ampere-solenoid | ampere-solenoid
+magnetic-material-types | magnetic-materials
+mag-dipole-torque | loop-torque
+ohm-law-local | drift-velocity, resistivity
+resistance-calc | resistance-geometry
+drude-picture | metallic-conduction
+joule-heating | electric-power
+emf-def | emf
+motional-emf | motional-emf
+b-flux | magnetic-flux
+motional-energy | slidewire-energy
+faraday-law | faraday-law
+lenz-law | lenz-law
+induced-efield | induced-efield
+mutual-inductance | mutual-inductance
+self-inductance | self-inductance
+rl-circuit | rl-circuit
+magnetic-energy-circuit | inductor-energy
+magnetic-energy-field | bfield-energy-density
+displacement-current | displacement-current
+maxwell-equations | maxwell-equations
+poynting-vector | poynting
+wave-equation-1d | wave-equation, wave-speed-string
+sinusoidal-wave | wave-function
+string-reflection | wave-reflection
+wave-polarization | polarization-concept
+em-wave-equation | em-wave-concept
+plane-wave | em-plane-wave, em-sinusoidal
+em-wave-energy | em-energy-density, poynting
+em-wave-momentum | radiation-pressure
+wave-linear-media | em-in-matter, refractive-index
+oblique-kinematics | law-of-reflection, snell-law
+brewster | brewster
+dispersion-absorption | dispersion
+electric-dipole-power | scattering
+relativity-principle | relativity-postulates
+simultaneity | simultaneity
+time-dilation | time-dilation
+length-contraction | length-contraction
+lorentz-transformation | lorentz-transform
+velocity-addition | velocity-addition-rel
+rel-energy-momentum | rel-momentum, rel-energy, energy-momentum-relation
+massless-particles | photon-momentum, compton

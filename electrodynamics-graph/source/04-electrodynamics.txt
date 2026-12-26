@@ -1,0 +1,44 @@
+@unit Electrodynamics
+
+@chapter 7 | Electrodynamics
+ohm-law-local | 7.1.1 | Apply Ohm's law for current density | volume-current, lorentz-force, f-circuits | Relate current density to the force per unit charge through the conductivity of the material.
+resistance-calc | 7.1.1 | Calculate the resistance of a conductor from its shape | ohm-law-local, potential-from-field, gauss-cylinder | Find the field and current between two electrodes and take the ratio of potential difference to current.
+steady-current-field | 7.1.1 | Find the field inside a conductor carrying steady current | ohm-law-local, steady-currents, laplace-bvp | Show the charge density inside a uniform conductor is zero, so the potential obeys Laplace's equation.
+drude-picture | 7.1.1 | Explain Ohm's law by collisions of the charge carriers | ohm-law-local, f-newton | Account for a steady drift speed, rather than steady acceleration, from frequent collisions.
+joule-heating | 7.1.1 | Calculate the power dissipated in a resistor | ohm-law-local, work-move-charge | Find the rate at which the field does work on the moving charges, which appears as heat.
+emf-def | 7.1.2 | Define electromotive force | ohm-law-local, curl-e | Take the line integral round a circuit of the force per unit charge, to which only the source contributes.
+motional-emf | 7.1.3 | Calculate a motional emf | emf-def | Find the emf when a wire moves through a magnetic field, from the magnetic force on its charges.
+b-flux | 7.1.3 | Calculate the magnetic flux through a loop | surface-integral, div-b | Integrate the field over any surface spanning the loop, the choice of surface making no difference.
+flux-rule | 7.1.3 | Use the flux rule for a moving loop | motional-emf, b-flux | Get the emf as minus the rate of change of flux through the circuit, with a consistent sign convention.
+motional-energy | 7.1.3 | Identify what does the work in a generator | motional-emf, magnetic-no-work | Trace the energy to whoever pulls the wire, the magnetic force only redirecting it.
+faraday-law | 7.2.1 | State Faraday's law in integral and differential form | flux-rule, stokes-theorem | Recognise that a changing magnetic field induces an electric field whose curl is minus the rate of change of the magnetic field.
+lenz-law | 7.2.1 | Find the direction of an induced current | faraday-law, f-intro-induction | Use the rule that the induced current flows so as to oppose the change in flux.
+induced-efield | 7.2.2 | Find an induced electric field by analogy with Ampere's law | faraday-law, ampere-wire, ampere-solenoid | Exploit symmetry and a suitable loop, with the changing flux playing the part of enclosed current.
+quasistatic | 7.2.2 | Judge when the quasistatic approximation holds | induced-efield | Use magnetostatic formulas for slowly changing currents and say when that breaks down.
+mutual-inductance | 7.2.3 | Calculate a mutual inductance | faraday-law, vector-potential-calc | Find the flux through one loop per unit current in another, and show the result is the same either way round.
+self-inductance | 7.2.3 | Calculate a self-inductance and the back emf | mutual-inductance, lenz-law | Find the flux through a circuit per unit of its own current, and the emf that opposes a change in that current.
+rl-circuit | 7.2.3 | Find how current builds up in a circuit with inductance and resistance | self-inductance, f-ode-first | Solve the first-order equation for the current and identify the time constant.
+magnetic-energy-circuit | 7.2.4 | Find the energy stored in a current-carrying circuit | self-inductance, work-move-charge | Integrate the work done against the back emf while the current is built up.
+magnetic-energy-field | 7.2.4 | Express magnetic energy as an integral over the field | magnetic-energy-circuit, vector-potential, curl-b, vector-int-by-parts | Rewrite the energy as the square of the magnetic field integrated over all space.
+pre-maxwell-inconsistency | 7.3.1 | Show that Ampere's law fails for changing currents | curl-b, faraday-law, continuity-eq, gauss-differential, second-deriv-identities | Take the divergence of each curl equation and find a contradiction with charge conservation.
+displacement-current | 7.3.2 | Add the displacement-current term to Ampere's law | pre-maxwell-inconsistency | Include the rate of change of the electric field as a source of magnetic field, which restores consistency.
+displacement-current-capacitor | 7.3.2 | Apply the displacement current to a charging capacitor | displacement-current, capacitance, ampere-wire | Find the magnetic field between the plates, and show any surface spanning the loop gives the same answer.
+maxwell-equations | 7.3.3 | State Maxwell's equations | displacement-current | Write the four field equations, with the force law and charge conservation, as the complete basis of the subject.
+magnetic-charge | 7.3.4 | Describe how magnetic charge would change Maxwell's equations | maxwell-equations | Add hypothetical magnetic charge and current to make the equations symmetric, and note none has been found.
+polarization-current | 7.3.5 | Account for the current due to changing polarisation | bound-charges, bound-currents, continuity-eq | Add the flow of bound charge that accompanies a time-varying polarisation.
+maxwell-matter | 7.3.5 | Write Maxwell's equations in matter | maxwell-equations, polarization-current, linear-dielectric, linear-magnetic | Express the equations through free charge and free current using the displacement and auxiliary fields.
+bc-electrodynamic | 7.3.6 | Apply the general boundary conditions at an interface | maxwell-matter, bc-dielectric, bc-magnetic-matter | Use the four conditions on the normal and tangential fields that hold even when the fields vary in time.
+rotating-magnet | 7.4 | Analyse the fields and emf of a rotating magnet | motional-emf, faraday-law, field-magnetized-object, magnetic-dipole-field | Work out the electric field and emf that appear when a magnetised conductor spins about its axis.
+
+@chapter 8 | Conservation Laws
+continuity-local | 8.1.1 | Read the continuity equation as the model of a local conservation law | continuity-eq, maxwell-equations | See charge conservation as a density and a flow, a consequence of Maxwell's equations, and the pattern for energy and momentum.
+em-energy-density | 8.1.2 | Write the energy density of the electromagnetic field | energy-field, magnetic-energy-field | Add the electric and magnetic contributions to get the energy stored per unit volume.
+poynting-theorem | 8.1.2 | Derive Poynting's theorem | em-energy-density, continuity-local, lorentz-force, product-rules | Show the work done on charges equals the drop in field energy less the energy flowing out through the surface.
+poynting-vector | 8.1.2 | Calculate the flow of energy with the Poynting vector | poynting-theorem, joule-heating, displacement-current-capacitor | Use the electric field crossed into the magnetic field to follow energy into a heated wire or a charging capacitor.
+third-law-failure | 8.2.1 | Show that Newton's third law fails for moving charges | lorentz-force, maxwell-equations, f-momentum | Find unequal forces between two moving charges and conclude that the fields must carry momentum.
+stress-tensor | 8.2.2 | Write Maxwell's stress tensor | maxwell-equations, lorentz-force, product-rules, vec-transform | Express the force per unit volume on charges through a nine-component array built from the fields.
+stress-tensor-force | 8.2.2 | Calculate a force by integrating the stress tensor over a surface | stress-tensor, poynting-vector, divergence-theorem, gauss-sphere | Find the net force on the charges in a region from the fields on its boundary.
+field-momentum | 8.2.3 | Use the momentum density of the electromagnetic field | stress-tensor-force, third-law-failure | State conservation of momentum with a field momentum density proportional to the Poynting vector.
+static-field-momentum | 8.2.3 | Find the momentum stored in static fields | field-momentum | Compute the momentum carried by crossed static electric and magnetic fields, as in a cable delivering power.
+field-angular-momentum | 8.2.4 | Use the angular momentum of the electromagnetic field | field-momentum, induced-efield, f-torque-angmom | Take position crossed into the momentum density, and use it to account for mechanical rotation when a field is switched off.
+magnetic-work-paradox | 8.3 | Resolve cases where magnetic forces seem to do work | magnetic-no-work, motional-energy, mag-dipole-force | Identify the agent that really supplies the energy when a magnet lifts or moves an object.

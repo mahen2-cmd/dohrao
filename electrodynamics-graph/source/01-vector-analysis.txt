@@ -1,0 +1,48 @@
+@unit Vector Analysis
+
+@chapter 1 | Vector Analysis
+vec-add | 1.1.1 | Add, subtract and scale vectors | f-algebra | Combine arrows head to tail, reverse one to subtract, and stretch one by a number.
+dot-product | 1.1.1 | Take the dot product of two vectors | vec-add | Multiply two vectors to get a number from their lengths and the cosine of the angle between them.
+cross-product | 1.1.1 | Take the cross product of two vectors | vec-add | Multiply two vectors to get a third, perpendicular to both, with size set by the sine of the angle and direction by the right-hand rule.
+vec-components | 1.1.2 | Work with vectors in Cartesian components | vec-add | Write a vector as multiples of the three unit vectors and find its length and direction.
+dot-cross-components | 1.1.2 | Compute dot and cross products from components | vec-components, dot-product, cross-product, f-linear-systems | Sum products of matching components for the dot product and expand a determinant for the cross product.
+triple-scalar | 1.1.3 | Evaluate a scalar triple product | dot-cross-components | Compute A dot (B cross C), read it as the volume of a box, and cycle the three vectors freely.
+triple-vector | 1.1.3 | Simplify a vector triple product | dot-cross-components | Reduce A cross (B cross C) to two dot products with the back-minus-cab rule.
+position-vector | 1.1.4 | Use position and displacement vectors | vec-components | Describe a point by the vector from the origin and a small step by its three coordinate changes.
+separation-vector | 1.1.4 | Use the separation vector from a source point to a field point | position-vector | Form the vector from where a charge sits to where the field is wanted, with its length and unit vector.
+vec-transform | 1.1.5 | Describe how vector components change under a rotation of axes | vec-components, f-linear-systems | Use a rotation matrix on the components and recognise a vector, or a tensor, by how it transforms.
+differential-1d | 1.2.1 | Read a derivative as the change produced by a small step | f-derivative | Interpret df = (df/dx) dx as how fast a function changes when its argument moves a little.
+gradient | 1.2.2 | Compute the gradient of a scalar field | f-partial, vec-components, differential-1d | Assemble the three partial derivatives of a function into a vector.
+gradient-meaning | 1.2.2 | Interpret the gradient geometrically | gradient, dot-product | Read the gradient as pointing along the steepest increase, with the slope in that direction as its size, and find stationary points where it vanishes.
+del-operator | 1.2.3 | Treat del as a vector operator | gradient | Handle the symbol del as a vector of derivatives that can act on a scalar, or dot or cross into a vector field.
+divergence | 1.2.4 | Compute the divergence of a vector field | del-operator, dot-cross-components | Add the three matching partial derivatives of the components to get a scalar.
+divergence-meaning | 1.2.4 | Interpret divergence as spreading out from a point | divergence | Judge from a sketch whether a field has a source, a sink or neither at a point.
+curl | 1.2.5 | Compute the curl of a vector field | del-operator, dot-cross-components | Expand the determinant of del crossed into the field to get a new vector field.
+curl-meaning | 1.2.5 | Interpret curl as swirling about a point | curl | Judge from a sketch whether a field would turn a small paddle wheel, and about which axis.
+product-rules | 1.2.6 | Apply the product rules for gradient, divergence and curl | divergence, curl, triple-vector | Differentiate products of scalar and vector fields using the six standard identities.
+laplacian | 1.2.7 | Compute the Laplacian of a scalar or vector field | divergence, gradient | Take the divergence of the gradient, and apply the same operator to each component of a vector.
+second-deriv-identities | 1.2.7 | Use the identities for second derivatives of fields | laplacian, curl | Know that the curl of a gradient and the divergence of a curl vanish, and rewrite a curl of a curl.
+line-integral | 1.3.1 | Evaluate a line integral of a vector field | f-integral, dot-cross-components, position-vector | Integrate the component of a field along a given path between two points or around a loop.
+surface-integral | 1.3.1 | Evaluate a surface integral of a vector field | f-multiple-int, dot-cross-components | Integrate the component of a field through a surface, choosing the direction of the area element.
+volume-integral | 1.3.1 | Evaluate a volume integral | f-multiple-int, vec-components | Integrate a scalar, or each component of a vector, over a region of space.
+ftc-view | 1.3.2 | Read the fundamental theorem of calculus as a statement about boundaries | f-integral, differential-1d | See that integrating a derivative over a region leaves only the values of the function at the region's edge.
+gradient-theorem | 1.3.3 | Apply the fundamental theorem for gradients | line-integral, gradient, ftc-view | Replace the line integral of a gradient by the difference in the function between the end points.
+path-independence | 1.3.3 | Recognise path-independent line integrals | gradient-theorem | Conclude that the integral of a gradient is the same along every path and zero round a closed loop.
+divergence-theorem | 1.3.4 | Apply the divergence theorem | surface-integral, volume-integral, divergence-meaning, ftc-view | Trade the volume integral of a divergence for the flux of the field through the enclosing surface.
+stokes-theorem | 1.3.5 | Apply Stokes' theorem | line-integral, surface-integral, curl-meaning, ftc-view | Trade the flux of a curl through a surface for the line integral of the field round its edge, with consistent orientation.
+stokes-corollaries | 1.3.5 | Use the consequences of Stokes' theorem | stokes-theorem | Conclude that the flux of a curl depends only on the boundary line and vanishes for a closed surface.
+vector-int-by-parts | 1.3.6 | Integrate by parts with vector fields | product-rules, divergence-theorem, f-int-techniques | Move a derivative from one factor to the other inside a volume integral at the cost of a boundary term.
+spherical-coords | 1.4.1 | Describe points and vectors in spherical coordinates | vec-components, f-polar | Use radius, polar angle and azimuth, with unit vectors that change direction from point to point.
+spherical-elements | 1.4.1 | Integrate with spherical line, area and volume elements | spherical-coords, line-integral, surface-integral, volume-integral | Write the small displacement, patch of sphere and volume cell in spherical coordinates and integrate with them.
+spherical-operators | 1.4.1 | Compute gradient, divergence, curl and Laplacian in spherical coordinates | spherical-coords, laplacian, curl, f-multi-chain | Use the spherical forms of the vector derivatives rather than converting back to x, y and z.
+cylindrical-coords | 1.4.2 | Describe points and vectors in cylindrical coordinates | vec-components, f-polar | Use distance from the axis, azimuth and height, with their unit vectors.
+cylindrical-elements | 1.4.2 | Integrate with cylindrical line, area and volume elements | cylindrical-coords, line-integral, surface-integral, volume-integral | Write the small displacement, surface patch and volume cell in cylindrical coordinates and integrate with them.
+cylindrical-operators | 1.4.2 | Compute gradient, divergence, curl and Laplacian in cylindrical coordinates | cylindrical-coords, laplacian, curl, f-multi-chain | Use the cylindrical forms of the vector derivatives.
+inverse-square-divergence | 1.5.1 | Explain the puzzle in the divergence of an inverse-square field | spherical-operators, spherical-elements, divergence-theorem | Show that the radial inverse-square field has zero divergence away from the origin yet a fixed outward flux, so everything happens at one point.
+delta-1d | 1.5.2 | Use the one-dimensional Dirac delta function | f-integral | Treat an infinitely narrow spike of unit area as a tool that picks out the value of a function at one point under an integral.
+delta-properties | 1.5.2 | Rescale and shift a delta function | delta-1d, f-int-techniques | Handle a delta function of a scaled or shifted argument, and judge two delta expressions equal by their effect inside an integral.
+delta-3d | 1.5.3 | Use the three-dimensional delta function | delta-1d, volume-integral | Multiply three one-dimensional spikes to pick out the value of a function at one point of space.
+delta-point-source | 1.5.3 | Write the divergence of an inverse-square field as a delta function | delta-3d, inverse-square-divergence, separation-vector, laplacian | State that the divergence of the inverse-square field, and the Laplacian of one over distance, are delta functions at the source point.
+helmholtz | 1.6.1 | State what information fixes a vector field | divergence-meaning, curl-meaning, second-deriv-identities | Know that a field is determined by its divergence and curl together with suitable conditions far away.
+scalar-potential-theorem | 1.6.2 | Recognise a curl-free field and write it as a gradient | path-independence, stokes-corollaries, second-deriv-identities | Use the equivalent tests for a field with no curl: path independence, zero loop integral and existence of a scalar potential.
+vector-potential-theorem | 1.6.2 | Recognise a divergence-free field and write it as a curl | divergence-theorem, stokes-corollaries, second-deriv-identities | Use the equivalent tests for a field with no divergence: surface independence, zero flux through closed surfaces and existence of a vector potential.
