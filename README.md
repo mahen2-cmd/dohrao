@@ -436,6 +436,7 @@ physics-graph/      a map of physics skills and their prerequisites, served at /
 calculus-graph/     the same for calculus, served at /calculus-graph/ (its own README)
 probability-graph/  the same for probability and statistics, served at /probability-graph/ (its own README)
 knowledge-graph/    the three joined into one map, served at /knowledge-graph/ (its own README)
+portuguese-graph/   a map of Portuguese skills from A1 to C1, served at /portuguese-graph/ (its own README)
 tests/              tests for the scheduler, the store, the importers and the server
 ```
 

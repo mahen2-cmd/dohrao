@@ -1,0 +1,67 @@
+@unit A2 Elementary
+
+@chapter A2-sounds | Sounds and spelling
+open-closed-eo | A2 | Tell open from closed e and o | vowels-oral, accent-marks | Hear and say the difference in avó and avô, sede and sé.
+linking | A2 | Link words in connected speech | s-z-sounds, vowel-reduction | Join a final consonant or vowel to the next word, as in os amigos.
+
+@chapter A2-nouns | Nouns, adjectives and quantities
+plural-ao | A2 | Form plurals of words in -ão | plural-m-l, diphthongs-nasal | Choose among -ões, -ães and -ãos.
+feminine-irregular | A2 | Form irregular feminines | gender-nouns, plural-ao | Use pairs such as ator and atriz, alemão and alemã, and nouns with one form for both.
+comparatives | A2 | Compare two things | adjective-agreement | Use mais ... do que, menos ... do que and tão ... como (or quanto).
+comparatives-irregular | A2 | Use melhor, pior, maior and menor | comparatives | Use the irregular comparatives of bom, mau, grande and pequeno.
+superlative | A2 | Form superlatives | comparatives | Use o mais ... de and the ending -íssimo.
+ordinals | A2 | Use ordinal numbers | numbers-0-100, adjective-agreement | Say primeiro to décimo, with agreement, for floors, dates and order.
+indefinites | A2 | Use alguém, ninguém, nada, tudo, algum and nenhum | muito-pouco, negation-nao | Refer to unspecified people and things.
+double-negation | A2 | Use double negatives | indefinites, adverbs-frequency | Say não ... nada, não ... ninguém, não ... nunca.
+diminutives | A2 | Form and understand diminutives | gender-nouns, plural-regular | Use -inho and -zinho for smallness, affection and softening.
+
+@chapter A2-pronouns | Pronouns
+direct-object-pronouns | A2 | Use direct object pronouns | subject-pronouns, word-order-basic | Replace a noun with o, a, os, as, and use me, te, nos.
+indirect-object-pronouns | A2 | Use indirect object pronouns | direct-object-pronouns, prep-basic | Use me, te, lhe, nos, lhes for the person receiving.
+pronoun-placement-basic | A2 | Place an object pronoun in a simple sentence | direct-object-pronouns, negation-nao | Put it after the verb with a hyphen (PT) or before the verb (BR), and before the verb after não.
+pronoun-lo-no | A2 | Use the forms -lo and -no | pronoun-placement-basic | Change o, a to -lo, -la after r, s, z and to -no, -na after a nasal ending.
+prepositional-pronouns | A2 | Use pronouns after prepositions | prep-basic, subject-pronouns | Use mim, ti, si, ele, and comigo, contigo, connosco (conosco in BR).
+possessive-dele | A2 | Use dele and dela | possessives, contractions-de-em | Avoid the ambiguity of seu by saying o carro dele.
+
+@chapter A2-verbs | Verbs
+stem-change-present | A2 | Conjugate verbs that change in the first person | present-irregular-common | Use durmo, peço, sinto, ouço, perco, conheço.
+preterite-regular | A2 | Conjugate regular verbs in the simple past | present-er-ir | Use the pretérito perfeito: falei, comi, parti.
+preterite-ser-ir | A2 | Use ser and ir in the simple past | preterite-regular, ir-present | Use the shared forms fui, foste, foi, fomos, foram.
+preterite-irregular | A2 | Conjugate the irregular simple past | preterite-ser-ir | Use ter, estar, fazer, dizer, poder, pôr, vir, ver, dar, saber, querer and trazer.
+imperfect-regular | A2 | Conjugate regular verbs in the imperfect | present-er-ir | Use falava, comia, partia.
+imperfect-irregular | A2 | Conjugate the irregular imperfect | imperfect-regular | Use era, tinha, vinha, punha.
+preterite-vs-imperfect | A2 | Choose between the simple past and the imperfect | preterite-irregular, imperfect-irregular | Use one for completed events and the other for background, habits and descriptions.
+imperfect-politeness | A2 | Soften a request with the imperfect | imperfect-regular, modal-basic | Use queria, podia, gostava de.
+imperative-voce | A2 | Give a formal command | present-er-ir, stem-change-present | Use fale, coma, abra and the plural falem, including the negative.
+imperative-tu | A2 | Give an informal command | imperative-voce | Use fala and come for tu, and não fales, não comas in the negative.
+past-participle-regular | A2 | Form regular past participles | present-er-ir | Use -ado and -ido.
+periphrases-basic | A2 | Use acabar de, começar a, costumar and continuar a | present-ar, prep-basic | Say what has just happened, is starting, is usual or is continuing.
+haver-time | A2 | Talk about time with há and desde | haver-existence, preterite-regular | Say how long ago and since when: há dois anos, desde ontem.
+saber-conhecer | A2 | Choose between saber and conhecer | stem-change-present | Use saber for facts and skills, conhecer for people and places.
+ficar-uses | A2 | Use ficar | ser-vs-estar | Use it for location, for becoming and for staying.
+reflexive-placement | A2 | Use reflexive verbs in other tenses | reflexive-present, pronoun-placement-basic, preterite-regular | Place the pronoun correctly: levantei-me, não me levantei.
+
+@chapter A2-sentences | Sentences and small words
+prep-movement | A2 | Use prepositions of movement and transport | ir-present, contractions-a | Tell ir a from ir para, and say de carro, a pé, de avião.
+prep-time | A2 | Use prepositions of time | tell-time, days-dates | Say de manhã, às três, em maio, no verão, até sexta.
+contractions-por | A2 | Contract por with articles | contractions-de-em | Use pelo, pela, pelos, pelas.
+por-para | A2 | Choose between por and para | contractions-por | Use para for destination and purpose, por for cause, route and exchange.
+contractions-demonstrative | A2 | Contract prepositions with demonstratives | demonstratives, contractions-de-em | Use neste, nesse, daquele, nisso, àquele.
+relative-que | A2 | Join sentences with que | word-order-basic, question-words | Make a relative clause: o livro que comprei.
+connectors-sequence | A2 | Order events with connectors | conjunctions-basic, preterite-regular | Use primeiro, depois, então, por isso, quando.
+adverbs-mente | A2 | Form adverbs in -mente | adjective-agreement | Build them from the feminine adjective.
+ja-ainda | A2 | Use já and ainda | preterite-regular, negation-nao | Say already, still and not yet.
+
+@chapter A2-communication | Communication
+narrate-past | A2 | Say what happened | preterite-irregular, connectors-sequence | Tell what you did yesterday or last weekend.
+describe-past-habits | A2 | Describe how things used to be | imperfect-irregular, adverbs-frequency | Talk about your childhood and old habits.
+tell-story | A2 | Tell a short story | preterite-vs-imperfect, narrate-past | Combine background and events.
+give-instructions | A2 | Give instructions and directions | imperative-voce, connectors-sequence, directions-simple | Explain a route or a recipe step by step.
+make-requests-polite | A2 | Make a polite request | imperfect-politeness, indirect-object-pronouns | Ask someone to do something for you.
+compare-things | A2 | Compare people, places and things | comparatives-irregular, superlative | Say which is better, bigger or the best.
+health | A2 | Talk about health | indirect-object-pronouns, estar-present, haver-time | Say what hurts (dói-me a cabeça) and describe symptoms to a doctor.
+travel-transport | A2 | Get around by public transport | prep-movement, tell-time, shopping-prices | Buy tickets and ask about times and platforms.
+invitations | A2 | Invite, accept and decline | modal-basic, plans-near, imperfect-politeness | Suggest doing something and respond.
+phone-messages | A2 | Handle a short phone call or message | estar-progressive, make-requests-polite | Ask for someone, leave a message and arrange to call back.
+describe-home-town | A2 | Describe your home and town | haver-existence, prep-place, comparatives | Say what there is and what it is like.
+write-short-email | A2 | Write a short informal message | narrate-past, greetings, plans-near | Write to a friend about what you did and what you plan.

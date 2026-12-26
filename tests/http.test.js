@@ -341,6 +341,21 @@ test('the combined knowledge graph is served, holding all three subjects', async
   assert.ok(graph.nodes.some((n) => n.subject === 'physics' && n.prerequisites.some((p) => subject.get(p) === 'calculus')));
 });
 
+test('the Portuguese knowledge graph is served, with no skill resting on a higher level', async (t) => {
+  const { port } = await start(t);
+  const page = await call(port, 'GET', 'portuguese-graph/');
+  assert.equal(page.status, 200);
+  assert.match(page.text, /<title>Portuguese knowledge graph<\/title>/);
+  assert.equal((await call(port, 'GET', 'portuguese-graph')).status, 301);
+  assert.equal((await call(port, 'GET', 'portuguese-graph/source/01-a1.txt')).status, 404);
+  assert.equal((await call(port, 'GET', 'portuguese-graph/graph-data.js')).status, 200);
+  const graph = JSON.parse((await call(port, 'GET', 'portuguese-graph/graph.json')).text);
+  assert.deepEqual(graph.units.map((u) => u.name.slice(0, 2)), ['A1', 'A2', 'B1', 'B2', 'C1']);
+  const level = new Map(graph.nodes.map((n) => [n.id, graph.units.findIndex((u) => u.id === n.unit)]));
+  assert.ok(graph.nodes.length > 200);
+  assert.ok(graph.nodes.every((n) => n.prerequisites.every((p) => level.get(p) <= level.get(n.id))));
+});
+
 test('phones can add the app to the home screen with a proper icon', async (t) => {
   const { port } = await start(t);
   const page = (await call(port, 'GET', '')).text;
