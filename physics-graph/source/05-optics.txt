@@ -1,0 +1,52 @@
+@unit Optics
+
+@chapter 33 | The Nature and Propagation of Light
+light-nature | 33.1 | Describe light with wave fronts and rays | em-spectrum | Picture light as an electromagnetic wave whose direction of travel is shown by rays perpendicular to the wave fronts.
+law-of-reflection | 33.2 | Apply the law of reflection | light-nature, m-angles | Use equal angles of incidence and reflection, measured from the normal.
+refractive-index | 33.2 | Use the index of refraction | light-nature, em-in-matter | Relate the speed and wavelength of light in a material to its index; frequency stays the same.
+snell-law | 33.2 | Apply Snell's law of refraction | refractive-index, law-of-reflection, m-inverse-trig | Find how a ray bends crossing between two materials.
+total-internal-reflection | 33.3 | Analyse total internal reflection | snell-law | Find the critical angle and explain light guiding in fibres and prisms.
+dispersion | 33.4 | Explain dispersion | snell-law | Show how an index that depends on wavelength spreads white light into colours, as in prisms and rainbows.
+polarization-concept | 33.5 | Describe polarised light | em-plane-wave, light-nature | Say what linear polarisation is and what a polarising filter does to unpolarised light.
+malus-law | 33.5 | Apply Malus's law | polarization-concept, vec-components, poynting | Find the intensity passed by a polariser and analyser at an angle.
+brewster | 33.5 | Find the polarising (Brewster) angle | polarization-concept, snell-law | Find the angle of incidence at which reflected light is fully polarised.
+circular-polarization | 33.5 | Describe circular and elliptical polarisation | polarization-concept, superposition, refractive-index | Combine two perpendicular waves out of phase, as produced by birefringent wave plates.
+scattering | 33.6 | Explain scattering of light | polarization-concept | Explain why the sky is blue, sunsets are red and skylight is partly polarised.
+huygens | 33.7 | Apply Huygens's principle | snell-law, wave-types | Build a new wave front from secondary wavelets and derive reflection and refraction.
+
+@chapter 34 | Geometric Optics
+plane-mirror | 34.1 | Locate the image in a plane mirror | law-of-reflection | Trace rays to find a virtual image as far behind the mirror as the object is in front.
+sign-conventions | 34.1 | Use sign conventions and lateral magnification | plane-mirror | Assign signs to object and image distances and tell real from virtual, upright from inverted.
+spherical-mirror-eq | 34.2 | Use the mirror equation for a concave mirror | sign-conventions, m-small-angle, m-rearrange | Relate object distance, image distance and focal length (half the radius) and find the magnification.
+mirror-convex | 34.2 | Analyse a convex mirror | spherical-mirror-eq | Use a negative focal length and show the image is always virtual, upright and smaller.
+mirror-ray-diagram | 34.2 | Draw principal-ray diagrams for mirrors | spherical-mirror-eq | Use the standard rays to locate an image graphically and check a calculation.
+refraction-spherical | 34.3 | Find the image formed by a spherical refracting surface | snell-law, sign-conventions, m-small-angle | Relate object and image distances to the two indices and the radius of curvature.
+apparent-depth | 34.3 | Find apparent depth at a flat refracting surface | refraction-spherical | Explain why objects under water look closer to the surface than they are.
+thin-lens-eq | 34.4 | Use the thin-lens equation | refraction-spherical, spherical-mirror-eq | Relate object distance, image distance and focal length and find the magnification.
+lensmaker | 34.4 | Apply the lensmaker's equation | thin-lens-eq, refractive-index | Get a lens's focal length from its index and the two surface radii.
+lens-diverging | 34.4 | Analyse a diverging lens | thin-lens-eq | Use a negative focal length and show the image of a real object is virtual and reduced.
+lens-ray-diagram | 34.4 | Draw principal-ray diagrams for lenses | thin-lens-eq, mirror-ray-diagram | Use the standard rays to locate images for converging and diverging lenses.
+lens-combination | 34.4 | Find the image formed by two lenses | lens-ray-diagram, lens-diverging | Use the first lens's image as the object for the second and multiply magnifications.
+camera | 34.5 | Analyse a camera | thin-lens-eq, wave-intensity | Relate focal length, f-number, exposure and field of view.
+eye | 34.6 | Analyse the eye and corrective lenses | lens-combination | Use near and far points to choose a lens power in dioptres for short or long sight.
+magnifier | 34.7 | Find the angular magnification of a magnifier | eye, m-small-angle | Compare the angle an image subtends with the angle at the near point.
+microscope | 34.8 | Analyse a compound microscope | magnifier | Combine objective and eyepiece to get the overall magnification.
+telescope | 34.8 | Analyse a telescope | magnifier, mirror-convex | Find angular magnification of refracting and reflecting telescopes from the focal lengths.
+
+@chapter 35 | Interference
+coherence | 35.1 | State the conditions for interference of light | interference-sound, light-nature | Use coherent sources and path difference to predict constructive and destructive interference.
+double-slit | 35.2 | Analyse two-slit interference | coherence, huygens, m-small-angle | Locate bright and dark fringes from slit spacing and wavelength.
+interference-intensity | 35.3 | Find the intensity in a two-source pattern | double-slit, ac-phasors, poynting, m-trig-identities | Turn path difference into phase difference and get the cosine-squared intensity.
+thin-film-phase | 35.4 | Find phase shifts on reflection | coherence, refractive-index, wave-reflection | Decide when a reflected wave gains a half-cycle shift, and use the wavelength in the film.
+thin-film | 35.4 | Analyse thin-film interference | thin-film-phase | Find thicknesses that reflect strongly or weakly, as in coatings, soap films and Newton's rings.
+michelson | 35.5 | Analyse the Michelson interferometer | thin-film, plane-mirror | Relate fringe shifts to mirror movement measured in wavelengths.
+
+@chapter 36 | Diffraction
+diffraction-concept | 36.1 | Distinguish Fresnel and Fraunhofer diffraction | huygens, coherence | Explain light spreading past edges and the near-field and far-field cases.
+single-slit-minima | 36.2 | Locate dark fringes of a single slit | diffraction-concept, double-slit | Use slit width and wavelength to find the minima and the width of the central maximum.
+single-slit-intensity | 36.3 | Find the intensity of a single-slit pattern | single-slit-minima, interference-intensity, m-int-sum | Add phasors across the slit to get the intensity at any angle.
+multi-slit | 36.4 | Analyse several slits of finite width | single-slit-intensity | Combine the interference pattern with the single-slit envelope and find missing orders.
+grating | 36.5 | Analyse a diffraction grating | multi-slit, dispersion | Find the angles of the sharp maxima and the grating's resolving power.
+xray-diffraction | 36.6 | Apply the Bragg condition | grating, em-spectrum | Relate x-ray reflection angles to the spacing of crystal planes.
+resolving-power | 36.7 | Apply Rayleigh's criterion | single-slit-minima, camera | Find the smallest angular separation a circular aperture can resolve.
+holography | 36.8 | Explain holography | interference-intensity, diffraction-concept | Describe recording an interference pattern and reconstructing a three-dimensional image from it.

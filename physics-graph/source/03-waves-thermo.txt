@@ -1,0 +1,90 @@
+@unit Waves and Acoustics
+
+@chapter 15 | Mechanical Waves
+wave-types | 15.1 | Distinguish transverse and longitudinal waves | osc-describe | Tell whether the medium moves across or along the direction the wave travels, and that energy moves but matter does not.
+wave-periodic | 15.2 | Relate wave speed, wavelength and frequency | wave-types | Use speed equals wavelength times frequency for a periodic wave.
+wave-k-omega | 15.3 | Use wave number and angular frequency | wave-periodic, m-radians | Convert wavelength and period to k and omega and write the speed as omega over k.
+wave-function | 15.3 | Write the wave function of a sinusoidal wave | wave-k-omega, shm-xva | Describe displacement as a function of both position and time, for either direction of travel.
+wave-particle-velocity | 15.3 | Find particle velocity and acceleration in a wave | wave-function, m-partial | Differentiate the wave function in time, keeping the motion of the medium separate from the wave speed.
+wave-equation | 15.3 | Recognise the wave equation | wave-particle-velocity | Check that a function satisfies the wave equation and read the wave speed from it.
+wave-speed-string | 15.4 | Find the speed of a wave on a string | wave-periodic, newton-2 | Use the root of tension over mass per unit length.
+wave-power | 15.5 | Calculate the power carried by a wave on a string | wave-particle-velocity, wave-speed-string, power | Show that power grows with the squares of amplitude and frequency.
+wave-intensity | 15.5 | Use wave intensity and the inverse-square law | wave-power, m-geometry, m-proportion | Spread power over a sphere to find how intensity falls with distance from a source.
+wave-reflection | 15.6 | Predict reflection of a pulse at a boundary | wave-types | Decide whether a pulse comes back inverted (fixed end) or upright (free end).
+superposition | 15.6 | Apply the principle of superposition | wave-function, wave-reflection | Add the displacements of overlapping waves point by point.
+standing-string | 15.7 | Describe a standing wave on a string | superposition, m-trig-identities | Combine two opposite travelling waves and locate nodes and antinodes.
+normal-modes-string | 15.8 | Find the normal modes of a string | standing-string, wave-speed-string | Compute the fundamental and harmonics of a string fixed at both ends.
+
+@chapter 16 | Sound and Hearing
+sound-wave | 16.1 | Describe sound as a displacement and pressure wave | wave-function, bulk-modulus | Relate the back-and-forth motion of the medium to pressure fluctuations a quarter cycle apart.
+sound-pressure-amp | 16.1 | Relate pressure amplitude to displacement amplitude | sound-wave, wave-particle-velocity | Use the bulk modulus and wave number to connect the two amplitudes.
+sound-speed | 16.2 | Find the speed of sound in fluids and solids | sound-wave, wave-speed-string, density | Use the root of an elastic modulus over density.
+sound-speed-gas | 16.2 | Find the speed of sound in a gas | sound-speed, adiabatic-process | Show the speed depends on temperature and molar mass through the adiabatic gas law.
+sound-intensity | 16.3 | Calculate sound intensity | sound-pressure-amp, wave-intensity, sound-speed | Find intensity from pressure amplitude and track it with distance.
+decibel | 16.3 | Use the decibel scale | sound-intensity, m-log | Convert between intensity and sound intensity level, and compare two levels.
+standing-sound | 16.4 | Describe standing sound waves | sound-wave, standing-string | Locate displacement nodes and pressure nodes and see they are swapped.
+pipes | 16.4 | Find the normal modes of open and stopped pipes | standing-sound, normal-modes-string | Get the allowed frequencies, including the odd-only harmonics of a stopped pipe.
+sound-resonance | 16.5 | Explain acoustic resonance | pipes, forced-resonance | Describe how a driven air column or string responds strongly at its mode frequencies.
+interference-sound | 16.6 | Analyse interference of two sound sources | superposition, wave-periodic | Use the path difference to predict loud and quiet points.
+beats | 16.7 | Calculate beat frequency | superposition, m-trig-identities | Find the slow pulsing heard when two close frequencies combine.
+doppler-sound | 16.8 | Apply the Doppler effect for sound | wave-periodic, rel-vel-1d | Find the frequency heard when source, listener or both move, with correct signs.
+shock-waves | 16.9 | Describe shock waves and the Mach number | doppler-sound, m-trig-ratios | Find the cone angle produced by a source moving faster than sound.
+
+@unit Thermodynamics
+
+@chapter 17 | Temperature and Heat
+temp-equilibrium | 17.1 | Explain thermal equilibrium and the zeroth law | | Say what it means for two systems to have the same temperature.
+temp-scales | 17.2 | Convert between Celsius and Fahrenheit | temp-equilibrium, m-linear-eq | Convert both temperatures and temperature intervals.
+kelvin-scale | 17.3 | Use the Kelvin scale | temp-scales, pressure-def, m-graph-line | Explain absolute zero from a constant-volume gas thermometer and convert to kelvins.
+expansion-linear | 17.4 | Calculate linear thermal expansion | temp-scales, m-proportion | Find the change in length from the expansion coefficient and temperature change.
+expansion-volume | 17.4 | Calculate volume thermal expansion | expansion-linear, m-geometry | Find volume changes of solids and liquids, including overflow problems and water's odd behaviour.
+thermal-stress | 17.4 | Calculate thermal stress | expansion-linear, stress-strain | Find the stress in a rod that is prevented from expanding or contracting.
+heat-concept | 17.5 | Define heat as energy in transit | temp-equilibrium, energy-general | Separate heat from temperature and convert between joules and calories.
+specific-heat | 17.5 | Use specific heat and molar heat capacity | heat-concept, temp-scales | Find the heat needed to change a material's temperature.
+latent-heat | 17.6 | Use heats of fusion and vaporisation | heat-concept | Find the heat needed to melt, freeze, boil or condense at fixed temperature.
+calorimetry | 17.6 | Solve calorimetry problems | specific-heat, latent-heat | Set heat gained plus heat lost to zero to find a final temperature or phase mix.
+conduction | 17.7 | Calculate heat conduction | heat-concept, power, m-proportion | Find the heat current through a slab, or slabs in series, from conductivity and temperature gradient.
+convection | 17.7 | Describe convection | heat-concept | Explain heat carried by bulk motion of a fluid.
+radiation | 17.7 | Calculate heat transfer by radiation | heat-concept, kelvin-scale, power | Use the Stefan-Boltzmann law with emissivity, including net exchange with surroundings.
+
+@chapter 18 | Thermal Properties of Matter
+mole-concept | 18.1 | Use moles, molar mass and Avogadro's number | units-si | Convert between mass, number of moles and number of molecules.
+ideal-gas-law | 18.1 | Apply the ideal-gas equation | mole-concept, kelvin-scale, gauge-pressure | Relate pressure, volume, temperature and amount of gas, using absolute values.
+ideal-gas-changes | 18.1 | Compare two states of a fixed amount of gas | ideal-gas-law, m-proportion | Use ratios to find how one variable responds when others change.
+gas-atmosphere | 18.1 | Find gas density and pressure change with height | ideal-gas-law, pressure-depth, m-de-first | Get gas density from the gas law and the exponential fall of pressure with elevation.
+van-der-waals | 18.1 | Interpret the van der Waals equation | ideal-gas-law | Explain the corrections for molecular size and attraction in a real gas.
+pv-diagram | 18.1 | Read a pV diagram | ideal-gas-law, m-functions | Plot states and isotherms on pressure-volume axes.
+molecular-forces | 18.2 | Describe molecules and the forces between them | mole-concept, energy-diagrams | Relate the intermolecular potential well to solids, liquids and gases.
+kinetic-pressure | 18.3 | Derive gas pressure from molecular collisions | ideal-gas-law, impulse, m-probability | Connect momentum transfer to the walls with pressure.
+kinetic-temperature | 18.3 | Relate temperature to molecular kinetic energy | kinetic-pressure, kinetic-energy | Use average translational energy of 3/2 kT and find the rms speed.
+mean-free-path | 18.3 | Estimate mean free path and collision time | kinetic-temperature, m-geometry | Find how far a molecule travels between collisions.
+equipartition | 18.4 | Predict gas heat capacities from degrees of freedom | kinetic-temperature, specific-heat, rot-ke | Share energy equally among translation, rotation and vibration to get molar heat capacity.
+heat-capacity-solids | 18.4 | Predict the heat capacity of a solid | equipartition, shm-energy | Apply equipartition to vibrating atoms to get the rule of Dulong and Petit.
+maxwell-boltzmann | 18.5 | Interpret the Maxwell-Boltzmann speed distribution | kinetic-temperature, m-probability, m-exp | Read most probable, average and rms speeds and how the curve shifts with temperature.
+phase-diagrams | 18.6 | Read a phase diagram | latent-heat, pv-diagram | Identify phase boundaries, the triple point and the critical point.
+
+@chapter 19 | The First Law of Thermodynamics
+thermo-system | 19.1 | Define a thermodynamic system and sign conventions | heat-concept, work-const | Separate system from surroundings and keep the signs of heat and work straight.
+work-pv | 19.2 | Calculate work done during a volume change | thermo-system, pv-diagram, work-varying | Integrate pressure over volume, or take the area under a pV curve.
+path-dependence | 19.3 | Show that heat and work depend on the path | work-pv | Compare different routes between the same two states.
+internal-energy | 19.4 | Treat internal energy as a state function | thermo-system | Recognise that the change in internal energy depends only on the end states.
+first-law | 19.4 | Apply the first law of thermodynamics | internal-energy, path-dependence | Balance change in internal energy against heat added and work done.
+cyclic-process | 19.4 | Analyse a cyclic process | first-law | Use zero net change in internal energy so that net heat equals net work.
+process-types | 19.5 | Classify thermodynamic processes | first-law | Recognise adiabatic, isochoric, isobaric and isothermal processes and what each sets to zero or constant.
+isothermal-work | 19.5 | Calculate work in an isothermal process | process-types, m-int-techniques | Integrate the gas law at constant temperature to get a logarithm of the volume ratio.
+internal-energy-ideal | 19.6 | Use the internal energy of an ideal gas | first-law, kinetic-temperature | Know it depends on temperature only, as free expansion shows.
+cp-cv | 19.7 | Relate the two heat capacities of an ideal gas | internal-energy-ideal, equipartition, process-types | Use C_p = C_V + R and the ratio gamma.
+adiabatic-process | 19.8 | Apply the adiabatic relations for an ideal gas | cp-cv, m-int-techniques | Use the constant combinations of p, V and T when no heat flows.
+adiabatic-work | 19.8 | Calculate work in an adiabatic process | adiabatic-process | Get the work from the temperature change or from the pressure-volume values.
+
+@chapter 20 | The Second Law of Thermodynamics
+irreversibility | 20.1 | Distinguish reversible and irreversible processes | first-law | Explain why natural processes run one way and what an idealised reversible process is.
+heat-engine | 20.2 | Calculate the efficiency of a heat engine | cyclic-process, irreversibility | Track heat in, heat rejected and work out, and form the thermal efficiency.
+otto-cycle | 20.3 | Analyse the Otto and Diesel cycles | heat-engine, adiabatic-process | Relate the efficiency of idealised petrol and diesel engines to compression ratio.
+refrigerator | 20.4 | Calculate the performance of a refrigerator | heat-engine | Run an engine backwards and find its coefficient of performance.
+second-law | 20.5 | State the second law of thermodynamics | refrigerator | Give the engine and refrigerator statements and show they are equivalent.
+carnot-cycle | 20.6 | Describe the Carnot cycle | second-law, isothermal-work, adiabatic-process | Follow the two isothermal and two adiabatic steps of the ideal reversible engine.
+carnot-efficiency | 20.6 | Calculate Carnot efficiency | carnot-cycle | Use the two reservoir temperatures to get the best possible efficiency or coefficient of performance.
+entropy-reversible | 20.7 | Calculate entropy change in a reversible process | carnot-efficiency, calorimetry | Integrate heat over temperature for melting, heating and isothermal expansion.
+entropy-irreversible | 20.7 | Calculate entropy change in an irreversible process | entropy-reversible | Use a reversible path between the same states, and show total entropy rises.
+entropy-microscopic | 20.8 | Interpret entropy microscopically | entropy-irreversible, m-probability, m-log | Relate entropy to the number of microscopic arrangements of a state.
