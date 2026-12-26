@@ -271,6 +271,21 @@ test('static files stay inside the folders they are served from', async (t) => {
   assert.equal((await call(port, 'GET', 'api/media/..%2F..%2Fpackage.json', { cookie: (await logIn(port, 'admin', 'admin-password')).cookie })).status, 404);
 });
 
+test('the physics knowledge graph is served beside the app, and only its page and data', async (t) => {
+  const { port } = await start(t);
+  const page = await call(port, 'GET', 'physics-graph/');
+  assert.equal(page.status, 200);
+  assert.match(page.text, /<title>Physics knowledge graph<\/title>/);
+  assert.equal((await call(port, 'GET', 'physics-graph/index.html')).status, 200);
+  assert.equal((await call(port, 'GET', 'physics-graph/graph-data.js')).headers['content-type'], 'text/javascript; charset=utf-8');
+  const data = await call(port, 'GET', 'physics-graph/graph.json');
+  assert.equal(data.headers['content-type'], 'application/json; charset=utf-8');
+  assert.ok(JSON.parse(data.text).nodes.length > 500);
+  for (const path of ['physics-graph/build.cjs', 'physics-graph/source/01-math.txt', 'physics-graph/README.md', 'physics-graph/..%2Fpackage.json']) {
+    assert.equal((await call(port, 'GET', path)).status, 404, path);
+  }
+});
+
 test('phones can add the app to the home screen with a proper icon', async (t) => {
   const { port } = await start(t);
   const page = (await call(port, 'GET', '')).text;

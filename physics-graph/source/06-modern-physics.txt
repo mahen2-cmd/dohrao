@@ -1,0 +1,94 @@
+@unit Modern Physics
+
+@chapter 37 | Relativity
+relativity-postulates | 37.1 | State Einstein's two postulates | inertial-frames, em-plane-wave | Use the same laws in every inertial frame and the same speed of light for all observers.
+simultaneity | 37.2 | Explain the relativity of simultaneity | relativity-postulates | Show that events simultaneous in one frame need not be in another.
+time-dilation | 37.3 | Calculate time dilation | simultaneity, m-pythagoras, m-rearrange | Identify the proper time and use the gamma factor to find the interval in another frame.
+length-contraction | 37.4 | Calculate length contraction | time-dilation | Identify the proper length and find the shortened length along the direction of motion.
+lorentz-transform | 37.5 | Use the Lorentz coordinate transformations | length-contraction, m-simultaneous | Convert an event's position and time between two frames.
+velocity-addition-rel | 37.5 | Use the relativistic velocity transformation | lorentz-transform, rel-vel-1d | Combine velocities so that nothing exceeds the speed of light.
+doppler-light | 37.6 | Apply the Doppler effect for light | time-dilation, doppler-sound, em-sinusoidal | Find the frequency shift for a source approaching or receding.
+rel-momentum | 37.7 | Calculate relativistic momentum | time-dilation, momentum | Use gamma times mass times velocity and the modified second law.
+rel-energy | 37.8 | Calculate relativistic kinetic, rest and total energy | rel-momentum, work-energy-theorem, m-int-techniques | Use rest energy mc squared and total energy gamma mc squared.
+energy-momentum-relation | 37.8 | Use the energy-momentum relation | rel-energy, electron-volt | Link total energy, momentum and rest mass, including for massless particles.
+correspondence-gr | 37.9 | Relate relativity to Newtonian mechanics and gravity | rel-energy, m-binomial, newton-gravitation | Recover Newton's results at low speed and describe the ideas behind general relativity.
+
+@chapter 38 | Photons: Light Waves Behaving as Particles
+photoelectric | 38.1 | Describe the photoelectric effect | em-spectrum, electron-volt, poynting | List the observations (threshold frequency, stopping potential) a wave picture cannot explain.
+photon-energy | 38.1 | Calculate photon energy | photoelectric, wave-periodic | Use Planck's constant times frequency, in joules or electron volts.
+photoelectric-eq | 38.1 | Apply Einstein's photoelectric equation | photon-energy, m-graph-line | Relate stopping potential to frequency and work function.
+photon-momentum | 38.1 | Calculate photon momentum | photon-energy, energy-momentum-relation | Use Planck's constant over wavelength.
+xray-production | 38.2 | Find the shortest wavelength of x rays from a tube | photon-energy | Set the whole kinetic energy of an electron equal to one photon's energy.
+compton | 38.3 | Analyse Compton scattering | photon-momentum, momentum-cons-2d | Find the wavelength shift of a photon scattered from an electron.
+pair-production | 38.3 | Analyse pair production | photon-energy, rel-energy | Find the least photon energy that can create an electron-positron pair.
+wave-particle-duality | 38.4 | Interpret interference in terms of photon probability | photon-momentum, double-slit, m-probability | Read wave intensity as the likelihood of detecting a photon.
+uncertainty-photon | 38.4 | Apply the uncertainty principle | wave-particle-duality, single-slit-minima | Use the limits linking position with momentum and energy with time.
+
+@chapter 39 | Particles Behaving as Waves
+de-broglie | 39.1 | Calculate a de Broglie wavelength | photon-momentum, momentum-vs-ke | Assign a wavelength to a particle from its momentum, including from an accelerating voltage.
+electron-diffraction | 39.1 | Analyse electron diffraction | de-broglie, xray-diffraction | Predict diffraction angles for electrons reflected from a crystal.
+nuclear-atom | 39.2 | Describe Rutherford's nuclear atom | energy-cons-electric | Use alpha-particle scattering to estimate the size of the nucleus.
+atomic-spectra | 39.2 | Relate spectral lines to energy levels | photon-energy, nuclear-atom, grating | Use photon energy equal to the difference between two atomic levels, for emission and absorption.
+bohr-model | 39.3 | Apply the Bohr model of hydrogen | atomic-spectra, de-broglie, circ-dynamics, ang-momentum-particle | Quantise angular momentum to get orbit radii and energy levels.
+hydrogen-spectrum | 39.3 | Calculate hydrogen spectral series | bohr-model | Find wavelengths of the Lyman, Balmer and other series, and extend to one-electron ions.
+laser | 39.4 | Explain how a laser works | atomic-spectra, maxwell-boltzmann | Describe stimulated emission and why a population inversion is needed.
+blackbody | 39.5 | Analyse blackbody radiation | radiation, photon-energy, m-extrema | Use Wien's displacement law and Planck's law for a continuous spectrum.
+uncertainty-matter | 39.6 | Apply the uncertainty principle to matter | uncertainty-photon, de-broglie | Estimate minimum energies and explain why atoms do not collapse.
+
+@chapter 40 | Quantum Mechanics
+wave-function-qm | 40.1 | Interpret a quantum wave function | de-broglie, wave-function, m-complex, m-probability, m-definite-int | Use the squared magnitude as a probability density and normalise it.
+free-particle-waves | 40.1 | Describe a free particle and wave packets | wave-function-qm, uncertainty-matter | Relate energy and momentum to frequency and wave number and build a localised packet.
+schrodinger-1d | 40.1 | Use the one-dimensional Schrodinger equation | free-particle-waves, wave-equation, energy-diagrams | Write the time-independent equation and recognise a stationary state of definite energy.
+box-levels | 40.2 | Find the energy levels of a particle in a box | schrodinger-1d, normal-modes-string | Fit standing waves between rigid walls to get quantised energies.
+box-probability | 40.2 | Find probabilities for a particle in a box | box-levels, m-int-techniques | Normalise the wave functions and integrate for the chance of finding the particle in a region.
+finite-well | 40.3 | Analyse a finite potential well | box-levels, m-exp | Describe bound states whose wave functions leak into the forbidden region.
+tunneling | 40.4 | Analyse barrier tunnelling | finite-well | Estimate the probability that a particle passes through a barrier it could not classically cross.
+qm-oscillator | 40.5 | Find the energy levels of the quantum harmonic oscillator | finite-well, shm-energy | Use evenly spaced levels and a non-zero ground-state energy.
+
+@chapter 41 | Atomic Structure
+schrodinger-3d | 41.1 | Use the Schrodinger equation in three dimensions | schrodinger-1d, m-partial | Extend stationary states and probability to three coordinates.
+box-3d | 41.2 | Analyse a particle in a three-dimensional box | schrodinger-3d, box-levels | Use three quantum numbers and identify degenerate levels.
+hydrogen-quantum-numbers | 41.3 | Use the quantum numbers of the hydrogen atom | schrodinger-3d, bohr-model | Label states by n, l and m and find the allowed energy and angular momentum.
+hydrogen-probability | 41.3 | Interpret hydrogen probability distributions | hydrogen-quantum-numbers, box-probability, m-multi-int | Use the radial probability to find where the electron is most likely to be.
+zeeman | 41.4 | Analyse the Zeeman effect | hydrogen-quantum-numbers, magnetic-materials | Find the splitting of levels in a magnetic field and the allowed transitions.
+electron-spin | 41.5 | Describe electron spin | zeeman | Add the spin quantum number and explain the Stern-Gerlach result and fine structure.
+exclusion-principle | 41.6 | Apply the exclusion principle | electron-spin | Allow only one electron per quantum state and count states in shells and subshells.
+periodic-table | 41.6 | Explain the periodic table from electron configurations | exclusion-principle, gauss-sphere | Fill shells in order and use screening to estimate outer-electron energies.
+xray-spectra | 41.7 | Analyse characteristic x-ray spectra | periodic-table, xray-production, hydrogen-spectrum | Use Moseley's law to relate x-ray line frequency to atomic number.
+
+@chapter 42 | Molecules and Condensed Matter
+molecular-bonds | 42.1 | Describe types of molecular bonds | periodic-table, molecular-forces, epe-point | Distinguish ionic, covalent, van der Waals and hydrogen bonds.
+rotational-spectra | 42.2 | Analyse rotational energy levels of a molecule | hydrogen-quantum-numbers, rot-ke, center-of-mass | Quantise angular momentum of a diatomic molecule using its reduced mass and moment of inertia.
+vibrational-spectra | 42.2 | Analyse vibrational energy levels of a molecule | rotational-spectra, qm-oscillator | Treat the bond as a quantum spring and combine vibration with rotation in a spectrum.
+crystal-structure | 42.3 | Describe the structure of solids | molecular-bonds, xray-diffraction, density | Identify common crystal lattices and the bonding that holds each kind of solid together.
+energy-bands | 42.4 | Explain energy bands | crystal-structure, exclusion-principle, box-levels | Use filled and empty bands and gaps to tell conductors, insulators and semiconductors apart.
+free-electron-model | 42.5 | Use the free-electron model of a metal | box-3d, exclusion-principle, maxwell-boltzmann, metallic-conduction | Find the density of states and Fermi energy and use the Fermi-Dirac distribution.
+semiconductors | 42.6 | Describe semiconductors and doping | energy-bands, drift-velocity | Explain conduction by electrons and holes and how impurities make n-type and p-type material.
+pn-junction | 42.7 | Analyse a p-n junction | semiconductors, ohm-law, m-exp | Explain one-way conduction in a diode and its current-voltage curve.
+transistors | 42.7 | Describe transistors and other semiconductor devices | pn-junction | Explain how junctions make amplifiers, light-emitting diodes and photocells.
+superconductivity-bcs | 42.8 | Explain superconductivity microscopically | superconductivity-intro, energy-bands | Describe electron pairing and the energy gap behind zero resistance.
+
+@chapter 43 | Nuclear Physics
+nuclear-properties | 43.1 | Describe the properties of nuclei | nuclear-atom, mole-concept, density | Use proton, neutron and nucleon numbers, isotopes, and the radius and density of a nucleus.
+nuclear-spin-magnetic | 43.1 | Describe nuclear spin and magnetic resonance | nuclear-properties, electron-spin | Find the energy gap between spin states of a nucleus in a magnetic field.
+binding-energy | 43.2 | Calculate nuclear binding energy | nuclear-properties, energy-momentum-relation | Turn the mass defect into energy and compare binding energy per nucleon.
+nuclear-force-models | 43.2 | Describe the nuclear force and nuclear models | binding-energy, fundamental-forces, exclusion-principle | Explain the short-range force and the liquid-drop and shell pictures of the nucleus.
+decay-types | 43.3 | Identify alpha, beta and gamma decay | nuclear-force-models, tunneling | Write the decay equations and predict which nuclei are unstable.
+decay-energy | 43.3 | Calculate the energy released in a decay | decay-types, momentum-cons-1d | Use mass differences to decide whether a decay can happen and how the energy is shared.
+half-life | 43.4 | Use activity and half-life | decay-types, m-de-first | Apply the exponential decay law to find remaining nuclei and decay rate.
+radioactive-dating | 43.4 | Apply radioactive dating | half-life | Find an age from the fraction of a radioactive isotope that remains.
+radiation-dose | 43.5 | Calculate radiation dose | half-life, decay-energy | Use absorbed dose, biological effectiveness and equivalent dose.
+nuclear-reactions | 43.6 | Analyse nuclear reactions | decay-energy, collision-types | Balance nucleon number and charge and find the reaction energy and threshold energy.
+fission | 43.7 | Analyse nuclear fission | nuclear-reactions, nuclear-force-models | Find the energy released when a heavy nucleus splits and explain chain reactions.
+fusion | 43.8 | Analyse nuclear fusion | nuclear-reactions, kinetic-temperature, tunneling | Find the energy released when light nuclei join and why very high temperature is needed.
+
+@chapter 44 | Particle Physics and Cosmology
+antiparticles | 44.1 | Describe antiparticles and force-carrying particles | pair-production, uncertainty-matter | Explain annihilation and how exchanging a particle transmits a force.
+accelerators | 44.2 | Analyse particle accelerators | cyclotron-motion, energy-momentum-relation, lorentz-transform | Find cyclotron frequency and the energy available in fixed-target and colliding-beam experiments.
+particle-families | 44.3 | Classify particles and interactions | antiparticles, fundamental-forces, electron-spin | Sort particles into leptons, hadrons and mediators, and into fermions and bosons.
+particle-conservation | 44.3 | Apply conservation laws to particle reactions | particle-families, nuclear-reactions | Use baryon number, lepton numbers and strangeness to decide whether a reaction is allowed.
+quarks | 44.4 | Build hadrons from quarks | particle-conservation, exclusion-principle | Find the quark content of baryons and mesons and explain the need for colour.
+standard-model | 44.5 | Describe the standard model | quarks | Summarise the quarks, leptons and force carriers and the unification of forces.
+hubble-law | 44.6 | Apply the Hubble law | doppler-light, atomic-spectra | Relate a galaxy's redshift to its recession speed and distance.
+critical-density | 44.6 | Relate the fate of the universe to its density | hubble-law, escape-speed, correspondence-gr | Find the critical density and describe the roles of dark matter and dark energy.
+early-universe | 44.7 | Outline the history of the early universe | standard-model, critical-density, fusion, blackbody | Follow the cooling universe from particle soup to nuclei, atoms and the background radiation.

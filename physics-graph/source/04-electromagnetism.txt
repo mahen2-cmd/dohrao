@@ -1,0 +1,145 @@
+@unit Electromagnetism
+
+@chapter 21 | Electric Charge and Electric Field
+charge-concept | 21.1 | Describe electric charge | force-concept, m-sci-notation | Use the two kinds of charge, conservation of charge and the fact that charge comes in multiples of e.
+conductors-insulators | 21.2 | Distinguish conductors and insulators | charge-concept | Say whether charge can move freely through a material.
+charging-induction | 21.2 | Explain charging by induction and polarisation | conductors-insulators | Describe how a nearby charge rearranges charge in an object without touching it.
+coulomb-law | 21.3 | Apply Coulomb's law | charge-concept, m-proportion, units-si | Find the force between two point charges from the inverse-square law.
+coulomb-superposition | 21.3 | Add electric forces from several charges | coulomb-law, net-force | Sum the individual forces as vectors, on a line or in a plane.
+efield-def | 21.4 | Define the electric field | coulomb-law | Use force per unit test charge and find the force a field exerts on any charge.
+efield-point | 21.4 | Find the electric field of a point charge | efield-def | Give the field's size and direction at any distance from a charge.
+charge-in-uniform-field | 21.4 | Analyse a charge moving in a uniform electric field | efield-def, proj-horizontal, dyn-1d | Treat the charge like a projectile with a constant electric acceleration.
+efield-superposition | 21.5 | Find the electric field of several point charges | efield-point, coulomb-superposition | Add the field vectors of each charge at the point of interest.
+charge-density | 21.5 | Use linear, surface and volume charge density | charge-concept, density | Describe spread-out charge per length, area or volume.
+efield-continuous | 21.5 | Find the electric field of a continuous charge distribution | efield-superposition, charge-density, m-multi-int, m-int-techniques | Integrate over a line, ring or disc of charge, using symmetry to drop components.
+field-lines | 21.6 | Draw and read electric field lines | efield-superposition | Use line direction and spacing to show a field's direction and strength.
+dipole-torque | 21.7 | Find the torque and energy of a dipole in a field | efield-def, torque-vector, work-const | Use the dipole moment to get the turning effect and potential energy in a uniform field.
+dipole-field | 21.7 | Find the electric field of a dipole | efield-superposition, dipole-torque, m-binomial | Add the fields of two opposite charges and see the faster fall-off far away.
+
+@chapter 22 | Gauss's Law
+eflux-concept | 22.1 | Relate enclosed charge to electric flux qualitatively | field-lines | See that field lines leaving a closed surface count the charge inside.
+eflux-calc | 22.2 | Calculate electric flux | eflux-concept, m-line-surface-int | Use field times area times cosine for a flat surface and an integral for a curved one.
+gauss-law | 22.3 | State Gauss's law | eflux-calc, efield-point | Set the total flux through a closed surface equal to enclosed charge over epsilon-zero.
+gauss-sphere | 22.4 | Use Gauss's law with spherical symmetry | gauss-law, charge-density | Find the field inside and outside charged spheres and shells.
+gauss-cylinder | 22.4 | Use Gauss's law with cylindrical symmetry | gauss-law, charge-density | Find the field of a long line or cylinder of charge.
+gauss-plane | 22.4 | Use Gauss's law with planar symmetry | gauss-law, charge-density | Find the field of a large sheet and between oppositely charged plates.
+conductor-charges | 22.5 | Find charges and fields on conductors | gauss-plane, gauss-sphere, conductors-insulators | Show the field is zero inside a conductor, charge sits on the surface, and analyse cavities.
+
+@chapter 23 | Electric Potential
+epe-uniform | 23.1 | Find electric potential energy in a uniform field | efield-def, conservative-forces | Treat it like gravity near Earth: energy changes with distance moved along the field.
+epe-point | 23.1 | Find the potential energy of two point charges | epe-uniform, work-varying | Use the inverse-distance form, positive for like charges and negative for unlike.
+epe-system | 23.1 | Find the potential energy of several charges | epe-point | Add the energy of every pair.
+energy-cons-electric | 23.1 | Conserve energy for moving charges | epe-point, energy-cons-gravity | Find speeds and closest approach from kinetic plus electric potential energy.
+potential-def | 23.2 | Define electric potential | epe-point | Use potential energy per unit charge, measured in volts.
+potential-point | 23.2 | Find the potential of point charges | potential-def | Add the scalar potentials of each charge.
+electron-volt | 23.2 | Use the electron volt | potential-def, energy-cons-electric | Find the energy a charge gains crossing a potential difference.
+potential-from-field | 23.2 | Find potential difference from the electric field | potential-def, m-line-surface-int | Integrate the field along a path between two points.
+potential-continuous | 23.3 | Calculate the potential of charge distributions | potential-point, potential-from-field, charge-density, m-multi-int, gauss-sphere | Integrate over the charge, or integrate a field found from Gauss's law.
+equipotentials | 23.4 | Draw and read equipotential surfaces | potential-point, field-lines, conductor-charges | Relate surfaces of equal potential to field lines and to conductors.
+potential-gradient | 23.5 | Find the electric field from the potential | potential-from-field, force-from-pe-3d | Take minus the gradient of the potential.
+
+@chapter 24 | Capacitance and Dielectrics
+capacitance-def | 24.1 | Define capacitance | potential-def, conductors-insulators | Use charge stored per volt between two conductors.
+cap-parallel-plate | 24.1 | Find the capacitance of parallel plates | capacitance-def, gauss-plane, potential-from-field | Get capacitance from plate area and separation.
+cap-geometries | 24.1 | Find the capacitance of spherical and cylindrical capacitors | cap-parallel-plate, gauss-sphere, gauss-cylinder, m-int-techniques | Find the field, integrate for the potential difference, and divide into the charge.
+cap-series-parallel | 24.2 | Combine capacitors in series and parallel | capacitance-def | Know what is shared (charge or voltage) in each arrangement and find the equivalent capacitance.
+cap-networks | 24.2 | Reduce a capacitor network | cap-series-parallel | Simplify step by step, then work back to each capacitor's charge and voltage.
+cap-energy | 24.3 | Calculate the energy stored in a capacitor | capacitance-def, m-definite-int | Use the equivalent forms in terms of charge, voltage and capacitance.
+efield-energy-density | 24.3 | Find the energy density of an electric field | cap-energy, cap-parallel-plate | Treat the energy as stored in the field itself, per unit volume.
+dielectric | 24.4 | Analyse a capacitor with a dielectric | cap-parallel-plate, cap-energy | Use the dielectric constant, with the battery connected or disconnected.
+dielectric-breakdown | 24.4 | Find the maximum voltage from dielectric strength | dielectric | Use the largest field a material tolerates before it conducts.
+induced-charge-model | 24.5 | Explain induced charge in a dielectric | dielectric, dipole-torque | Describe how molecular polarisation produces surface charge that weakens the field.
+gauss-dielectric | 24.6 | Apply Gauss's law in a dielectric | induced-charge-model, gauss-law | Rewrite Gauss's law in terms of free charge and the dielectric constant.
+
+@chapter 25 | Current, Resistance, and Electromotive Force
+current-def | 25.1 | Define electric current | conductors-insulators, m-deriv | Use charge passing per unit time and the conventional direction.
+drift-velocity | 25.1 | Relate current to drift velocity and current density | current-def, charge-density | Connect current to the number, charge and average speed of carriers.
+resistivity | 25.2 | Use resistivity | drift-velocity, efield-def | Relate field to current density in a material and how it changes with temperature.
+ohm-law | 25.3 | Apply Ohm's law | current-def, potential-def | Relate voltage, current and resistance, and tell ohmic from non-ohmic devices.
+resistance-geometry | 25.3 | Find resistance from material and shape | ohm-law, resistivity, m-geometry | Use resistivity times length over area, and its temperature dependence.
+emf | 25.4 | Describe a source of emf | ohm-law | Explain how a source maintains a potential difference and drives current round a loop.
+internal-resistance | 25.4 | Find terminal voltage with internal resistance | emf | Account for the voltage lost inside a real battery.
+circuit-potential-loop | 25.4 | Trace potential changes around a circuit | internal-resistance | Follow rises and drops round a single loop and read ideal meters.
+electric-power | 25.5 | Calculate electric power | ohm-law, power | Use the forms VI, I squared R and V squared over R.
+power-source | 25.5 | Find power delivered and absorbed by a source | electric-power, internal-resistance | Split a source's power into useful output and internal heating.
+metallic-conduction | 25.6 | Explain conduction in metals microscopically | resistivity, mean-free-path | Relate resistivity to the average time between electron collisions.
+
+@chapter 26 | Direct-Current Circuits
+res-series-parallel | 26.1 | Combine resistors in series and parallel | ohm-law | Know what is shared (current or voltage) and find the equivalent resistance.
+res-networks | 26.1 | Reduce a resistor network | res-series-parallel, electric-power | Simplify step by step, then find each resistor's current, voltage and power.
+kirchhoff-rules | 26.2 | State Kirchhoff's junction and loop rules | circuit-potential-loop | Apply conservation of charge at junctions and of energy round loops, with sign conventions.
+kirchhoff-solve | 26.2 | Solve a multi-loop circuit | kirchhoff-rules, res-networks, m-simultaneous | Write and solve the junction and loop equations for unknown currents.
+meters | 26.3 | Analyse ammeters and voltmeters | res-series-parallel, internal-resistance | Design shunt and series resistors and see how a meter disturbs a circuit.
+rc-charging | 26.4 | Analyse a charging R-C circuit | kirchhoff-rules, capacitance-def, m-de-first | Find charge and current against time and use the time constant.
+rc-discharging | 26.4 | Analyse a discharging R-C circuit | rc-charging | Describe the exponential decay of charge and current.
+household-wiring | 26.5 | Analyse household wiring | electric-power, res-series-parallel | Use parallel connection, fuses and earthing to reason about loads and safety.
+
+@chapter 27 | Magnetic Field and Magnetic Forces
+magnetism-basics | 27.1 | Describe magnetic poles and fields | force-concept | Know that poles come in pairs and that moving charges are the source of magnetism.
+magnetic-force-charge | 27.2 | Find the magnetic force on a moving charge | magnetism-basics, cross-product, charge-concept, pos-vel-vectors | Use q v cross B with the right-hand rule, reversing for negative charge.
+b-field-lines | 27.3 | Draw and read magnetic field lines | magnetic-force-charge, field-lines | Show that magnetic field lines form closed loops.
+magnetic-flux | 27.3 | Calculate magnetic flux | b-field-lines, eflux-calc | Find flux through a surface and know the net flux through a closed surface is zero.
+cyclotron-motion | 27.4 | Analyse circular motion of a charge in a magnetic field | magnetic-force-charge, circ-dynamics, ucm-period | Find the orbit radius and the cyclotron frequency.
+helical-motion | 27.4 | Analyse helical motion of a charge | cyclotron-motion, vec-components | Split velocity into parts along and across the field to get a spiral path.
+velocity-selector | 27.5 | Analyse a velocity selector | magnetic-force-charge, efield-def, equil-1d | Balance electric and magnetic forces so only one speed passes straight through.
+mass-spectrometer | 27.5 | Analyse a mass spectrometer | velocity-selector, cyclotron-motion, electron-volt | Find charge-to-mass ratio from the radius of the path.
+force-on-wire | 27.6 | Find the magnetic force on a current-carrying wire | magnetic-force-charge, drift-velocity | Use I l cross B for straight segments and sum over curved ones.
+loop-torque | 27.7 | Find the torque on a current loop | force-on-wire, dipole-torque | Use the magnetic dipole moment to get torque and potential energy in a field.
+dc-motor | 27.8 | Explain the direct-current motor | loop-torque, power-source | Describe how a commutator keeps the torque one way and how back emf limits current.
+hall-effect | 27.9 | Analyse the Hall effect | velocity-selector, drift-velocity | Find carrier sign and density from the sideways voltage across a conductor in a field.
+
+@chapter 28 | Sources of Magnetic Field
+b-moving-charge | 28.1 | Find the magnetic field of a moving charge | magnetic-force-charge, efield-point, cross-components | Compute the field circling the line of motion of a point charge.
+biot-savart | 28.2 | Apply the Biot-Savart law | b-moving-charge, current-def, m-int-sum | Add the field contributions of small current elements.
+b-straight-wire | 28.3 | Find the magnetic field of a long straight wire | biot-savart, m-int-techniques | Use the inverse-distance result and the right-hand grip rule.
+force-parallel-wires | 28.4 | Find the force between parallel wires | b-straight-wire, force-on-wire | Show like currents attract and compute the force per length.
+b-loop | 28.5 | Find the magnetic field of a circular loop | biot-savart, loop-torque | Get the field on the axis and at the centre of a loop or coil.
+ampere-law | 28.6 | State Ampere's law | b-straight-wire, m-line-surface-int | Relate the line integral of B around a closed path to the current through it.
+ampere-conductor | 28.7 | Use Ampere's law for a thick wire | ampere-law, drift-velocity | Find the field inside and outside a long cylindrical conductor.
+ampere-solenoid | 28.7 | Use Ampere's law for a solenoid and toroid | ampere-law, b-loop | Find the nearly uniform field inside a long coil.
+magnetic-materials | 28.8 | Describe magnetic materials | loop-torque, ampere-solenoid | Distinguish paramagnetic, diamagnetic and ferromagnetic behaviour and use permeability.
+
+@chapter 29 | Electromagnetic Induction
+induction-experiments | 29.1 | Describe induction experiments | magnetic-flux, current-def | Recognise that a changing magnetic flux through a circuit drives a current.
+faraday-law | 29.2 | Apply Faraday's law | induction-experiments, emf, m-deriv-rules | Find the induced emf from the rate of change of flux.
+faraday-coil | 29.2 | Find the emf of a rotating coil | faraday-law, m-deriv-trig-exp, angular-velocity | Analyse simple generators with many turns.
+lenz-law | 29.3 | Apply Lenz's law | faraday-law, b-loop | Find the direction of an induced current: it opposes the change in flux.
+motional-emf | 29.4 | Calculate motional emf | faraday-law, magnetic-force-charge | Find the emf of a conductor moving through a magnetic field.
+slidewire-energy | 29.4 | Track force and power in a slide-wire generator | motional-emf, lenz-law, force-on-wire, electric-power | Show the mechanical work put in equals the electrical energy dissipated.
+induced-efield | 29.5 | Find an induced electric field | faraday-law, m-line-surface-int, conservative-forces | Relate a changing flux to a non-conservative electric field circling it.
+eddy-currents | 29.6 | Explain eddy currents | lenz-law, motional-emf | Describe circulating currents in bulk metal and the braking they cause.
+displacement-current | 29.7 | Use displacement current | ampere-law, cap-parallel-plate | Extend Ampere's law to changing electric flux, as between capacitor plates.
+maxwell-equations | 29.7 | State Maxwell's equations | displacement-current, induced-efield, magnetic-flux | Summarise all of electromagnetism in four relations between fields and their sources.
+superconductivity-intro | 29.8 | Describe superconductors in magnetic fields | resistance-geometry, magnetic-materials | Explain zero resistance, the critical field and the expulsion of magnetic flux.
+
+@chapter 30 | Inductance
+mutual-inductance | 30.1 | Calculate mutual inductance | faraday-law, ampere-solenoid | Relate the emf in one coil to the changing current in another.
+self-inductance | 30.2 | Calculate self-inductance | mutual-inductance, lenz-law | Find the inductance of a coil from its own flux, such as a solenoid or toroid.
+inductor-element | 30.2 | Treat an inductor as a circuit element | self-inductance, kirchhoff-rules | Use a voltage proportional to the rate of change of current, with the right sign.
+inductor-energy | 30.3 | Calculate the energy stored in an inductor | inductor-element, electric-power, m-definite-int | Use one half L I squared.
+bfield-energy-density | 30.3 | Find the energy density of a magnetic field | inductor-energy, efield-energy-density | Treat the energy as stored in the magnetic field, per unit volume.
+rl-circuit | 30.4 | Analyse an R-L circuit | inductor-element, rc-charging | Find the exponential growth and decay of current and the time constant.
+lc-circuit | 30.5 | Analyse an L-C circuit | inductor-energy, cap-energy, shm-energy | Describe electrical oscillation by analogy with a mass on a spring.
+lrc-damped | 30.6 | Analyse a damped L-R-C circuit | lc-circuit, damped-osc | Describe under-, critically and over-damped electrical oscillations.
+
+@chapter 31 | Alternating Current
+ac-phasors | 31.1 | Represent alternating quantities with phasors | shm-circle, emf | Draw rotating vectors whose projections give sinusoidal voltages and currents.
+ac-rms | 31.1 | Use rms values | ac-phasors, electric-power, m-trig-identities | Relate peak, rms and rectified-average values of current and voltage.
+ac-resistor | 31.2 | Analyse a resistor in an ac circuit | ac-phasors | Show voltage and current are in phase.
+ac-inductor | 31.2 | Analyse an inductor in an ac circuit | ac-resistor, inductor-element, m-deriv-trig-exp | Use inductive reactance and a voltage that leads the current by a quarter cycle.
+ac-capacitor | 31.2 | Analyse a capacitor in an ac circuit | ac-resistor, capacitance-def | Use capacitive reactance and a voltage that lags the current by a quarter cycle.
+lrc-impedance | 31.3 | Find impedance and phase angle of an L-R-C series circuit | ac-inductor, ac-capacitor, vec-mag-dir | Add the voltage phasors to get the current amplitude and phase.
+ac-power | 31.4 | Calculate power in an ac circuit | lrc-impedance, ac-rms | Use the power factor to find average power.
+ac-resonance | 31.5 | Analyse resonance in an L-R-C circuit | lrc-impedance, lc-circuit, forced-resonance | Find the frequency where impedance is least and current greatest.
+transformers | 31.6 | Analyse a transformer | mutual-inductance, ac-rms | Relate voltages and currents to the turns ratio, and why power lines use high voltage.
+
+@chapter 32 | Electromagnetic Waves
+em-wave-concept | 32.1 | Explain how electromagnetic waves arise | maxwell-equations, wave-periodic | Describe changing electric and magnetic fields sustaining each other, launched by accelerating charges.
+em-spectrum | 32.1 | Place radiation on the electromagnetic spectrum | em-wave-concept | Order radio, microwave, infrared, visible, ultraviolet, x-ray and gamma by wavelength and frequency.
+em-plane-wave | 32.2 | Describe a plane electromagnetic wave | em-wave-concept, cross-product, wave-equation | Use perpendicular E and B, their fixed ratio, and the speed of light from the two field constants.
+em-sinusoidal | 32.3 | Write wave functions for a sinusoidal electromagnetic wave | em-plane-wave, wave-function | Give E and B as in-phase sinusoids with the right directions.
+em-in-matter | 32.3 | Find the speed of electromagnetic waves in matter | em-sinusoidal, dielectric | Relate the slower speed in a material to its dielectric constant and refractive index.
+em-energy-density | 32.4 | Find the energy density of an electromagnetic wave | em-plane-wave, bfield-energy-density | Show the electric and magnetic parts carry equal energy.
+poynting | 32.4 | Use the Poynting vector and intensity | em-energy-density, em-sinusoidal, wave-intensity | Find the direction and rate of energy flow per area and relate intensity to field amplitudes.
+radiation-pressure | 32.4 | Calculate radiation pressure | poynting, momentum, pressure-def | Find the push of light on absorbing and reflecting surfaces.
+em-standing | 32.5 | Describe standing electromagnetic waves | em-sinusoidal, standing-string, conductor-charges | Locate nodal planes between reflectors and find cavity mode frequencies.

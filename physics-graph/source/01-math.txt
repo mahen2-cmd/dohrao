@@ -1,0 +1,63 @@
+# Format: id | section | skill name | prerequisite ids (comma separated) | short description
+# Lines starting with @unit / @chapter set the unit and chapter for the skills below them.
+
+@unit Mathematics
+
+@chapter M1 | Algebra
+m-arith | M1 | Work with fractions, ratios and percentages | | Combine, simplify and compare fractions and ratios without a calculator getting in the way.
+m-exponents | M1 | Use the rules for powers and roots | m-arith | Multiply, divide and raise powers, and treat roots as fractional powers.
+m-sci-notation | M1 | Read and write scientific notation | m-exponents | Express very large and very small numbers as a number times a power of ten and calculate with them.
+m-linear-eq | M1 | Solve a linear equation | m-arith | Isolate one unknown by doing the same thing to both sides.
+m-rearrange | M1 | Rearrange a formula for any symbol | m-linear-eq, m-exponents | Solve a formula symbolically for the quantity you want before putting numbers in.
+m-proportion | M1 | Reason with direct and inverse proportion | m-rearrange | Predict how one quantity scales when another is doubled, halved or squared.
+m-simultaneous | M1 | Solve simultaneous linear equations | m-linear-eq | Find two or more unknowns from the same number of equations by substitution or elimination.
+m-quadratic | M1 | Solve a quadratic equation | m-rearrange | Use factoring or the quadratic formula and pick the root that makes physical sense.
+m-graph-line | M1 | Find the slope and intercept of a straight-line graph | m-linear-eq | Read a line's steepness and starting value and connect them to an equation of the form y = mx + b.
+m-functions | M1 | Read function notation and graphs | m-graph-line | Treat one quantity as a function of another and read values, trends and intersections from its graph.
+m-binomial | M1 | Use the binomial approximation | m-exponents | Replace (1 + x) to a power by 1 + nx when x is much smaller than one.
+
+@chapter M2 | Geometry
+m-angles | M2 | Use angle facts for triangles and parallel lines | m-arith | Find unknown angles from triangle sums, right angles and lines cut by a transversal.
+m-geometry | M2 | Compute lengths, areas and volumes of standard shapes | m-exponents | Use the circumference, area and volume formulas for circles, rectangles, cylinders and spheres.
+m-pythagoras | M2 | Apply the Pythagorean theorem | m-angles, m-exponents | Relate the three sides of a right triangle.
+m-radians | M2 | Measure angles in radians | m-angles, m-geometry | Convert between degrees, radians and revolutions and relate angle to arc length.
+
+@chapter M3 | Trigonometry
+m-trig-ratios | M3 | Use sine, cosine and tangent in a right triangle | m-pythagoras | Relate an angle of a right triangle to the ratios of its sides.
+m-inverse-trig | M3 | Find an angle with inverse trig functions | m-trig-ratios | Recover an angle from a ratio of sides, and check which quadrant it belongs in.
+m-trig-unit-circle | M3 | Evaluate trig functions of any angle | m-trig-ratios, m-radians | Extend sine and cosine beyond 90 degrees using the unit circle, with correct signs.
+m-trig-identities | M3 | Use the main trig identities | m-trig-unit-circle | Apply sin² + cos² = 1 and the sum and double-angle formulas to simplify expressions.
+m-sine-cosine-law | M3 | Use the laws of sines and cosines | m-trig-unit-circle | Solve triangles that have no right angle.
+m-small-angle | M3 | Use small-angle approximations | m-trig-unit-circle | Replace sin θ and tan θ by θ (in radians) when the angle is small.
+m-trig-graphs | M3 | Describe a sinusoidal graph | m-trig-unit-circle, m-functions | Identify amplitude, period, frequency and phase shift of a sine or cosine curve.
+
+@chapter M4 | Exponentials and Logarithms
+m-exp | M4 | Work with exponential functions | m-exponents, m-functions | Recognise exponential growth and decay and the role of the constant e.
+m-log | M4 | Use logarithms | m-exp | Undo exponentials with logs (base 10 and natural) and use the log rules.
+
+@chapter M5 | Differential Calculus
+m-limits | M5 | Understand a limit | m-functions | Describe what a quantity approaches as an interval shrinks toward zero.
+m-deriv | M5 | Interpret a derivative as a rate of change | m-limits | See the derivative as the slope of a tangent line and as an instantaneous rate.
+m-deriv-rules | M5 | Differentiate polynomials | m-deriv | Use the power, constant-multiple and sum rules.
+m-second-deriv | M5 | Take and interpret a second derivative | m-deriv-rules | Differentiate twice and read the result as the curvature of a graph.
+m-chain-rule | M5 | Use the product and chain rules | m-deriv-rules | Differentiate products and functions of functions.
+m-deriv-trig-exp | M5 | Differentiate sine, cosine, exponential and log functions | m-chain-rule, m-trig-unit-circle, m-log | Know the derivatives of the standard non-polynomial functions, including with a constant inside.
+m-extrema | M5 | Find maxima and minima | m-deriv-rules | Locate turning points by setting the derivative to zero and decide which kind each is.
+
+@chapter M6 | Integral Calculus
+m-antideriv | M6 | Find an antiderivative | m-deriv-rules | Reverse differentiation for powers, including the constant of integration.
+m-definite-int | M6 | Evaluate a definite integral as an area | m-antideriv | Compute the accumulated total of a varying quantity and read it as the area under a graph.
+m-int-techniques | M6 | Integrate standard functions and use substitution | m-definite-int, m-deriv-trig-exp | Integrate 1/x, exponentials and trig functions and simplify integrals by changing variable.
+m-int-sum | M6 | Set up an integral by slicing | m-definite-int | Break an object or process into small pieces, write the contribution of one piece and add them with an integral.
+m-multi-int | M6 | Integrate over a line, area or volume | m-int-sum, m-geometry | Choose length, area or volume elements (strips, rings, shells) that match the symmetry.
+
+@chapter M7 | Multivariable Calculus and Differential Equations
+m-partial | M7 | Take partial derivatives | m-chain-rule | Differentiate with respect to one variable while holding the others fixed.
+m-gradient | M7 | Form the gradient of a scalar function | m-partial, unit-vectors | Build the vector of partial derivatives that points in the direction of steepest increase.
+m-line-surface-int | M7 | Interpret line and surface integrals of a vector field | m-int-sum, dot-product | Add up the component of a field along a path or through a surface.
+m-de-first | M7 | Solve a first-order rate equation | m-int-techniques | Separate variables to show that a rate proportional to the amount gives an exponential.
+m-de-shm | M7 | Recognise the oscillator equation | m-deriv-trig-exp, m-second-deriv | Know that "second derivative equals minus a constant times the function" is solved by sines and cosines.
+
+@chapter M8 | Complex Numbers and Probability
+m-complex | M8 | Use complex numbers and Euler's formula | m-trig-unit-circle, m-exp | Work with real and imaginary parts, magnitudes, and e^(iθ) = cos θ + i sin θ.
+m-probability | M8 | Use averages and probability distributions | m-arith, m-functions | Compute means and root-mean-square values and read a distribution curve as a probability.

@@ -1,0 +1,203 @@
+@unit Mechanics
+
+@chapter 1 | Units, Physical Quantities, and Vectors
+problem-strategy | 1.2 | Model a situation and plan a solution | | Simplify a real situation to an idealised model, list knowns and unknowns, choose equations, then check the answer.
+units-si | 1.3 | Use SI units and prefixes | m-sci-notation | Express quantities in metres, kilograms and seconds and use prefixes such as kilo, milli and micro.
+unit-convert | 1.4 | Convert between units | units-si | Multiply by conversion factors equal to one so unwanted units cancel.
+dim-check | 1.4 | Check an equation for unit consistency | units-si, m-rearrange | Confirm both sides of an equation carry the same units, to catch algebra mistakes.
+sig-figs | 1.5 | Keep track of significant figures | m-sci-notation | Round results to the precision the data justify and state uncertainty sensibly.
+estimate | 1.6 | Make an order-of-magnitude estimate | sig-figs, unit-convert | Get a rough answer from reasonable guesses when exact data are missing.
+scalar-vs-vector | 1.7 | Tell scalars from vectors | | Recognise which quantities need a direction as well as a size.
+vec-add-graphical | 1.7 | Add and subtract vectors with diagrams | scalar-vs-vector | Place arrows tip to tail to find a resultant, and reverse an arrow to subtract.
+vec-components | 1.8 | Resolve a vector into components | scalar-vs-vector, m-trig-ratios | Split a vector into x and y parts using sine and cosine, with correct signs.
+vec-mag-dir | 1.8 | Find magnitude and direction from components | vec-components, m-inverse-trig | Rebuild a vector's length and angle from its x and y parts.
+vec-add-components | 1.8 | Add vectors by components | vec-components, vec-add-graphical | Add the x parts and the y parts separately to get the resultant.
+unit-vectors | 1.9 | Write vectors with unit vectors | vec-add-components | Express a vector as a sum of components times i, j and k.
+vec-3d | 1.9 | Work with vectors in three dimensions | unit-vectors, vec-mag-dir | Handle three components and find a 3-D vector's magnitude.
+dot-product | 1.10 | Compute a scalar (dot) product | unit-vectors, m-trig-unit-circle | Multiply two vectors to get a number, from magnitudes and angle or from components.
+dot-angle | 1.10 | Find the angle between two vectors | dot-product, vec-mag-dir | Use the dot product to get the angle between two vectors given by components.
+cross-product | 1.10 | Find a vector (cross) product with the right-hand rule | vec-3d, m-trig-unit-circle | Get the size from AB sin φ and the perpendicular direction from the right-hand rule.
+cross-components | 1.10 | Compute a cross product from components | cross-product | Work out the three components of a cross product from the components of the two vectors.
+
+@chapter 2 | Motion Along a Straight Line
+displacement-1d | 2.1 | Find displacement and average velocity | scalar-vs-vector, units-si | Use change in position over elapsed time, keeping track of sign.
+speed-vs-velocity | 2.1 | Distinguish speed from velocity | displacement-1d | Separate distance travelled per time from displacement per time.
+xt-graph | 2.1 | Read a position-time graph | displacement-1d, m-graph-line | Get average velocity as the slope between two points on an x-t graph.
+inst-velocity | 2.2 | Find instantaneous velocity | xt-graph, m-deriv-rules | Take the derivative of position, or the tangent slope of the x-t graph.
+avg-accel | 2.3 | Find average acceleration | inst-velocity | Use change in velocity over elapsed time and interpret its sign.
+inst-accel | 2.3 | Find instantaneous acceleration | avg-accel, m-second-deriv | Differentiate velocity, or differentiate position twice.
+vt-graph | 2.3 | Interpret velocity-time and acceleration-time graphs | avg-accel, xt-graph | Read acceleration as slope and displacement as area on a v-t graph, and tell speeding up from slowing down.
+kin-equations | 2.4 | Use the constant-acceleration equations | inst-accel, vt-graph, m-rearrange | Know the four relations linking position, velocity, acceleration and time and when they hold.
+kin-solve | 2.4 | Solve a constant-acceleration problem | kin-equations, m-quadratic, problem-strategy | Pick the equation that contains the unknown and the knowns, and solve.
+kin-two-body | 2.4 | Solve a two-object chase or meeting problem | kin-solve, m-simultaneous | Write position equations for both objects and set them equal.
+free-fall | 2.5 | Analyse a freely falling object | kin-solve | Treat a dropped object as constant acceleration g downward.
+free-fall-up | 2.5 | Analyse an object thrown straight up | free-fall | Find the peak height, time aloft and return speed, with consistent signs.
+kin-integrate | 2.6 | Get velocity and position by integration | inst-accel, m-definite-int | Integrate a time-varying acceleration to find velocity and then position.
+
+@chapter 3 | Motion in Two or Three Dimensions
+pos-vel-vectors | 3.1 | Describe motion with position and velocity vectors | inst-velocity, unit-vectors | Write position as a vector and differentiate each component to get velocity.
+accel-vector | 3.2 | Find the acceleration vector | pos-vel-vectors, inst-accel | Differentiate the velocity components and combine them into a vector.
+accel-par-perp | 3.2 | Split acceleration into parallel and perpendicular parts | accel-vector, vec-components | See that the part along the velocity changes speed and the part across it changes direction.
+proj-independence | 3.3 | Treat horizontal and vertical motion separately | accel-vector, free-fall | Model a projectile as constant horizontal velocity plus vertical free fall.
+proj-horizontal | 3.3 | Solve a horizontally launched projectile | proj-independence | Find the flight time from the drop and the landing point from the horizontal speed.
+proj-angle | 3.3 | Solve a projectile launched at an angle | proj-horizontal, vec-components | Resolve the launch velocity and follow both components in time.
+proj-range-height | 3.3 | Find a projectile's maximum height, range and flight time | proj-angle, free-fall-up, m-trig-identities | Derive and use the peak height and level-ground range for a given launch angle.
+proj-target | 3.3 | Aim a projectile at a target | proj-angle, m-quadratic | Use the path equation to hit a point at a different height, or find the needed speed or angle.
+ucm-accel | 3.4 | Find centripetal acceleration | accel-par-perp | Use v²/R, directed toward the centre, for motion in a circle at steady speed.
+ucm-period | 3.4 | Relate speed, radius and period of circular motion | ucm-accel, m-geometry | Link the time for one lap to speed and to centripetal acceleration.
+nonuniform-circ | 3.4 | Analyse circular motion with changing speed | ucm-accel | Combine a radial part and a tangential part of acceleration.
+rel-vel-1d | 3.5 | Find relative velocity along a line | inst-velocity | Translate a velocity measured in one frame to another frame moving along the same line.
+rel-vel-2d | 3.5 | Find relative velocity in a plane | rel-vel-1d, pos-vel-vectors | Add velocity vectors to handle boats in currents and planes in wind.
+
+@chapter 4 | Newton's Laws of Motion
+force-concept | 4.1 | Describe a force as a vector interaction | scalar-vs-vector | Treat a push or pull as a vector exerted by one object on another, by contact or at a distance.
+common-forces | 4.1 | Identify weight, normal, tension and friction forces | force-concept | Name the everyday forces acting on an object and know which way each points.
+net-force | 4.1 | Find the net force by components | force-concept, vec-add-components | Add all forces on an object as vectors to get a single resultant.
+newton-1 | 4.2 | Apply Newton's first law | net-force, avg-accel | Recognise that zero net force means constant velocity, including rest.
+inertial-frames | 4.2 | Recognise an inertial frame of reference | newton-1, rel-vel-1d | Know in which frames Newton's laws hold and why an accelerating frame seems to add forces.
+newton-2 | 4.3 | Apply Newton's second law | newton-1, inst-accel, units-si | Relate net force, mass and acceleration, and use the newton as a unit.
+newton-2-components | 4.3 | Use Newton's second law in component form | newton-2, accel-vector | Write a separate force equation for each axis.
+mass-weight | 4.4 | Distinguish mass from weight | newton-2, free-fall | Compute weight as mass times g and know which of the two changes with location.
+newton-3 | 4.5 | Apply Newton's third law | newton-1 | Identify action-reaction pairs: equal, opposite, and acting on different objects.
+fbd | 4.6 | Draw a free-body diagram | common-forces, net-force, newton-3, mass-weight | Isolate one object and draw only the forces acting on it.
+
+@chapter 5 | Applying Newton's Laws
+equil-1d | 5.1 | Solve one-dimensional equilibrium | fbd | Balance forces along a line, for example a hanging load.
+tension-pulley | 5.1 | Model ideal ropes and pulleys | equil-1d | Use the fact that a light rope over a frictionless pulley has the same tension throughout.
+equil-2d | 5.1 | Solve equilibrium with forces at angles | equil-1d, m-simultaneous | Set the sum of force components to zero on each axis and solve for the unknowns.
+incline-components | 5.1 | Resolve weight along and across an incline | fbd, vec-components | Tilt the axes to the slope and split gravity into mg sin and mg cos parts.
+equil-incline | 5.1 | Solve equilibrium on a frictionless incline | incline-components, equil-2d | Find the tension or force that holds an object at rest on a slope.
+dyn-1d | 5.2 | Solve straight-line dynamics | fbd, newton-2-components, kin-solve | Find acceleration from the forces, or an unknown force from the motion.
+apparent-weight | 5.2 | Find apparent weight in an accelerating lift | dyn-1d | Relate the scale reading (normal force) to the lift's acceleration.
+dyn-incline | 5.2 | Find acceleration on a frictionless incline | dyn-1d, incline-components | Apply the second law along the slope.
+dyn-connected | 5.2 | Solve connected objects | dyn-1d, tension-pulley, m-simultaneous | Write the second law for each object joined by a rope and solve for acceleration and tension.
+friction-kinetic | 5.3 | Apply kinetic friction | dyn-1d | Use friction force equal to the coefficient times the normal force for sliding surfaces.
+friction-static | 5.3 | Apply static friction | friction-kinetic, equil-2d | Treat static friction as whatever is needed up to a maximum, and find when slipping starts.
+friction-angled | 5.3 | Solve friction with an angled push or pull | friction-kinetic, equil-2d | Account for a normal force that is not equal to the weight.
+dyn-incline-friction | 5.3 | Apply Newton's second law on an incline with friction | dyn-incline, friction-static | Decide whether a block slides and find its acceleration up or down the slope.
+fluid-resistance | 5.3 | Analyse drag and terminal speed | dyn-1d, m-proportion | Model a speed-dependent resisting force and find the speed where it balances weight.
+circ-dynamics | 5.4 | Apply Newton's second law to circular motion | ucm-accel, newton-2-components, fbd | Set the net inward force equal to mv²/R; no separate "centrifugal" force.
+circ-flat-curve | 5.4 | Solve a car rounding a flat curve | circ-dynamics, friction-static | Find the top speed that static friction can hold on an unbanked turn.
+circ-banked | 5.4 | Solve a banked curve | circ-dynamics, incline-components | Find the banking angle or speed where the normal force alone supplies the turn.
+circ-conical | 5.4 | Solve a conical pendulum | circ-dynamics, equil-2d, ucm-period | Relate string angle, tension and period for a bob circling horizontally.
+circ-vertical | 5.4 | Analyse motion in a vertical circle | circ-dynamics, apparent-weight | Find the normal force or tension at the top and bottom of a loop.
+fundamental-forces | 5.5 | Name the four fundamental interactions | common-forces | Sort everyday forces into gravitational, electromagnetic, strong and weak origins.
+
+@chapter 6 | Work and Kinetic Energy
+work-const | 6.1 | Calculate work done by a constant force | force-concept, displacement-1d, dot-product | Use force times displacement times the cosine of the angle between them, with sign.
+work-total | 6.1 | Find the total work done by several forces | work-const, fbd | Add the work of each force, or use the net force.
+kinetic-energy | 6.2 | Calculate kinetic energy | newton-2 | Use one half mass times speed squared and see how it scales.
+work-energy-theorem | 6.2 | State the work-energy theorem | work-total, kinetic-energy, kin-equations | Connect total work on a particle to its change in kinetic energy.
+work-energy-solve | 6.2 | Solve for speed or distance with the work-energy theorem | work-energy-theorem | Skip the acceleration step and go straight from work to speed.
+work-varying | 6.3 | Calculate work done by a varying force | work-const, m-definite-int | Integrate force over distance, or find the area under a force-position graph.
+hooke-law | 6.3 | Apply Hooke's law to a spring | force-concept, m-proportion | Relate spring force to stretch through the force constant.
+work-spring | 6.3 | Calculate work done on or by a spring | work-varying, hooke-law | Use one half k x squared for stretching or compressing a spring.
+work-curved-path | 6.3 | Calculate work along a curved path | work-varying, dot-product | Add up force dotted with small displacements along the path.
+power | 6.4 | Calculate power | work-const, inst-velocity | Find the rate of doing work, on average and as force dotted with velocity.
+
+@chapter 7 | Potential Energy and Energy Conservation
+grav-pe | 7.1 | Use gravitational potential energy near Earth | work-const, mass-weight | Store the work done against gravity as mgy, measured from a chosen zero.
+energy-cons-gravity | 7.1 | Conserve mechanical energy under gravity | grav-pe, work-energy-theorem | Set kinetic plus potential energy equal at two points when only gravity does work.
+energy-other-forces | 7.1 | Include work by other forces in the energy equation | energy-cons-gravity, work-total | Add the work of non-gravity forces to the energy balance.
+energy-curved-path | 7.1 | Use energy for motion along a curved track | energy-cons-gravity, circ-vertical | Find speeds on ramps, swings and loops where forces change direction.
+elastic-pe | 7.2 | Use elastic potential energy | work-spring, energy-cons-gravity | Store energy in a spring as one half k x squared.
+energy-spring-gravity | 7.2 | Solve problems with springs, gravity and friction together | elastic-pe, energy-other-forces, friction-kinetic | Track every energy term between a start and an end state.
+conservative-forces | 7.3 | Tell conservative from non-conservative forces | work-curved-path, grav-pe | Test whether work depends on the path and whether a potential energy can be defined.
+energy-general | 7.3 | Apply the general law of conservation of energy | conservative-forces, energy-spring-gravity | Include internal (thermal) energy so that total energy is always conserved.
+force-from-pe-1d | 7.4 | Get force from potential energy in one dimension | conservative-forces, elastic-pe, m-deriv-rules | Take minus the slope of the potential-energy function.
+force-from-pe-3d | 7.4 | Get force from potential energy in three dimensions | force-from-pe-1d, m-gradient | Take minus the gradient of the potential-energy function.
+energy-diagrams | 7.5 | Read an energy diagram | force-from-pe-1d, m-extrema | Find turning points, allowed regions and stable or unstable equilibrium from a U(x) graph.
+
+@chapter 8 | Momentum, Impulse, and Collisions
+momentum | 8.1 | Calculate momentum | newton-2, pos-vel-vectors | Use mass times velocity as a vector and restate the second law as rate of change of momentum.
+impulse | 8.1 | Apply the impulse-momentum theorem | momentum, m-definite-int | Relate force acting over a time (area under a force-time graph) to change in momentum.
+momentum-vs-ke | 8.1 | Compare momentum and kinetic energy | momentum, kinetic-energy | Know which depends on time of push and which on distance, and convert between them.
+momentum-cons | 8.2 | State when momentum is conserved | momentum, newton-3 | Separate internal from external forces and recognise an isolated system.
+momentum-cons-1d | 8.2 | Conserve momentum along a line | momentum-cons | Solve recoil and straight-line interaction problems.
+momentum-cons-2d | 8.2 | Conserve momentum in two dimensions | momentum-cons-1d, vec-add-components | Conserve the x and y components separately.
+collision-types | 8.3 | Classify collisions | momentum-cons-1d, momentum-vs-ke | Tell elastic, inelastic and completely inelastic collisions apart by what happens to kinetic energy.
+collision-inelastic | 8.3 | Solve a completely inelastic collision | collision-types, energy-cons-gravity | Find the common final velocity and the energy lost, as in a ballistic pendulum.
+collision-elastic | 8.4 | Solve an elastic collision in one dimension | collision-types, m-simultaneous | Combine momentum and kinetic-energy conservation to find both final velocities.
+center-of-mass | 8.5 | Locate a centre of mass | unit-vectors | Take the mass-weighted average position of a set of particles.
+cm-motion | 8.5 | Describe the motion of the centre of mass | center-of-mass, momentum-cons | Show that the centre of mass moves like a single particle acted on by the external forces.
+rocket | 8.6 | Analyse rocket propulsion | momentum-cons-1d, m-int-techniques | Apply momentum conservation to a body that loses mass, and find thrust and final speed.
+
+@chapter 9 | Rotation of Rigid Bodies
+angular-position | 9.1 | Describe rotation with angular position | m-radians | Measure how far a rigid body has turned, in radians.
+angular-velocity | 9.1 | Find angular velocity | angular-position, inst-velocity | Take the rate of change of angle, on average and instantaneously.
+angular-accel | 9.1 | Find angular acceleration | angular-velocity, inst-accel | Take the rate of change of angular velocity.
+angular-vector | 9.1 | Give angular velocity a direction | angular-velocity, cross-product | Use the right-hand rule to point angular velocity along the rotation axis.
+rot-kinematics | 9.2 | Solve rotation with constant angular acceleration | angular-accel, kin-solve | Use the rotational twins of the constant-acceleration equations.
+linear-angular | 9.3 | Relate linear and angular quantities | angular-accel, nonuniform-circ | Convert between a point's speed and acceleration and the body's angular velocity and acceleration.
+moment-inertia | 9.4 | Calculate the moment of inertia of point masses | angular-velocity, kinetic-energy | Sum mass times distance-from-axis squared.
+moi-table | 9.4 | Use standard moments of inertia | moment-inertia | Look up and apply results for rods, discs, hoops, cylinders and spheres.
+rot-ke | 9.4 | Calculate rotational kinetic energy | moment-inertia, linear-angular | Use one half I omega squared for a spinning rigid body.
+rot-energy-cons | 9.4 | Conserve energy in systems with rotation | rot-ke, moi-table, energy-cons-gravity | Include rotational kinetic energy, for example a falling mass turning a pulley.
+parallel-axis | 9.5 | Apply the parallel-axis theorem | moi-table, center-of-mass | Shift a moment of inertia from an axis through the centre of mass to a parallel one.
+moi-integrate | 9.6 | Calculate a moment of inertia by integration | moment-inertia, m-multi-int | Slice a continuous body into elements and integrate r² dm.
+
+@chapter 10 | Dynamics of Rotational Motion
+torque | 10.1 | Calculate torque | force-concept, angular-position, m-trig-unit-circle | Use force times lever arm and assign a sign for the sense of rotation.
+torque-vector | 10.1 | Express torque as a cross product | torque, cross-components | Compute r cross F and find its direction.
+rot-newton-2 | 10.2 | Apply Newton's second law for rotation | torque, moment-inertia, angular-accel, newton-2 | Relate net torque about an axis to moment of inertia times angular acceleration.
+rot-dyn-solve | 10.2 | Solve linked translation and rotation | rot-newton-2, dyn-connected, linear-angular, moi-table | Handle ropes over pulleys that have mass by pairing force and torque equations.
+rolling-kinematics | 10.3 | Apply the rolling-without-slipping condition | linear-angular, cm-motion | Tie the centre's speed to the spin rate for a wheel that does not skid.
+rolling-energy | 10.3 | Use energy for a rolling object | rolling-kinematics, rot-energy-cons | Split kinetic energy into translation and rotation to find speeds down a hill.
+rolling-dynamics | 10.3 | Use forces and torques for a rolling object | rolling-kinematics, rot-dyn-solve, dyn-incline-friction | Find the acceleration and the friction force for a yo-yo or a ball on a slope.
+rot-work-power | 10.4 | Calculate work and power in rotation | rot-newton-2, rot-ke, power, work-energy-theorem | Use torque times angle for work and torque times angular velocity for power.
+ang-momentum-particle | 10.5 | Find the angular momentum of a particle | torque-vector, momentum | Compute r cross p about a chosen point.
+ang-momentum-rigid | 10.5 | Find the angular momentum of a rigid body | ang-momentum-particle, rot-newton-2, angular-vector | Use I omega and relate net torque to the rate of change of angular momentum.
+ang-momentum-cons | 10.6 | Conserve angular momentum | ang-momentum-rigid, momentum-cons | Solve spin-up, spin-down and rotational collision problems with zero external torque.
+gyroscope | 10.7 | Explain gyroscopic precession | ang-momentum-rigid | Show how a torque perpendicular to the spin changes the axis direction, and find the precession rate.
+
+@chapter 11 | Equilibrium and Elasticity
+rigid-equil-conditions | 11.1 | State the conditions for rigid-body equilibrium | torque, equil-2d | Require zero net force and zero net torque about any point.
+center-gravity | 11.2 | Locate the centre of gravity and judge stability | center-of-mass, torque, mass-weight | Treat weight as acting at one point and decide when an object tips.
+rigid-equil-solve | 11.3 | Solve rigid-body equilibrium problems | rigid-equil-conditions, center-gravity, friction-static | Choose a pivot to remove unknowns and solve beams, ladders and hinged booms.
+stress-strain | 11.4 | Use tensile stress, strain and Young's modulus | hooke-law, m-geometry | Relate force per area to fractional stretch for a rod or wire.
+bulk-modulus | 11.4 | Use bulk stress and bulk modulus | stress-strain, pressure-def | Relate a pressure change to a fractional volume change.
+shear-modulus | 11.4 | Use shear stress and shear modulus | stress-strain | Relate a sideways force per area to the resulting deformation angle.
+elastic-limit | 11.5 | Interpret a stress-strain curve | stress-strain | Identify the proportional limit, plastic behaviour and breaking stress.
+
+@chapter 12 | Fluid Mechanics
+density | 12.1 | Calculate density | m-geometry, units-si | Use mass per volume and compare materials by specific gravity.
+pressure-def | 12.2 | Calculate pressure | force-concept, m-geometry | Use perpendicular force per area, in pascals, including atmospheric pressure.
+pressure-depth | 12.2 | Find pressure at a depth in a fluid | pressure-def, density, equil-1d | Add the weight of the fluid column: pressure rises linearly with depth.
+pascal-law | 12.2 | Apply Pascal's law | pressure-depth | Explain how a hydraulic lift multiplies force.
+gauge-pressure | 12.2 | Distinguish absolute and gauge pressure | pressure-depth | Read manometers and barometers and convert between the two pressures.
+buoyancy | 12.3 | Apply Archimedes's principle | pressure-depth | Set the buoyant force equal to the weight of displaced fluid.
+float-sink | 12.3 | Solve floating and submerged objects | buoyancy, equil-1d | Find the submerged fraction, apparent weight or tension in a supporting cord.
+continuity | 12.4 | Apply the continuity equation | density, inst-velocity | Relate flow speed to pipe cross-section for an incompressible fluid.
+bernoulli | 12.5 | Apply Bernoulli's equation | continuity, pressure-depth, energy-other-forces | Balance pressure, speed and height along a streamline of an ideal fluid.
+bernoulli-apps | 12.5 | Solve Bernoulli applications | bernoulli, gauge-pressure | Analyse a draining tank, a Venturi meter and lift on a wing.
+viscosity | 12.6 | Describe viscosity and turbulence | continuity, fluid-resistance | Explain qualitatively how internal friction and turbulence change real flows.
+
+@chapter 13 | Gravitation
+newton-gravitation | 13.1 | Apply Newton's law of gravitation | force-concept, m-proportion, newton-3 | Compute the attraction between two masses from the inverse-square law.
+grav-superposition | 13.1 | Add gravitational forces from several masses | newton-gravitation, net-force | Sum the individual attractions as vectors.
+grav-weight-g | 13.2 | Relate weight and g to a planet's mass and radius | newton-gravitation, mass-weight | Find g at a surface and how weight falls with altitude.
+grav-pe-general | 13.3 | Use gravitational potential energy at any distance | newton-gravitation, work-varying, conservative-forces | Use the negative, inverse-distance form with zero at infinity.
+escape-speed | 13.3 | Find escape speed | grav-pe-general, energy-cons-gravity | Use energy conservation to find the launch speed needed to never return.
+orbit-circular | 13.4 | Analyse a circular orbit | newton-gravitation, circ-dynamics, ucm-period | Find a satellite's speed and period from gravity as the centripetal force.
+orbit-energy | 13.4 | Find the energy of an orbit | orbit-circular, grav-pe-general | Relate kinetic, potential and total energy of a satellite and what changing orbit costs.
+kepler-1-2 | 13.5 | Apply Kepler's first and second laws | orbit-circular, ang-momentum-particle | Describe elliptical orbits and connect equal areas to angular-momentum conservation.
+kepler-3 | 13.5 | Apply Kepler's third law | kepler-1-2 | Relate orbital period to the semi-major axis.
+shell-theorem | 13.6 | Use gravity of spherical mass distributions | grav-superposition, m-int-sum | Treat a sphere as a point mass from outside and find the force inside a shell or solid sphere.
+apparent-weight-rotation | 13.7 | Find apparent weight on a rotating planet | grav-weight-g, circ-vertical | Account for the centripetal acceleration of the ground at different latitudes.
+black-holes | 13.8 | Calculate a Schwarzschild radius | escape-speed | Estimate the size below which nothing, including light, can escape a given mass.
+
+@chapter 14 | Periodic Motion
+osc-describe | 14.1 | Describe an oscillation | displacement-1d, m-radians | Use amplitude, period, frequency and angular frequency and convert between them.
+shm-condition | 14.2 | Recognise simple harmonic motion | osc-describe, hooke-law, newton-2 | Identify a restoring force proportional to displacement.
+shm-omega | 14.2 | Find the frequency of a mass on a spring | shm-condition, m-de-shm | Use angular frequency equal to the root of k over m, independent of amplitude.
+shm-xva | 14.2 | Write position, velocity and acceleration in SHM | shm-omega, m-trig-graphs, m-deriv-trig-exp | Use a cosine with amplitude and phase and differentiate it for velocity and acceleration.
+shm-phase | 14.2 | Find amplitude and phase from starting conditions | shm-xva, m-inverse-trig | Fix the two constants from the initial position and velocity.
+shm-circle | 14.2 | Relate SHM to circular motion | shm-xva, ucm-accel, angular-velocity | See SHM as the shadow of uniform circular motion (a rotating phasor).
+shm-energy | 14.3 | Use energy in simple harmonic motion | shm-xva, elastic-pe | Use total energy one half k A squared to find speed at any displacement.
+shm-vertical | 14.4 | Analyse a mass hanging on a vertical spring | shm-omega, equil-1d | Show that gravity shifts the equilibrium point but not the period.
+shm-angular | 14.4 | Analyse angular simple harmonic motion | shm-omega, rot-newton-2 | Find the period of a balance wheel or torsion pendulum.
+shm-molecular | 14.4 | Approximate small oscillations about a potential minimum | shm-omega, energy-diagrams, m-binomial | Treat any smooth potential well as a spring near its bottom, as for vibrating molecules.
+pendulum-simple | 14.5 | Find the period of a simple pendulum | shm-omega, m-small-angle, incline-components | Show that small swings are harmonic with a period set by length and g.
+pendulum-physical | 14.6 | Find the period of a physical pendulum | pendulum-simple, shm-angular, parallel-axis, center-gravity | Use the moment of inertia and distance to the centre of gravity of a real swinging body.
+damped-osc | 14.7 | Describe damped oscillations | shm-energy, fluid-resistance, m-exp | Model a decaying amplitude and distinguish under-, critically and over-damped motion.
+forced-resonance | 14.8 | Describe forced oscillations and resonance | damped-osc | Explain why driving near the natural frequency gives a large amplitude.

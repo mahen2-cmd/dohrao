@@ -73,7 +73,11 @@ const TYPES = {
   '.woff2': 'font/woff2',
   '.png': 'image/png',
   '.webmanifest': 'application/manifest+json',
+  '.json': 'application/json; charset=utf-8',
 };
+
+/** The physics knowledge graph's page and data; the rest of its folder (sources, scripts) is not served. */
+const GRAPH_FILES = ['index.html', 'graph-data.js', 'graph.json'].map((name) => join('physics-graph', name));
 
 const exists = (file) => access(file).then(() => true, () => false);
 
@@ -225,11 +229,15 @@ async function appFiles(root) {
 
 async function staticFile(path, req, res) {
   if (path === '/') path = '/index.html';
+  // The physics knowledge graph: a page of its own beside the app, at physics-graph/. Its
+  // script is addressed relative to the page, so the folder's address must end in a slash.
+  if (path === '/physics-graph') return res.writeHead(301, { Location: 'physics-graph/' }).end();
+  if (path === '/physics-graph/') path = '/physics-graph/index.html';
   // Only the app itself is served; the data folder is not reachable by URL. The file is
   // resolved first and must then lie inside one of the served folders.
   if (/\.\.|\\|\0/.test(path)) throw new Error('not found');
   const file = resolve(ROOT, `.${path}`);
-  const allowed = ['index.html', 'manifest.webmanifest', 'sw.js'].some((name) => file === join(ROOT, name))
+  const allowed = ['index.html', 'manifest.webmanifest', 'sw.js', ...GRAPH_FILES].some((name) => file === join(ROOT, name))
     || ['js', 'css', 'vendor', 'icons'].some((dir) => file.startsWith(join(ROOT, dir) + sep));
   if (!allowed) throw new Error('not found');
   const info = await stat(file);
