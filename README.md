@@ -437,6 +437,7 @@ calculus-graph/     the same for calculus, served at /calculus-graph/ (its own R
 probability-graph/  the same for probability and statistics, served at /probability-graph/ (its own README)
 knowledge-graph/    the three joined into one map, served at /knowledge-graph/ (its own README)
 portuguese-graph/   a map of Portuguese skills from A1 to C1, served at /portuguese-graph/ (its own README)
+electrodynamics-graph/ a map of electrodynamics skills (Griffiths), served at /electrodynamics-graph/ (its own README)
 tests/              tests for the scheduler, the store, the importers and the server
 ```
 

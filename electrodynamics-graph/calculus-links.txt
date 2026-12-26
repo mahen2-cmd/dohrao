@@ -1,0 +1,40 @@
+# Which calculus-graph skills teach the mathematics behind a skill here.
+# Format: skill id | calculus skill ids (comma separated)
+# build.cjs copies these onto the skills; check.cjs fails if any id does not exist.
+# Skills with no calculus counterpart are simply left out (f-complex, f-ode-second, the delta function).
+
+f-algebra | p-expand, d-trig-identities
+f-explog | exp-function, log-laws, hyperbolic
+f-derivative | product-rule, chain-rule, deriv-trig
+f-integral | indefinite-integral, ftc-2
+f-int-techniques | substitution, parts
+f-partial | partial-deriv, partial-higher
+f-multi-chain | multi-chain
+f-multiple-int | iterated-integral, triple-integral
+f-polar | polar-coords, double-polar
+f-linear-systems | p-systems
+f-taylor | taylor-series, maclaurin-standard, taylor-physics
+f-binomial | binomial-series
+f-ode-first | separable, linear-de
+vec-add | vector-concept
+dot-product | dot-product, dot-angle
+cross-product | cross-product, cross-geometry
+vec-components | coords-3d, vector-components
+triple-scalar | triple-product
+differential-1d | differentials
+gradient | gradient
+gradient-meaning | directional-deriv
+divergence | divergence
+divergence-meaning | div-meaning
+curl | curl
+curl-meaning | curl-meaning
+line-integral | line-integral-vector
+surface-integral | orientation, flux
+volume-integral | triple-integral
+ftc-view | ftc-2, vector-calc-summary
+gradient-theorem | ftc-line
+path-independence | conservative-test
+divergence-theorem | divergence-theorem
+stokes-theorem | stokes
+spherical-elements | spherical
+cylindrical-elements | cylindrical

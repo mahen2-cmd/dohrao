@@ -1,0 +1,30 @@
+@unit Relativity
+
+@chapter 12 | Electrodynamics and Relativity
+relativity-principle | 12.1.1 | State Einstein's postulates and why electrodynamics demands them | f-intro-relativity, motional-emf, faraday-law, em-wave-equation | Explain how the same induced emf seen from two frames, and a fixed speed of light, lead to the principle of relativity.
+simultaneity | 12.1.2 | Explain the relativity of simultaneity | relativity-principle | Show that events simultaneous for one observer are not for another moving past.
+time-dilation | 12.1.2 | Derive and use time dilation | simultaneity | Use a light clock to show a moving clock runs slow by the factor gamma.
+length-contraction | 12.1.2 | Derive and use length contraction | time-dilation | Show a moving object is shortened along its motion by gamma, with perpendicular lengths unchanged.
+relativity-paradoxes | 12.1.2 | Resolve the standard paradoxes of relativity | length-contraction | Analyse the twins and the ladder in the barn by keeping track of who measures what, and when.
+lorentz-transformation | 12.1.3 | Use the Lorentz transformations | length-contraction | Convert the place and time of an event from one inertial frame to another.
+lt-consequences | 12.1.3 | Recover simultaneity, dilation and contraction from the Lorentz transformations | lorentz-transformation | Derive each effect by transforming a suitably chosen pair of events.
+velocity-addition | 12.1.3 | Use Einstein's velocity addition rule | lorentz-transformation, f-derivative | Combine velocities so that nothing exceeds the speed of light.
+four-vectors | 12.1.4 | Use four-vectors and the Lorentz transformation matrix | lorentz-transformation, vec-transform | Collect time and position into one object with four components that transform by a matrix.
+invariant-interval | 12.1.4 | Use the invariant product and the interval between events | four-vectors, dot-product | Form the combination, with a minus sign for time, that every observer agrees on, and classify intervals as timelike, spacelike or lightlike.
+spacetime-diagrams | 12.1.4 | Read a space-time diagram | invariant-interval | Draw world lines and the light cone, and decide which events can influence which.
+proper-time | 12.2.1 | Use proper time and proper velocity | invariant-interval, time-dilation, velocity-addition | Measure time along a particle's own world line and build a velocity four-vector from it.
+rel-energy-momentum | 12.2.2 | Use relativistic energy and momentum | proper-time, f-momentum, f-work-energy | Define momentum as mass times proper velocity, identify rest and kinetic energy, and relate energy, momentum and mass.
+rel-kinematics | 12.2.3 | Solve collisions and decays with relativistic conservation laws | rel-energy-momentum | Conserve total energy and momentum where mass need not be conserved.
+massless-particles | 12.2.3 | Treat massless particles such as photons | rel-kinematics | Use energy equal to momentum times the speed of light, as in the scattering of light by an electron.
+rel-dynamics | 12.2.4 | Apply Newton's second law in relativistic form | rel-energy-momentum, f-newton, f-int-techniques | Use force as the rate of change of relativistic momentum, as for motion under a constant force.
+force-transformation | 12.2.4 | Transform forces between frames | rel-dynamics, velocity-addition | Find how the components of a force change from frame to frame, and define the force four-vector.
+rel-charged-motion | 12.2.4 | Analyse the motion of a fast charge in a magnetic field | rel-dynamics, cyclotron-motion | Redo cyclotron motion with relativistic momentum.
+magnetism-from-relativity | 12.3.1 | Derive the magnetic force from electrostatics and relativity | force-transformation, gauss-cylinder, force-between-wires | View a current-carrying wire from the frame of a moving charge, where contraction leaves a net line charge.
+field-transformation | 12.3.2 | Use the transformation rules for electric and magnetic fields | magnetism-from-relativity, gauss-plane, ampere-solenoid | Find the fields in a moving frame, derived by viewing a capacitor and a solenoid in motion.
+field-transformation-apply | 12.3.2 | Apply the field transformations to a moving point charge | field-transformation, uniform-motion-field | Obtain the fields of a uniformly moving charge from its rest frame, and find frames in which a field is purely electric or magnetic.
+field-tensor | 12.3.3 | Use the electromagnetic field tensor | field-transformation, invariant-interval | Arrange the six field components in an antisymmetric array, and its dual, that transform as a tensor.
+field-invariants | 12.3.3 | Use the two invariants of the electromagnetic field | field-tensor | Know the two combinations of the fields on which every observer agrees.
+current-four-vector | 12.3.4 | Use the charge-current four-vector | proper-time, continuity-local | Combine charge density and current density into a four-vector and write the continuity equation as a four-dimensional divergence.
+maxwell-tensor-form | 12.3.4 | Write Maxwell's equations in tensor notation | field-tensor, current-four-vector | Compress the four equations into two, one for the field tensor and one for its dual.
+minkowski-force-em | 12.3.4 | Write the Lorentz force law in tensor notation | field-tensor, force-transformation | Express the force four-vector on a charge as the field tensor acting on its proper velocity.
+four-potential | 12.3.5 | Use the four-vector potential | maxwell-tensor-form, lorenz-gauge | Combine the scalar and vector potentials, write the field tensor as its derivatives, and put the Lorenz-gauge equations in covariant form.
