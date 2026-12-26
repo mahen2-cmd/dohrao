@@ -453,16 +453,6 @@
      "graph": "calculus",
      "id": "b-line-eq",
      "name": "Write the equation of a line"
-    },
-    {
-     "graph": "probability",
-     "id": "scatter",
-     "name": "Draw a scatter diagram of paired data"
-    },
-    {
-     "graph": "probability",
-     "id": "least-squares",
-     "name": "Find the least squares estimators"
     }
    ]
   },

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knowledge graph: calculus, probability and physics</title>
+<style>
+:root {
+  --ground: #f6f2e8; --surface: #fffdf7; --sunk: #ebe5d6; --wash: #f0ebde;
+  --hair: #e2dbc9; --hair-strong: #c8bfa9; --ink: #111a33; --muted: #586078;
+  --brass: #e0b765; --brass-edge: #b98f38; --brass-wash: #f6e9c8; --link: #7a5708; --on-accent: #1b1403;
+  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 6px 24px rgba(17, 26, 51, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0f1838; --surface: #17224a; --sunk: #0b1230; --wash: #1d2a57;
+    --hair: #2a3868; --hair-strong: #46578f; --ink: #f1ecdf; --muted: #a5adc4;
+    --brass: #e0b765; --brass-edge: #ebc983; --brass-wash: #3b3423; --link: #ebc983;
+    --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--ground); color: var(--ink); font: 14px/1.45 var(--sans); display: flex; flex-direction: column; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brass-edge); outline-offset: 2px; }
+
+/* ---------- top bar ---------- */
+.bar { display: flex; align-items: center; gap: 18px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--hair); flex: none; position: relative; z-index: 5; }
+.brand h1 { font: 400 21px/1.1 var(--serif); letter-spacing: -.01em; margin: 0; white-space: nowrap; }
+.brand .sub { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.search { position: relative; flex: 0 1 340px; min-width: 180px; }
+.search input { width: 100%; height: 38px; padding: 0 12px 0 34px; border: 1px solid var(--hair-strong); border-radius: 10px; background: var(--ground); color: var(--ink); font: inherit; font-size: 15px; }
+.search input::placeholder { color: var(--muted); }
+.search svg { position: absolute; left: 11px; top: 11px; width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 2; pointer-events: none; }
+#results { position: absolute; left: 0; right: 0; top: 44px; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--hair-strong); border-radius: 12px; box-shadow: var(--shadow); max-height: min(60vh, 440px); overflow: auto; display: none; }
+#results.open { display: block; }
+#results li { padding: 8px 10px; border-radius: 8px; cursor: pointer; display: grid; grid-template-columns: 10px 1fr; gap: 2px 10px; align-items: center; }
+#results li.active, #results li:hover { background: var(--wash); }
+#results .where { grid-column: 2; color: var(--muted); font-size: 12px; }
+#results .none { color: var(--muted); cursor: default; display: block; }
+.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; background: var(--c, var(--muted)); }
+#legend { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+#legend::-webkit-scrollbar { display: none; }
+#legend button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid var(--hair); border-radius: 999px; background: transparent; white-space: nowrap; font-size: 12.5px; }
+#legend button:hover { background: var(--wash); border-color: var(--hair-strong); }
+
+/* ---------- main area ---------- */
+main { flex: 1; display: flex; min-height: 0; position: relative; }
+#stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+#c.dragging { cursor: grabbing; }
+#c.over { cursor: pointer; }
+.zoom { position: absolute; right: 14px; top: 14px; display: flex; flex-direction: column; border: 1px solid var(--hair-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.zoom button { width: 40px; height: 38px; border: 0; background: transparent; font-size: 18px; line-height: 1; }
+.zoom button + button { border-top: 1px solid var(--hair); }
+.zoom button:hover { background: var(--wash); }
+.zoom button.txt { font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+#mini { position: absolute; left: 14px; bottom: 14px; width: 260px; height: 70px; border: 1px solid var(--hair-strong); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); cursor: crosshair; touch-action: none; }
+#tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--ground); padding: 6px 9px; border-radius: 8px; font-size: 12.5px; max-width: 260px; display: none; z-index: 3; box-shadow: var(--shadow); }
+#tip small { display: block; opacity: .7; }
+#banner { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: none; align-items: center; gap: 10px; padding: 7px 8px 7px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--brass-edge); box-shadow: var(--shadow); font-size: 13px; max-width: calc(100% - 130px); }
+#banner.on { display: flex; }
+#banner span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#banner button { border: 0; border-radius: 999px; padding: 5px 11px; background: var(--brass); color: var(--on-accent); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+
+/* ---------- side panel ---------- */
+#panel { flex: none; width: 400px; background: var(--surface); border-left: 1px solid var(--hair); display: flex; flex-direction: column; min-height: 0; }
+#handle { display: none; }
+#body { overflow: auto; padding: 20px 20px 28px; flex: 1; overscroll-behavior: contain; }
+.crumb { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; }
+#body h2 { font: 400 25px/1.18 var(--serif); letter-spacing: -.012em; margin: 8px 0 8px; }
+.desc { margin: 0 0 14px; color: var(--ink); font-size: 14.5px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.stats div { background: var(--ground); border: 1px solid var(--hair); border-radius: 10px; padding: 9px 10px; font-size: 12px; color: var(--muted); line-height: 1.3; }
+.stats b { display: block; font: 400 22px/1.1 var(--serif); color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.btn { border: 1px solid var(--hair-strong); background: transparent; border-radius: 9px; padding: 8px 12px; font-size: 13px; font-weight: 500; }
+.btn:hover { background: var(--wash); }
+.btn.primary { background: var(--brass); border-color: var(--brass-edge); color: var(--on-accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.04); background: var(--brass); }
+#body h3 { font: 600 11.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 24px 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+#body h3 em { font-style: normal; letter-spacing: 0; text-transform: none; font-weight: 400; }
+.hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+ol.path, ul.list { list-style: none; margin: 0; padding: 0; }
+.skill { display: grid; grid-template-columns: 26px 1fr; gap: 0 8px; align-items: start; width: 100%; text-align: left; border: 0; background: transparent; padding: 7px 8px; border-radius: 8px; font-size: 13.5px; line-height: 1.3; }
+.skill:hover { background: var(--wash); }
+.skill .n { font: 600 11px/18px var(--sans); text-align: center; height: 18px; min-width: 22px; border-radius: 6px; color: var(--c); border: 1px solid var(--c); font-variant-numeric: tabular-nums; }
+.skill .n.blank { border: 0; padding-top: 4px; }
+.skill small { display: block; color: var(--muted); font-size: 11.5px; }
+.skill.target { background: var(--brass-wash); }
+.skill.target .n { background: var(--brass); border-color: var(--brass-edge); color: var(--on-accent); }
+.also { margin: 12px 0 0; padding: 8px 10px; border: 1px solid var(--hair); border-radius: 8px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+#legend button.off { opacity: .5; text-decoration: line-through; }
+#legend .tick { display: inline-block; width: 12px; font-weight: 700; color: var(--link); }
+.chap { font-size: 11.5px; color: var(--muted); padding: 10px 8px 3px; display: flex; gap: 7px; align-items: center; }
+.chap::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+.intro h2 { margin-top: 0; }
+.steps { margin: 0 0 6px; padding-left: 18px; }
+.steps li { margin: 4px 0; }
+details { border-top: 1px solid var(--hair); }
+details:last-of-type { border-bottom: 1px solid var(--hair); }
+summary { cursor: pointer; padding: 9px 4px; display: flex; align-items: center; gap: 9px; list-style: none; font-size: 14px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 16px; }
+details[open] > summary::after { content: "\2212"; }
+summary .count { color: var(--muted); font-size: 12px; }
+details details { margin-left: 19px; }
+details details summary { font-size: 13.5px; padding: 7px 4px; }
+
+@media (max-width: 1180px) { #panel { width: 340px; } .brand .sub { display: none; } }
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; width: 100%; }
+  .brand h1 { font-size: 18px; }
+  .search { flex: 1 1 100%; }
+  #legend { margin-left: 0; width: 100%; }
+  #mini { display: none; }
+  .zoom { top: 10px; right: 10px; }
+  #banner { top: 10px; left: 10px; transform: none; max-width: calc(100% - 74px); }
+  #panel { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 58%; border-left: 0; border-top: 1px solid var(--hair-strong); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 28px rgba(17, 26, 51, .16); transition: transform .28s ease; z-index: 4; }
+  #panel.closed { transform: translateY(calc(100% - 54px)); }
+  #handle { display: flex; align-items: center; gap: 10px; width: 100%; height: 54px; flex: none; border: 0; background: transparent; padding: 0 16px; text-align: left; font-size: 14px; font-weight: 600; position: relative; }
+  #handle::before { content: ""; position: absolute; left: 50%; top: 7px; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: var(--hair-strong); }
+  #handle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; padding-top: 6px; }
+  #handle i { font-style: normal; color: var(--muted); font-weight: 400; font-size: 12.5px; padding-top: 6px; }
+  #body { padding: 4px 16px 28px; }
+  #body h2 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { #panel { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><h1>Knowledge graph</h1><span class="sub" id="counts"></span></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search skills, e.g. chain rule, Bayes, Gauss" autocomplete="off" spellcheck="false" aria-label="Search skills">
+    <ul id="results" role="listbox"></ul>
+  </div>
+  <nav id="legend" aria-label="Show or hide a subject"></nav>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="c" aria-label="Map of calculus, probability and physics skills and their prerequisites"></canvas>
+    <div id="banner"><span id="bannerText"></span><button id="bannerBtn">Show whole map</button></div>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zfit" class="txt" aria-label="Fit everything on screen">FIT</button></div>
+    <canvas id="mini" aria-label="Overview"></canvas>
+    <div id="tip"></div>
+  </div>
+  <aside id="panel" class="closed">
+    <button id="handle" aria-label="Open or close the details panel"><span id="handleText">Browse skills</span><i id="handleHint">tap to open</i></button>
+    <div id="body"></div>
+  </aside>
+</main>
+
+<script src="graph-data.js"></script>
+<script>
+(function () {
+'use strict';
+const G = window.KNOWLEDGE_GRAPH;
+if (!G) { document.getElementById('body').textContent = 'graph-data.js is missing. Run: node build.cjs'; return; }
+
+// ---------------------------------------------------------------- data
+const W = 216, H = 42, COL = 270, ROW = 52, LANE_PAD = 26, LANE_GAP = 18, SUBJECT_GAP = 46;
+const nodes = G.nodes, byId = new Map();
+const unitIndex = new Map(G.units.map((u, i) => [u.id, i]));
+const chapterById = new Map(G.chapters.map(c => [c.id, c]));
+const subjectById = new Map(G.subjects.map(s => [s.id, s]));
+// Each unit brings its own colour, for light and for dark.
+document.head.appendChild(Object.assign(document.createElement('style'), { textContent:
+  ':root{' + G.units.map(u => '--u-' + u.id + ':' + u.light).join(';') + '}' +
+  '@media (prefers-color-scheme: dark){:root{' + G.units.map(u => '--u-' + u.id + ':' + u.dark).join(';') + '}}' }));
+nodes.forEach((n, i) => { n.i = i; n.children = []; n.u = unitIndex.get(n.unit); byId.set(n.id, n); });
+nodes.forEach(n => { n.parents = n.prerequisites.map(id => byId.get(id)); n.parents.forEach(p => p.children.push(n)); });
+function depthOf(n) { if (n.depth != null) return n.depth; let d = 0; for (const p of n.parents) d = Math.max(d, depthOf(p) + 1); return n.depth = d; }
+nodes.forEach(depthOf);
+const edgeCount = nodes.reduce((s, n) => s + n.parents.length, 0);
+
+function closure(n, key) { const s = new Set(), st = n[key].slice(); while (st.length) { const p = st.pop(); if (!s.has(p)) { s.add(p); st.push(...p[key]); } } return s; }
+// Every prerequisite in a valid learning order: nothing appears before the things it needs;
+// among the skills that are ready, the one that comes earliest in the book goes first.
+function learningOrder(set) {
+  const left = new Map(), ready = [], out = [];
+  for (const a of set) { left.set(a, a.parents.length); if (!a.parents.length) ready.push(a); }
+  while (ready.length) {
+    ready.sort((a, b) => b.i - a.i);
+    const a = ready.pop(); out.push(a);
+    for (const c of a.children) if (set.has(c)) { const r = left.get(c) - 1; left.set(c, r); if (r === 0) ready.push(c); }
+  }
+  return out;
+}
+const chap = n => chapterById.get(n.chapter), subjectName = n => subjectById.get(n.subject).name;
+// "Chapter 5: Title" for a book chapter; just the title for a group of foundation skills.
+const chapLong = c => c.number ? 'Chapter ' + c.number + ': ' + c.title : c.title;
+const where = n => subjectName(n) + ' \u00b7 ' + (chap(n).number ? 'Ch. ' + chap(n).number + ' ' + chap(n).title + ' \u00b7 \u00a7' + n.section : chap(n).title);
+const whereShort = n => subjectName(n) + ' \u00b7 ' + (chap(n).number ? '\u00a7' + n.section + ' ' : '') + chap(n).title;
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+// ---------------------------------------------------------------- layout
+// Columns = how many steps of prerequisites lie behind a skill. Rows = one band per unit,
+// the units of one subject together.
+function computeLayout(list) {
+  const cells = new Map(), maxPer = new Array(G.units.length).fill(0);
+  let maxDepth = 0;
+  for (const n of list) {
+    const key = n.u + ':' + n.depth; let arr = cells.get(key);
+    if (!arr) cells.set(key, arr = []);
+    arr.push(n); maxPer[n.u] = Math.max(maxPer[n.u], arr.length); maxDepth = Math.max(maxDepth, n.depth);
+  }
+  const lanes = []; let top = 0;
+  G.units.forEach((unit, ui) => {
+    if (!maxPer[ui]) return;
+    const h = maxPer[ui] * ROW - (ROW - H) + LANE_PAD * 2;
+    if (lanes.length && lanes[lanes.length - 1].unit.subject !== unit.subject) top += SUBJECT_GAP;
+    lanes.push({ unit, ui, top, h, x0: Infinity, x1: 0 }); top += h + LANE_GAP;
+  });
+  const pos = new Map();
+  for (let d = 0; d <= maxDepth; d++) for (const lane of lanes) {
+    const arr = cells.get(lane.ui + ':' + d); if (!arr) continue;
+    const mid = lane.top + lane.h / 2;
+    const keyed = arr.map(n => { let s = 0, c = 0; for (const p of n.parents) { const q = pos.get(p); if (q) { s += q.y; c++; } } return { n, b: c ? s / c : mid }; });
+    keyed.sort((a, b) => (a.b - b.b) || (a.n.i - b.n.i));
+    const y0 = lane.top + (lane.h - (arr.length * ROW - (ROW - H))) / 2;
+    keyed.forEach((o, i) => pos.set(o.n, { x: d * COL, y: y0 + i * ROW }));
+    lane.x0 = Math.min(lane.x0, d * COL); lane.x1 = Math.max(lane.x1, d * COL + W);
+  }
+  return { pos, lanes, list, width: maxDepth * COL + W, height: Math.max(H, top - LANE_GAP) };
+}
+
+// ---------------------------------------------------------------- state
+const stage = document.getElementById('stage'), canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+const mini = document.getElementById('mini'), mctx = mini.getContext('2d');
+const panel = document.getElementById('panel'), body = document.getElementById('body');
+const tip = document.getElementById('tip'), banner = document.getElementById('banner');
+const phone = window.matchMedia('(max-width: 760px)');
+const fullLayout = computeLayout(nodes);
+// Subjects switched off in the bar above. Their skills are hidden, except those on the
+// path to the selected skill: a path is always shown whole.
+const off = new Set();
+function baseLayout() {
+  return off.size ? computeLayout(nodes.filter(n => !off.has(n.subject) || n === sel || anc.has(n))) : fullLayout;
+}
+let layout = fullLayout;
+let view = { k: 0.6, x: 40, y: 30 };
+let sel = null, anc = new Set(), kids = new Set(), desc = new Set(), order = [], orderIdx = new Map();
+let isolate = false, hover = null, anim = null, dirty = true, vw = 0, vh = 0, dpr = 1;
+let theme = {};
+
+function readTheme() {
+  const cs = getComputedStyle(document.documentElement), v = name => cs.getPropertyValue(name).trim();
+  theme = { ground: v('--ground'), surface: v('--surface'), hair: v('--hair'), hairStrong: v('--hair-strong'), ink: v('--ink'), muted: v('--muted'),
+    brass: v('--brass'), brassEdge: v('--brass-edge'), onAccent: v('--on-accent'), units: G.units.map(u => v('--u-' + u.id)) };
+  dirty = true;
+}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
+
+// ---------------------------------------------------------------- text wrapping (once)
+const FONT = '500 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+(function wrapAll() {
+  ctx.font = FONT; const max = W - 26;
+  for (const n of nodes) {
+    const words = n.name.split(' '), lines = ['']; let truncated = false;
+    for (const w of words) {
+      const cur = lines[lines.length - 1], trial = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(trial).width <= max || !cur) lines[lines.length - 1] = trial;
+      else if (lines.length < 2) lines.push(w);
+      else { truncated = true; break; }
+    }
+    if (truncated) { let t = lines[1]; while (t && ctx.measureText(t + '\u2026').width > max) t = t.slice(0, -1); lines[1] = t + '\u2026'; }
+    n.lines = lines;
+  }
+})();
+
+// ---------------------------------------------------------------- view helpers
+function insets() {
+  if (!phone.matches) return { b: 0 };
+  const open = !panel.classList.contains('closed');
+  return { b: open ? Math.round(vh * 0.58) : 54 };
+}
+function clampK(k) { return Math.max(0.03, Math.min(2.2, k)); }
+function animateTo(t, ms) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || ms === 0) { view = t; anim = null; dirty = true; return; }
+  anim = { from: { ...view }, to: t, t0: performance.now(), ms: ms || 420 }; dirty = true;
+}
+function fitBox(x0, y0, x1, y1, maxK, ms) {
+  const pad = phone.matches ? 26 : 60, ins = insets();
+  const aw = Math.max(80, vw - pad * 2), ah = Math.max(80, vh - ins.b - pad * 2);
+  const k = clampK(Math.min(aw / Math.max(1, x1 - x0), ah / Math.max(1, y1 - y0), maxK || 1));
+  animateTo({ k, x: pad + (aw - (x1 - x0) * k) / 2 - x0 * k, y: pad + (ah - (y1 - y0) * k) / 2 - y0 * k }, ms);
+}
+function fitAll(ms) { fitBox(0, 0, layout.width, layout.height, 1, ms); }
+// For a single path: fit it if it stays readable, otherwise start at its beginning at a readable size.
+function fitReadable(ms) {
+  const pad = phone.matches ? 20 : 60, ins = insets(), minK = phone.matches ? 0.78 : 0.56;
+  const k = Math.min((vw - pad * 2) / layout.width, (vh - ins.b - pad * 2) / layout.height, 1);
+  if (k >= minK) return fitAll(ms);
+  const kk = Math.max(minK, Math.min(1, (vh - ins.b - pad * 2) / layout.height));
+  animateTo({ k: kk, x: pad, y: Math.max(pad, (vh - ins.b - layout.height * kk) / 2) }, ms);
+}
+function centerOn(n, k, ms) {
+  const p = layout.pos.get(n); if (!p) return;
+  const ins = insets(); k = clampK(k);
+  animateTo({ k, x: vw / 2 - (p.x + W / 2) * k, y: (vh - ins.b) / 2 - (p.y + H / 2) * k }, ms);
+}
+function zoomAt(sx, sy, factor) {
+  const k = clampK(view.k * factor), f = k / view.k;
+  view = { k, x: sx - (sx - view.x) * f, y: sy - (sy - view.y) * f }; anim = null; dirty = true;
+}
+function boxOf(list) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const n of list) { const p = layout.pos.get(n); if (!p) continue; x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + W); y1 = Math.max(y1, p.y + H); }
+  return [x0, y0, x1, y1];
+}
+
+// ---------------------------------------------------------------- drawing
+function rr(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+function statusOf(n) { if (!sel) return 'normal'; if (n === sel) return 'sel'; if (anc.has(n)) return 'anc'; if (kids.has(n)) return 'kid'; return 'dim'; }
+function edgePath(c, a, b) { const x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2, dx = Math.max(36, (x2 - x1) * 0.45); c.moveTo(x1, y1); c.bezierCurveTo(x1 + dx, y1, x2 - dx, y2, x2, y2); }
+
+function draw() {
+  const k = view.k, pos = layout.pos;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = theme.ground; ctx.fillRect(0, 0, vw, vh);
+  const wx0 = -view.x / k, wy0 = -view.y / k, wx1 = (vw - view.x) / k, wy1 = (vh - view.y) / k;
+
+  // unit bands
+  for (const lane of layout.lanes) {
+    const y = lane.top * k + view.y, h = lane.h * k;
+    if (y > vh || y + h < 0) continue;
+    ctx.globalAlpha = 0.055; ctx.fillStyle = theme.units[lane.ui];
+    rr(ctx, (lane.x0 - 30) * k + view.x, y, (lane.x1 - lane.x0 + 60) * k, h, 14 * k); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  ctx.save(); ctx.translate(view.x, view.y); ctx.scale(k, k);
+  const px = 1 / k; // one screen pixel in map units
+
+  // links
+  const groups = sel ? G.units.map(() => []) : null, faint = [], unlock = [];
+  for (const n of layout.list) {
+    const b = pos.get(n);
+    for (const p of n.parents) {
+      const a = pos.get(p); if (!a) continue;
+      if (a.x + W > wx1 || b.x < wx0 || Math.max(a.y, b.y) + H < wy0 || Math.min(a.y, b.y) > wy1) continue;
+      if (!sel) faint.push(a, b);
+      else if ((n === sel || anc.has(n)) && anc.has(p)) groups[p.u].push(a, b);
+      else if (p === sel) unlock.push(a, b);
+      else faint.push(a, b);
+    }
+  }
+  const stroke = (arr, color, alpha, width, dash) => {
+    if (!arr.length) return;
+    ctx.beginPath(); for (let i = 0; i < arr.length; i += 2) edgePath(ctx, arr[i], arr[i + 1]);
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width * px; ctx.setLineDash(dash ? [6 * px, 5 * px] : []); ctx.stroke();
+  };
+  stroke(faint, theme.ink, sel ? 0.05 : (k < 0.2 ? 0.1 : 0.17), 1);
+  if (sel) { groups.forEach((arr, ui) => stroke(arr, theme.units[ui], 0.9, 1.7)); stroke(unlock, theme.brassEdge, 0.95, 1.6, true); }
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+  // skills
+  const full = k >= 0.5;
+  ctx.font = FONT; ctx.textBaseline = 'middle';
+  for (const n of layout.list) {
+    const p = pos.get(n);
+    if (p.x > wx1 || p.x + W < wx0 || p.y > wy1 || p.y + H < wy0) continue;
+    const st = statusOf(n), color = theme.units[n.u];
+    ctx.globalAlpha = st === 'dim' ? (full ? 0.3 : 0.16) : 1;
+    if (!full) {
+      rr(ctx, p.x, p.y, W, H, 9);
+      if (st === 'sel') { ctx.fillStyle = theme.brass; ctx.fill(); ctx.lineWidth = Math.max(3, 2.5 * px); ctx.strokeStyle = theme.ink; ctx.stroke(); }
+      else if (st === 'kid') { ctx.fillStyle = theme.surface; ctx.fill(); ctx.lineWidth = Math.max(3, 2 * px); ctx.strokeStyle = theme.brassEdge; ctx.stroke(); }
+      else { ctx.fillStyle = color; ctx.globalAlpha *= (st === 'normal' ? 0.8 : 1); ctx.fill(); }
+    } else {
+      rr(ctx, p.x, p.y, W, H, 9);
+      ctx.fillStyle = st === 'sel' ? theme.brass : theme.surface; ctx.fill();
+      if (st === 'anc') { const a = ctx.globalAlpha; ctx.globalAlpha = 0.14; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = a; }
+      ctx.lineWidth = st === 'sel' ? 2.4 : st === 'anc' || st === 'kid' ? 1.6 : 1;
+      ctx.strokeStyle = st === 'sel' ? theme.ink : st === 'anc' ? color : st === 'kid' ? theme.brassEdge : theme.hairStrong;
+      if (st === 'kid') ctx.setLineDash([5, 4]);
+      ctx.stroke(); ctx.setLineDash([]);
+      if (n === hover && st !== 'sel') { ctx.lineWidth = 2; ctx.strokeStyle = theme.ink; ctx.stroke(); }
+      ctx.fillStyle = color; rr(ctx, p.x + 5, p.y + 8, 4, H - 16, 2); ctx.fill();
+      ctx.fillStyle = st === 'sel' ? theme.onAccent : theme.ink;
+      if (n.lines.length === 1) ctx.fillText(n.lines[0], p.x + 16, p.y + H / 2 + 0.5);
+      else { ctx.fillText(n.lines[0], p.x + 16, p.y + H / 2 - 7); ctx.fillText(n.lines[1], p.x + 16, p.y + H / 2 + 8); }
+      if (st === 'anc' && k >= 0.62) { // step number in the learning order
+        const label = String(orderIdx.get(n) + 1), bw = label.length > 2 ? 24 : 19;
+        rr(ctx, p.x - 8, p.y - 8, bw, 16, 8); ctx.fillStyle = color; ctx.fill();
+        ctx.fillStyle = theme.surface; ctx.font = '700 9.5px system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(label, p.x - 8 + bw / 2, p.y + 0.5); ctx.textAlign = 'left'; ctx.font = FONT;
+      }
+    }
+  }
+  ctx.globalAlpha = 1; ctx.restore();
+
+  // unit names pinned to the left edge
+  ctx.font = '700 11px system-ui, sans-serif'; ctx.textBaseline = 'middle';
+  for (const lane of layout.lanes) {
+    const y0 = lane.top * k + view.y, y1 = y0 + lane.h * k;
+    if (y1 < 8 || y0 > vh - 8) continue;
+    const label = (subjectById.get(lane.unit.subject).name + ' \u00b7 ' + lane.unit.name).toUpperCase(), y = Math.min(Math.max(y0 + 13, 16), y1 - 9);
+    if (y1 - y0 < 16) continue;
+    const tw = ctx.measureText(label).width, x = Math.max(10, (lane.x0 - 30) * k + view.x + 10);
+    ctx.globalAlpha = 0.88; ctx.fillStyle = theme.ground; rr(ctx, x - 6, y - 9, tw + 12, 18, 9); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = theme.units[lane.ui]; ctx.fillText(label, x, y + 0.5);
+  }
+  drawMini();
+}
+
+const MW = 260, MH = 70;
+function drawMini() {
+  if (phone.matches) return;
+  const sx = (MW - 12) / layout.width, sy = (MH - 12) / layout.height;
+  mctx.setTransform(dpr, 0, 0, dpr, 0, 0); mctx.clearRect(0, 0, MW, MH);
+  for (const n of layout.list) {
+    const p = layout.pos.get(n), st = statusOf(n);
+    mctx.globalAlpha = st === 'dim' ? 0.18 : st === 'normal' ? 0.75 : 1;
+    mctx.fillStyle = st === 'sel' ? theme.ink : theme.units[n.u];
+    const s = st === 'sel' ? 5 : 0;
+    mctx.fillRect(6 + p.x * sx - s / 2, 6 + p.y * sy - s / 2, Math.max(2.5, W * sx) + s, Math.max(1.5, H * sy) + s);
+  }
+  mctx.globalAlpha = 1;
+  const x = 6 + (-view.x / view.k) * sx, y = 6 + (-view.y / view.k) * sy, w = vw / view.k * sx, h = vh / view.k * sy;
+  mctx.strokeStyle = theme.ink; mctx.lineWidth = 1.5;
+  mctx.strokeRect(Math.max(1, x), Math.max(1, y), Math.min(MW - 2, x + w) - Math.max(1, x), Math.min(MH - 2, y + h) - Math.max(1, y));
+}
+function miniGo(e) {
+  const r = mini.getBoundingClientRect(), sx = (MW - 12) / layout.width, sy = (MH - 12) / layout.height;
+  const wx = (e.clientX - r.left - 6) / sx, wy = (e.clientY - r.top - 6) / sy;
+  view = { k: view.k, x: vw / 2 - wx * view.k, y: vh / 2 - wy * view.k }; anim = null; dirty = true;
+}
+mini.addEventListener('pointerdown', e => { mini.setPointerCapture(e.pointerId); miniGo(e); });
+mini.addEventListener('pointermove', e => { if (e.buttons) miniGo(e); });
+
+function frame(now) {
+  if (anim) {
+    const t = Math.min(1, (now - anim.t0) / anim.ms), e = 1 - Math.pow(1 - t, 3), a = anim.from, b = anim.to;
+    const k = a.k * Math.pow(b.k / a.k, e);
+    // keep the motion straight in map space: interpolate the map point at the screen centre
+    const ca = { x: (vw / 2 - a.x) / a.k, y: (vh / 2 - a.y) / a.k }, cb = { x: (vw / 2 - b.x) / b.k, y: (vh / 2 - b.y) / b.k };
+    const cx = ca.x + (cb.x - ca.x) * e, cy = ca.y + (cb.y - ca.y) * e;
+    view = { k, x: vw / 2 - cx * k, y: vh / 2 - cy * k };
+    if (t >= 1) { view = b; anim = null; }
+    dirty = true;
+  }
+  if (dirty) { dirty = false; draw(); }
+  requestAnimationFrame(frame);
+}
+function resize() {
+  const r = stage.getBoundingClientRect(); vw = r.width; vh = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
+  mini.width = MW * dpr; mini.height = MH * dpr; dirty = true;
+}
+new ResizeObserver(resize).observe(stage);
+
+// ---------------------------------------------------------------- pointer input
+function hit(sx, sy) {
+  const wx = (sx - view.x) / view.k, wy = (sy - view.y) / view.k, slop = view.k < 0.25 ? 4 / view.k : 0;
+  for (const n of layout.list) { const p = layout.pos.get(n); if (wx >= p.x - slop && wx <= p.x + W + slop && wy >= p.y - slop && wy <= p.y + H + slop) return n; }
+  return null;
+}
+const pts = new Map(); let moved = 0, pinch = null;
+const local = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, local(e)); anim = null;
+  if (pts.size === 1) moved = 0;
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; moved = 99; }
+  hideTip();
+});
+canvas.addEventListener('pointermove', e => {
+  const p = local(e), prev = pts.get(e.pointerId);
+  if (!prev) { // plain mouse hover
+    const n = hit(p.x, p.y);
+    if (n !== hover) { hover = n; dirty = true; canvas.classList.toggle('over', !!n); }
+    if (n) showTip(n, p); else hideTip();
+    return;
+  }
+  pts.set(e.pointerId, p);
+  if (pts.size === 1) {
+    moved += Math.abs(p.x - prev.x) + Math.abs(p.y - prev.y);
+    if (moved > 5) { view = { k: view.k, x: view.x + p.x - prev.x, y: view.y + p.y - prev.y }; canvas.classList.add('dragging'); dirty = true; }
+  } else if (pts.size === 2 && pinch) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    if (pinch.mx != null) { view = { k: view.k, x: view.x + mx - pinch.mx, y: view.y + my - pinch.my }; }
+    if (pinch.d > 0) zoomAt(mx, my, d / pinch.d);
+    pinch = { d, mx, my };
+  }
+});
+function up(e) {
+  const p = pts.get(e.pointerId); pts.delete(e.pointerId); canvas.classList.remove('dragging');
+  if (pts.size < 2) pinch = null;
+  if (p && pts.size === 0 && moved <= 5 && e.type === 'pointerup') { const n = hit(p.x, p.y); if (n) select(n, { pan: 'gentle' }); }
+}
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; dirty = true; } hideTip(); });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault(); const p = local(e);
+  const unit = e.deltaMode === 1 ? 32 : 1;
+  zoomAt(p.x, p.y, Math.exp(-e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.0016)));
+}, { passive: false });
+function showTip(n, p) {
+  if (view.k >= 0.5 && n.lines.join(' ') === n.name) { hideTip(); return; }
+  tip.innerHTML = esc(n.name) + '<small>' + esc(whereShort(n)) + '</small>';
+  tip.style.display = 'block';
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  tip.style.left = Math.max(6, Math.min(vw - tw - 6, p.x + 14)) + 'px';
+  tip.style.top = (p.y + 18 + th > vh ? p.y - th - 10 : p.y + 18) + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+document.getElementById('zin').onclick = () => { const i = insets(); zoomAt(vw / 2, (vh - i.b) / 2, 1.4); };
+document.getElementById('zout').onclick = () => { const i = insets(); zoomAt(vw / 2, (vh - i.b) / 2, 1 / 1.4); };
+document.getElementById('zfit').onclick = () => fitAll();
+
+// ---------------------------------------------------------------- selection
+function setLayout(l) { layout = l; hover = null; dirty = true; }
+function select(n, opts) {
+  opts = opts || {};
+  sel = n; anc = closure(n, 'parents'); desc = closure(n, 'children'); kids = new Set(n.children);
+  order = learningOrder(anc); orderIdx = new Map(order.map((a, i) => [a, i]));
+  if (isolate) setLayout(computeLayout(order.concat([n]))); else if (off.size) setLayout(baseLayout());
+  renderPanel(); openSheet(true); updateBanner();
+  history.replaceState(null, '', '#' + n.id);
+  if (isolate) fitReadable();
+  else if (opts.pan === 'gentle') { // only move if the skill is off screen or hidden behind the sheet
+    const p = layout.pos.get(n), ins = insets(), sx = p.x * view.k + view.x, sy = p.y * view.k + view.y;
+    if (sx < 20 || sx + W * view.k > vw - 20 || sy < 20 || sy + H * view.k > vh - ins.b - 20) centerOn(n, view.k);
+  } else centerOn(n, Math.max(view.k, phone.matches ? 0.85 : 0.8));
+  dirty = true;
+}
+function clearSel() {
+  const was = sel; sel = null; anc = new Set(); kids = new Set(); desc = new Set(); order = []; orderIdx = new Map();
+  if (isolate) { isolate = false; setLayout(baseLayout()); if (was) centerOn(was, 0.6, 0); } else if (off.size) setLayout(baseLayout());
+  history.replaceState(null, '', location.pathname + location.search);
+  renderPanel(); updateBanner(); dirty = true;
+}
+function setIsolate(on) {
+  if (!sel || on === isolate) return;
+  isolate = on;
+  if (on) { setLayout(computeLayout(order.concat([sel]))); fitReadable(0); }
+  else { setLayout(baseLayout()); centerOn(sel, phone.matches ? 0.85 : 0.8, 0); }
+  renderPanel(); updateBanner();
+}
+function updateBanner() {
+  banner.classList.toggle('on', isolate && !!sel);
+  if (sel) document.getElementById('bannerText').textContent = 'Only the path to: ' + sel.name;
+}
+document.getElementById('bannerBtn').onclick = () => setIsolate(false);
+
+// ---------------------------------------------------------------- panel
+function skillRow(n, num, cls, cross) {
+  return '<li><button class="skill ' + (cls || '') + '" data-id="' + n.id + '" style="--c:var(--u-' + n.unit + ')">' +
+    (num ? '<span class="n">' + num + '</span>' : '<span class="n blank"><span class="dot"></span></span>') +
+    '<span>' + esc(n.name) + '<small>' + esc(whereShort(n)) + '</small></span></button>' + '</li>';
+}
+function renderPanel() {
+  const handleText = document.getElementById('handleText');
+  if (!sel) { handleText.textContent = 'Browse skills'; body.innerHTML = introHtml(); body.scrollTop = 0; return; }
+  const n = sel, unit = G.units[n.u], c = chap(n);
+  handleText.textContent = n.name;
+  let h = '<div class="crumb" style="--c:var(--u-' + n.unit + ')"><span class="dot"></span>' + esc(subjectName(n)) + ' \u00b7 ' + esc(unit.name) + ' \u00b7 ' + esc(c.number ? 'Chapter ' + c.number + ', section ' + n.section : c.title) + '</div>';
+  h += '<h2>' + esc(n.name) + '</h2><p class="desc">' + esc(n.description) + '</p>';
+  h += '<div class="stats"><div><b>' + order.length + '</b>to learn first</div><div><b>' + n.children.length + '</b>unlocked next</div><div><b>' + desc.size + '</b>build on it in all</div></div>';
+  h += '<div class="actions">' + (order.length ? '<button class="btn primary" id="aIso">' + (isolate ? 'Show whole map' : 'Show only this path') + '</button>' : '') +
+    (order.length && !isolate ? '<button class="btn" id="aFit">Zoom to path</button>' : '') +
+    (order.length ? '<button class="btn" id="aCopy">Copy path</button>' : '') + '<button class="btn" id="aClose">Close</button></div>';
+
+  if (n.also) h += n.also.map(a => { const ac = chapterById.get(a.chapter); return '<p class="also">Also taught in ' + esc(subjectById.get(a.subject).name) +
+    (ac.number ? ', section ' + esc(a.section) : '') + ', as \u201c' + esc(a.name) + '\u201d. The two are one skill here.</p>'; }).join('');
+  if (!order.length) h += '<p class="hint">This is a starting point: it needs nothing else first.</p>';
+  else {
+    h += '<h3>Needs directly <em>' + n.parents.length + '</em></h3><ul class="list">' + n.parents.slice().sort((a, b) => a.i - b.i).map(p => skillRow(p, orderIdx.get(p) + 1, '', true)).join('') + '</ul>';
+    h += '<h3>Learning path <em>' + order.length + ' skills, in order</em></h3><ol class="path">';
+    let last = null;
+    order.forEach((a, i) => {
+      if (a.chapter !== last) { last = a.chapter; h += '<li class="chap">' + esc(subjectName(a) + ' \u00b7 ' + chapLong(chap(a))) + '</li>'; }
+      h += skillRow(a, i + 1, '', true);
+    });
+    h += '<li class="chap">Then you are ready for</li>' + skillRow(n, order.length + 1, 'target') + '</ol>';
+  }
+  if (n.children.length) h += '<h3>Unlocks next <em>' + n.children.length + '</em></h3><ul class="list">' + n.children.slice().sort((a, b) => a.i - b.i).map(c => skillRow(c)).join('') + '</ul>';
+  else h += '<h3>Unlocks next</h3><p class="hint">Nothing in this map builds on it; it is an end point.</p>';
+  if (n.related) h += '<h3>Similar ground in another subject <em>' + n.related.length + '</em></h3><ul class="list">' + n.related.map(id => skillRow(byId.get(id))).join('') +
+    '</ul><p class="hint">Neither is needed for the other.</p>';
+  body.innerHTML = h; body.scrollTop = 0;
+}
+function introHtml() {
+  let h = '<div class="intro"><h2>What do I need to learn first?</h2><p class="desc">Calculus, probability and statistics, and physics in one map. Every box is one skill. A line means \u201clearn the left one before the right one\u201d, and lines cross from one subject into another.</p>' +
+    '<ol class="steps"><li>Pick a skill: click it on the map, search above, or browse below.</li><li>Its whole chain of prerequisites lights up, numbered in the order to learn them, whichever subject they belong to.</li><li>Use <b>Show only this path</b> to hide everything else, or the subject buttons above to hide a subject.</li></ol></div>';
+  for (const s of G.subjects) {
+    h += '<h3>' + esc(s.name) + ' <em>' + nodes.filter(n => n.subject === s.id).length + ' skills</em></h3>';
+    for (const u of G.units.filter(u => u.subject === s.id)) {
+      const chs = G.chapters.filter(c => c.unit === u.id);
+      h += '<details><summary style="--c:var(--u-' + u.id + ')"><span class="dot"></span>' + esc(u.name) + ' <span class="count">' + nodes.filter(n => n.unit === u.id).length + '</span></summary>';
+      for (const c of chs) {
+        const list = nodes.filter(n => n.chapter === c.id);
+        h += '<details><summary>' + (c.number ? c.number + '. ' : '') + esc(c.title) + ' <span class="count">' + list.length + '</span></summary><ul class="list">' + list.map(n => skillRow(n)).join('') + '</ul></details>';
+      }
+      h += '</details>';
+    }
+  }
+  h += '<p class="hint" style="margin-top:16px">' + G.merged.length + ' skills taught in two books appear once, and ' + G.replaced.length + ' summary maths skills have been replaced by the calculus and probability skills they stand for. ' + esc(G.source) + '</p>';
+  return h;
+}
+body.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.id) { select(byId.get(b.dataset.id)); return; }
+  if (b.id === 'aIso') setIsolate(!isolate);
+  else if (b.id === 'aFit') { const [x0, y0, x1, y1] = boxOf(order.concat([sel])); fitBox(x0, y0, x1, y1, 0.9); if (phone.matches) openSheet(false); }
+  else if (b.id === 'aClose') { clearSel(); if (phone.matches) openSheet(false); }
+  else if (b.id === 'aCopy') {
+    const text = 'To learn "' + sel.name + '", first learn:\n' + order.map((a, i) => (i + 1) + '. ' + a.name + ' (' + whereShort(a) + ')').join('\n');
+    const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy path'; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => { b.textContent = 'Could not copy'; });
+    else b.textContent = 'Could not copy';
+  }
+});
+function openSheet(open) { panel.classList.toggle('closed', !open); document.getElementById('handleHint').textContent = open ? 'tap to close' : 'tap to open'; }
+document.getElementById('handle').onclick = () => openSheet(panel.classList.contains('closed'));
+
+// ---------------------------------------------------------------- search
+const q = document.getElementById('q'), results = document.getElementById('results');
+let found = [], active = 0;
+const haystack = nodes.map(n => (n.name + ' ' + n.id.replace(/-/g, ' ') + ' ' + chapterById.get(n.chapter).title + ' ' + n.section + ' ' + G.units[n.u].name + ' ' + subjectName(n)).toLowerCase());
+function runSearch() {
+  const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!terms.length) { results.classList.remove('open'); return; }
+  found = [];
+  nodes.forEach((n, i) => {
+    if (!terms.every(t => haystack[i].includes(t))) return;
+    const name = n.name.toLowerCase();
+    const padded = ' ' + name + ' ';
+    found.push({ n, score: (terms.every(t => name.includes(t)) ? 0 : 10) + (name.includes(terms.join(' ')) ? 0 : 3) + 2 * terms.filter(t => !padded.includes(' ' + t + ' ')).length + i / 1000 });
+  });
+  found.sort((a, b) => a.score - b.score); const total = found.length; found = found.slice(0, 30).map(f => f.n); active = 0;
+  results.innerHTML = found.length ? found.map((n, i) => '<li role="option" data-i="' + i + '" class="' + (i ? '' : 'active') + '" style="--c:var(--u-' + n.unit + ')"><span class="dot"></span><span>' + esc(n.name) + '</span><span class="where">' + esc(where(n)) + '</span></li>').join('') +
+    (total > 30 ? '<li class="none">' + (total - 30) + ' more: keep typing to narrow it down</li>' : '') : '<li class="none">No skill matches that.</li>';
+  results.classList.add('open');
+}
+function pick(i) { const n = found[i]; if (!n) return; results.classList.remove('open'); q.value = ''; q.blur(); select(n); }
+q.addEventListener('input', runSearch);
+q.addEventListener('focus', runSearch);
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (!found.length) return;
+    active = (active + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length;
+    [...results.querySelectorAll('li[data-i]')].forEach((li, i) => { li.classList.toggle('active', i === active); if (i === active) li.scrollIntoView({ block: 'nearest' }); });
+  } else if (e.key === 'Enter') pick(active);
+  else if (e.key === 'Escape') { results.classList.remove('open'); q.blur(); }
+});
+results.addEventListener('pointerdown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(+li.dataset.i); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.search')) results.classList.remove('open'); });
+document.addEventListener('keydown', e => {
+  if (e.target === q) return;
+  if (e.key === '/') { e.preventDefault(); q.focus(); }
+  else if (e.key === 'Escape' && sel) clearSel();
+});
+
+// ---------------------------------------------------------------- legend + start
+document.getElementById('counts').textContent = nodes.length + ' skills \u00b7 ' + edgeCount + ' links \u00b7 ' + G.subjects.length + ' subjects';
+const legend = document.getElementById('legend');
+function renderLegend() {
+  legend.innerHTML = G.subjects.map(s => '<button data-s="' + s.id + '" class="' + (off.has(s.id) ? 'off' : '') + '" aria-pressed="' + !off.has(s.id) + '" title="' + (off.has(s.id) ? 'Show ' : 'Hide ') + esc(s.name) + '">' +
+    '<span class="tick">' + (off.has(s.id) ? '' : '\u2713') + '</span>' + esc(s.name) + '</button>').join('');
+}
+legend.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.dataset.s;
+  if (off.has(id)) off.delete(id); else if (off.size < G.subjects.length - 1) off.add(id); else return; // always leave one on
+  renderLegend();
+  if (!isolate) { setLayout(baseLayout()); if (sel) centerOn(sel, view.k, 0); else fitAll(0); }
+});
+renderLegend();
+
+readTheme(); resize(); renderPanel();
+if (!phone.matches) panel.classList.remove('closed');
+const start = byId.get(decodeURIComponent(location.hash.slice(1)));
+if (start) select(start); else view = { k: phone.matches ? 0.8 : 0.62, x: phone.matches ? 14 : 50, y: phone.matches ? 10 : 34 };
+requestAnimationFrame(frame);
+window.__graph = { select: id => select(byId.get(id)), state: () => ({ sel: sel && sel.id, anc: anc.size, isolate, view, shown: layout.list.length, off: [...off] }) };
+})();
+</script>
+</body>
+</html>
