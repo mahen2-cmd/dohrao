@@ -1,0 +1,3162 @@
+{
+ "title": "Portuguese knowledge graph",
+ "related": {},
+ "source": "Portuguese from beginner to advanced, arranged by the levels of the Common European Framework (A1 to C1). It covers European and Brazilian Portuguese and says where they differ. It follows no single textbook; the placing of a skill at a level is a judgement.",
+ "units": [
+  {
+   "id": "a-beginner",
+   "name": "A1 Beginner"
+  },
+  {
+   "id": "a-elementary",
+   "name": "A2 Elementary"
+  },
+  {
+   "id": "b-intermediate",
+   "name": "B1 Intermediate"
+  },
+  {
+   "id": "b-upper-intermediate",
+   "name": "B2 Upper Intermediate"
+  },
+  {
+   "id": "c-advanced",
+   "name": "C1 Advanced"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "A1-sounds",
+   "title": "Sounds and spelling",
+   "unit": "a-beginner"
+  },
+  {
+   "id": "A1-nouns",
+   "title": "Nouns, articles and adjectives",
+   "unit": "a-beginner"
+  },
+  {
+   "id": "A1-verbs",
+   "title": "Verbs",
+   "unit": "a-beginner"
+  },
+  {
+   "id": "A1-sentences",
+   "title": "Sentences and small words",
+   "unit": "a-beginner"
+  },
+  {
+   "id": "A1-communication",
+   "title": "Communication",
+   "unit": "a-beginner"
+  },
+  {
+   "id": "A2-sounds",
+   "title": "Sounds and spelling",
+   "unit": "a-elementary"
+  },
+  {
+   "id": "A2-nouns",
+   "title": "Nouns, adjectives and quantities",
+   "unit": "a-elementary"
+  },
+  {
+   "id": "A2-pronouns",
+   "title": "Pronouns",
+   "unit": "a-elementary"
+  },
+  {
+   "id": "A2-verbs",
+   "title": "Verbs",
+   "unit": "a-elementary"
+  },
+  {
+   "id": "A2-sentences",
+   "title": "Sentences and small words",
+   "unit": "a-elementary"
+  },
+  {
+   "id": "A2-communication",
+   "title": "Communication",
+   "unit": "a-elementary"
+  },
+  {
+   "id": "B1-sounds",
+   "title": "Sounds and spelling",
+   "unit": "b-intermediate"
+  },
+  {
+   "id": "B1-verbs",
+   "title": "Verbs",
+   "unit": "b-intermediate"
+  },
+  {
+   "id": "B1-pronouns",
+   "title": "Pronouns",
+   "unit": "b-intermediate"
+  },
+  {
+   "id": "B1-sentences",
+   "title": "Sentences and word building",
+   "unit": "b-intermediate"
+  },
+  {
+   "id": "B1-communication",
+   "title": "Communication",
+   "unit": "b-intermediate"
+  },
+  {
+   "id": "B2-verbs",
+   "title": "Verbs",
+   "unit": "b-upper-intermediate"
+  },
+  {
+   "id": "B2-pronouns",
+   "title": "Pronouns",
+   "unit": "b-upper-intermediate"
+  },
+  {
+   "id": "B2-sentences",
+   "title": "Sentences and style",
+   "unit": "b-upper-intermediate"
+  },
+  {
+   "id": "B2-words",
+   "title": "Words and varieties",
+   "unit": "b-upper-intermediate"
+  },
+  {
+   "id": "B2-communication",
+   "title": "Communication",
+   "unit": "b-upper-intermediate"
+  },
+  {
+   "id": "C1-sounds",
+   "title": "Sounds",
+   "unit": "c-advanced"
+  },
+  {
+   "id": "C1-grammar",
+   "title": "Grammar and style",
+   "unit": "c-advanced"
+  },
+  {
+   "id": "C1-words",
+   "title": "Words and varieties",
+   "unit": "c-advanced"
+  },
+  {
+   "id": "C1-communication",
+   "title": "Communication",
+   "unit": "c-advanced"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "alphabet",
+   "name": "Name the letters and spell a word aloud",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Say the alphabet, including k, w and y, and spell your name.",
+   "prerequisites": []
+  },
+  {
+   "id": "vowels-oral",
+   "name": "Pronounce the oral vowels",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Produce a, e, i, o, u, including the open and closed versions of e and o.",
+   "prerequisites": [
+    "alphabet"
+   ]
+  },
+  {
+   "id": "vowels-nasal",
+   "name": "Pronounce nasal vowels",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Say vowels before m or n and under a tilde through the nose, as in sim, bom, irmã.",
+   "prerequisites": [
+    "vowels-oral"
+   ]
+  },
+  {
+   "id": "diphthongs-nasal",
+   "name": "Pronounce the nasal diphthongs",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Say ão, ãe and õe, as in pão, mãe, limões.",
+   "prerequisites": [
+    "vowels-nasal"
+   ]
+  },
+  {
+   "id": "consonants-special",
+   "name": "Pronounce ch, lh, nh, ç and x",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Read the letter pairs and letters whose sound differs from English.",
+   "prerequisites": [
+    "alphabet"
+   ]
+  },
+  {
+   "id": "r-sounds",
+   "name": "Pronounce the two r sounds",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Tell the tapped r of caro from the strong r of carro and rua.",
+   "prerequisites": [
+    "alphabet"
+   ]
+  },
+  {
+   "id": "s-z-sounds",
+   "name": "Pronounce s and z in each position",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Read s between vowels as z, and the end-of-word s as sh (PT, Rio) or s (most of BR).",
+   "prerequisites": [
+    "alphabet"
+   ]
+  },
+  {
+   "id": "stress-rules",
+   "name": "Place the stress in a word with no accent mark",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Stress the second-last syllable, or the last if the word ends in l, r, z, i or u.",
+   "prerequisites": [
+    "vowels-oral"
+   ]
+  },
+  {
+   "id": "accent-marks",
+   "name": "Read the accent marks",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Use the acute, circumflex, tilde and grave accents to find stress and vowel quality.",
+   "prerequisites": [
+    "stress-rules",
+    "vowels-nasal"
+   ]
+  },
+  {
+   "id": "vowel-reduction",
+   "name": "Recognise weakened unstressed vowels",
+   "unit": "a-beginner",
+   "chapter": "A1-sounds",
+   "section": "A1",
+   "description": "Hear final o as u and final e as a faint sound (PT) or i (BR).",
+   "prerequisites": [
+    "stress-rules"
+   ]
+  },
+  {
+   "id": "gender-nouns",
+   "name": "Identify the gender of a noun",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Use the ending (-o, -a, -ção, -dade, -ema) to tell masculine from feminine.",
+   "prerequisites": [
+    "alphabet"
+   ]
+  },
+  {
+   "id": "articles-indefinite",
+   "name": "Use um, uma, uns, umas",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Choose the indefinite article that matches the noun.",
+   "prerequisites": [
+    "gender-nouns"
+   ]
+  },
+  {
+   "id": "plural-regular",
+   "name": "Form regular plurals",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Add -s after a vowel and -es after r, s or z.",
+   "prerequisites": [
+    "gender-nouns"
+   ]
+  },
+  {
+   "id": "plural-m-l",
+   "name": "Form plurals of words ending in -m and -l",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Change -m to -ns and -al, -el, -ol, -ul to -ais, -éis, -óis, -uis.",
+   "prerequisites": [
+    "plural-regular"
+   ]
+  },
+  {
+   "id": "articles-definite",
+   "name": "Use o, a, os, as",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Choose the definite article, including before names and possessives where the variety uses it.",
+   "prerequisites": [
+    "plural-regular"
+   ]
+  },
+  {
+   "id": "adjective-agreement",
+   "name": "Make adjectives agree with the noun",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Match gender and number, including adjectives in -e and in a consonant.",
+   "prerequisites": [
+    "articles-definite"
+   ]
+  },
+  {
+   "id": "adjective-position",
+   "name": "Place an adjective after its noun",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Put most adjectives after the noun, and a few common ones (bom, grande) before.",
+   "prerequisites": [
+    "adjective-agreement"
+   ]
+  },
+  {
+   "id": "demonstratives",
+   "name": "Use este, esse and aquele",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Point to things near the speaker, near the listener and far from both; use isto, isso, aquilo.",
+   "prerequisites": [
+    "adjective-agreement"
+   ]
+  },
+  {
+   "id": "subject-pronouns",
+   "name": "Use the subject pronouns",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Use eu, tu, você, ele, ela, nós, vocês, eles, elas (and a gente in speech), and drop them when clear.",
+   "prerequisites": []
+  },
+  {
+   "id": "tu-voce",
+   "name": "Choose between tu, você and o senhor",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Pick the form of address that fits the person and the variety, with its verb form.",
+   "prerequisites": [
+    "subject-pronouns"
+   ]
+  },
+  {
+   "id": "possessives",
+   "name": "Use meu, teu, seu and nosso",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Make the possessive agree with the thing owned.",
+   "prerequisites": [
+    "adjective-agreement",
+    "subject-pronouns"
+   ]
+  },
+  {
+   "id": "numbers-0-100",
+   "name": "Count from 0 to 100",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Say and understand numbers, including um/uma and dois/duas.",
+   "prerequisites": [
+    "alphabet"
+   ]
+  },
+  {
+   "id": "numbers-large",
+   "name": "Use hundreds and thousands",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Say cem and cento, duzentos/duzentas, mil and years.",
+   "prerequisites": [
+    "numbers-0-100",
+    "gender-nouns"
+   ]
+  },
+  {
+   "id": "muito-pouco",
+   "name": "Use muito, pouco, todo and algum",
+   "unit": "a-beginner",
+   "chapter": "A1-nouns",
+   "section": "A1",
+   "description": "Tell the quantity word that agrees (muitas casas) from the adverb that does not (muito bonitas).",
+   "prerequisites": [
+    "adjective-agreement"
+   ]
+  },
+  {
+   "id": "ser-present",
+   "name": "Conjugate ser in the present",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Say who or what someone is: sou, és, é, somos, são.",
+   "prerequisites": [
+    "subject-pronouns"
+   ]
+  },
+  {
+   "id": "estar-present",
+   "name": "Conjugate estar in the present",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Say how or where someone is: estou, estás, está, estamos, estão.",
+   "prerequisites": [
+    "subject-pronouns"
+   ]
+  },
+  {
+   "id": "ser-vs-estar",
+   "name": "Choose between ser and estar",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Use ser for identity and lasting traits, estar for states and passing conditions.",
+   "prerequisites": [
+    "ser-present",
+    "estar-present",
+    "adjective-agreement"
+   ]
+  },
+  {
+   "id": "ter-present",
+   "name": "Conjugate ter in the present",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Express possession and age: tenho, tens, tem, temos, têm.",
+   "prerequisites": [
+    "subject-pronouns"
+   ]
+  },
+  {
+   "id": "haver-existence",
+   "name": "Say that something exists",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Use há (and tem in BR speech) for \"there is\" and \"there are\".",
+   "prerequisites": [
+    "ter-present"
+   ]
+  },
+  {
+   "id": "present-ar",
+   "name": "Conjugate regular -ar verbs in the present",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Use the endings -o, -as, -a, -amos, -am.",
+   "prerequisites": [
+    "subject-pronouns",
+    "stress-rules"
+   ]
+  },
+  {
+   "id": "present-er-ir",
+   "name": "Conjugate regular -er and -ir verbs in the present",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Use the endings of comer and partir.",
+   "prerequisites": [
+    "present-ar"
+   ]
+  },
+  {
+   "id": "ir-present",
+   "name": "Conjugate ir in the present",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Use vou, vais, vai, vamos, vão.",
+   "prerequisites": [
+    "subject-pronouns"
+   ]
+  },
+  {
+   "id": "future-ir",
+   "name": "Talk about the future with ir and an infinitive",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Say what is going to happen: vou estudar.",
+   "prerequisites": [
+    "ir-present",
+    "present-ar"
+   ]
+  },
+  {
+   "id": "present-irregular-common",
+   "name": "Conjugate the common irregular verbs in the present",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Use fazer, dizer, poder, querer, saber, ver, vir, dar and pôr.",
+   "prerequisites": [
+    "present-er-ir"
+   ]
+  },
+  {
+   "id": "modal-basic",
+   "name": "Use poder, querer, ter de and precisar de",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Express ability, wish, obligation (ter de or ter que) and need with an infinitive.",
+   "prerequisites": [
+    "present-irregular-common",
+    "ter-present"
+   ]
+  },
+  {
+   "id": "gostar-de",
+   "name": "Use gostar de",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Say what you like, with a noun or an infinitive.",
+   "prerequisites": [
+    "present-ar",
+    "contractions-de-em"
+   ]
+  },
+  {
+   "id": "estar-progressive",
+   "name": "Say what is happening now",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Use estar a fazer (PT) or estar fazendo (BR).",
+   "prerequisites": [
+    "estar-present",
+    "present-ar"
+   ]
+  },
+  {
+   "id": "reflexive-present",
+   "name": "Use reflexive verbs in the present",
+   "unit": "a-beginner",
+   "chapter": "A1-verbs",
+   "section": "A1",
+   "description": "Use chamar-se, levantar-se, sentar-se with me, te, se, nos.",
+   "prerequisites": [
+    "present-ar"
+   ]
+  },
+  {
+   "id": "word-order-basic",
+   "name": "Build a simple statement",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Put subject, verb and the rest in order.",
+   "prerequisites": [
+    "ser-present"
+   ]
+  },
+  {
+   "id": "negation-nao",
+   "name": "Make a sentence negative",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Put não before the verb.",
+   "prerequisites": [
+    "word-order-basic"
+   ]
+  },
+  {
+   "id": "yes-no-questions",
+   "name": "Ask and answer yes-no questions",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Ask with rising intonation and answer by repeating the verb: Falas? Falo.",
+   "prerequisites": [
+    "negation-nao",
+    "present-ar"
+   ]
+  },
+  {
+   "id": "question-words",
+   "name": "Ask with question words",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Use quem, o que, onde, quando, como, quanto, qual and porque.",
+   "prerequisites": [
+    "yes-no-questions"
+   ]
+  },
+  {
+   "id": "e-que-questions",
+   "name": "Ask questions with é que",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Recognise and use Onde é que moras? as the everyday pattern.",
+   "prerequisites": [
+    "question-words"
+   ]
+  },
+  {
+   "id": "prep-basic",
+   "name": "Use de, em, a, para and com",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Express origin, place, direction, purpose and company.",
+   "prerequisites": [
+    "word-order-basic"
+   ]
+  },
+  {
+   "id": "contractions-de-em",
+   "name": "Contract de and em with articles",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Use do, da, no, na, num, numa.",
+   "prerequisites": [
+    "articles-definite",
+    "articles-indefinite",
+    "prep-basic"
+   ]
+  },
+  {
+   "id": "contractions-a",
+   "name": "Contract a with articles",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Use ao, à, aos, às.",
+   "prerequisites": [
+    "contractions-de-em"
+   ]
+  },
+  {
+   "id": "prep-place",
+   "name": "Say where something is",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Use em cima de, debaixo de, ao lado de, em frente de, entre, perto de.",
+   "prerequisites": [
+    "contractions-de-em"
+   ]
+  },
+  {
+   "id": "conjunctions-basic",
+   "name": "Join ideas with e, mas, ou and porque",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Link words and short sentences.",
+   "prerequisites": [
+    "word-order-basic"
+   ]
+  },
+  {
+   "id": "adverbs-frequency",
+   "name": "Say how often",
+   "unit": "a-beginner",
+   "chapter": "A1-sentences",
+   "section": "A1",
+   "description": "Use sempre, nunca, às vezes, todos os dias.",
+   "prerequisites": [
+    "present-ar",
+    "negation-nao"
+   ]
+  },
+  {
+   "id": "greetings",
+   "name": "Greet people and say goodbye",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Use bom dia, olá, tudo bem?, até logo, with the right level of formality.",
+   "prerequisites": [
+    "tu-voce"
+   ]
+  },
+  {
+   "id": "introduce-self",
+   "name": "Introduce yourself",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Give your name, where you are from and what you do.",
+   "prerequisites": [
+    "reflexive-present",
+    "contractions-de-em"
+   ]
+  },
+  {
+   "id": "nationalities",
+   "name": "Say countries and nationalities",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Make the nationality agree: português, portuguesa, brasileiros.",
+   "prerequisites": [
+    "adjective-agreement",
+    "ser-present"
+   ]
+  },
+  {
+   "id": "tell-time",
+   "name": "Tell the time",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Ask and say the time: São três e meia; à uma hora.",
+   "prerequisites": [
+    "numbers-0-100",
+    "contractions-a"
+   ]
+  },
+  {
+   "id": "days-dates",
+   "name": "Give days, months and dates",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Say when something is: na segunda-feira, em maio, no dia 5.",
+   "prerequisites": [
+    "numbers-0-100",
+    "contractions-de-em"
+   ]
+  },
+  {
+   "id": "describe-people",
+   "name": "Describe a person",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Describe appearance and character.",
+   "prerequisites": [
+    "ser-vs-estar",
+    "ter-present",
+    "adjective-position"
+   ]
+  },
+  {
+   "id": "family",
+   "name": "Talk about your family",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Name relatives and say how many you have.",
+   "prerequisites": [
+    "possessives",
+    "ter-present"
+   ]
+  },
+  {
+   "id": "daily-routine",
+   "name": "Describe your daily routine",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Say what you do and when.",
+   "prerequisites": [
+    "reflexive-present",
+    "tell-time",
+    "adverbs-frequency",
+    "present-irregular-common"
+   ]
+  },
+  {
+   "id": "order-food",
+   "name": "Order food and drink",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Ask for things politely with queria and por favor, and ask for the bill.",
+   "prerequisites": [
+    "modal-basic",
+    "articles-indefinite",
+    "numbers-0-100",
+    "greetings"
+   ]
+  },
+  {
+   "id": "shopping-prices",
+   "name": "Ask about prices and pay",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Ask Quanto custa?, understand the price and say what you want.",
+   "prerequisites": [
+    "numbers-large",
+    "question-words",
+    "demonstratives"
+   ]
+  },
+  {
+   "id": "directions-simple",
+   "name": "Ask where a place is",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Ask for and understand a simple location.",
+   "prerequisites": [
+    "prep-place",
+    "haver-existence",
+    "question-words"
+   ]
+  },
+  {
+   "id": "likes",
+   "name": "Say what you like and dislike",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Express preferences about food, activities and people.",
+   "prerequisites": [
+    "gostar-de",
+    "negation-nao",
+    "muito-pouco"
+   ]
+  },
+  {
+   "id": "weather",
+   "name": "Talk about the weather",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Use está sol, faz frio, há vento, chove.",
+   "prerequisites": [
+    "estar-present",
+    "haver-existence",
+    "present-irregular-common"
+   ]
+  },
+  {
+   "id": "plans-near",
+   "name": "Talk about your plans",
+   "unit": "a-beginner",
+   "chapter": "A1-communication",
+   "section": "A1",
+   "description": "Say what you are going to do today, tomorrow and at the weekend.",
+   "prerequisites": [
+    "future-ir",
+    "days-dates"
+   ]
+  },
+  {
+   "id": "open-closed-eo",
+   "name": "Tell open from closed e and o",
+   "unit": "a-elementary",
+   "chapter": "A2-sounds",
+   "section": "A2",
+   "description": "Hear and say the difference in avó and avô, sede and sé.",
+   "prerequisites": [
+    "accent-marks"
+   ]
+  },
+  {
+   "id": "linking",
+   "name": "Link words in connected speech",
+   "unit": "a-elementary",
+   "chapter": "A2-sounds",
+   "section": "A2",
+   "description": "Join a final consonant or vowel to the next word, as in os amigos.",
+   "prerequisites": [
+    "s-z-sounds",
+    "vowel-reduction"
+   ]
+  },
+  {
+   "id": "plural-ao",
+   "name": "Form plurals of words in -ão",
+   "unit": "a-elementary",
+   "chapter": "A2-nouns",
+   "section": "A2",
+   "description": "Choose among -ões, -ães and -ãos.",
+   "prerequisites": [
+    "plural-m-l",
+    "diphthongs-nasal"
+   ]
+  },
+  {
+   "id": "feminine-irregular",
+   "name": "Form irregular feminines",
+   "unit": "a-elementary",
+   "chapter": "A2-nouns",
+   "section": "A2",
+   "description": "Use pairs such as ator and atriz, alemão and alemã, and nouns with one form for both.",
+   "prerequisites": [
+    "plural-ao"
+   ]
+  },
+  {
+   "id": "comparatives",
+   "name": "Compare two things",
+   "unit": "a-elementary",
+   "chapter": "A2-nouns",
+   "section": "A2",
+   "description": "Use mais ... do que, menos ... do que and tão ... como (or quanto).",
+   "prerequisites": [
+    "adjective-agreement"
+   ]
+  },
+  {
+   "id": "comparatives-irregular",
+   "name": "Use melhor, pior, maior and menor",
+   "unit": "a-elementary",
+   "chapter": "A2-nouns",
+   "section": "A2",
+   "description": "Use the irregular comparatives of bom, mau, grande and pequeno.",
+   "prerequisites": [
+    "comparatives"
+   ]
+  },
+  {
+   "id": "superlative",
+   "name": "Form superlatives",
+   "unit": "a-elementary",
+   "chapter": "A2-nouns",
+   "section": "A2",
+   "description": "Use o mais ... de and the ending -íssimo.",
+   "prerequisites": [
+    "comparatives"
+   ]
+  },
+  {
+   "id": "ordinals",
+   "name": "Use ordinal numbers",
+   "unit": "a-elementary",
+   "chapter": "A2-nouns",
+   "section": "A2",
+   "description": "Say primeiro to décimo, with agreement, for floors, dates and order.",
+   "prerequisites": [
+    "numbers-0-100",
+    "adjective-agreement"
+   ]
+  },
+  {
+   "id": "indefinites",
+   "name": "Use alguém, ninguém, nada, tudo, algum and nenhum",
+   "unit": "a-elementary",
+   "chapter": "A2-nouns",
+   "section": "A2",
+   "description": "Refer to unspecified people and things.",
+   "prerequisites": [
+    "muito-pouco",
+    "negation-nao"
+   ]
+  },
+  {
+   "id": "double-negation",
+   "name": "Use double negatives",
+   "unit": "a-elementary",
+   "chapter": "A2-nouns",
+   "section": "A2",
+   "description": "Say não ... nada, não ... ninguém, não ... nunca.",
+   "prerequisites": [
+    "indefinites",
+    "adverbs-frequency"
+   ]
+  },
+  {
+   "id": "diminutives",
+   "name": "Form and understand diminutives",
+   "unit": "a-elementary",
+   "chapter": "A2-nouns",
+   "section": "A2",
+   "description": "Use -inho and -zinho for smallness, affection and softening.",
+   "prerequisites": [
+    "plural-regular"
+   ]
+  },
+  {
+   "id": "direct-object-pronouns",
+   "name": "Use direct object pronouns",
+   "unit": "a-elementary",
+   "chapter": "A2-pronouns",
+   "section": "A2",
+   "description": "Replace a noun with o, a, os, as, and use me, te, nos.",
+   "prerequisites": [
+    "word-order-basic"
+   ]
+  },
+  {
+   "id": "indirect-object-pronouns",
+   "name": "Use indirect object pronouns",
+   "unit": "a-elementary",
+   "chapter": "A2-pronouns",
+   "section": "A2",
+   "description": "Use me, te, lhe, nos, lhes for the person receiving.",
+   "prerequisites": [
+    "direct-object-pronouns",
+    "prep-basic"
+   ]
+  },
+  {
+   "id": "pronoun-placement-basic",
+   "name": "Place an object pronoun in a simple sentence",
+   "unit": "a-elementary",
+   "chapter": "A2-pronouns",
+   "section": "A2",
+   "description": "Put it after the verb with a hyphen (PT) or before the verb (BR), and before the verb after não.",
+   "prerequisites": [
+    "direct-object-pronouns",
+    "negation-nao"
+   ]
+  },
+  {
+   "id": "pronoun-lo-no",
+   "name": "Use the forms -lo and -no",
+   "unit": "a-elementary",
+   "chapter": "A2-pronouns",
+   "section": "A2",
+   "description": "Change o, a to -lo, -la after r, s, z and to -no, -na after a nasal ending.",
+   "prerequisites": [
+    "pronoun-placement-basic"
+   ]
+  },
+  {
+   "id": "prepositional-pronouns",
+   "name": "Use pronouns after prepositions",
+   "unit": "a-elementary",
+   "chapter": "A2-pronouns",
+   "section": "A2",
+   "description": "Use mim, ti, si, ele, and comigo, contigo, connosco (conosco in BR).",
+   "prerequisites": [
+    "prep-basic"
+   ]
+  },
+  {
+   "id": "possessive-dele",
+   "name": "Use dele and dela",
+   "unit": "a-elementary",
+   "chapter": "A2-pronouns",
+   "section": "A2",
+   "description": "Avoid the ambiguity of seu by saying o carro dele.",
+   "prerequisites": [
+    "possessives",
+    "contractions-de-em"
+   ]
+  },
+  {
+   "id": "stem-change-present",
+   "name": "Conjugate verbs that change in the first person",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use durmo, peço, sinto, ouço, perco, conheço.",
+   "prerequisites": [
+    "present-irregular-common"
+   ]
+  },
+  {
+   "id": "preterite-regular",
+   "name": "Conjugate regular verbs in the simple past",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use the pretérito perfeito: falei, comi, parti.",
+   "prerequisites": [
+    "present-er-ir"
+   ]
+  },
+  {
+   "id": "preterite-ser-ir",
+   "name": "Use ser and ir in the simple past",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use the shared forms fui, foste, foi, fomos, foram.",
+   "prerequisites": [
+    "preterite-regular",
+    "ir-present"
+   ]
+  },
+  {
+   "id": "preterite-irregular",
+   "name": "Conjugate the irregular simple past",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use ter, estar, fazer, dizer, poder, pôr, vir, ver, dar, saber, querer and trazer.",
+   "prerequisites": [
+    "preterite-ser-ir"
+   ]
+  },
+  {
+   "id": "imperfect-regular",
+   "name": "Conjugate regular verbs in the imperfect",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use falava, comia, partia.",
+   "prerequisites": [
+    "present-er-ir"
+   ]
+  },
+  {
+   "id": "imperfect-irregular",
+   "name": "Conjugate the irregular imperfect",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use era, tinha, vinha, punha.",
+   "prerequisites": [
+    "imperfect-regular"
+   ]
+  },
+  {
+   "id": "preterite-vs-imperfect",
+   "name": "Choose between the simple past and the imperfect",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use one for completed events and the other for background, habits and descriptions.",
+   "prerequisites": [
+    "preterite-irregular",
+    "imperfect-irregular"
+   ]
+  },
+  {
+   "id": "imperfect-politeness",
+   "name": "Soften a request with the imperfect",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use queria, podia, gostava de.",
+   "prerequisites": [
+    "imperfect-regular",
+    "modal-basic"
+   ]
+  },
+  {
+   "id": "imperative-voce",
+   "name": "Give a formal command",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use fale, coma, abra and the plural falem, including the negative.",
+   "prerequisites": [
+    "stem-change-present"
+   ]
+  },
+  {
+   "id": "imperative-tu",
+   "name": "Give an informal command",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use fala and come for tu, and não fales, não comas in the negative.",
+   "prerequisites": [
+    "imperative-voce"
+   ]
+  },
+  {
+   "id": "past-participle-regular",
+   "name": "Form regular past participles",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use -ado and -ido.",
+   "prerequisites": [
+    "present-er-ir"
+   ]
+  },
+  {
+   "id": "periphrases-basic",
+   "name": "Use acabar de, começar a, costumar and continuar a",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Say what has just happened, is starting, is usual or is continuing.",
+   "prerequisites": [
+    "present-ar",
+    "prep-basic"
+   ]
+  },
+  {
+   "id": "haver-time",
+   "name": "Talk about time with há and desde",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Say how long ago and since when: há dois anos, desde ontem.",
+   "prerequisites": [
+    "haver-existence",
+    "preterite-regular"
+   ]
+  },
+  {
+   "id": "saber-conhecer",
+   "name": "Choose between saber and conhecer",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use saber for facts and skills, conhecer for people and places.",
+   "prerequisites": [
+    "stem-change-present"
+   ]
+  },
+  {
+   "id": "ficar-uses",
+   "name": "Use ficar",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Use it for location, for becoming and for staying.",
+   "prerequisites": [
+    "ser-vs-estar"
+   ]
+  },
+  {
+   "id": "reflexive-placement",
+   "name": "Use reflexive verbs in other tenses",
+   "unit": "a-elementary",
+   "chapter": "A2-verbs",
+   "section": "A2",
+   "description": "Place the pronoun correctly: levantei-me, não me levantei.",
+   "prerequisites": [
+    "reflexive-present",
+    "pronoun-placement-basic",
+    "preterite-regular"
+   ]
+  },
+  {
+   "id": "prep-movement",
+   "name": "Use prepositions of movement and transport",
+   "unit": "a-elementary",
+   "chapter": "A2-sentences",
+   "section": "A2",
+   "description": "Tell ir a from ir para, and say de carro, a pé, de avião.",
+   "prerequisites": [
+    "ir-present",
+    "contractions-a"
+   ]
+  },
+  {
+   "id": "prep-time",
+   "name": "Use prepositions of time",
+   "unit": "a-elementary",
+   "chapter": "A2-sentences",
+   "section": "A2",
+   "description": "Say de manhã, às três, em maio, no verão, até sexta.",
+   "prerequisites": [
+    "tell-time",
+    "days-dates"
+   ]
+  },
+  {
+   "id": "contractions-por",
+   "name": "Contract por with articles",
+   "unit": "a-elementary",
+   "chapter": "A2-sentences",
+   "section": "A2",
+   "description": "Use pelo, pela, pelos, pelas.",
+   "prerequisites": [
+    "contractions-de-em"
+   ]
+  },
+  {
+   "id": "por-para",
+   "name": "Choose between por and para",
+   "unit": "a-elementary",
+   "chapter": "A2-sentences",
+   "section": "A2",
+   "description": "Use para for destination and purpose, por for cause, route and exchange.",
+   "prerequisites": [
+    "contractions-por"
+   ]
+  },
+  {
+   "id": "contractions-demonstrative",
+   "name": "Contract prepositions with demonstratives",
+   "unit": "a-elementary",
+   "chapter": "A2-sentences",
+   "section": "A2",
+   "description": "Use neste, nesse, daquele, nisso, àquele.",
+   "prerequisites": [
+    "demonstratives",
+    "contractions-de-em"
+   ]
+  },
+  {
+   "id": "relative-que",
+   "name": "Join sentences with que",
+   "unit": "a-elementary",
+   "chapter": "A2-sentences",
+   "section": "A2",
+   "description": "Make a relative clause: o livro que comprei.",
+   "prerequisites": [
+    "question-words"
+   ]
+  },
+  {
+   "id": "connectors-sequence",
+   "name": "Order events with connectors",
+   "unit": "a-elementary",
+   "chapter": "A2-sentences",
+   "section": "A2",
+   "description": "Use primeiro, depois, então, por isso, quando.",
+   "prerequisites": [
+    "conjunctions-basic",
+    "preterite-regular"
+   ]
+  },
+  {
+   "id": "adverbs-mente",
+   "name": "Form adverbs in -mente",
+   "unit": "a-elementary",
+   "chapter": "A2-sentences",
+   "section": "A2",
+   "description": "Build them from the feminine adjective.",
+   "prerequisites": [
+    "adjective-agreement"
+   ]
+  },
+  {
+   "id": "ja-ainda",
+   "name": "Use já and ainda",
+   "unit": "a-elementary",
+   "chapter": "A2-sentences",
+   "section": "A2",
+   "description": "Say already, still and not yet.",
+   "prerequisites": [
+    "preterite-regular",
+    "negation-nao"
+   ]
+  },
+  {
+   "id": "narrate-past",
+   "name": "Say what happened",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Tell what you did yesterday or last weekend.",
+   "prerequisites": [
+    "preterite-irregular",
+    "connectors-sequence"
+   ]
+  },
+  {
+   "id": "describe-past-habits",
+   "name": "Describe how things used to be",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Talk about your childhood and old habits.",
+   "prerequisites": [
+    "imperfect-irregular",
+    "adverbs-frequency"
+   ]
+  },
+  {
+   "id": "tell-story",
+   "name": "Tell a short story",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Combine background and events.",
+   "prerequisites": [
+    "preterite-vs-imperfect",
+    "narrate-past"
+   ]
+  },
+  {
+   "id": "give-instructions",
+   "name": "Give instructions and directions",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Explain a route or a recipe step by step.",
+   "prerequisites": [
+    "imperative-voce",
+    "connectors-sequence",
+    "directions-simple"
+   ]
+  },
+  {
+   "id": "make-requests-polite",
+   "name": "Make a polite request",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Ask someone to do something for you.",
+   "prerequisites": [
+    "imperfect-politeness",
+    "indirect-object-pronouns"
+   ]
+  },
+  {
+   "id": "compare-things",
+   "name": "Compare people, places and things",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Say which is better, bigger or the best.",
+   "prerequisites": [
+    "comparatives-irregular",
+    "superlative"
+   ]
+  },
+  {
+   "id": "health",
+   "name": "Talk about health",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Say what hurts (dói-me a cabeça) and describe symptoms to a doctor.",
+   "prerequisites": [
+    "indirect-object-pronouns",
+    "estar-present",
+    "haver-time"
+   ]
+  },
+  {
+   "id": "travel-transport",
+   "name": "Get around by public transport",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Buy tickets and ask about times and platforms.",
+   "prerequisites": [
+    "prep-movement",
+    "tell-time",
+    "shopping-prices"
+   ]
+  },
+  {
+   "id": "invitations",
+   "name": "Invite, accept and decline",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Suggest doing something and respond.",
+   "prerequisites": [
+    "plans-near",
+    "imperfect-politeness"
+   ]
+  },
+  {
+   "id": "phone-messages",
+   "name": "Handle a short phone call or message",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Ask for someone, leave a message and arrange to call back.",
+   "prerequisites": [
+    "estar-progressive",
+    "make-requests-polite"
+   ]
+  },
+  {
+   "id": "describe-home-town",
+   "name": "Describe your home and town",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Say what there is and what it is like.",
+   "prerequisites": [
+    "haver-existence",
+    "prep-place",
+    "comparatives"
+   ]
+  },
+  {
+   "id": "write-short-email",
+   "name": "Write a short informal message",
+   "unit": "a-elementary",
+   "chapter": "A2-communication",
+   "section": "A2",
+   "description": "Write to a friend about what you did and what you plan.",
+   "prerequisites": [
+    "narrate-past",
+    "greetings",
+    "plans-near"
+   ]
+  },
+  {
+   "id": "accents-rules",
+   "name": "Decide when a word needs a written accent",
+   "unit": "b-intermediate",
+   "chapter": "B1-sounds",
+   "section": "B1",
+   "description": "Apply the rules for words stressed on the last, second-last and third-last syllable.",
+   "prerequisites": [
+    "open-closed-eo"
+   ]
+  },
+  {
+   "id": "pt-br-pronunciation",
+   "name": "Recognise how Portugal and Brazil sound different",
+   "unit": "b-intermediate",
+   "chapter": "B1-sounds",
+   "section": "B1",
+   "description": "Follow swallowed vowels in PT and the tchi and dji of BR.",
+   "prerequisites": [
+    "r-sounds",
+    "linking"
+   ]
+  },
+  {
+   "id": "ser-estar-extended",
+   "name": "Use ser and estar where the choice changes the meaning",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Tell ser bom from estar bom, and place events with ser and movable things with estar.",
+   "prerequisites": [
+    "ficar-uses"
+   ]
+  },
+  {
+   "id": "past-participle-irregular",
+   "name": "Use irregular past participles",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Use feito, dito, visto, posto, aberto, escrito, vindo.",
+   "prerequisites": [
+    "past-participle-regular"
+   ]
+  },
+  {
+   "id": "present-perfect-pt",
+   "name": "Use the compound past with ter",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Use tenho feito for something repeated up to now, not for a single finished event.",
+   "prerequisites": [
+    "past-participle-irregular",
+    "ter-present",
+    "preterite-vs-imperfect"
+   ]
+  },
+  {
+   "id": "pluperfect-compound",
+   "name": "Use the past of the past",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say what had happened earlier: tinha feito.",
+   "prerequisites": [
+    "past-participle-irregular",
+    "imperfect-irregular"
+   ]
+  },
+  {
+   "id": "future-simple",
+   "name": "Conjugate the simple future",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Use falarei and the irregular farei, direi, trarei.",
+   "prerequisites": [
+    "present-er-ir",
+    "future-ir"
+   ]
+  },
+  {
+   "id": "conditional-simple",
+   "name": "Conjugate the conditional",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Use falaria, faria, diria for what would happen.",
+   "prerequisites": [
+    "future-simple",
+    "imperfect-politeness"
+   ]
+  },
+  {
+   "id": "future-conjecture",
+   "name": "Use the future to wonder and guess",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say Será que ...? and Onde estará?",
+   "prerequisites": [
+    "future-simple"
+   ]
+  },
+  {
+   "id": "passive-ser",
+   "name": "Form the passive with ser",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say what was done and by whom, with the participle agreeing.",
+   "prerequisites": [
+    "past-participle-irregular",
+    "preterite-ser-ir",
+    "contractions-por",
+    "adjective-agreement"
+   ]
+  },
+  {
+   "id": "passive-se",
+   "name": "Use the passive with se",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Understand and write Vende-se and Alugam-se casas.",
+   "prerequisites": [
+    "reflexive-present",
+    "passive-ser"
+   ]
+  },
+  {
+   "id": "se-impersonal",
+   "name": "Use impersonal se",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say what people in general do: Aqui fala-se português.",
+   "prerequisites": [
+    "passive-se"
+   ]
+  },
+  {
+   "id": "estar-participle",
+   "name": "Describe a result with estar and a participle",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Tell A porta foi fechada from A porta está fechada.",
+   "prerequisites": [
+    "past-participle-irregular",
+    "ser-estar-extended"
+   ]
+  },
+  {
+   "id": "subj-present-form",
+   "name": "Form the present subjunctive",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Build fale, coma, parta from the first person of the present.",
+   "prerequisites": [
+    "imperative-voce"
+   ]
+  },
+  {
+   "id": "subj-present-irregular",
+   "name": "Use the irregular present subjunctive",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Use seja, esteja, tenha, vá, dê, saiba, queira, haja.",
+   "prerequisites": [
+    "subj-present-form"
+   ]
+  },
+  {
+   "id": "subj-wish",
+   "name": "Use the subjunctive after wishes and requests",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say Quero que venhas, Espero que, Peço-te que.",
+   "prerequisites": [
+    "subj-present-irregular",
+    "relative-que"
+   ]
+  },
+  {
+   "id": "subj-emotion-doubt",
+   "name": "Use the subjunctive after feelings and doubt",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Use it after ter pena que, duvidar que, não achar que and talvez.",
+   "prerequisites": [
+    "subj-wish"
+   ]
+  },
+  {
+   "id": "subj-impersonal",
+   "name": "Use the subjunctive after impersonal expressions",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say É importante que, É possível que, É pena que.",
+   "prerequisites": [
+    "subj-wish"
+   ]
+  },
+  {
+   "id": "subj-conjunctions-present",
+   "name": "Use the subjunctive after conjunctions",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Use it after para que, embora, antes que, caso, a não ser que.",
+   "prerequisites": [
+    "subj-wish",
+    "conjunctions-basic"
+   ]
+  },
+  {
+   "id": "subj-imperfect-form",
+   "name": "Form the imperfect subjunctive",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Build falasse, fizesse, fosse from the simple past.",
+   "prerequisites": [
+    "preterite-irregular",
+    "subj-present-form"
+   ]
+  },
+  {
+   "id": "if-hypothetical",
+   "name": "Talk about unreal conditions",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say Se tivesse dinheiro, comprava (or compraria).",
+   "prerequisites": [
+    "subj-imperfect-form",
+    "conditional-simple"
+   ]
+  },
+  {
+   "id": "subj-future-form",
+   "name": "Form the future subjunctive",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Build falar, fizer, for, tiver, puder from the simple past.",
+   "prerequisites": [
+    "preterite-irregular",
+    "subj-present-form"
+   ]
+  },
+  {
+   "id": "subj-future-uses",
+   "name": "Use the future subjunctive after quando, se and enquanto",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Talk about a future that is not yet real: Quando chegares, liga-me.",
+   "prerequisites": [
+    "subj-future-form",
+    "future-simple"
+   ]
+  },
+  {
+   "id": "if-real",
+   "name": "Talk about real conditions",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say Se puder, vou.",
+   "prerequisites": [
+    "subj-future-uses"
+   ]
+  },
+  {
+   "id": "personal-infinitive-form",
+   "name": "Form the personal infinitive",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Add endings to the infinitive: fazeres, fazermos, fazerem.",
+   "prerequisites": [
+    "present-er-ir",
+    "prepositional-pronouns"
+   ]
+  },
+  {
+   "id": "personal-infinitive-uses",
+   "name": "Use the personal infinitive after prepositions",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say para eles saberem, antes de sairmos, sem me dizeres, É melhor irmos.",
+   "prerequisites": [
+    "personal-infinitive-form",
+    "prep-time"
+   ]
+  },
+  {
+   "id": "gerund",
+   "name": "Form and use the gerund",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Use falando, comendo, partindo, and know that PT prefers a plus the infinitive for ongoing action.",
+   "prerequisites": [
+    "estar-progressive"
+   ]
+  },
+  {
+   "id": "periphrases-aspect",
+   "name": "Use verb phrases that shade an action",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Use andar a, voltar a, deixar de, acabar por, chegar a, ir fazendo.",
+   "prerequisites": [
+    "periphrases-basic",
+    "gerund"
+   ]
+  },
+  {
+   "id": "verbs-with-prepositions",
+   "name": "Use verbs with their fixed preposition",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say pensar em, precisar de, lembrar-se de, sonhar com, depender de.",
+   "prerequisites": [
+    "gostar-de",
+    "prepositional-pronouns"
+   ]
+  },
+  {
+   "id": "imperative-pronouns",
+   "name": "Give commands with pronouns",
+   "unit": "b-intermediate",
+   "chapter": "B1-verbs",
+   "section": "B1",
+   "description": "Say Dá-me, Diga-lhe, Não mo digas.",
+   "prerequisites": [
+    "imperative-tu",
+    "pronoun-lo-no"
+   ]
+  },
+  {
+   "id": "pronoun-contraction",
+   "name": "Combine two object pronouns",
+   "unit": "b-intermediate",
+   "chapter": "B1-pronouns",
+   "section": "B1",
+   "description": "Understand mo, to, lho (mostly PT and written).",
+   "prerequisites": [
+    "indirect-object-pronouns",
+    "pronoun-lo-no"
+   ]
+  },
+  {
+   "id": "pronoun-placement-triggers",
+   "name": "Place a pronoun before the verb when a word attracts it",
+   "unit": "b-intermediate",
+   "chapter": "B1-pronouns",
+   "section": "B1",
+   "description": "Move it after negatives, question words, que, and adverbs such as já and também.",
+   "prerequisites": [
+    "pronoun-placement-basic",
+    "relative-que",
+    "indefinites"
+   ]
+  },
+  {
+   "id": "relative-quem-onde",
+   "name": "Use quem, onde and o que as relatives",
+   "unit": "b-intermediate",
+   "chapter": "B1-pronouns",
+   "section": "B1",
+   "description": "Say a pessoa com quem falei, a casa onde moro, o que disseste.",
+   "prerequisites": [
+    "relative-que",
+    "prep-basic"
+   ]
+  },
+  {
+   "id": "todo-tudo",
+   "name": "Choose among todo, tudo, cada, qualquer and ambos",
+   "unit": "b-intermediate",
+   "chapter": "B1-pronouns",
+   "section": "B1",
+   "description": "Tell todo o dia from todos os dias and tudo.",
+   "prerequisites": [
+    "indefinites"
+   ]
+  },
+  {
+   "id": "reported-speech",
+   "name": "Report what someone said",
+   "unit": "b-intermediate",
+   "chapter": "B1-sentences",
+   "section": "B1",
+   "description": "Shift tenses and time words after disse que.",
+   "prerequisites": [
+    "pluperfect-compound",
+    "conditional-simple"
+   ]
+  },
+  {
+   "id": "reported-questions-commands",
+   "name": "Report questions and commands",
+   "unit": "b-intermediate",
+   "chapter": "B1-sentences",
+   "section": "B1",
+   "description": "Use perguntou se and pediu para or pediu que.",
+   "prerequisites": [
+    "reported-speech",
+    "subj-imperfect-form",
+    "personal-infinitive-uses"
+   ]
+  },
+  {
+   "id": "connectors-contrast",
+   "name": "Express contrast",
+   "unit": "b-intermediate",
+   "chapter": "B1-sentences",
+   "section": "B1",
+   "description": "Use no entanto, porém, apesar de, embora.",
+   "prerequisites": [
+    "subj-conjunctions-present",
+    "personal-infinitive-uses"
+   ]
+  },
+  {
+   "id": "connectors-cause-result",
+   "name": "Express cause and result",
+   "unit": "b-intermediate",
+   "chapter": "B1-sentences",
+   "section": "B1",
+   "description": "Use como, visto que, por isso, portanto, de modo que.",
+   "prerequisites": [
+    "connectors-sequence"
+   ]
+  },
+  {
+   "id": "time-clauses",
+   "name": "Build time clauses",
+   "unit": "b-intermediate",
+   "chapter": "B1-sentences",
+   "section": "B1",
+   "description": "Use enquanto, sempre que, até que, desde que, assim que.",
+   "prerequisites": [
+    "subj-future-uses",
+    "preterite-vs-imperfect"
+   ]
+  },
+  {
+   "id": "por-para-extended",
+   "name": "Use por and para in their wider senses",
+   "unit": "b-intermediate",
+   "chapter": "B1-sentences",
+   "section": "B1",
+   "description": "Handle deadlines, opinions, agents, por mais, para com.",
+   "prerequisites": [
+    "por-para",
+    "passive-ser"
+   ]
+  },
+  {
+   "id": "suffixes-word-building",
+   "name": "Build words with suffixes",
+   "unit": "b-intermediate",
+   "chapter": "B1-sentences",
+   "section": "B1",
+   "description": "Use -ão, -ona, -eiro, -ista, -dade, -mento, -ção.",
+   "prerequisites": [
+    "diminutives",
+    "feminine-irregular"
+   ]
+  },
+  {
+   "id": "prefixes-word-building",
+   "name": "Build words with prefixes",
+   "unit": "b-intermediate",
+   "chapter": "B1-sentences",
+   "section": "B1",
+   "description": "Use des-, in-, re-, pre-.",
+   "prerequisites": [
+    "adverbs-mente"
+   ]
+  },
+  {
+   "id": "express-opinion",
+   "name": "Give and justify an opinion",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Say Acho que, Não acho que, Na minha opinião.",
+   "prerequisites": [
+    "subj-emotion-doubt",
+    "connectors-cause-result"
+   ]
+  },
+  {
+   "id": "express-wishes-advice",
+   "name": "Express wishes and give advice",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Say Espero que, Devias, É melhor que.",
+   "prerequisites": [
+    "conditional-simple",
+    "subj-impersonal"
+   ]
+  },
+  {
+   "id": "talk-hypothetical",
+   "name": "Talk about imagined situations",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Say what you would do if things were different.",
+   "prerequisites": [
+    "if-hypothetical"
+   ]
+  },
+  {
+   "id": "future-plans-predictions",
+   "name": "Make plans and predictions",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Talk about what will happen and under what conditions.",
+   "prerequisites": [
+    "if-real",
+    "future-conjecture"
+   ]
+  },
+  {
+   "id": "describe-experiences",
+   "name": "Describe experiences",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Say what you have done, been doing lately and never done.",
+   "prerequisites": [
+    "present-perfect-pt",
+    "ja-ainda",
+    "narrate-past"
+   ]
+  },
+  {
+   "id": "narrate-detailed",
+   "name": "Tell a detailed story",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Order events that happened at different times.",
+   "prerequisites": [
+    "pluperfect-compound",
+    "tell-story",
+    "time-clauses"
+   ]
+  },
+  {
+   "id": "report-conversation",
+   "name": "Pass on a conversation",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Tell a third person what was said, asked and requested.",
+   "prerequisites": [
+    "reported-questions-commands"
+   ]
+  },
+  {
+   "id": "complain-resolve",
+   "name": "Make a complaint",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Explain a problem and ask for a solution.",
+   "prerequisites": [
+    "make-requests-polite",
+    "conditional-simple",
+    "connectors-contrast"
+   ]
+  },
+  {
+   "id": "formal-email",
+   "name": "Write a formal email",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Use formal openings, closings and the third person of address.",
+   "prerequisites": [
+    "write-short-email",
+    "conditional-simple",
+    "connectors-cause-result"
+   ]
+  },
+  {
+   "id": "understand-news-simple",
+   "name": "Follow the main points of a news item",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Understand who did what in a clear report.",
+   "prerequisites": [
+    "passive-ser",
+    "reported-speech"
+   ]
+  },
+  {
+   "id": "job-interview",
+   "name": "Talk about your work and studies",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Describe your background and goals.",
+   "prerequisites": [
+    "describe-experiences",
+    "future-plans-predictions",
+    "express-opinion"
+   ]
+  },
+  {
+   "id": "discuss-film-book",
+   "name": "Summarise and review a film or book",
+   "unit": "b-intermediate",
+   "chapter": "B1-communication",
+   "section": "B1",
+   "description": "Give the plot and say what you thought.",
+   "prerequisites": [
+    "narrate-detailed",
+    "express-opinion"
+   ]
+  },
+  {
+   "id": "subj-perfect",
+   "name": "Use the perfect subjunctive",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say Espero que tenhas chegado bem.",
+   "prerequisites": [
+    "subj-present-irregular",
+    "past-participle-irregular"
+   ]
+  },
+  {
+   "id": "subj-pluperfect",
+   "name": "Use the pluperfect subjunctive",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say Se tivesse sabido.",
+   "prerequisites": [
+    "subj-imperfect-form",
+    "pluperfect-compound"
+   ]
+  },
+  {
+   "id": "conditional-perfect",
+   "name": "Use the conditional perfect",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say teria feito.",
+   "prerequisites": [
+    "conditional-simple",
+    "past-participle-irregular"
+   ]
+  },
+  {
+   "id": "if-past-unreal",
+   "name": "Talk about how the past could have been different",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say Se tivesse estudado, teria (or tinha) passado.",
+   "prerequisites": [
+    "subj-pluperfect",
+    "conditional-perfect",
+    "if-hypothetical"
+   ]
+  },
+  {
+   "id": "if-mixed",
+   "name": "Vary conditional sentences",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Mix time frames and replace se with caso, desde que, a menos que.",
+   "prerequisites": [
+    "if-past-unreal",
+    "subj-conjunctions-present"
+   ]
+  },
+  {
+   "id": "future-perfect",
+   "name": "Use the future perfect",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say what will have happened, and guess about the past: Terá chegado?",
+   "prerequisites": [
+    "future-conjecture",
+    "past-participle-irregular"
+   ]
+  },
+  {
+   "id": "subj-future-perfect",
+   "name": "Use the future perfect subjunctive",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say Quando tiveres acabado, avisa.",
+   "prerequisites": [
+    "subj-future-uses",
+    "past-participle-irregular"
+   ]
+  },
+  {
+   "id": "subj-relative",
+   "name": "Use the subjunctive in relative clauses",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say Procuro alguém que saiba and Quem quiser pode vir.",
+   "prerequisites": [
+    "subj-present-irregular",
+    "relative-quem-onde",
+    "subj-future-uses"
+   ]
+  },
+  {
+   "id": "subj-concessive",
+   "name": "Concede a point with the subjunctive",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Use ainda que, mesmo que, por mais que, quer ... quer, seja qual for.",
+   "prerequisites": [
+    "subj-conjunctions-present",
+    "subj-future-form"
+   ]
+  },
+  {
+   "id": "subj-sequence",
+   "name": "Match subjunctive tenses to the main verb",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Choose present, imperfect or compound subjunctive by the time of the main clause.",
+   "prerequisites": [
+    "subj-perfect",
+    "reported-questions-commands"
+   ]
+  },
+  {
+   "id": "pluperfect-simple",
+   "name": "Recognise the simple pluperfect",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Read fizera and fora in written narrative.",
+   "prerequisites": [
+    "pluperfect-compound",
+    "preterite-irregular"
+   ]
+  },
+  {
+   "id": "double-participles",
+   "name": "Choose between two participles of one verb",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Use aceitado with ter and aceite (aceito in BR) with ser; pago, ganho, entregue.",
+   "prerequisites": [
+    "passive-ser",
+    "present-perfect-pt"
+   ]
+  },
+  {
+   "id": "passive-advanced",
+   "name": "Vary the passive",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Use it in compound tenses, with ficar, and leave out the agent.",
+   "prerequisites": [
+    "estar-participle",
+    "se-impersonal"
+   ]
+  },
+  {
+   "id": "infinitive-compound",
+   "name": "Use the compound infinitive",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say Depois de terem chegado and por ter faltado.",
+   "prerequisites": [
+    "personal-infinitive-uses",
+    "past-participle-irregular"
+   ]
+  },
+  {
+   "id": "gerund-clauses",
+   "name": "Use gerund clauses",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say Chegando a casa and Tendo acabado.",
+   "prerequisites": [
+    "gerund",
+    "infinitive-compound"
+   ]
+  },
+  {
+   "id": "causatives",
+   "name": "Use fazer, mandar and deixar with an infinitive",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say Mandei-os entrar and Deixa-me ver.",
+   "prerequisites": [
+    "personal-infinitive-uses",
+    "pronoun-placement-triggers"
+   ]
+  },
+  {
+   "id": "personal-infinitive-advanced",
+   "name": "Choose between the personal infinitive and a subjunctive clause",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Prefer para fazeres to para que faças where both work, and use it after verbs of perception.",
+   "prerequisites": [
+    "causatives",
+    "subj-conjunctions-present"
+   ]
+  },
+  {
+   "id": "verbs-regency-advanced",
+   "name": "Use verbs whose preposition changes the meaning",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Use assistir a, aspirar a, visar, and keep the preposition in a relative clause.",
+   "prerequisites": [
+    "verbs-with-prepositions",
+    "relative-quem-onde"
+   ]
+  },
+  {
+   "id": "haver-de",
+   "name": "Use haver de and haver as an auxiliary",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Say Hei de ir and recognise havia feito.",
+   "prerequisites": [
+    "future-simple",
+    "haver-time"
+   ]
+  },
+  {
+   "id": "mesoclisis",
+   "name": "Recognise a pronoun placed inside the verb",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-verbs",
+   "section": "B2",
+   "description": "Read dir-te-ei and far-se-ia in formal writing.",
+   "prerequisites": [
+    "conditional-simple",
+    "pronoun-placement-triggers"
+   ]
+  },
+  {
+   "id": "relative-cujo",
+   "name": "Use cujo",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-pronouns",
+   "section": "B2",
+   "description": "Say o autor cujo livro li, with agreement.",
+   "prerequisites": [
+    "relative-quem-onde",
+    "possessive-dele"
+   ]
+  },
+  {
+   "id": "relative-o-qual",
+   "name": "Use o qual after prepositions",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-pronouns",
+   "section": "B2",
+   "description": "Say a razão pela qual and os amigos com os quais.",
+   "prerequisites": [
+    "relative-quem-onde",
+    "contractions-demonstrative"
+   ]
+  },
+  {
+   "id": "pronoun-placement-advanced",
+   "name": "Place pronouns in verb chains and compound tenses",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-pronouns",
+   "section": "B2",
+   "description": "Handle Quero vê-lo, Tenho-o visto, and the BR preference for placing it before the main verb.",
+   "prerequisites": [
+    "pronoun-placement-triggers",
+    "pronoun-contraction",
+    "present-perfect-pt"
+   ]
+  },
+  {
+   "id": "se-functions",
+   "name": "Tell the uses of se apart",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-pronouns",
+   "section": "B2",
+   "description": "Distinguish reflexive, reciprocal, passive, impersonal and conditional se.",
+   "prerequisites": [
+    "se-impersonal",
+    "if-real"
+   ]
+  },
+  {
+   "id": "cleft-emphasis",
+   "name": "Emphasise part of a sentence",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-sentences",
+   "section": "B2",
+   "description": "Use Foi ele que, O que eu quero é, é que, mesmo and próprio.",
+   "prerequisites": [
+    "e-que-questions",
+    "relative-quem-onde"
+   ]
+  },
+  {
+   "id": "connectors-formal",
+   "name": "Use formal connectors",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-sentences",
+   "section": "B2",
+   "description": "Use contudo, todavia, não obstante, uma vez que, dado que, a fim de.",
+   "prerequisites": [
+    "connectors-contrast",
+    "connectors-cause-result"
+   ]
+  },
+  {
+   "id": "reported-speech-advanced",
+   "name": "Report speech with precise reporting verbs",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-sentences",
+   "section": "B2",
+   "description": "Use afirmar, sugerir, negar, avisar, and shift place and time words.",
+   "prerequisites": [
+    "subj-sequence"
+   ]
+  },
+  {
+   "id": "nominalisation",
+   "name": "Turn verbs and adjectives into nouns",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-sentences",
+   "section": "B2",
+   "description": "Write a chegada do comboio instead of quando o comboio chegou.",
+   "prerequisites": [
+    "suffixes-word-building",
+    "passive-ser"
+   ]
+  },
+  {
+   "id": "word-order-inversion",
+   "name": "Invert subject and verb",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-sentences",
+   "section": "B2",
+   "description": "Put the verb first in questions, after some adverbs and with verbs like chegar and faltar.",
+   "prerequisites": [
+    "pronoun-placement-triggers",
+    "cleft-emphasis"
+   ]
+  },
+  {
+   "id": "comparatives-advanced",
+   "name": "Build complex comparisons",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-sentences",
+   "section": "B2",
+   "description": "Use quanto mais ... mais, tanto ... quanto, como se.",
+   "prerequisites": [
+    "comparatives-irregular",
+    "subj-imperfect-form"
+   ]
+  },
+  {
+   "id": "prepositions-advanced",
+   "name": "Use formal prepositions and prepositional phrases",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-sentences",
+   "section": "B2",
+   "description": "Use perante, mediante, após, sob, a respeito de, em vez de.",
+   "prerequisites": [
+    "por-para-extended"
+   ]
+  },
+  {
+   "id": "collocations-light-verbs",
+   "name": "Use set phrases with dar, fazer, ter and pôr",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-words",
+   "section": "B2",
+   "description": "Say dar um passeio, fazer falta, ter jeito, pôr em causa.",
+   "prerequisites": [
+    "verbs-with-prepositions"
+   ]
+  },
+  {
+   "id": "idioms-common",
+   "name": "Understand and use common idioms",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-words",
+   "section": "B2",
+   "description": "Use everyday expressions that cannot be read word for word.",
+   "prerequisites": [
+    "collocations-light-verbs",
+    "ficar-uses"
+   ]
+  },
+  {
+   "id": "word-families",
+   "name": "Work out a word from its family",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-words",
+   "section": "B2",
+   "description": "Guess the meaning from a known root.",
+   "prerequisites": [
+    "prefixes-word-building",
+    "suffixes-word-building"
+   ]
+  },
+  {
+   "id": "register-formal-informal",
+   "name": "Match your language to the situation",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-words",
+   "section": "B2",
+   "description": "Move between tu, você, o senhor and formal titles, and between colloquial and formal wording.",
+   "prerequisites": [
+    "formal-email",
+    "imperative-pronouns"
+   ]
+  },
+  {
+   "id": "pt-br-grammar-words",
+   "name": "Know the main grammar and vocabulary differences between Portugal and Brazil",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-words",
+   "section": "B2",
+   "description": "Recognise both and stay consistent in your own.",
+   "prerequisites": [
+    "pt-br-pronunciation",
+    "pronoun-placement-advanced",
+    "gerund"
+   ]
+  },
+  {
+   "id": "hyphen-spelling",
+   "name": "Apply the hyphen and current spelling rules",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-words",
+   "section": "B2",
+   "description": "Follow the 1990 spelling agreement for hyphens, prefixes and silent consonants.",
+   "prerequisites": [
+    "accents-rules",
+    "pronoun-placement-basic",
+    "prefixes-word-building"
+   ]
+  },
+  {
+   "id": "argue-position",
+   "name": "Argue a position",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Build a case, give reasons and concede points.",
+   "prerequisites": [
+    "express-opinion",
+    "connectors-formal",
+    "subj-concessive"
+   ]
+  },
+  {
+   "id": "discuss-regrets",
+   "name": "Talk about regrets and missed chances",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Say what you would have done differently.",
+   "prerequisites": [
+    "if-past-unreal"
+   ]
+  },
+  {
+   "id": "speculate",
+   "name": "Speculate about the present and the past",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Say what must have, may have or cannot have happened.",
+   "prerequisites": [
+    "future-perfect",
+    "subj-emotion-doubt"
+   ]
+  },
+  {
+   "id": "write-essay",
+   "name": "Write an opinion essay",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Organise an introduction, arguments and a conclusion.",
+   "prerequisites": [
+    "argue-position",
+    "nominalisation"
+   ]
+  },
+  {
+   "id": "write-report",
+   "name": "Write a formal report",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Present facts and recommendations impersonally.",
+   "prerequisites": [
+    "passive-advanced",
+    "connectors-formal",
+    "formal-email"
+   ]
+  },
+  {
+   "id": "summarise-text",
+   "name": "Summarise an article",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Give the main points in your own words.",
+   "prerequisites": [
+    "reported-speech-advanced",
+    "understand-news-simple",
+    "nominalisation"
+   ]
+  },
+  {
+   "id": "follow-media",
+   "name": "Follow television, radio and podcasts",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Understand natural-speed speech in either variety.",
+   "prerequisites": [
+    "pt-br-grammar-words",
+    "idioms-common",
+    "understand-news-simple"
+   ]
+  },
+  {
+   "id": "debate",
+   "name": "Take part in a debate",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Interrupt politely, rebut and hold the floor.",
+   "prerequisites": [
+    "argue-position",
+    "cleft-emphasis"
+   ]
+  },
+  {
+   "id": "negotiate",
+   "name": "Negotiate a solution",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Make proposals, set conditions and reach agreement.",
+   "prerequisites": [
+    "complain-resolve",
+    "if-mixed",
+    "register-formal-informal"
+   ]
+  },
+  {
+   "id": "presentations",
+   "name": "Give a clear presentation",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Structure a talk and signpost its parts.",
+   "prerequisites": [
+    "argue-position",
+    "future-plans-predictions"
+   ]
+  },
+  {
+   "id": "read-literature-modern",
+   "name": "Read contemporary fiction",
+   "unit": "b-upper-intermediate",
+   "chapter": "B2-communication",
+   "section": "B2",
+   "description": "Follow plot, dialogue and narration in modern novels and stories.",
+   "prerequisites": [
+    "pluperfect-simple",
+    "gerund-clauses",
+    "idioms-common"
+   ]
+  },
+  {
+   "id": "prosody-emphasis",
+   "name": "Use intonation for emphasis and attitude",
+   "unit": "c-advanced",
+   "chapter": "C1-sounds",
+   "section": "C1",
+   "description": "Signal contrast, irony and doubt with pitch and stress.",
+   "prerequisites": [
+    "cleft-emphasis",
+    "pt-br-pronunciation"
+   ]
+  },
+  {
+   "id": "fast-speech",
+   "name": "Understand reduced forms in fast speech",
+   "unit": "c-advanced",
+   "chapter": "C1-sounds",
+   "section": "C1",
+   "description": "Follow tá, pra, 'tou, né and swallowed syllables.",
+   "prerequisites": [
+    "prosody-emphasis",
+    "follow-media"
+   ]
+  },
+  {
+   "id": "subj-nuance",
+   "name": "Choose between indicative and subjunctive for a shade of meaning",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Handle verbs whose meaning shifts with mood, o facto de, and se bem que.",
+   "prerequisites": [
+    "subj-sequence",
+    "subj-concessive",
+    "subj-relative"
+   ]
+  },
+  {
+   "id": "subj-future-formal",
+   "name": "Use the future subjunctive in set and formal patterns",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Use seja como for, haja o que houver, and read it in legal and official texts.",
+   "prerequisites": [
+    "subj-concessive",
+    "subj-future-perfect"
+   ]
+  },
+  {
+   "id": "conditional-inversion",
+   "name": "Express a condition without se",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Use Tivesse eu sabido, A ser verdade, Sabendo disso.",
+   "prerequisites": [
+    "if-mixed",
+    "word-order-inversion",
+    "gerund-clauses"
+   ]
+  },
+  {
+   "id": "tense-stylistic",
+   "name": "Use tenses for effect",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Use the historic present, and the future or conditional of unconfirmed reports: terá dito.",
+   "prerequisites": [
+    "future-perfect",
+    "conditional-perfect",
+    "preterite-vs-imperfect"
+   ]
+  },
+  {
+   "id": "pluperfect-simple-use",
+   "name": "Use the simple pluperfect and its fixed phrases",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Write fizera in formal narrative and use Quem me dera and Tomara que.",
+   "prerequisites": [
+    "pluperfect-simple"
+   ]
+  },
+  {
+   "id": "infinitive-fine",
+   "name": "Decide when the personal infinitive is required, optional or wrong",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Choose with confidence in long sentences.",
+   "prerequisites": [
+    "personal-infinitive-advanced",
+    "infinitive-compound"
+   ]
+  },
+  {
+   "id": "participle-clauses",
+   "name": "Use absolute participle clauses",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Write Terminada a reunião, saíram.",
+   "prerequisites": [
+    "passive-advanced",
+    "gerund-clauses"
+   ]
+  },
+  {
+   "id": "clitic-formal",
+   "name": "Place pronouns correctly in formal writing",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Produce mesoclisis and avoid placements that are wrong for the register and variety.",
+   "prerequisites": [
+    "mesoclisis",
+    "pronoun-placement-advanced"
+   ]
+  },
+  {
+   "id": "relative-advanced",
+   "name": "Use the full range of relative clauses",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Use free relatives, quanto, aonde and donde, and cujo after a preposition.",
+   "prerequisites": [
+    "relative-cujo",
+    "relative-o-qual",
+    "subj-relative"
+   ]
+  },
+  {
+   "id": "agreement-tricky",
+   "name": "Get agreement right in hard cases",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Handle a maioria de, percentages, impersonal haver and the se passive.",
+   "prerequisites": [
+    "passive-advanced",
+    "se-functions",
+    "todo-tudo"
+   ]
+  },
+  {
+   "id": "regency-nominal",
+   "name": "Use nouns and adjectives with their fixed preposition",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Say ansioso por, apto a, and decide when a takes the grave accent.",
+   "prerequisites": [
+    "verbs-regency-advanced",
+    "prepositions-advanced",
+    "contractions-a"
+   ]
+  },
+  {
+   "id": "discourse-particles",
+   "name": "Use the small words that steer a conversation",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Use lá, cá, pois, ora, afinal, aliás, sempre, então in their idiomatic senses.",
+   "prerequisites": [
+    "cleft-emphasis",
+    "idioms-common"
+   ]
+  },
+  {
+   "id": "cohesion-devices",
+   "name": "Hold a long text together",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Use reference words, substitution and ellipsis: este último, tal, o mesmo.",
+   "prerequisites": [
+    "connectors-formal",
+    "relative-o-qual",
+    "nominalisation"
+   ]
+  },
+  {
+   "id": "hedging-stance",
+   "name": "Soften a claim and show your stance",
+   "unit": "c-advanced",
+   "chapter": "C1-grammar",
+   "section": "C1",
+   "description": "Use ao que parece, diria que, porventura, de certo modo.",
+   "prerequisites": [
+    "tense-stylistic",
+    "subj-nuance"
+   ]
+  },
+  {
+   "id": "idioms-proverbs",
+   "name": "Use a wide range of idioms and proverbs",
+   "unit": "c-advanced",
+   "chapter": "C1-words",
+   "section": "C1",
+   "description": "Understand and place them naturally.",
+   "prerequisites": [
+    "idioms-common"
+   ]
+  },
+  {
+   "id": "collocations-academic",
+   "name": "Use academic and professional collocations",
+   "unit": "c-advanced",
+   "chapter": "C1-words",
+   "section": "C1",
+   "description": "Say levar a cabo, pôr em prática, tecer considerações.",
+   "prerequisites": [
+    "collocations-light-verbs",
+    "nominalisation"
+   ]
+  },
+  {
+   "id": "learned-vocabulary",
+   "name": "Use learned and technical vocabulary",
+   "unit": "c-advanced",
+   "chapter": "C1-words",
+   "section": "C1",
+   "description": "Draw on Latin and Greek roots and pick the word that fits the register.",
+   "prerequisites": [
+    "word-families",
+    "register-formal-informal"
+   ]
+  },
+  {
+   "id": "connotation-synonyms",
+   "name": "Choose among near-synonyms",
+   "unit": "c-advanced",
+   "chapter": "C1-words",
+   "section": "C1",
+   "description": "Pick a word for its tone and associations.",
+   "prerequisites": [
+    "learned-vocabulary",
+    "idioms-proverbs"
+   ]
+  },
+  {
+   "id": "slang-colloquial",
+   "name": "Understand colloquial speech and slang",
+   "unit": "c-advanced",
+   "chapter": "C1-words",
+   "section": "C1",
+   "description": "Follow informal talk in Portugal and Brazil and know what not to use formally.",
+   "prerequisites": [
+    "pt-br-grammar-words",
+    "discourse-particles"
+   ]
+  },
+  {
+   "id": "regional-varieties",
+   "name": "Recognise regional and African varieties",
+   "unit": "c-advanced",
+   "chapter": "C1-words",
+   "section": "C1",
+   "description": "Follow accents from across Portugal, Brazil, Angola, Mozambique and Cape Verde.",
+   "prerequisites": [
+    "follow-media"
+   ]
+  },
+  {
+   "id": "figurative-language",
+   "name": "Understand figurative language",
+   "unit": "c-advanced",
+   "chapter": "C1-words",
+   "section": "C1",
+   "description": "Read metaphor, irony and understatement.",
+   "prerequisites": [
+    "idioms-proverbs",
+    "read-literature-modern"
+   ]
+  },
+  {
+   "id": "write-academic",
+   "name": "Write an academic essay",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Build a sustained argument with sources.",
+   "prerequisites": [
+    "write-essay",
+    "cohesion-devices",
+    "collocations-academic",
+    "hedging-stance"
+   ]
+  },
+  {
+   "id": "write-formal-correspondence",
+   "name": "Write official letters and applications",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Use the set formulas of formal and administrative Portuguese.",
+   "prerequisites": [
+    "write-report",
+    "register-formal-informal",
+    "clitic-formal"
+   ]
+  },
+  {
+   "id": "read-literature-classic",
+   "name": "Read classic literature",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Read Eça de Queirós, Machado de Assis and Pessoa with their older syntax and vocabulary.",
+   "prerequisites": [
+    "pluperfect-simple-use",
+    "participle-clauses",
+    "figurative-language"
+   ]
+  },
+  {
+   "id": "read-specialised",
+   "name": "Read long specialised texts",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Follow legal, technical and academic writing outside your field.",
+   "prerequisites": [
+    "subj-future-formal",
+    "cohesion-devices",
+    "learned-vocabulary"
+   ]
+  },
+  {
+   "id": "understand-implicit",
+   "name": "Catch implied meaning and humour",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Understand what is hinted, joked about or left unsaid.",
+   "prerequisites": [
+    "figurative-language",
+    "fast-speech",
+    "slang-colloquial"
+   ]
+  },
+  {
+   "id": "follow-lectures",
+   "name": "Follow lectures and debates",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Keep up with long, loosely structured talk on abstract topics.",
+   "prerequisites": [
+    "follow-media",
+    "cohesion-devices"
+   ]
+  },
+  {
+   "id": "present-complex",
+   "name": "Present a complex subject and handle questions",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Develop points at length and respond off the cuff.",
+   "prerequisites": [
+    "presentations",
+    "hedging-stance",
+    "prosody-emphasis"
+   ]
+  },
+  {
+   "id": "negotiate-diplomatic",
+   "name": "Handle a sensitive discussion diplomatically",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Disagree, criticise and refuse without giving offence.",
+   "prerequisites": [
+    "negotiate",
+    "hedging-stance",
+    "connotation-synonyms"
+   ]
+  },
+  {
+   "id": "mediate-summarise",
+   "name": "Summarise and reformulate for others",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Pass on long, demanding material clearly to a different audience.",
+   "prerequisites": [
+    "summarise-text",
+    "connotation-synonyms",
+    "cohesion-devices"
+   ]
+  },
+  {
+   "id": "style-shift",
+   "name": "Shift style and register at will",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Move between casual, professional and formal language in speech and writing.",
+   "prerequisites": [
+    "slang-colloquial",
+    "write-formal-correspondence",
+    "regional-varieties"
+   ]
+  },
+  {
+   "id": "edit-own-writing",
+   "name": "Revise your own writing for accuracy",
+   "unit": "c-advanced",
+   "chapter": "C1-communication",
+   "section": "C1",
+   "description": "Find and fix slips in agreement, prepositions, pronoun placement and mood.",
+   "prerequisites": [
+    "agreement-tricky",
+    "regency-nominal",
+    "infinitive-fine",
+    "relative-advanced",
+    "conditional-inversion"
+   ]
+  }
+ ]
+}

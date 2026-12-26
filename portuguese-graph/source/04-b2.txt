@@ -1,0 +1,59 @@
+@unit B2 Upper Intermediate
+
+@chapter B2-verbs | Verbs
+subj-perfect | B2 | Use the perfect subjunctive | subj-present-irregular, past-participle-irregular | Say Espero que tenhas chegado bem.
+subj-pluperfect | B2 | Use the pluperfect subjunctive | subj-imperfect-form, pluperfect-compound | Say Se tivesse sabido.
+conditional-perfect | B2 | Use the conditional perfect | conditional-simple, past-participle-irregular | Say teria feito.
+if-past-unreal | B2 | Talk about how the past could have been different | subj-pluperfect, conditional-perfect, if-hypothetical | Say Se tivesse estudado, teria (or tinha) passado.
+if-mixed | B2 | Vary conditional sentences | if-past-unreal, subj-conjunctions-present | Mix time frames and replace se with caso, desde que, a menos que.
+future-perfect | B2 | Use the future perfect | future-conjecture, past-participle-irregular | Say what will have happened, and guess about the past: Terá chegado?
+subj-future-perfect | B2 | Use the future perfect subjunctive | subj-future-uses, past-participle-irregular | Say Quando tiveres acabado, avisa.
+subj-relative | B2 | Use the subjunctive in relative clauses | subj-present-irregular, relative-quem-onde, subj-future-uses | Say Procuro alguém que saiba and Quem quiser pode vir.
+subj-concessive | B2 | Concede a point with the subjunctive | subj-conjunctions-present, subj-future-form | Use ainda que, mesmo que, por mais que, quer ... quer, seja qual for.
+subj-sequence | B2 | Match subjunctive tenses to the main verb | subj-imperfect-form, subj-perfect, reported-questions-commands | Choose present, imperfect or compound subjunctive by the time of the main clause.
+pluperfect-simple | B2 | Recognise the simple pluperfect | pluperfect-compound, preterite-irregular | Read fizera and fora in written narrative.
+double-participles | B2 | Choose between two participles of one verb | past-participle-irregular, passive-ser, present-perfect-pt | Use aceitado with ter and aceite (aceito in BR) with ser; pago, ganho, entregue.
+passive-advanced | B2 | Vary the passive | passive-ser, estar-participle, se-impersonal | Use it in compound tenses, with ficar, and leave out the agent.
+infinitive-compound | B2 | Use the compound infinitive | personal-infinitive-uses, past-participle-irregular | Say Depois de terem chegado and por ter faltado.
+gerund-clauses | B2 | Use gerund clauses | gerund, infinitive-compound | Say Chegando a casa and Tendo acabado.
+causatives | B2 | Use fazer, mandar and deixar with an infinitive | personal-infinitive-uses, pronoun-placement-triggers | Say Mandei-os entrar and Deixa-me ver.
+personal-infinitive-advanced | B2 | Choose between the personal infinitive and a subjunctive clause | causatives, subj-conjunctions-present | Prefer para fazeres to para que faças where both work, and use it after verbs of perception.
+verbs-regency-advanced | B2 | Use verbs whose preposition changes the meaning | verbs-with-prepositions, relative-quem-onde | Use assistir a, aspirar a, visar, and keep the preposition in a relative clause.
+haver-de | B2 | Use haver de and haver as an auxiliary | future-simple, haver-time | Say Hei de ir and recognise havia feito.
+mesoclisis | B2 | Recognise a pronoun placed inside the verb | future-simple, conditional-simple, pronoun-placement-triggers | Read dir-te-ei and far-se-ia in formal writing.
+
+@chapter B2-pronouns | Pronouns
+relative-cujo | B2 | Use cujo | relative-quem-onde, possessive-dele | Say o autor cujo livro li, with agreement.
+relative-o-qual | B2 | Use o qual after prepositions | relative-quem-onde, contractions-demonstrative | Say a razão pela qual and os amigos com os quais.
+pronoun-placement-advanced | B2 | Place pronouns in verb chains and compound tenses | pronoun-placement-triggers, pronoun-contraction, present-perfect-pt | Handle Quero vê-lo, Tenho-o visto, and the BR preference for placing it before the main verb.
+se-functions | B2 | Tell the uses of se apart | se-impersonal, if-real | Distinguish reflexive, reciprocal, passive, impersonal and conditional se.
+
+@chapter B2-sentences | Sentences and style
+cleft-emphasis | B2 | Emphasise part of a sentence | e-que-questions, relative-quem-onde | Use Foi ele que, O que eu quero é, é que, mesmo and próprio.
+connectors-formal | B2 | Use formal connectors | connectors-contrast, connectors-cause-result, personal-infinitive-uses | Use contudo, todavia, não obstante, uma vez que, dado que, a fim de.
+reported-speech-advanced | B2 | Report speech with precise reporting verbs | reported-questions-commands, subj-sequence | Use afirmar, sugerir, negar, avisar, and shift place and time words.
+nominalisation | B2 | Turn verbs and adjectives into nouns | suffixes-word-building, passive-ser | Write a chegada do comboio instead of quando o comboio chegou.
+word-order-inversion | B2 | Invert subject and verb | pronoun-placement-triggers, cleft-emphasis | Put the verb first in questions, after some adverbs and with verbs like chegar and faltar.
+comparatives-advanced | B2 | Build complex comparisons | comparatives-irregular, subj-imperfect-form | Use quanto mais ... mais, tanto ... quanto, como se.
+prepositions-advanced | B2 | Use formal prepositions and prepositional phrases | por-para-extended | Use perante, mediante, após, sob, a respeito de, em vez de.
+
+@chapter B2-words | Words and varieties
+collocations-light-verbs | B2 | Use set phrases with dar, fazer, ter and pôr | verbs-with-prepositions | Say dar um passeio, fazer falta, ter jeito, pôr em causa.
+idioms-common | B2 | Understand and use common idioms | collocations-light-verbs, ficar-uses | Use everyday expressions that cannot be read word for word.
+word-families | B2 | Work out a word from its family | prefixes-word-building, suffixes-word-building | Guess the meaning from a known root.
+register-formal-informal | B2 | Match your language to the situation | tu-voce, formal-email, imperative-pronouns | Move between tu, você, o senhor and formal titles, and between colloquial and formal wording.
+pt-br-grammar-words | B2 | Know the main grammar and vocabulary differences between Portugal and Brazil | pt-br-pronunciation, pronoun-placement-advanced, gerund | Recognise both and stay consistent in your own.
+hyphen-spelling | B2 | Apply the hyphen and current spelling rules | accents-rules, pronoun-placement-basic, prefixes-word-building | Follow the 1990 spelling agreement for hyphens, prefixes and silent consonants.
+
+@chapter B2-communication | Communication
+argue-position | B2 | Argue a position | express-opinion, connectors-formal, subj-concessive | Build a case, give reasons and concede points.
+discuss-regrets | B2 | Talk about regrets and missed chances | if-past-unreal | Say what you would have done differently.
+speculate | B2 | Speculate about the present and the past | future-perfect, subj-emotion-doubt | Say what must have, may have or cannot have happened.
+write-essay | B2 | Write an opinion essay | argue-position, nominalisation | Organise an introduction, arguments and a conclusion.
+write-report | B2 | Write a formal report | passive-advanced, connectors-formal, formal-email | Present facts and recommendations impersonally.
+summarise-text | B2 | Summarise an article | reported-speech-advanced, understand-news-simple, nominalisation | Give the main points in your own words.
+follow-media | B2 | Follow television, radio and podcasts | pt-br-grammar-words, idioms-common, understand-news-simple | Understand natural-speed speech in either variety.
+debate | B2 | Take part in a debate | argue-position, cleft-emphasis | Interrupt politely, rebut and hold the floor.
+negotiate | B2 | Negotiate a solution | complain-resolve, if-mixed, register-formal-informal | Make proposals, set conditions and reach agreement.
+presentations | B2 | Give a clear presentation | argue-position, future-plans-predictions | Structure a talk and signpost its parts.
+read-literature-modern | B2 | Read contemporary fiction | pluperfect-simple, gerund-clauses, idioms-common | Follow plot, dialogue and narration in modern novels and stories.

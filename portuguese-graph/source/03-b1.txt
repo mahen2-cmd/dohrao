@@ -1,0 +1,65 @@
+@unit B1 Intermediate
+
+@chapter B1-sounds | Sounds and spelling
+accents-rules | B1 | Decide when a word needs a written accent | accent-marks, open-closed-eo | Apply the rules for words stressed on the last, second-last and third-last syllable.
+pt-br-pronunciation | B1 | Recognise how Portugal and Brazil sound different | vowel-reduction, s-z-sounds, r-sounds, linking | Follow swallowed vowels in PT and the tchi and dji of BR.
+
+@chapter B1-verbs | Verbs
+ser-estar-extended | B1 | Use ser and estar where the choice changes the meaning | ser-vs-estar, ficar-uses | Tell ser bom from estar bom, and place events with ser and movable things with estar.
+past-participle-irregular | B1 | Use irregular past participles | past-participle-regular | Use feito, dito, visto, posto, aberto, escrito, vindo.
+present-perfect-pt | B1 | Use the compound past with ter | past-participle-irregular, ter-present, preterite-vs-imperfect | Use tenho feito for something repeated up to now, not for a single finished event.
+pluperfect-compound | B1 | Use the past of the past | past-participle-irregular, imperfect-irregular | Say what had happened earlier: tinha feito.
+future-simple | B1 | Conjugate the simple future | present-er-ir, future-ir | Use falarei and the irregular farei, direi, trarei.
+conditional-simple | B1 | Conjugate the conditional | future-simple, imperfect-politeness | Use falaria, faria, diria for what would happen.
+future-conjecture | B1 | Use the future to wonder and guess | future-simple | Say Será que ...? and Onde estará?
+passive-ser | B1 | Form the passive with ser | past-participle-irregular, preterite-ser-ir, contractions-por, adjective-agreement | Say what was done and by whom, with the participle agreeing.
+passive-se | B1 | Use the passive with se | reflexive-present, passive-ser | Understand and write Vende-se and Alugam-se casas.
+se-impersonal | B1 | Use impersonal se | passive-se | Say what people in general do: Aqui fala-se português.
+estar-participle | B1 | Describe a result with estar and a participle | past-participle-irregular, ser-estar-extended | Tell A porta foi fechada from A porta está fechada.
+subj-present-form | B1 | Form the present subjunctive | imperative-voce, stem-change-present | Build fale, coma, parta from the first person of the present.
+subj-present-irregular | B1 | Use the irregular present subjunctive | subj-present-form | Use seja, esteja, tenha, vá, dê, saiba, queira, haja.
+subj-wish | B1 | Use the subjunctive after wishes and requests | subj-present-irregular, relative-que | Say Quero que venhas, Espero que, Peço-te que.
+subj-emotion-doubt | B1 | Use the subjunctive after feelings and doubt | subj-wish | Use it after ter pena que, duvidar que, não achar que and talvez.
+subj-impersonal | B1 | Use the subjunctive after impersonal expressions | subj-wish | Say É importante que, É possível que, É pena que.
+subj-conjunctions-present | B1 | Use the subjunctive after conjunctions | subj-wish, conjunctions-basic | Use it after para que, embora, antes que, caso, a não ser que.
+subj-imperfect-form | B1 | Form the imperfect subjunctive | preterite-irregular, subj-present-form | Build falasse, fizesse, fosse from the simple past.
+if-hypothetical | B1 | Talk about unreal conditions | subj-imperfect-form, conditional-simple | Say Se tivesse dinheiro, comprava (or compraria).
+subj-future-form | B1 | Form the future subjunctive | preterite-irregular, subj-present-form | Build falar, fizer, for, tiver, puder from the simple past.
+subj-future-uses | B1 | Use the future subjunctive after quando, se and enquanto | subj-future-form, future-simple | Talk about a future that is not yet real: Quando chegares, liga-me.
+if-real | B1 | Talk about real conditions | subj-future-uses | Say Se puder, vou.
+personal-infinitive-form | B1 | Form the personal infinitive | present-er-ir, prepositional-pronouns | Add endings to the infinitive: fazeres, fazermos, fazerem.
+personal-infinitive-uses | B1 | Use the personal infinitive after prepositions | personal-infinitive-form, prep-time | Say para eles saberem, antes de sairmos, sem me dizeres, É melhor irmos.
+gerund | B1 | Form and use the gerund | estar-progressive | Use falando, comendo, partindo, and know that PT prefers a plus the infinitive for ongoing action.
+periphrases-aspect | B1 | Use verb phrases that shade an action | periphrases-basic, gerund | Use andar a, voltar a, deixar de, acabar por, chegar a, ir fazendo.
+verbs-with-prepositions | B1 | Use verbs with their fixed preposition | gostar-de, prepositional-pronouns | Say pensar em, precisar de, lembrar-se de, sonhar com, depender de.
+imperative-pronouns | B1 | Give commands with pronouns | imperative-tu, pronoun-lo-no | Say Dá-me, Diga-lhe, Não mo digas.
+
+@chapter B1-pronouns | Pronouns
+pronoun-contraction | B1 | Combine two object pronouns | indirect-object-pronouns, pronoun-lo-no | Understand mo, to, lho (mostly PT and written).
+pronoun-placement-triggers | B1 | Place a pronoun before the verb when a word attracts it | pronoun-placement-basic, relative-que, indefinites | Move it after negatives, question words, que, and adverbs such as já and também.
+relative-quem-onde | B1 | Use quem, onde and o que as relatives | relative-que, prep-basic | Say a pessoa com quem falei, a casa onde moro, o que disseste.
+todo-tudo | B1 | Choose among todo, tudo, cada, qualquer and ambos | indefinites | Tell todo o dia from todos os dias and tudo.
+
+@chapter B1-sentences | Sentences and word building
+reported-speech | B1 | Report what someone said | pluperfect-compound, conditional-simple | Shift tenses and time words after disse que.
+reported-questions-commands | B1 | Report questions and commands | reported-speech, subj-imperfect-form, personal-infinitive-uses | Use perguntou se and pediu para or pediu que.
+connectors-contrast | B1 | Express contrast | conjunctions-basic, subj-conjunctions-present, personal-infinitive-uses | Use no entanto, porém, apesar de, embora.
+connectors-cause-result | B1 | Express cause and result | connectors-sequence | Use como, visto que, por isso, portanto, de modo que.
+time-clauses | B1 | Build time clauses | subj-future-uses, preterite-vs-imperfect | Use enquanto, sempre que, até que, desde que, assim que.
+por-para-extended | B1 | Use por and para in their wider senses | por-para, passive-ser | Handle deadlines, opinions, agents, por mais, para com.
+suffixes-word-building | B1 | Build words with suffixes | diminutives, feminine-irregular | Use -ão, -ona, -eiro, -ista, -dade, -mento, -ção.
+prefixes-word-building | B1 | Build words with prefixes | adverbs-mente | Use des-, in-, re-, pre-.
+
+@chapter B1-communication | Communication
+express-opinion | B1 | Give and justify an opinion | subj-emotion-doubt, connectors-cause-result | Say Acho que, Não acho que, Na minha opinião.
+express-wishes-advice | B1 | Express wishes and give advice | subj-wish, conditional-simple, subj-impersonal | Say Espero que, Devias, É melhor que.
+talk-hypothetical | B1 | Talk about imagined situations | if-hypothetical | Say what you would do if things were different.
+future-plans-predictions | B1 | Make plans and predictions | future-simple, if-real, future-conjecture | Talk about what will happen and under what conditions.
+describe-experiences | B1 | Describe experiences | present-perfect-pt, ja-ainda, narrate-past | Say what you have done, been doing lately and never done.
+narrate-detailed | B1 | Tell a detailed story | pluperfect-compound, tell-story, time-clauses | Order events that happened at different times.
+report-conversation | B1 | Pass on a conversation | reported-questions-commands | Tell a third person what was said, asked and requested.
+complain-resolve | B1 | Make a complaint | make-requests-polite, conditional-simple, connectors-contrast | Explain a problem and ask for a solution.
+formal-email | B1 | Write a formal email | write-short-email, tu-voce, conditional-simple, connectors-cause-result | Use formal openings, closings and the third person of address.
+understand-news-simple | B1 | Follow the main points of a news item | passive-ser, reported-speech | Understand who did what in a clear report.
+job-interview | B1 | Talk about your work and studies | describe-experiences, future-plans-predictions, express-opinion | Describe your background and goals.
+discuss-film-book | B1 | Summarise and review a film or book | narrate-detailed, express-opinion | Give the plot and say what you thought.
