@@ -38,6 +38,8 @@ export const me = () => call('GET', 'api/me');
 export const firstAnswers = () => call('GET', 'api/first-answers');
 /** The knowledge graphs on the person's page; for the admin, with who each is shared with. */
 export const graphs = () => call('GET', 'api/graphs');
+/** Skills matching `query` in those graphs: `{ total, results }`. */
+export const searchGraphs = (query) => call('GET', `api/graphs/search?q=${part(query)}`);
 export const logIn = (username, password) => call('POST', 'api/login', { username, password });
 export const signUp = ({ code, username, name, password }) => call('POST', 'api/signup', { code, username, name, password });
 /** Log out; with this device's push `endpoint`, the server also stops reminding it. */

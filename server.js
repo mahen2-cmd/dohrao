@@ -25,7 +25,7 @@ import { overlay } from './js/overlay.js';
 import { FIT_MIN_ANSWERS, runFit, usableReviews } from './server/fit.js';
 import { folderRecipients, giveFolder, takeFolderBack } from './server/give-folder.js';
 import { listUsers, deleteUser, ownedDecks, assignDeck, unassignDeck, setUrduSwitch, peopleProgress, personProgress } from './server/admin.js';
-import { listGraphs, shareGraph } from './server/graphs.js';
+import { listGraphs, searchGraphs, shareGraph } from './server/graphs.js';
 import { backupDb } from './server/backup.js';
 import { loadSorter } from './server/sorter.js';
 import { ownedDeck, unsortedCards, sortDeck, proposeForDeck, approveProposal } from './server/topics.js';
@@ -732,6 +732,11 @@ export function createRecallServer({ dataDir, origin, tts, translator, ankiReade
     if (method === 'GET' && path === '/api/me') return sendJson(res, 200, { user });
     if ((method === 'GET' || method === 'POST') && path === '/api/state') return state(req, res, user);
     if (method === 'GET' && path === '/api/graphs') return sendJson(res, 200, await listGraphs(db, user, ROOT, GRAPH_DIRS));
+    if (method === 'GET' && path === '/api/graphs/search') {
+      const query = new URL(req.url, 'http://localhost').searchParams.get('q') ?? '';
+      if (query.length > 200) throw new HttpError(400, 'bad-request');
+      return sendJson(res, 200, await searchGraphs(db, user, ROOT, GRAPH_DIRS, query));
+    }
     if (method === 'GET' && path === '/api/first-answers') return sendJson(res, 200, firstAnswers(db, user.id));
     if (method === 'POST' && path === '/api/sync') return sync(req, res, user);
     if (method === 'GET' && path === '/api/tts') return speech(req, res, user);

@@ -4,7 +4,7 @@ import { DAY, MINUTE, Rating, State, dayStart } from './fsrs.js';
 import { HELP, HELP_LANGS, HELP_LANG_KEY, initialHelpLang, isHelpKey } from './help.js';
 import { parseSpreadsheet } from './importer.js';
 import { createUndo } from './undo.js';
-import { mapBars } from './graphs.js';
+import { laneColor, mapBars } from './graphs.js';
 import { TABBED_DECK_QUERY, clampAmount, ownTicks, pruneTicks, pullAllLabel, pullPreview, tickOne, tickRange } from './deckpage.js';
 import { mergeAnkiResults } from './ankibatch.js';
 import { deckCsv, exportFileName } from './exporter.js';
@@ -6655,7 +6655,8 @@ function renderAdmin() {
 // Every graph on a tile of its own, opening the graph's page (a page beside the app, so in a new
 // tab). The admin sees them all and shares them; anyone else sees the ones shared with them.
 
-const graphsScreen = { data: null, fresh: false, error: false };
+// `query` is what is typed in the search, and `found` the answer to `foundFor`.
+const graphsScreen = { data: null, fresh: false, error: false, query: '', found: null, foundFor: '' };
 
 async function loadGraphs() {
   graphsScreen.fresh = true;
@@ -6678,7 +6679,7 @@ function graphMap(graph) {
   const bars = mapBars(graph.lanes, width, height);
   const el = h('div', { class: 'graph-map', 'aria-hidden': 'true' });
   el.innerHTML = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">${bars
-    .map((b) => `<rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" rx="1.5" style="fill:var(--graph-${b.color})"/>`)
+    .map((b) => `<rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" rx="1.5" style="fill:${b.color}"/>`)
     .join('')}</svg>`;
   return el;
 }
@@ -6762,6 +6763,86 @@ function openShareGraph(graph, people) {
   const dialog = modal(`Share “${graph.name}”`, form, { narrow: true, onclose: render });
 }
 
+/** The skills found, each opening its graph at that skill. */
+function graphResults({ total, results }, query) {
+  if (!results.length) return h('p', { class: 'admin-empty' }, `No skill matches “${query}”.`);
+  return [
+    h(
+      'ul',
+      { class: 'skill-results' },
+      results.map((s) =>
+        h(
+          'li',
+          null,
+          h(
+            'a',
+            { href: `${s.graph}/#${encodeURIComponent(s.id)}`, target: '_blank', rel: 'noopener' },
+            h('span', { class: 'skill-dot', style: `background: ${laneColor(s.lane)}` }),
+            h('span', { class: 'skill-main' }, h('b', null, s.name), h('span', { class: 'skill-about' }, s.description), h('span', { class: 'skill-where' }, s.where)),
+            h('span', { class: 'skill-graph' }, s.graphName),
+          ),
+        ),
+      ),
+    ),
+    total > results.length && h('p', { class: 'graph-more' }, `${(total - results.length).toLocaleString()} more. Keep typing to narrow it down.`),
+  ];
+}
+
+/** The search over every graph on the page, and what it finds in place of the tiles. */
+function graphSearch(d) {
+  const tiles = h('ul', { class: 'graph-tiles' }, d.graphs.map((g) => graphTile(g, d.people)));
+  const body = h('div', null);
+  const status = h('p', { class: 'sr-only', role: 'status' });
+  const input = h('input', { type: 'search', value: graphsScreen.query, placeholder: 'Search skills in every graph', 'aria-label': 'Search skills in every graph', autocomplete: 'off', spellcheck: false, maxLength: 200 });
+  const show = () => {
+    const query = graphsScreen.query.trim();
+    if (!query) {
+      status.textContent = '';
+      return body.replaceChildren(tiles);
+    }
+    if (graphsScreen.found && graphsScreen.foundFor === query) {
+      status.textContent = `${plural(graphsScreen.found.total, 'skill')} found`;
+      body.replaceChildren(...[graphResults(graphsScreen.found, query)].flat().filter(Boolean));
+    }
+  };
+  let timer;
+  const find = async () => {
+    clearTimeout(timer);
+    const query = graphsScreen.query.trim();
+    if (query && query !== graphsScreen.foundFor) {
+      try {
+        const found = await api.searchGraphs(query);
+        if (query !== graphsScreen.query.trim()) return; // typed on since
+        Object.assign(graphsScreen, { found, foundFor: query });
+      } catch (error) {
+        if (error.message === 'signed-out') return location.reload();
+        if (query !== graphsScreen.query.trim()) return;
+        return body.replaceChildren(h('p', { class: 'admin-empty' }, isNetworkError(error) ? NEEDS_CONNECTION : 'Could not search. Try again.'));
+      }
+    }
+    show();
+  };
+  input.addEventListener('input', () => {
+    graphsScreen.query = input.value;
+    clearTimeout(timer);
+    if (input.value.trim()) timer = setTimeout(find, 150);
+    else show();
+  });
+  input.addEventListener('keydown', async (e) => {
+    if (e.key === 'Escape' && input.value) {
+      e.preventDefault();
+      input.value = graphsScreen.query = '';
+      show();
+    } else if (e.key === 'Enter' && input.value.trim()) {
+      e.preventDefault();
+      await find();
+      body.querySelector('.skill-results a')?.focus();
+    }
+  });
+  show();
+  return [h('div', { class: 'search graph-search' }, icon('search'), input), status, body];
+}
+
 function renderGraphs() {
   if (!graphsScreen.fresh) loadGraphs();
   const d = graphsScreen.data;
@@ -6772,8 +6853,9 @@ function renderGraphs() {
     : !d
       ? h('p', { class: 'admin-empty' }, 'Loading…')
       : d.graphs.length
-        ? h('ul', { class: 'graph-tiles' }, d.graphs.map((g) => graphTile(g, d.people)))
+        ? graphSearch(d)
         : empty('No graphs yet', h('p', null, 'When someone shares a knowledge graph with you, it appears here.'));
+  const typing = document.activeElement?.closest('.graph-search');
   app.replaceChildren(
     h(
       'div',
@@ -6783,6 +6865,7 @@ function renderGraphs() {
       body,
     ),
   );
+  if (typing) app.querySelector('.graph-search input')?.focus();
 }
 
 // ---- Routing and shortcuts ------------------------------------------------
@@ -6859,7 +6942,7 @@ function render() {
   if (picking.on && location.hash !== picking.hash) endPicking();
   if (view !== 'admin') adminState.fresh = false;
   if (view !== 'reminders') remindersScreen.fresh = false;
-  if (view !== 'graphs') graphsScreen.fresh = false;
+  if (view !== 'graphs') Object.assign(graphsScreen, { fresh: false, query: '', found: null, foundFor: '' });
   if (view !== 'admin' || !id) personState.id = null;
   tip.hidden = true;
   if (view === 'admin' && account.role !== 'admin') {

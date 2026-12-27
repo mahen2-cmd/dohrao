@@ -5048,3 +5048,75 @@ form > .share-head:first-child {
 .modal .message + .field {
   margin-top: 18px;
 }
+.graph-search {
+  max-width: none;
+  margin-bottom: 20px;
+}
+.graph-search input {
+  height: 46px;
+  font-size: 16px;
+}
+.skill-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-strong);
+}
+.skill-results a {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+.skill-results a:hover {
+  background: var(--hover);
+}
+.skill-results a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+.skill-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 7px;
+  border-radius: 50%;
+}
+.skill-main > * {
+  display: block;
+}
+.skill-main b {
+  font-weight: 600;
+}
+.skill-about {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.skill-where,
+.skill-graph,
+.graph-more {
+  color: var(--muted);
+  font-size: 13px;
+}
+.skill-where {
+  margin-top: 4px;
+}
+.skill-graph {
+  margin-top: 3px;
+}
+.graph-more {
+  margin: 14px 10px;
+}
+@media (max-width: 640px) {
+  .skill-results a {
+    grid-template-columns: 10px minmax(0, 1fr);
+    padding-inline: 2px;
+  }
+  .skill-graph {
+    grid-column: 2;
+    margin-top: 0;
+  }
+}

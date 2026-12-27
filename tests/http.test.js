@@ -413,6 +413,12 @@ test('the admin shares a graph, and it joins that person\'s list', async (t) => 
   const share = (id, body, cookie = admin) => call(port, 'PUT', `api/admin/graphs/${id}/people`, { cookie, body });
   assert.equal((await share('physics-graph', { userIds: [ben.json.user.id] })).status, 204);
   assert.deepEqual((await call(port, 'GET', 'api/graphs', { cookie: ben.cookie })).json.map((g) => g.name), ['Physics']);
+  const search = (q, cookie) => call(port, 'GET', `api/graphs/search?q=${encodeURIComponent(q)}`, { cookie });
+  const found = (await search('static friction', ben.cookie)).json;
+  assert.ok(found.total > 0 && found.results.every((s) => s.graph === 'physics-graph'));
+  assert.equal((await search('friction')).status, 401);
+  assert.equal((await search('x'.repeat(201), admin)).status, 400);
+  assert.deepEqual((await call(port, 'GET', 'api/graphs/search', { cookie: admin })).json, { total: 0, results: [] });
   assert.equal((await share('no-graph', { userIds: [] })).status, 404);
   for (const body of [{}, { userIds: 'x' }, { userIds: ['nobody'] }]) assert.equal((await share('physics-graph', body)).status, 400);
   assert.equal((await share('physics-graph', { userIds: [] }, ben.cookie)).status, 403);
