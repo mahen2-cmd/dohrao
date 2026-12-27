@@ -47,6 +47,9 @@ test('the search finds every word, in names first, and passes over accents and s
   // The joined graph's copy gives way to the graph it came from, but shows where that is absent.
   assert.deepEqual(ids([...joined, ...own], 'nao'), ['starts', 'j-only', 'inside', 'about']);
   assert.deepEqual(ids(joined, 'use nao'), ['j-starts']);
+  // A skill is found by the teacher it is credited to.
+  const credited = build('bjj', [{ ...skill('lock', 'Hold the top lock', 'x'), instructors: ['John Danaher'] }, skill('other', 'Hold the mount', 'x')]);
+  assert.deepEqual(ids(credited, 'danaher'), ['lock']);
   const cut = searchSkills(own, 'nao', 1);
   assert.deepEqual([cut.total, cut.results.length], [3, 1]);
   assert.deepEqual(cut.results[0], { graph: 'own', graphName: 'own', id: 'starts', name: 'Use não', description: 'x', where: 'Verbs · Past tense', lane: 0 });

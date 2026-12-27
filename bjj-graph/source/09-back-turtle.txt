@@ -1,0 +1,73 @@
+# The back, turtle and the front headlock: control, attacks, and escapes.
+# Format: see 01-fundamentals.txt.
+
+@unit Back and turtle
+
+@chapter B-control | Back control
+back-control | both | Hold back control | positional-hierarchy, seatbelt | Sit behind the opponent chest to back, with the seat belt on top and both heels hooked inside their thighs. | position | danaher
+body-triangle | both | Hold the back with a body triangle | back-control | Lock one leg across the belly and the knee of the other over its ankle, in place of the hooks. | position | danaher
+back-follow | both | Stay on the back as the opponent turns | back-control, wedges | Keep your head and chest tight behind the shoulder and move your hips to stay behind the elbows when the opponent slides or turns. | technique | danaher
+back-hand-fight | both | Win the hand fight from the back | back-control, hand-fighting | Take away the defending hands one at a time so that the choking arm can cross the neck. | technique | danaher
+straitjacket | both | Trap both arms from the back (straitjacket) | back-hand-fight | Hold one wrist with your underhooking hand and the other with your choking-side hand, then free the choking hand faster than the opponent can follow. | technique | danaher
+back-arm-trap | both | Trap an arm with the leg from the back | back-hand-fight | Push a defending arm down and hook your leg over it, leaving one hand to defend the neck against two. | technique | danaher
+rnc-back | both | Finish the rear naked choke from back control | back-hand-fight, rnc | Slide the choking arm under the chin once the hands are beaten, lock it and close with the back and elbows. | technique | danaher
+rnc-one-handed | both | Strangle with one arm from the back | rnc-back | Finish with the choking arm alone, hand on the opponent's far shoulder or your own, while the other hand holds a wrist. | technique
+rnc-over-jaw | both | Finish across the jaw when the chin is tucked | rnc-back | Set the forearm across the jaw line and tighten until the chin lifts or the hold closes around it. | technique
+back-armbar | both | Armbar from the back | back-control, armbar | Hold the arm on the underhook side, bring your leg over the head and turn to the side to straighten it. | technique
+rear-triangle | both | Rear triangle (ushiro sankaku) | back-arm-trap, triangle-finish | Lock a triangle from behind around the neck and one arm, and attack the strangle or the free arm. | technique | danaher
+back-collar-choke | gi | Collar chokes from back control | back-control, sliding-collar-choke | Open the collar with the underhooking hand, feed it to the choking hand and finish sliding or as a bow and arrow. | technique
+back-to-mount | both | Go to mount when the back is escaped | | When the opponent gets their shoulders to the mat, swing the top leg over and take mount instead of holding on. | transition: back-control, mount
+rnc-to-armbar | both | Switch from the choke to the armbar on the back | | When both of the opponent's hands commit to the choking arm, take the arm on the underhook side. | transition: rnc-back, back-armbar
+straitjacket-to-rear-triangle | both | Go from the arm trap to the rear triangle | | With one arm trapped under your leg, pass the other leg over the shoulder and lock around the neck and free arm. | transition: back-arm-trap, rear-triangle | danaher
+back-crucifix-switch | both | Move from the back to the crucifix | | When the opponent turns towards the underhook side, catch the near arm with your legs and fall to that side. | transition: back-control, crucifix
+
+@chapter B-escape | Back escapes
+back-defensive-posture | both | Defend the neck and hands on the back | submission-defense-stages, hand-fighting | Keep the chin down and both hands at the collarbone, fighting the choking arm first. | defense: back-control | ryan
+rnc-def | both | Defend the rear naked choke | back-defensive-posture | Hold the choking wrist with two hands, pull it down across the chest and turn the chin to that elbow. | defense: rnc
+back-escape-slide | both | Slide out of back control to the mat | back-defensive-posture, shrimp | Clear the bottom hook, get the shoulders to the mat beside the opponent and turn to face them before they mount. | defense: back-control | danaher, ryan
+back-escape-turn-in | both | Turn in to the guard from the back | back-escape-slide | Once the shoulders are on the mat, block the leg coming over and turn into the opponent's guard or half guard. | defense: back-to-mount
+body-triangle-escape | both | Escape the body triangle | back-defensive-posture | Turn towards the locked foot, trap it with your legs to open the triangle, then slide out to the other side. | defense: body-triangle
+back-arm-trap-escape | both | Free a trapped arm on the back | back-defensive-posture | Slide the hips down and pull the elbow back through, with the other hand defending the neck. | defense: back-arm-trap
+rear-triangle-escape | both | Escape the rear triangle | rnc-def, posture | Protect the free arm, turn towards the locking legs and stack your weight back onto the attacker. | defense: rear-triangle
+back-hooks-def | both | Stop the hooks going in | turtle, elbow-knee | Close elbows to knees in turtle, and when one hook is in, trap the foot and turn towards it. | defense: back-control
+
+@chapter B-turtle | Turtle
+turtle | both | Hold a defensive turtle | turn-to-knees, elbow-knee | Kneel on elbows and knees with the head down and the elbows closed to the thighs so no hook or arm can enter. | position
+turtle-top | both | Control the top of turtle | turtle, body-lock | Stay on the hips with your chest on the back, hands controlling the waist or the far hip, moving with the opponent. | position
+turtle-to-back-seatbelt | both | Take the back from turtle with the seat belt | turtle-top, back-control | Take the seat belt, block the near hip, put in the near hook and roll the opponent onto you or flatten them. | technique | danaher
+turtle-breakdown | both | Break the turtle down to a hip | turtle-top, kuzushi | Pull the far ankle or knee or drive diagonally across the back so the opponent falls to their side. | technique
+turtle-flatten | both | Flatten the opponent and take the back | turtle-to-back-seatbelt | With both hooks in, stretch the hips forward until the opponent is face down, then attack the neck. | technique
+suloev-stretch | both | Suloev stretch | turtle-to-back-seatbelt, kneebar | From behind an opponent on hands and knees, reach between the legs, pull one foot up towards their head and straighten the knee against your hips. | technique
+crucifix | both | Hold the crucifix | turtle-top | Trap one of the opponent's arms between your legs and the other with your arms, lying across their back or with them on top of you. | position
+crucifix-attacks | both | Strangle and arm lock from the crucifix | crucifix, rnc, armbar | Finish with a one-arm strangle or collar choke, or straighten the arm held by the legs. | technique
+truck | both | Enter the truck | turtle-top, forward-roll | Hook a leg from the side of turtle, roll over your shoulder and come up with the opponent's leg split between yours and their back exposed. | position
+twister | nogi | Twister | truck, neck-crank-awareness | From the truck, take the far arm behind your head and pull the head towards you while the legs hold the hips the other way. | technique
+truck-to-back | both | Take the back from the truck | | Keep the leg hooked, reach for the seat belt and replace the split with hooks. | transition: truck, back-control
+calf-slicer-truck | both | Calf slicer from the truck | truck, calf-slicer | Fold the opponent's leg over your shin in the truck and pull the foot towards their seat. | technique
+banana-split | both | Banana split | truck | From the truck, hold the far leg with your arms and stretch it away from the leg your own legs hold. | technique
+turtle-front-headlock | both | Spin from the back of turtle to the front headlock | | Move around to the head when the opponent blocks the hooks, and cover it. | transition: turtle-top, front-headlock
+turtle-sit-out | both | Sit out from turtle | turtle, sit-out | Kick a leg through, turn the hips and face the opponent, or come out behind them. | defense: turtle-top
+turtle-granby | both | Roll to guard from turtle | turtle, granby-roll | Roll over the inside shoulder and bring the legs back in front of the opponent. | defense: turtle-top
+turtle-standup | both | Stand up from turtle | turtle, technical-standup, hand-fighting | Post a foot, peel the hands from your waist and stand, turning to face. | defense: turtle-top
+turtle-single-leg | both | Take a leg from turtle | turtle, single-leg-finishes | Reach for a leg that comes close to your arms and drive up into a single leg. | defense: turtle-top
+turtle-crucifix-def | both | Keep the arms safe in turtle | turtle | Keep the elbows inside the knees so no leg can hook an arm, and pull the elbow back at once if it is caught. | defense: crucifix
+truck-def | both | Defend the truck | turtle, hand-fighting | Free the hooked leg by straightening it, and keep the far arm tight to your side so it cannot be taken behind the head. | defense: truck
+
+@chapter B-fhl | Front headlock
+front-headlock | both | Hold the front headlock | sprawl, hand-locks, head-position | From in front of a bent-over opponent, hold the chin with one hand and control an arm with the other, your chest on the back of the head. | position | danaher
+fhl-go-behind | both | Go behind from the front headlock | front-headlock, turtle-top | Drag the controlled arm across and circle to the back of turtle. | technique | danaher
+fhl-guillotine | both | High-elbow guillotine from the front headlock | front-headlock, guillotine-high-elbow | Slip the chin strap deeper, lift the elbow and fall to the hip or finish from the knees. | technique | danaher
+fhl-arm-in-guillotine | both | Arm-in guillotine from the front headlock | front-headlock, guillotine-arm-in | Lock the hands around the head and arm and sit through to the side of the choking arm. | technique
+fhl-darce | both | D'Arce from the front headlock | front-headlock, darce | Thread the arm under the near armpit and across the neck, then knock the opponent to their side to lock it. | technique | danaher
+fhl-anaconda | both | Anaconda from the front headlock | front-headlock, anaconda | Thread the arm under the neck to the armpit, lock it and roll the opponent over their shoulder. | technique | danaher
+fhl-roll | both | Roll the opponent over from the front headlock | front-headlock, forward-roll | Hold the head and arm, step to the side and roll under to bring the opponent onto their back. | technique
+peruvian-necktie | both | Peruvian necktie | front-headlock, hand-locks | Lock the hands under the neck and arm, step a leg over the back of the head and another over the back, and sit down. | technique
+japanese-necktie | both | Japanese necktie | fhl-darce | From a D'Arce position that will not lock, hold a gable grip, put your chest on the back of the head and drive forward. | technique
+fhl-to-back | both | Take the back from the front headlock | fhl-go-behind, turtle-to-back-seatbelt | Go behind and put the hooks in before the opponent settles in turtle. | transition: front-headlock, back-control | danaher
+guillotine-to-go-behind | both | Chain the guillotine and the go-behind | | When the opponent pulls the head out or posts to defend the neck, let it go and circle behind. | transition: fhl-guillotine, fhl-go-behind | danaher
+guillotine-to-darce | both | Chain the guillotine and the D'Arce | | When the opponent brings the near arm forward to fight the guillotine, thread under it. | transition: fhl-guillotine, fhl-darce
+guillotine-to-mount | both | Sweep to mount with the guillotine | hip-bump-sweep | Hold the neck, turn the opponent over with a hip bump or a hook and finish on top. | transition: guillotine, mount
+darce-to-back | both | Take the back when the D'Arce is defended | | When the opponent turns away from the D'Arce, release the lock and follow onto the back. | transition: fhl-darce, back-control
+fhl-def | both | Defend the front headlock | posture, hand-fighting | Fight the hand on the chin, bring your hips under your head and circle towards the side of the controlled arm. | defense: front-headlock
+fhl-def-single | both | Take a leg out of the front headlock | fhl-def, single-leg | Lift the head, step in and wrap a leg as the opponent leans their weight forward on you. | defense: front-headlock
+fhl-def-peek-out | both | Peek out from under a front headlock | fhl-def, sit-out | Clear the arm over your head and step out behind the opponent. | defense: front-headlock

@@ -1,0 +1,90 @@
+# Submissions on the arms, shoulders and neck: how each works, how it is finished, and how it is defended.
+# Leg locks have a file of their own. Format: see 01-fundamentals.txt.
+
+@unit Submissions
+
+@chapter S-mech | How submissions work
+strangle-mechanics | both | Strangle by closing both sides of the neck | tap-safety | Press on the arteries at the two sides of the neck, not on the windpipe, and remove the space so the hold needs little strength. | concept
+joint-lock-mechanics | both | Break a joint by isolating it against a lever | tap-safety, wedges | Fix the joints on either side of the target, put a fulcrum against it and move the far end of the limb. | concept
+submission-defense-stages | both | Defend a submission in stages | tap-safety, frames | Prevent the hold by posture and arm position first, escape early while it is loose, and keep a last-moment escape for when it is locked. | concept
+
+@chapter S-armbar | Armbar and straight arm locks
+armbar | both | Straight armbar (juji gatame) | joint-lock-mechanics | Hold an arm above the elbow between pinched knees, thumb pointing up, with your hips tight to the shoulder, and lift the hips into the elbow. | technique | danaher
+armbar-grip-breaks | both | Break the defensive grip in an armbar | armbar, hand-locks | Separate locked hands by attacking the wrist with a foot or a figure-four, by leaning towards the head, or by threatening something else. | technique | danaher
+armbar-belly-down | both | Belly-down armbar | armbar | Finish the armbar face down with the opponent on their front or knees, the arm under your hips. | technique
+armbar-def-grip | both | Defend the armbar by locking the hands | hand-locks | Join the hands or hold your own collar or biceps with the elbow bent, and keep the elbow below the attacker's hips. | defense: armbar
+armbar-hitchhiker | both | Turning (hitchhiker) escape from the armbar | bridge | As the arm straightens, turn the thumb down, follow it with the whole body and run around towards the attacker's legs until the elbow is free. | defense: armbar
+armbar-stack-escape | both | Stack out of an armbar from guard | posture, base | Drive forward and fold the attacker onto their shoulders so the hips cannot lift, then pull the elbow out and behind their leg. | defense: armbar
+armbar-elbow-to-mat | both | Slip the elbow to the mat from an armbar on top of you | bridge, armbar-def-grip | Bridge into the attacker, slide the elbow past their hips to the mat, push the leg off your head and come up into their guard. | defense: armbar
+straight-armlock-shoulder | both | Straight arm lock on the shoulder (ude gatame) | joint-lock-mechanics | Trap a wrist beside your neck and press both hands down just above the elbow of a straight arm. | technique
+straight-armlock-def | both | Defend the straight arm lock on the shoulder | posture | Turn the thumb down and bend the elbow towards the mat, or drive the arm deeper past the shoulder so the pressure falls below the joint. | defense: straight-armlock-shoulder
+biceps-slicer | both | Biceps slicer | armbar, armbar-def-grip | Put a shin or forearm in the fold of a bent arm that will not straighten, and close the arm over it. | technique
+wrist-lock | both | Wrist lock | joint-lock-mechanics | Fix the elbow and fold the hand towards or away from the forearm past its range. | technique
+wrist-lock-def | both | Defend a wrist lock | hand-fighting | Make a fist, keep the wrist in line with the forearm and free the elbow before the hand is folded. | defense: wrist-lock
+
+@chapter S-triangle | Triangle
+triangle | both | Triangle strangle with the legs (sankaku) | strangle-mechanics | Close the legs around the neck and one arm, with the knee of one leg locked over the ankle of the other, so the thigh and the opponent's own shoulder close the neck. | technique | danaher
+triangle-finish | both | Finish the triangle by cutting the angle | triangle | Turn to face the opponent's ear, hug the far leg or pull the shin level, and close the knees while lifting the hips. | technique | danaher
+triangle-arm-attacks | both | Attack the trapped arm inside a triangle | triangle-finish, armbar, wrist-lock | Straighten, bend or fold the arm that is caught in the triangle when the strangle is defended. | transition: triangle, armbar
+triangle-def-posture | both | Defend the triangle with posture and arm position | posture, elbow-knee | Keep both arms in or both out of the legs, and when one leg comes over, lift the head and drive the trapped elbow back to your hip. | defense: triangle
+triangle-def-stack | both | Stack and circle out of a triangle | triangle-def-posture, base | Drive the attacker's knees to their face, walk towards the side of the trapped arm and take the head out as the lock loosens. | defense: triangle
+triangle-def-step-over | both | Step over the head to escape a triangle | triangle-def-posture | Keep posture, step a leg over the attacker's face and sit back to open the legs, without leaving the arm behind. | defense: triangle
+
+@chapter S-shoulder | Kimura, americana and omoplata
+kimura | both | Kimura (double wrist lock) | joint-lock-mechanics, hand-locks | Hold a wrist with a figure-four, the elbow bent at a right angle and pinned to your chest, and turn the hand up the back. | technique | danaher
+kimura-def-grip | both | Defend the kimura by holding on and straightening | hand-locks, posture | Grip your own belt, thigh or other hand, keep the elbow close to your ribs, and work to straighten the arm and free the elbow. | defense: kimura
+kimura-def-roll | both | Roll through a kimura | forward-roll, kimura-def-grip | Roll over the trapped shoulder in the direction of the lock to take the pressure off and come up on top or in a scramble. | defense: kimura
+americana | both | Americana (keylock) | joint-lock-mechanics, hand-locks, pin-concept | Pin a bent arm to the mat palm up, thread your other arm under it to your own wrist and slide the elbow down while lifting it. | technique
+americana-def | both | Defend the americana | bridge, elbow-knee | Keep the elbows in, and if the wrist is pinned straighten the arm towards the hip or turn in and bridge before the figure-four closes. | defense: americana
+omoplata | both | Omoplata | joint-lock-mechanics, guard-rotation | Wrap a leg over the shoulder and around the bent arm, turn to sit beside the opponent, and lean forward to turn the arm up the back. | technique
+omoplata-finish | both | Flatten the opponent and finish the omoplata | omoplata | Control the far hip, shrimp away so the opponent falls flat, then sit up and lean towards the far shoulder. | technique
+omoplata-def-roll | both | Roll out of the omoplata | forward-roll | Roll forward over the trapped shoulder before your hips are held, and turn to face the attacker. | defense: omoplata
+omoplata-def-posture | both | Posture up and step over the omoplata | posture | Lift the head before you are broken down, pull the elbow back and step around or over the attacker's head to free the arm. | defense: omoplata
+omoplata-sweep | both | Follow the roll from the omoplata to the top | omoplata-finish | Stay attached to the arm when the opponent rolls, and come up on top in side control or with the lock still on. | technique
+monoplata | both | Monoplata | omoplata, armbar | Lock the shoulder of a straight arm with one leg from on top, most often when an armbar from mount is defended. | technique
+baratoplata | both | Baratoplata | kimura, omoplata | Thread an arm through the opponent's bent arm and swing a leg over it to lock the shoulder from guard or mount. | technique
+tarikoplata | both | Tarikoplata | kimura, omoplata | From a kimura grip that is defended, step a leg over the arm and turn away so the leg and the grip lock the shoulder together. | technique
+
+@chapter S-kimura-trap | Kimura trap
+kimura-trap | both | Use the kimura grip to control and move an opponent | kimura | Keep the figure-four when the lock itself is defended, and use it as a handle to sweep, to turn the opponent and to get behind them. | concept | danaher
+t-kimura | both | Hold the T-kimura | kimura-trap | Sit behind and across the opponent with the kimura grip and your chest on their shoulder, the position the trap's attacks start from. | position | danaher
+kimura-to-back | both | Take the back from the kimura | t-kimura | Use the grip to pull the opponent's elbow away from their side and climb behind it into back control. | transition: kimura, back-control
+kimura-to-armbar | both | Switch from the kimura to an armbar | t-kimura | When the opponent straightens the arm or locks the hands, step over the head and sit back with the arm. | transition: kimura, armbar
+kimura-to-triangle | both | Switch from the kimura to a triangle | kimura-trap | When the opponent hides the arm by reaching through, bring a leg over the shoulder and close a triangle on the arm and head. | transition: kimura, triangle
+kimura-roll-turtle | both | Rolling kimura from turtle | kimura-trap, turtle, forward-roll | Take a kimura grip on an arm wrapped around your waist and roll under the opponent to come up with the lock or a T-kimura. | technique
+
+@chapter S-choke | Chokes
+rnc | both | Rear naked choke | strangle-mechanics | From behind, wrap an arm around the neck with the elbow under the chin, take the biceps of your other arm and close both sides of the neck. | technique | danaher
+guillotine | both | Guillotine | strangle-mechanics, hand-locks | Wrap the head from the front with the wrist under the chin and lift into the neck while your body blocks the opponent from circling out. | technique
+guillotine-high-elbow | both | High-elbow guillotine | guillotine | Take a chin-strap grip without the arm, raise the choking elbow high, and fold your chest over the back of the head. | technique | danaher
+guillotine-arm-in | both | Arm-in guillotine | guillotine | Finish with one of the opponent's arms inside the hold by falling to the side of the choking arm and crunching the head down. | technique
+guillotine-def | both | Defend the guillotine | posture, hand-fighting | Fight the choking hand, put an arm over the attacker's shoulder, and get to the side away from the choking arm so they cannot stretch you. | defense: guillotine
+von-flue | both | Von Flue choke | guillotine-def, side-control | When an opponent holds a guillotine from under side control, drive the shoulder into their neck and hold their own arm in place until they tap or let go. | defense: guillotine
+arm-triangle | both | Arm triangle (kata gatame) | strangle-mechanics, hand-locks, crossface | Trap the head and one arm between your arm and neck, step to that side and close the neck with your shoulder and their own arm. | technique
+arm-triangle-def | both | Defend the arm triangle | frames, bridge | Put the trapped hand to your ear as if answering a phone to make space, turn towards the attacker and bring a knee in. | defense: arm-triangle
+darce | both | D'Arce choke | strangle-mechanics, hand-locks | Thread an arm under the opponent's near arm and across the neck, lock it on your other biceps, and close with your chest. | technique
+darce-def | both | Defend the D'Arce | posture, frames | Stop the lock by pulling the elbow back to the ribs and lifting the head; if it is locked, straighten the body and turn in to the attacker's legs. | defense: darce
+anaconda | both | Anaconda choke | strangle-mechanics, hand-locks, forward-roll | Thread an arm under the neck and out behind the opponent's armpit, lock it, roll them over the trapped shoulder and walk your hips in. | technique
+anaconda-def | both | Defend the anaconda | posture, hand-fighting | Keep the elbow tight to the knee so the arm cannot be threaded, and block the roll by posting and circling away from the lock. | defense: anaconda
+darce-anaconda-switch | both | Switch between the D'Arce and the anaconda | front-headlock | Change from one to the other as the opponent blocks, since the two enter under the same arm from opposite ends. | transition: darce, anaconda
+north-south-choke | both | North-south choke | strangle-mechanics, north-south | From above the head, wrap the neck with one arm, drop the shoulder into the far side of the neck and sink the hips back. | technique
+gogoplata | both | Gogoplata | strangle-mechanics, inversion | Bring a shin across the throat from guard or mount and pull the head down onto it. | technique
+gogoplata-def | both | Defend the gogoplata | posture, hand-fighting | Keep the head up so the shin cannot cross the throat, and push the foot back over your head if it does. | defense: gogoplata
+ezekiel-nogi | both | Ezekiel choke without the sleeve | strangle-mechanics, hand-locks | Wrap the head and drive the fist or wrist of the other hand across the throat, holding your own forearm or biceps. | technique
+ezekiel-def | both | Defend the Ezekiel choke | frames, bridge | Catch the hand that crosses the throat with both of yours, push it past your chin and bridge while the attacker's arms are busy. | defense: ezekiel-nogi
+neck-crank-awareness | both | Tell a strangle from a neck crank | strangle-mechanics, tap-safety | Recognise when a hold twists or bends the spine of the neck instead of closing it, and know that many rule sets ban that. | concept
+
+@chapter S-gi-choke | Collar chokes
+cross-collar-choke | gi | Cross collar choke | strangle-mechanics, gi-collar-sleeve-grips | Take both collars with crossed hands, deep behind the neck, and close by pulling the elbows to your ribs. | technique
+collar-choke-def | gi | Defend a collar choke | posture, gi-grip-breaks | Stop the second hand from reaching the collar, keep the head up, and strip the deep grip with both hands. | defense: cross-collar-choke
+sliding-collar-choke | gi | Sliding collar choke from the back | strangle-mechanics, gi-collar-sleeve-grips, back-control | From behind, pull one lapel across the neck and the other lapel down so the collar slides tight. | technique
+bow-and-arrow | gi | Bow and arrow choke | sliding-collar-choke | Hold the far collar across the neck and the near trouser leg, turn square to the opponent and stretch them over your shin. | technique
+bow-and-arrow-def | gi | Defend the bow and arrow choke | gi-grip-breaks, back-escape-slide | Pull down on the collar hand, keep the leg away from the grip, and turn towards the choking arm before you are stretched. | defense: bow-and-arrow
+ezekiel | gi | Ezekiel choke | strangle-mechanics, gi-collar-sleeve-grips | Wrap the head, grip your own sleeve with that hand and drive the blade of the other hand across the throat. | technique
+loop-choke | gi | Loop choke | strangle-mechanics, gi-collar-sleeve-grips | Hold a loose cross collar, pass the opponent's lowered head under your arm and thread the other arm behind the neck. | technique
+loop-choke-def | gi | Defend the loop choke | posture, gi-grip-breaks | Do not duck the head under a loose collar grip; if caught, look up and circle towards the choking elbow. | defense: loop-choke
+baseball-bat-choke | gi | Baseball bat choke | cross-collar-choke, knee-on-belly | Grip the collar with both hands as if holding a bat, one palm up and one down, and turn around the head towards north-south. | technique
+paper-cutter-choke | gi | Paper cutter choke | strangle-mechanics, gi-collar-sleeve-grips, side-control | From side control, hold the far collar under the opponent's arm and drop the other forearm across the throat, gripping the near collar. | technique
+clock-choke | gi | Clock choke | sliding-collar-choke, turtle-top | With the opponent in turtle, take the far collar under the chin, pin the near wrist and walk your hips around the head. | technique
+brabo-lapel-choke | gi | Brabo choke with the lapel | strangle-mechanics, gi-lapel-feed, half-guard-top | From on top, pass the opponent's own lapel under their arm and across the neck, and close it with your forearm. | technique
+lapel-choke-def | gi | Defend a lapel choke from the bottom | frames, gi-grip-breaks | Keep your lapels tucked, strip the grip before the lapel crosses the neck, and turn towards the attacker to make room. | defense: brabo-lapel-choke

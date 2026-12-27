@@ -1,0 +1,75 @@
+# Pins: side control, north-south, knee on belly and mount; moving between them, attacking from them, escaping them.
+# Format: see 01-fundamentals.txt.
+
+@unit Pins and escapes
+
+@chapter N-side | Side control, north-south and knee on belly
+side-control | both | Hold side control | pin-concept, crossface, underhook | Lie chest to chest across the opponent with a cross-face and an underhook on the far arm, your hips low and your knees blocking theirs. | position
+side-control-follow | both | Keep side control against the hip escape | side-control, wedges | Follow the opponent's hips, block the near hip with a knee or hand and take the space back each time they move. | technique | ryan
+kesa-gatame | both | Hold the scarf hold (kesa gatame) | side-control | Sit beside the opponent facing their head, with their near arm trapped under your armpit and your arm around the head or under the far arm. | position
+reverse-kesa | both | Hold the reverse scarf hold | side-control | Sit beside the opponent facing their legs, your back blocking their head, ready to step over to mount. | position
+north-south | both | Hold north-south | side-control | Lie over the opponent's head, chest on chest, facing their feet, with the elbows tucked under their arms. | position
+knee-on-belly | both | Hold knee on belly | side-control, base | Put a shin across the belly with the other leg posted wide and your hands controlling the collar or head and the far hip. | position
+side-to-north-south | both | Move from side control to north-south | | Walk around the head with the chest heavy, keeping the opponent's arms controlled. | transition: side-control, north-south
+side-to-knee-on-belly | both | Rise from side control to knee on belly | | Post on the chest and hip and pop up onto the shin when the opponent frames and shrimps. | transition: side-control, knee-on-belly
+side-to-mount-knee | both | Slide the knee across to mount | reverse-kesa | Clear the near elbow, slide the knee over the belly to the far side and settle in mount. | transition: side-control, mount
+side-to-mount-step | both | Step over to mount | reverse-kesa | From facing the legs, hold the knees down and swing the leg over. | transition: side-control, mount
+knee-on-belly-to-mount | both | Move from knee on belly to mount | | Slide the shin across and drop the knee to the mat as the opponent pushes on it. | transition: knee-on-belly, mount
+side-control-to-back | both | Take the back when the opponent turns away in side control | | Leave room for the opponent to turn to their knees, then put a hook in and take a seat belt. | transition: side-control, back-control
+americana-side | both | Americana from side control | side-control, americana | Pin the far wrist to the mat beside the head and thread your arm under the elbow. | technique
+kimura-side | both | Kimura from side control and north-south | north-south, kimura | Take the figure-four on the far arm, step over the head and lift the opponent onto their side to turn the arm. | technique | danaher
+far-side-armbar | both | Far-side armbar from side control | side-control, armbar | Control the far arm, step over the head and spin around it to sit back with the arm. | technique
+near-side-armbar | both | Near-side armbar from knee on belly | knee-on-belly, armbar | When the opponent pushes your knee, hook that arm, step around the head and sit back. | technique
+arm-triangle-side | both | Arm triangle from side control | side-control, arm-triangle | Push the far arm across the face, lock the head and arm, and cross to mount and then to the far side to finish. | technique
+darce-side | both | D'Arce from side control | side-control, darce | When the opponent turns in with an underhook, thread your arm under it and across the neck. | technique
+north-south-choke-entry | both | Enter the north-south choke from side control | side-to-north-south, north-south-choke | Slip the near arm around the neck as you walk around the head, and settle the shoulder before the opponent turns. | technique
+reverse-triangle-side | both | Reverse triangle from side control | side-control, triangle-finish | Step over the head, trap the head and far arm between your legs from above, and attack the free arm as well. | technique
+kesa-armlock | both | Lock the arm with the legs from the scarf hold | kesa-gatame, armbar, americana | Push the trapped arm under your leg, straight or bent, and lift the hips. | technique
+knee-on-belly-collar-choke | gi | Collar choke from knee on belly | knee-on-belly, cross-collar-choke | Feed a deep cross collar, drop to the side and close with the second hand. | technique
+baseball-bat-from-knee-on-belly | gi | Baseball bat choke from knee on belly | knee-on-belly | Set both grips in the collar from knee on belly and spin to north-south. | transition: knee-on-belly, baseball-bat-choke
+
+@chapter N-mount | Mount
+mount | both | Hold the mount | pin-concept, base | Sit astride the opponent's torso with the knees wide and hips heavy, posting the hands to stay on top. | position
+mount-low | both | Hold a low mount with grapevines | mount | Hook both feet inside the opponent's legs, stretch them and stay chest to chest with a cross-face to kill the bridge. | position | ryan
+mount-high | both | Climb to a high mount | mount, wedges | Walk the knees up under the armpits so the opponent's elbows are lifted away from their ribs. | technique | ryan
+s-mount | both | Hold S-mount | mount-high | Turn sideways on the chest with one knee by the head and the other foot planted by the far ribs, an arm isolated in front of you. | position
+technical-mount | both | Hold technical mount | mount | When the opponent turns to their side, sit behind the shoulder with one knee by the head and a foot in front of the belly. | position
+mount-maintain | both | Stay in mount against the bridge and elbow escape | mount-low, mount-high | Post an arm in the direction of a bridge and bring a knee back up when an elbow comes inside. | technique
+gift-wrap | both | Hold the gift wrap | technical-mount | Feed the opponent's arm across their own neck and hold the wrist from behind the head, exposing the back. | position
+armbar-mount | both | Armbar from mount | s-mount, armbar | Isolate an arm, move to S-mount, bring the leg over the head and sit back. | technique | danaher
+cross-collar-mount | gi | Cross collar choke from mount | mount, cross-collar-choke | Feed the first hand deep, post or change angle to place the second, and drop the head to the mat to finish. | technique
+ezekiel-mount | gi | Ezekiel choke from mount | mount-low, ezekiel | Wrap the head from a low mount, grip your sleeve and bring the other hand across the throat. | technique
+arm-triangle-mount | both | Arm triangle from mount | mount-low, arm-triangle | Walk the opponent's arm across the face with your head, lock it, and step off to the side to finish. | technique | ryan
+triangle-mount | both | Triangle from mount | mount-high, triangle-finish | Pin one arm low and lift the head so a leg slides under it, then lock on top or roll to your back. | technique | danaher
+americana-mount | both | Americana from mount | mount, americana | Pin a wrist to the mat with both hands and your weight, then thread the figure-four. | technique
+mounted-guillotine | both | Guillotine from mount | mount, guillotine-high-elbow | Arrive in mount with the neck already wrapped and finish by driving the hips forward. | technique
+monoplata-mount | both | Monoplata from mount | armbar-mount, monoplata | When the opponent bends and hides the arm in S-mount, swing the leg over it and lean forward. | technique
+wrist-lock-mount | both | Wrist lock from mount | mount, wrist-lock | Fold a hand that pushes on your chest or hip, with the elbow blocked by your knee. | technique
+mount-to-back | both | Take the back from mount | technical-mount | When the opponent turns away to escape, follow into technical mount, take the seat belt and sit back with the hooks. | transition: mount, back-control
+gift-wrap-to-back | both | Take the back from the gift wrap | | Pull the wrapped arm to roll the opponent onto their side and slide in behind. | transition: gift-wrap, back-control
+mount-armbar-triangle | both | Chain the armbar and triangle from mount | dilemma | When the opponent defends the armbar by pulling the elbow in, lift the head and lock the triangle; when they posture in the triangle, take the arm. | transition: armbar-mount, triangle-mount | danaher
+mount-choke-armbar | gi | Chain the collar choke and armbar from mount | | When the opponent pushes your elbows to defend the choke, turn to S-mount on the straightened arm. | transition: cross-collar-mount, armbar-mount
+armbar-mount-to-back | both | Take the back when the mounted armbar is escaped | | When the opponent turns towards you and comes up out of the armbar, keep the arm and climb behind the shoulder. | transition: armbar-mount, back-control
+
+@chapter N-escape | Pin escapes
+pin-defensive-posture | both | Take a defensive posture under a pin | frames, elbow-knee, submission-defense-stages | Keep the elbows in and the hands by the neck, never flat, with a frame at the neck and one at the hip. | concept | danaher
+side-elbow-escape | both | Elbow escape from side control | pin-defensive-posture, shrimp, bridge | Bridge to make room, shrimp the hips away and bring the near knee inside to recover guard. | defense: side-control | danaher
+side-underhook-escape | both | Underhook and come to the knees from side control | pin-defensive-posture, underhook, turn-to-knees | Win the underhook on the far side, turn in and come up to a single leg or to the opponent's back. | defense: side-control
+side-bridge-roll | both | Bridge and roll out of side control | pin-defensive-posture, bridge | When the opponent's weight is high over you, trap their arm and bridge them over your shoulder. | defense: side-control
+side-ghost-escape | both | Ghost escape | side-underhook-escape | Slip the head under the opponent's armpit and slide out behind them when they hold the head. | defense: side-control
+side-leg-swing-escape | both | Swing the legs to recover guard from side control | side-elbow-escape, guard-rotation | Push the head away and swing a leg up in front of the opponent's face to put the legs back between you. | defense: side-control
+kesa-escape | both | Escape the scarf hold | pin-defensive-posture, bridge | Free the trapped elbow and take the back, or hook a leg and bridge the opponent over you. | defense: kesa-gatame
+north-south-escape | both | Escape north-south | pin-defensive-posture, guard-rotation | Push the hips away and swing the legs like a pendulum to turn back in line, or roll backwards to your knees. | defense: north-south
+knee-on-belly-escape | both | Escape knee on belly | pin-defensive-posture, shrimp | Push the knee off with a straight frame while shrimping away, or turn in underneath it to the opponent's leg. | defense: knee-on-belly
+mount-upa | both | Trap and roll escape from mount | pin-defensive-posture, bridge | Trap an arm and the foot on the same side, bridge over that shoulder and land in the opponent's guard. | defense: mount
+mount-elbow-escape | both | Elbow escape from mount | pin-defensive-posture, shrimp | Turn on your side, push a knee down with your elbow and bring your knee through to half guard, then to full guard. | defense: mount | danaher
+mount-kipping-escape | both | Kipping escape from mount | mount-elbow-escape | Throw the hips up and back down sharply to bump the opponent's weight forward, opening room for the knees to come in. | defense: mount | danaher
+mount-upa-elbow-chain | both | Combine the bridge and the elbow escape from mount | | Bridge to make the opponent post, and use the space that opens to bring a knee inside. | transition: mount-upa, mount-elbow-escape
+mount-low-escape | both | Free the legs from a grapevined mount | pin-defensive-posture | Straighten one leg to slip a hook, or circle the foot out, before starting an elbow escape. | defense: mount-low
+high-mount-escape | both | Push the opponent back down from a high mount | pin-defensive-posture, bridge | Keep the elbows low, bridge and push at the hips to send the knees back below your armpits. | defense: mount-high
+technical-mount-escape | both | Escape technical mount | mount-elbow-escape | Protect the neck and the top arm, put your back to the mat on the side of the knee and bring a knee inside. | defense: technical-mount
+gift-wrap-escape | both | Free the arm from the gift wrap | pin-defensive-posture | Turn back towards the trapped arm and pull the elbow down before the back is taken. | defense: gift-wrap
+mount-escape-to-legs | nogi | Escape mount into a leg entanglement | mount-elbow-escape, slx | Lift the opponent's hips with your knees and shins, and slide under one leg into single-leg X instead of recovering guard. | defense: mount | danaher, jones
+side-escape-to-legs | nogi | Escape side control into a leg entanglement | side-elbow-escape, slx | Bring the inside knee across the opponent's hip and take their near leg as they follow you. | defense: side-control | jones
+buggy-choke | both | Buggy choke | side-control, triangle | From under side control, wrap your leg and arm around the opponent's head and shoulder and lock your own hands behind the knee. | defense: side-control
+pin-escape-to-single | both | Come up from an escape into a single leg | wrestle-up | Finish an underhook escape by standing on the opponent's leg and taking them down. | transition: side-underhook-escape, single-leg

@@ -1,0 +1,84 @@
+# Leg locks: the entanglements (ashi garami), the locks, entries, switches between them, and defenses.
+# Format: see 01-fundamentals.txt.
+
+@unit Leg locks
+
+@chapter L-concepts | Principles and positions
+leg-lock-rules | both | Know which leg attacks each rule set allows | tap-safety, scoring | Know that straight ankle locks are allowed almost everywhere, that heel hooks and reaping the knee are banned in most gi rule sets and at lower belts, and check before you train or compete. | concept
+leg-control-first | both | Control the leg before breaking it | joint-lock-mechanics, wedges | Fix the opponent's hip and knee with your legs first, so that they cannot turn or pull the knee out when the lock is applied. | concept | danaher
+knee-line | both | Keep the knee line | leg-control-first | Hold the opponent's knee past your hips, between your thighs; once the knee slips back out, the leg is free. | concept | danaher
+heel-exposure | nogi | Expose the heel | knee-line | Turn the opponent's knee inward or outward, with your legs and grips, so the heel points away from the foot and can be caught. | concept | danaher
+double-trouble | both | Control both legs (double trouble) | leg-control-first | Hold the second leg as well as the one you attack, so the opponent cannot use it to push, stand or turn. | concept | danaher
+ashi-garami | both | Hold a straight ashi garami | slx, knee-line | Sit or lie with one of the opponent's legs between yours, your outside foot on their hip and their foot held by your ribs, both of you on the mat. | position | danaher
+outside-ashi | both | Hold outside ashi garami | ashi-garami | Hold the leg with both of your legs on the outside of the opponent's hip, knees pinched and feet together. | position | danaher
+cross-ashi | nogi | Hold cross ashi garami (the saddle, inside sankaku) | ashi-garami, leg-lock-rules | Also called the honey hole or 4-11: triangle your legs around one of the opponent's legs from the inside, with their knee turned in across your hip and your hips behind the knee. | position | danaher
+fifty-fifty | both | Hold 50/50 | ashi-garami | Sit facing the opponent with each of you holding the other's same-side leg across the hip, in a mirrored entanglement. | position | giles
+backside-5050 | nogi | Hold backside 50/50 | fifty-fifty, leg-lock-rules | Hold the 50/50 entanglement from behind the opponent's knee, with them facing away and their heel exposed to you. | position | giles
+butterfly-ashi | both | Hold butterfly ashi | ashi-garami | Hold the leg with your inside foot hooked under the opponent's far thigh instead of on the hip, which lifts and tilts them. | position
+reaping-awareness | both | Recognise a reap | leg-lock-rules, outside-ashi | Recognise when your leg crosses the opponent's hip from the outside and turns their knee inward, which several rule sets penalise. | concept
+ashi-off-balance | both | Keep an entangled opponent on the mat | ashi-garami, kuzushi | Push with the foot on the hip and pull the heel in so the opponent cannot stand or sit up into you. | technique | danaher
+
+@chapter L-locks | The locks
+straight-ankle-lock | both | Straight ankle lock | ashi-garami, joint-lock-mechanics | Wrap the ankle with the blade of your wrist under the Achilles tendon, the foot in your armpit, and arch back while the legs hold the hip. | technique | musumeci
+ankle-lock-belly-down | both | Belly-down ankle lock | straight-ankle-lock | Turn face down with the foot still locked so your whole back extends against the ankle. | technique | musumeci
+ankle-lock-5050 | both | Straight ankle lock from 50/50 | fifty-fifty, straight-ankle-lock | Lock the ankle of the leg that crosses your hip in 50/50 and finish by turning away or going belly down. | technique | musumeci
+mikey-lock | both | Mikey lock | ankle-lock-5050 | From 50/50, hold the foot across your body and bend it sideways against the shin, a foot lock that does not twist the knee. | technique | musumeci
+aoki-lock | nogi | Aoki lock | straight-ankle-lock, heel-exposure | From an ankle lock grip, turn the foot with your elbow and chest so the ankle and knee are twisted as well as stretched. | technique
+toe-hold | both | Toe hold | joint-lock-mechanics, hand-locks, leg-control-first | Hold the toes with one hand, thread the other arm under the ankle to your own wrist, and fold the foot towards the opponent's seat. | technique
+kneebar | both | Kneebar | joint-lock-mechanics, leg-control-first | Hold the leg between your thighs with the kneecap facing your hips, hug the foot to your shoulder and extend the hips. | technique
+calf-slicer | both | Calf slicer | joint-lock-mechanics, leg-control-first | Put your shin behind the opponent's knee and fold their leg over it by pulling the foot or the shin towards their seat. | technique
+estima-lock | both | Estima lock | toe-hold | Trap the top of the foot against your belly with a figure-four around the ankle and turn your body to bend it. | technique
+outside-heel-hook | nogi | Outside heel hook | outside-ashi, heel-exposure | Hook the heel in the crook of your elbow with the toes behind your armpit, and turn your chest away so the knee is twisted. | technique | danaher
+inside-heel-hook | nogi | Inside heel hook | cross-ashi, heel-exposure | From cross ashi or 50/50, catch the heel across your body and rotate towards the opponent's far hip, turning the knee inward. | technique | danaher
+heel-hook-grips | nogi | Grip and finish a heel hook | inside-heel-hook, outside-heel-hook, hand-locks | Lock the heel with a wrist-to-wrist or figure-four grip high on your chest, take out the slack, and finish slowly by bridging and turning. | technique | danaher
+heel-hook-5050 | nogi | Heel hook from 50/50 | fifty-fifty, inside-heel-hook | Free the heel from the opponent's defending hands in 50/50 and finish while they hold the same position on you. | technique | giles
+heel-hook-backside | nogi | Heel hook from backside 50/50 | backside-5050, heel-hook-grips | Finish on the exposed heel from behind the knee, where the opponent cannot turn to face you. | technique | giles
+kneebar-from-top | both | Kneebar from top half guard | kneebar, half-guard-top, back-step | Back-step over the opponent's top leg from half guard and sit back with it between your thighs. | technique
+toe-hold-from-top | both | Toe hold from on top | toe-hold, passing-posture | Catch a foot that pushes on your hip or hooks your leg while you pass, and fold it. | technique
+ankle-lock-gi-dlr | gi | Straight ankle lock against a standing passer in the gi | straight-ankle-lock, dlr | From de la Riva or single-leg X, wrap the ankle that stands beside your hip and finish without crossing your leg over the knee. | technique | musumeci
+
+@chapter L-entries | Entries
+slx-to-ashi | both | Sweep to the mat from single-leg X into ashi garami | slx-sweep | Sit the opponent down from single-leg X and keep the leg as they land. | transition: slx, ashi-garami | danaher
+sit-back-ankle-lock | both | Sit back for an ankle lock from on top | passing-posture | From standing in an open guard, wrap a leg and sit down into ashi garami. | transition: headquarters, straight-ankle-lock
+back-step-to-saddle | nogi | Back-step into cross ashi from on top | back-step | From headquarters or half guard, step over the opponent's leg, sit back and triangle your legs around it. | transition: headquarters, cross-ashi | jones
+outside-ashi-entry-standing | both | Enter outside ashi against a standing opponent | supine-guard | From your back, wrap both legs around the outside of a leg that steps near your hip. | transition: supine-guard, outside-ashi
+x-guard-to-saddle | nogi | Enter cross ashi from X-guard | | Pass the leg from your shoulder across your hip as you sweep, and lock the inside triangle. | transition: x-guard, cross-ashi
+butterfly-to-saddle | nogi | Elevate from butterfly into cross ashi | butterfly-sweep | Lift the opponent with a hook, and when their leg comes off the mat, pass it across your hip. | transition: butterfly-guard, cross-ashi | danaher
+false-reap | nogi | Enter through the false reap | supine-guard, inversion, reaping-awareness | Thread your leg from the outside across the back of the opponent's knee and spin under to backside 50/50 or cross ashi. | transition: supine-guard, backside-5050
+dlr-to-5050 | both | Enter 50/50 from de la Riva | | Bring the hooking leg over the top of the opponent's thigh and close your legs across their hip. | transition: dlr, fifty-fifty | musumeci
+closed-guard-to-ashi | both | Enter ashi garami from closed guard | closed-guard, shrimp | When the opponent stands, open the guard, slide a knee in front of their hip and wrap the leg. | transition: closed-guard, ashi-garami
+rolling-kneebar | both | Rolling kneebar | kneebar, forward-roll | Roll over your shoulder between a standing or kneeling opponent's legs and come up holding one. | technique
+leg-entry-from-turtle | both | Roll to a leg from turtle | turtle, granby-roll, kneebar | Roll under an opponent who rides high on your back and take the leg that steps near your head. | defense: turtle-top
+fifty-fifty-sweep | gi | Sweep from 50/50 in the gi | fifty-fifty, technical-standup | Hold the far lapel or sleeve, tilt the opponent back and come up on top without letting go of the leg. | technique | musumeci
+
+@chapter L-switch | Switches and chains
+ashi-to-outside-ashi | both | Switch from straight ashi to outside ashi | | Move the foot from the hip to the outside as the opponent turns their knee away. | transition: ashi-garami, outside-ashi | danaher
+ashi-to-cross-ashi | nogi | Switch from straight ashi to cross ashi | leg-pummel | Pass the opponent's leg across your body and thread your outside leg inside to lock the triangle. | transition: ashi-garami, cross-ashi | danaher
+outside-ashi-to-5050 | both | Switch from outside ashi to 50/50 | | Follow the opponent's leg across your hip when they turn in, and close your legs on the inside. | transition: outside-ashi, fifty-fifty
+cross-ashi-to-5050 | nogi | Go from cross ashi to 50/50 when the knee line is lost | | When the opponent turns the knee out and starts to free it, let the leg cross to the other hip and hold 50/50. | transition: cross-ashi, fifty-fifty
+fifty-fifty-to-backside | nogi | Get to backside 50/50 from 50/50 | | Lift the opponent's leg, turn under it and come out behind the knee. | transition: fifty-fifty, backside-5050 | giles
+ankle-lock-to-heel-hook | nogi | Go from the ankle lock to the outside heel hook | | When the opponent turns their knee away to escape the ankle lock, their heel comes to your elbow. | transition: straight-ankle-lock, outside-heel-hook
+outside-to-inside-heel-hook | nogi | Go from the outside to the inside heel hook | | When the opponent rolls out of the outside heel hook, follow into cross ashi and catch the other side of the heel. | transition: outside-heel-hook, inside-heel-hook | danaher
+kneebar-toe-hold | both | Chain the kneebar and the toe hold | | When the opponent bends the knee to defend the kneebar, fold the foot; when they straighten to defend the toe hold, extend the knee. | transition: kneebar, toe-hold
+heel-hook-to-back | nogi | Take the back when a heel hook is escaped | | When the opponent turns all the way over and pulls the knee out, keep hold of the hips and climb onto the back. | transition: inside-heel-hook, back-control | danaher
+leg-lock-to-sweep | both | Come up on top from a leg entanglement | technical-standup | When the opponent sits back to defend their foot, stand up with the leg and pass or settle on top. | transition: ashi-garami, slx-sweep
+leg-lock-to-pass | nogi | Pass from a leg entanglement | passing-lines | When the opponent turns away to hide the heel, release the legs and come up behind their knees into a pass. | transition: cross-ashi, leg-drag | ryan
+double-trouble-attack | nogi | Attack either leg from cross ashi with both legs held | cross-ashi, toe-hold | Hold the far leg under your arm, and take the toe hold or heel on whichever leg the opponent leaves open. | transition: double-trouble, inside-heel-hook | danaher
+
+@chapter L-defense | Leg lock defense
+leg-lock-defense-principles | both | Defend the legs in order: knee line, heel, hands | submission-defense-stages, knee-line | Free the knee first, hide the heel if you cannot, and fight the hands last, tapping before a twist is felt. | concept | giles
+ankle-lock-def-boot | both | Defend the ankle lock by booting and coming up | posture | Flex the foot and drive it deep past the armpit, sit up, take the head or collar and come on top. | defense: straight-ankle-lock
+ankle-lock-def-hand-fight | both | Strip the grip on an ankle lock | hand-fighting, ankle-lock-def-boot | Push the wrist down off the tendon and peel the hands apart, then step the foot out. | defense: straight-ankle-lock
+ashi-escape | both | Escape straight ashi garami | leg-lock-defense-principles, technical-standup | Push the foot off your hip, turn your knee out and pull it back past the opponent's thighs, then stand or pass. | defense: ashi-garami
+outside-ashi-escape | both | Escape outside ashi | ashi-escape | Turn the knee towards the opponent to hide the heel, push their top knee down and step over. | defense: outside-ashi
+heel-slip | nogi | Slip the heel | leg-lock-defense-principles | Point the toes, turn the knee in the direction that takes the heel out of the elbow, and pull the foot through as the grip changes. | defense: inside-heel-hook, outside-heel-hook | giles
+cross-ashi-escape | nogi | Escape cross ashi | heel-slip, hand-fighting | Free the far leg, hold the opponent's hands or your own foot, and clear the triangle by pushing the top foot off and turning the knee out. | defense: cross-ashi | giles
+heel-hook-roll | nogi | Roll with a heel hook | heel-slip, forward-roll | Turn the whole body in the direction of the twist to take the pressure off the knee, and use the turn to clear the knee line. | defense: inside-heel-hook, outside-heel-hook
+fifty-fifty-escape | both | Escape 50/50 | leg-lock-defense-principles, back-step | Open the opponent's legs by pushing the knee down, pull your knee out and step back, or come up on top. | defense: fifty-fifty | giles
+fifty-fifty-heel-def | nogi | Hide the heel in 50/50 | heel-slip, hand-fighting | Cross your feet or hold your own foot, keep the knee turned out, and fight both of the opponent's hands. | defense: heel-hook-5050 | giles
+backside-5050-escape | nogi | Escape backside 50/50 | fifty-fifty-escape, forward-roll | Roll forward or turn back to face the opponent before the heel is gripped, and clear the knee. | defense: backside-5050
+kneebar-def | both | Defend the kneebar | leg-lock-defense-principles, hand-fighting | Triangle your legs or hide the foot behind the opponent's back, keep the knee bent, and come up over them. | defense: kneebar
+toe-hold-def | both | Defend the toe hold | hand-fighting | Straighten the leg, kick the foot through the grip and peel the hand that holds the toes. | defense: toe-hold
+calf-slicer-def | both | Defend the calf slicer | leg-lock-defense-principles | Straighten the leg, turn the knee out and move your hips towards the opponent to take the fold away. | defense: calf-slicer
+counter-leg-lock | nogi | Counter a leg lock with your own | heel-hook-5050, leg-lock-defense-principles | Attack the opponent's leg only when your own heel and knee are safe, most often from 50/50 where both are exposed. | defense: fifty-fifty
+leg-entry-def | both | Stop a leg entanglement before it forms | passing-posture, inside-position | Keep your knees in and your feet behind the opponent's hips, push the head or hips away and step back when a leg is wrapped. | defense: ashi-garami, fifty-fifty

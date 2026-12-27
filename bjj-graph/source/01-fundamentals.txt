@@ -1,0 +1,66 @@
+# Brazilian jiu-jitsu: principles, solo movements, grips and ties.
+# Format: id | gi, nogi or both | skill name | prerequisite ids | description | kind | instructors
+# kind is one of: concept, movement, grip, position, technique,
+#   defense: <ids of what it defends against>, transition: <ids of the techniques it joins>.
+# What a defense defends and what a transition joins are prerequisites without being listed again.
+# instructors (optional): danaher, ryan, musumeci, giles, jones - whose public teaching the skill is most associated with.
+
+@unit Fundamentals
+
+@chapter F-concepts | Principles
+tap-safety | both | Tap early and release at the tap | | Give up by tapping the partner or the mat, or by saying so, before a joint or the neck is hurt, and let go at once when a partner taps. | concept
+positional-hierarchy | both | Rank the positions from worst to best | | Order the positions from being pinned or having your back taken, through the guards, to passing, the pins, the mount and the back, and work up that order. | concept
+base | both | Keep your base | | Stay hard to tip over by keeping your weight low and between wide supports. | concept
+posture | both | Keep your posture | base | Hold the head over the hips with a straight back so an opponent cannot fold and steer you. | concept
+kuzushi | both | Break an opponent's balance | base | Pull or push an opponent's weight past their supports before you attack, so they must catch themselves instead of defending. | concept | danaher
+guard-concept | both | Use the legs as a guard | positional-hierarchy | Fight from your back or seat with your legs and hips between you and the opponent, as a place to attack from and not only to survive in. | concept
+pin-concept | both | Hold a pin by controlling the head and the hips | positional-hierarchy, base | Keep an opponent's shoulders on the mat by taking away the turn of the head and the movement of the hips. | concept
+inside-position | both | Win inside position | guard-concept | Keep your arms and legs inside the opponent's, between their limbs and their body, where your levers work and theirs do not. | concept | danaher
+connection | both | Connect before you move an opponent | kuzushi | Take the slack out of grips and body contact first, so that when you move the opponent moves too. | concept
+wedges | both | Control with wedges instead of squeezing | pin-concept | Block a body part on both sides with knees, elbows, head and hips so it cannot move, instead of holding it by strength. | concept | danaher
+dilemma | both | Attack with dilemmas | positional-hierarchy | Threaten two things at once, so that the defense to one opens the other. | concept | danaher
+position-before-submission | both | Secure control before attacking a submission | pin-concept, tap-safety | Settle the position and take away the escape routes first, so a failed attack does not cost you the position. | concept
+scoring | both | Know how positions score | positional-hierarchy | Know what earns points under the main rule sets: takedowns, sweeps, guard passes, knee on belly, mount and back control. | concept
+gi-vs-nogi | both | Adapt between gi and no-gi | connection | Use cloth grips, friction and collar chokes in the gi; without it rely on body ties, underhooks, head position and speed. | concept
+
+@chapter F-move | Movements
+breakfall | both | Fall safely backwards and sideways | | Round the back, tuck the chin and slap the mat with the arm so a throw or sweep does not hurt. | movement
+forward-roll | both | Roll forwards and backwards over a shoulder | breakfall | Roll diagonally across the back from one shoulder to the opposite hip, in both directions, without loading the neck. | movement
+bridge | both | Bridge (upa) | | Drive the hips up and over one shoulder from flat on the back to lift and tip a weight on top of you. | movement
+shrimp | both | Shrimp (hip escape) | | Turn on one side, post a foot and push the hips away to make space between you and an opponent on top. | movement
+reverse-shrimp | both | Shrimp backwards towards an opponent | shrimp | Pull the hips towards the feet and under an opponent, the movement that closes distance from the bottom. | movement
+frames | both | Frame with the forearms and shins | | Put bone, not muscle, between you and an opponent's weight: forearm across the neck or hip, shin across the body. | movement
+elbow-knee | both | Keep the elbows and knees connected | frames | Close the gap between elbow and knee on each side so no arm, knee or underhook can be driven through it. | movement
+guard-rotation | both | Spin on the back to face an opponent | guard-concept, shrimp | Turn on the upper back so your feet and knees point at an opponent who is moving around your legs. | movement
+technical-standup | both | Stand up technically | base | Rise from the seat on one hand and the opposite foot, swinging the other leg back under you, without giving up balance or your back. | movement
+hip-heist | both | Hip heist | technical-standup | Post on a hand and foot, lift the hips and turn them to face the mat, changing from seated to on top or behind. | movement
+sit-out | both | Sit out from all fours | hip-heist | From hands and knees, kick one leg through to the seat and turn to face an opponent who was behind you. | movement
+granby-roll | both | Granby roll | forward-roll, shrimp | Roll across the shoulders from one side to the other, with the hips high, to turn back towards an opponent. | movement
+inversion | both | Invert | granby-roll, guard-rotation | Roll onto the shoulders with the hips above the head and the knees by the ears, to put the legs back in front or to go under an opponent. | movement
+leg-pummel | both | Pummel the legs | guard-concept, inside-position | Circle a foot or knee from outside an opponent's leg or arm back to the inside. | movement
+turn-to-knees | both | Turn to the knees | shrimp | From the back or side, turn face down and come up on elbows and knees when the guard cannot be kept. | movement
+stance | both | Stand in a balanced stance | base, posture | Stand with knees bent, hips back, elbows in and head up, staggered or square, ready to move and to defend the legs. | movement
+level-change | both | Change levels | stance | Drop the hips by bending the knees, not the back, to get under an opponent's arms. | movement
+penetration-step | both | Take a penetration step | level-change | Step deep between or beside an opponent's feet with the knee driving forward, carrying your hips under theirs. | movement
+sprawl | both | Sprawl | stance | Throw the legs back and drop the hips onto an opponent who is reaching for your legs. | movement
+combat-base | both | Hold combat base | base, posture | Kneel on one knee with the other foot planted and the elbow guarding the knee, a stable posture in front of a guard. | movement
+back-step | both | Back-step | combat-base | Swing the rear leg behind and across you, turning the hips to face the other way, to clear a hook or change sides. | movement
+long-step | both | Long-step | combat-base | Take a long step back and around with the outside leg while the hips turn down, to get past the line of the knees. | movement
+
+@chapter F-grips | Grips and ties
+hand-locks | both | Lock the hands together | | Join the hands palm to palm (gable), fingers hooked (S-grip), wrist to wrist, or in a figure-four on your own wrist, and know when each is strongest. | grip
+wrist-control | both | Control a wrist | connection | Hold the wrist with the thumb or without it to steer an arm and stop it from gripping you. | grip
+collar-tie | both | Use a collar tie | connection, stance | Cup the back of the neck with the forearm on the collarbone to pull the head down and steer the upper body. | grip
+underhook | both | Take an underhook | connection | Put an arm under the opponent's arm and up onto the back or shoulder, which lifts their side and opens their back. | grip
+overhook | both | Take an overhook (whizzer) | underhook | Wrap an arm over the opponent's arm, to answer an underhook or to hold the arm for a throw or attack. | grip
+pummeling | both | Pummel for underhooks | underhook, overhook | Swim each arm in turn from over to under the opponent's arm, chest to chest. | movement
+two-on-one | both | Hold a two-on-one (Russian tie) | wrist-control | Hold one arm with both of yours, at the wrist and above the elbow, standing beside it. | grip
+body-lock | both | Lock the body | hand-locks, underhook | Join the hands around the waist or the lower back, under one or both arms, to take away the hips. | grip
+seatbelt | both | Hold the seat-belt grip | hand-locks, underhook | From behind, put one arm over a shoulder and one under the other armpit and join the hands on the chest. | grip
+crossface | both | Apply a cross-face | pin-concept | Drive the shoulder or forearm across the jaw so the head turns away and the body cannot turn towards you. | grip
+head-position | both | Win head position | posture | Place the forehead or ear under the opponent's chin, on the chest or on the hip, so the head works as an extra limb. | concept
+hand-fighting | both | Hand fight | wrist-control, collar-tie, inside-position | Take and strip grips in sequence so that you hold a useful grip and the opponent holds none. | movement
+gi-collar-sleeve-grips | gi | Grip the collar and the sleeve | connection | Take the lapel or cross collar with the fingers inside, and the sleeve by a pistol or pocket grip at the cuff. | grip
+gi-pants-grips | gi | Grip the trousers | connection | Grip the cloth at the knee or the cuff of the ankle to steer the legs. | grip
+gi-lapel-feed | gi | Feed and hold a lapel | gi-collar-sleeve-grips | Pull out the skirt of a jacket and pass it around a limb or behind a back to tie it there. | grip
+gi-grip-breaks | gi | Break gi grips | gi-collar-sleeve-grips | Strip a sleeve, collar or trouser grip by attacking the thumb side with two hands or a sharp movement of the whole body. | movement

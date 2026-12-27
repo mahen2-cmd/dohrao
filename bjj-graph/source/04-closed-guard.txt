@@ -1,0 +1,53 @@
+# Closed guard: control, sweeps, submissions and the chains between them.
+# Opening and passing the closed guard is in 07-passing.txt. Format: see 01-fundamentals.txt.
+
+@unit Closed guard
+
+@chapter C-control | Position and control
+closed-guard | both | Hold the closed guard | guard-concept | Lock the ankles behind the opponent's back and use the legs to pull them forward and off their base. | position
+cg-posture-break | both | Break posture in closed guard | closed-guard, kuzushi, collar-tie | Pull the opponent's head and elbows forward with the knees and the arms until their hands are on the mat or their head is on your chest. | technique
+cg-grips-gi | gi | Control with collar and sleeve in closed guard | cg-posture-break, gi-collar-sleeve-grips | Hold a cross collar and a sleeve to keep posture broken and to start chokes, armbars and sweeps. | technique
+cg-overhook | both | Control with an overhook in closed guard | cg-posture-break, overhook | Wrap an arm deep, pin its hand to your chest and hold the head, so the opponent cannot posture. | technique
+cg-angle | both | Make an angle in closed guard | cg-posture-break, guard-rotation | Open the guard for a moment, put a foot on the hip and turn so you look at the opponent's ear instead of their face. | technique
+cg-high-guard | both | Climb to a high guard | cg-angle | Walk the legs up the back to the shoulders, so one shoulder is trapped and the opponent's arms are below your hips. | technique
+cg-top-lock | both | Hold the top lock | cg-high-guard | Lock the legs over one shoulder and across the back of the neck with the arm isolated between them, from which the armbar and the triangle both open. | position | danaher
+cg-two-on-one | both | Control an arm with two hands in closed guard | closed-guard, two-on-one | Hold one arm at the wrist and elbow and drag it across your body. | technique
+rubber-guard | both | Hold the rubber guard | cg-high-guard | Hold your own shin across the opponent's back with the opposite arm to keep their posture broken without using both hands. | position
+
+@chapter C-sweep | Sweeps
+hip-bump-sweep | both | Hip bump sweep | closed-guard, hip-heist | When the opponent sits back, sit up into them, reach over the far shoulder and turn your hips through them to land in mount. | technique
+scissor-sweep | both | Scissor sweep | cg-angle, kuzushi | Pull the opponent onto a shin across their belly and chop their knee out with the other leg. | technique
+push-sweep | both | Push sweep | scissor-sweep | When the opponent sits their weight back against a scissor sweep, push their knee out from under them with your foot. | technique
+flower-sweep | both | Flower (pendulum) sweep | cg-angle, kuzushi | Hold a sleeve and the far leg and swing your free leg in a wide arc to tip the opponent over the side with no post. | technique
+double-ankle-sweep | both | Double ankle sweep | closed-guard | When the opponent stands in your guard, hold both ankles, open the legs and push the hips into their knees to drop them backwards. | technique
+muscle-sweep | both | Underhook the leg and sweep a standing opponent | double-ankle-sweep, cg-angle | Hook an arm behind a standing opponent's ankle and turn them over that leg. | technique
+elevator-sweep-cg | both | Hook sweep from closed guard | cg-overhook, butterfly-guard | Open the guard, put an instep under the thigh and lift the opponent over the side where you hold the arm. | technique
+cg-arm-drag-back | both | Arm drag to the back from closed guard | cg-two-on-one, back-control | Drag an arm across, hug around the back to the far armpit and climb out to the side and behind. | technique
+
+@chapter C-sub | Submissions
+armbar-closed-guard | both | Armbar from closed guard | cg-angle, armbar | Hold an arm across your chest, turn to an angle with a leg high on the back and the other over the head, and lift the hips. | technique | danaher
+triangle-closed-guard | both | Triangle from closed guard | cg-posture-break, triangle-finish | Push one arm back or pull one through so the legs close around the head and one arm, then lock and cut the angle. | technique | danaher
+omoplata-closed-guard | both | Omoplata from closed guard | cg-angle, omoplata-finish | Turn to an angle, swing a leg over the shoulder of a bent arm, and sit up beside the opponent. | technique
+kimura-closed-guard | both | Kimura from closed guard | closed-guard, kimura, hip-heist | When a hand is on the mat, sit up, take the figure-four over the shoulder, fall back to an angle and turn the arm. | technique
+guillotine-closed-guard | both | Guillotine from closed guard | closed-guard, guillotine | Wrap the head when it is low or as you sit up, close the guard and lift into the neck. | technique
+cross-collar-closed-guard | gi | Cross collar choke from closed guard | cg-grips-gi, cross-collar-choke | Feed the first hand deep in the collar, break posture and bring the second hand in over or under the first. | technique
+loop-choke-guard | gi | Loop choke from guard | cg-grips-gi, loop-choke | As the opponent drives the head down to pass or to hide from a collar grip, pass it under your arm and finish. | technique
+straight-armlock-guard | both | Straight arm lock from guard | cg-overhook, straight-armlock-shoulder | Trap a wrist on your shoulder and press down above the elbow with both hands while turning to the side. | technique
+wrist-lock-guard | both | Wrist lock from guard | closed-guard, wrist-lock | Fold a hand that posts on your chest or grips your collar, with the elbow held to your ribs. | technique
+gogoplata-rubber-guard | both | Gogoplata from rubber guard | rubber-guard, gogoplata | Clear the arm, bring the shin of the high leg across the throat and pull the head down. | technique
+
+@chapter C-chain | Attack chains
+armbar-to-triangle | both | Armbar to triangle | armbar-closed-guard, triangle-closed-guard | When the opponent pulls the elbow out of the armbar, let the arm go behind your leg and close the legs on the head and the other arm. | transition: armbar, triangle | danaher
+triangle-to-armbar | both | Triangle to armbar | triangle-closed-guard, armbar-closed-guard | When the opponent postures in the triangle, hold the trapped arm, swing a leg over the face and straighten it. | transition: triangle, armbar | danaher
+triangle-to-omoplata | both | Triangle to omoplata | triangle-closed-guard, omoplata-closed-guard | When the opponent hides the trapped elbow or turns out of the triangle, release the lock and swing the leg over the shoulder. | transition: triangle, omoplata
+omoplata-to-triangle | both | Omoplata to triangle | omoplata-closed-guard, triangle-closed-guard | When the opponent postures up in the omoplata, bring the leg back in front of the neck and lock the triangle. | transition: omoplata, triangle
+armbar-to-omoplata | both | Armbar to omoplata | armbar-closed-guard, omoplata-closed-guard | When the opponent bends the arm and drives it down past your hip, turn further and wrap it with the leg. | transition: armbar, omoplata
+omoplata-to-armbar | both | Omoplata to armbar | omoplata-closed-guard, armbar-closed-guard | When the opponent straightens the arm to pull it out, swing the leg back over the head and lock the elbow. | transition: omoplata, armbar
+hip-bump-to-kimura | both | Hip bump sweep to kimura | kimura-closed-guard | When the opponent posts a hand to stop the sweep, take the figure-four on that arm. | transition: hip-bump-sweep, kimura
+hip-bump-to-guillotine | both | Hip bump sweep to guillotine | guillotine-closed-guard | When the opponent drives forward into the sweep with the head low, wrap the neck. | transition: hip-bump-sweep, guillotine
+kimura-to-hip-bump | both | Kimura to hip bump sweep | kimura-closed-guard | When the opponent pulls the arm back and sits up to defend the kimura, sweep them the way they lean. | transition: kimura, hip-bump-sweep
+kimura-to-back-guard | both | Kimura to the back from closed guard | kimura-closed-guard, kimura-to-back | When the opponent hides the hand at their belt, keep the grip, move your hips out and climb behind the shoulder. | transition: kimura-closed-guard, back-control
+flower-sweep-to-armbar | both | Flower sweep to armbar | | When the opponent posts or bases against the sweep, use the same swing of the leg to bring it over the head. | transition: flower-sweep, armbar-closed-guard
+collar-choke-to-armbar | gi | Cross collar choke to armbar | | When the opponent pushes on your arms to defend the choke, take the straightened arm. | transition: cross-collar-closed-guard, armbar-closed-guard
+scissor-to-triangle | both | Scissor sweep to triangle | triangle-closed-guard | When the opponent pushes the top knee down to kill the sweep, their arm is inside your legs: shoot the leg over the shoulder. | transition: scissor-sweep, triangle
+top-lock-dilemma | both | Attack the armbar and triangle from the top lock | dilemma | From the top lock, straighten the isolated arm; if the opponent stacks or pulls it, open the legs and close them as a triangle. | transition: cg-top-lock, armbar-to-triangle | danaher

@@ -383,6 +383,40 @@ test('the robotics knowledge graph is served, pointing into the calculus, physic
   }
 });
 
+test('the jiu-jitsu knowledge graph is served, each defense and transition resting on what it names', async (t) => {
+  const { port } = await start(t);
+  const page = await call(port, 'GET', 'bjj-graph/');
+  assert.equal(page.status, 200);
+  assert.match(page.text, /<title>Brazilian jiu-jitsu knowledge graph<\/title>/);
+  assert.equal((await call(port, 'GET', 'bjj-graph')).status, 301);
+  assert.equal((await call(port, 'GET', 'bjj-graph/source/04-closed-guard.txt')).status, 404);
+  assert.equal((await call(port, 'GET', 'bjj-graph/graph-data.js')).status, 200);
+  const graph = JSON.parse((await call(port, 'GET', 'bjj-graph/graph.json')).text);
+  assert.ok(graph.nodes.length > 600);
+  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+  assert.ok(graph.nodes.every((n) => n.prerequisites.every((p) => byId.has(p))));
+  // Everything a skill rests on, through however long a chain.
+  const needs = (id, seen = new Set()) => {
+    for (const p of byId.get(id).prerequisites) if (!seen.has(p)) needs(p, seen.add(p));
+    return seen;
+  };
+  const named = graph.nodes.filter((n) => n.kind === 'defense' || n.kind === 'transition');
+  assert.ok(named.length > 200);
+  for (const n of named) {
+    assert.ok(n.targets.length >= (n.kind === 'transition' ? 2 : 1), n.id);
+    for (const target of n.targets) assert.ok(needs(n.id).has(target), `${n.id} -> ${target}`);
+  }
+  // Going from the triangle to the omoplata takes both; turning out of an armbar takes the armbar.
+  assert.deepEqual(byId.get('triangle-to-omoplata').targets, ['triangle', 'omoplata']);
+  assert.deepEqual(byId.get('armbar-hitchhiker').targets, ['armbar']);
+  assert.ok(byId.get('armbar-hitchhiker').prerequisites.includes('armbar'));
+  // Every skill says whether it is for the gi, for no-gi or for both, and none rests on the other kind.
+  for (const n of graph.nodes) {
+    assert.ok(['Gi', 'No-gi', 'Gi and no-gi'].includes(n.section), n.id);
+    for (const p of needs(n.id)) assert.ok([n.section, 'Gi and no-gi'].includes(byId.get(p).section), `${n.id} -> ${p}`);
+  }
+});
+
 test('the admin deletes an account, and its owner is logged out for good', async (t) => {
   const { port, invite, admin: { id: adminId } } = await start(t);
   const admin = (await logIn(port, 'admin', 'admin-password')).cookie;
@@ -405,7 +439,8 @@ test('the admin shares a graph, and it joins that person\'s list', async (t) => 
   const admin = (await logIn(port, 'admin', 'admin-password')).cookie;
   const ben = await signUp(port, invite);
   const all = (await call(port, 'GET', 'api/graphs', { cookie: admin })).json;
-  assert.ok(all.length >= 7 && all.every((g) => g.skills > 100 && g.people.length === 0));
+  assert.ok(all.length >= 8 && all.every((g) => g.skills > 100 && g.people.length === 0));
+  assert.ok(all.some((g) => g.id === 'bjj-graph' && g.name === 'Brazilian jiu-jitsu' && g.lanes.length === 10));
   // Each one listed opens.
   for (const g of all) assert.equal((await call(port, 'GET', `${g.id}/`)).status, 200);
   assert.deepEqual((await call(port, 'GET', 'api/graphs', { cookie: ben.cookie })).json, []);
@@ -416,6 +451,8 @@ test('the admin shares a graph, and it joins that person\'s list', async (t) => 
   const search = (q, cookie) => call(port, 'GET', `api/graphs/search?q=${encodeURIComponent(q)}`, { cookie });
   const found = (await search('static friction', ben.cookie)).json;
   assert.ok(found.total > 0 && found.results.every((s) => s.graph === 'physics-graph'));
+  // The admin's search reaches every graph, the jiu-jitsu one by technique and by teacher.
+  for (const q of ['triangle to omoplata', 'danaher']) assert.ok((await search(q, admin)).json.results.some((s) => s.graph === 'bjj-graph'), q);
   assert.equal((await search('friction')).status, 401);
   assert.equal((await search('x'.repeat(201), admin)).status, 400);
   assert.deepEqual((await call(port, 'GET', 'api/graphs/search', { cookie: admin })).json, { total: 0, results: [] });

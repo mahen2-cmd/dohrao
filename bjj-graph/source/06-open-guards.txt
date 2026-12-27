@@ -1,0 +1,104 @@
+# Open guards: retention, seated and supine guard, butterfly, de la Riva and reverse de la Riva,
+# single-leg X, X and K-guard, and the gi guards. Format: see 01-fundamentals.txt.
+
+@unit Open guards
+
+@chapter O-retention | Guard retention
+open-guard | both | Hold an open guard | guard-concept, frames, inside-position | Keep feet, knees and hands on the opponent with the legs unlocked, always holding at least two points of contact. | position
+retention-layers | both | Defend the guard in layers | open-guard, elbow-knee | Stop a pass first with the feet, then with the knees and shins, then with the hands and frames at the hips and shoulders, rebuilding each layer in turn. | concept | giles
+retention-hip-escape | both | Recover guard with a hip escape | retention-layers, shrimp | Frame on the shoulder and hip of an opponent who has passed the legs, move the hips away and bring the near knee back in front. | technique | giles
+retention-leg-pummel | both | Recover guard by pummeling the legs | retention-layers, leg-pummel | Circle the foot back inside whenever the opponent gets outside or on top of a leg. | technique | giles
+retention-high-leg | both | Recover guard by swinging the far leg over | retention-layers, guard-rotation | Bring the far leg over the opponent's head or shoulder and across to square your hips to them again. | technique | ryan
+retention-inversion | both | Recover guard by inverting | retention-layers, inversion | When the opponent runs around the legs, roll over the shoulders to bring the hips and legs back in front. | technique | giles
+retention-stiff-arm | both | Hold the opponent off with a stiff arm and sit up | retention-layers, technical-standup | Post a straight arm on the shoulder or head of a passer, get to an elbow and a hand, and face them or stand. | technique
+retention-vs-toreando | both | Retain guard against the toreando | retention-hip-escape, retention-leg-pummel | Sit up or turn the hips with the passer as the legs are thrown aside, frame at the shoulder and bring the inside knee across. | defense: toreando
+retention-vs-knee-cut | both | Retain guard against the knee cut | retention-hip-escape, knee-shield | Deny the underhook, frame on the neck and hip, and bring the bottom knee out and through before the passer's knee reaches the mat. | defense: knee-cut
+retention-vs-leg-drag | both | Retain guard against the leg drag | retention-high-leg, retention-inversion | Push the passer's hips away, free the dragged leg by pointing the knee out, and turn back in over the shoulders. | defense: leg-drag
+retention-vs-stack | both | Retain guard against a stack pass | retention-layers, granby-roll | Keep the hips heavy and frame on the hips, or roll over a shoulder to bring the legs back between you. | defense: double-under-pass, over-under-pass
+retention-vs-body-lock | both | Retain guard against the body lock | butterfly-guard, hand-fighting | Fight the locked hands at your back, keep a butterfly hook and a frame on the head, and get your hips back from the opponent's chest. | defense: body-lock-pass | giles
+turtle-from-guard | both | Turn to turtle when the guard is passed | turn-to-knees, turtle | As a last layer, turn away to the knees before the pin is settled, ready to recover guard or stand. | technique
+
+@chapter O-seated | Seated and supine guard
+seated-guard | both | Hold seated guard | open-guard, technical-standup | Sit facing a standing opponent with the hands and shins in front, able to move forward and back on the seat. | position | ryan
+supine-guard | both | Hold supine open guard | open-guard, guard-rotation | Lie on the back with the feet on the opponent's hips, knees or biceps and keep facing them as they move. | position | ryan
+shin-to-shin | both | Hold shin-to-shin guard | seated-guard | From seated guard, put your shin across the front of the opponent's shin and hug the leg behind the knee. | position
+shin-to-shin-to-slx | both | Enter single-leg X from shin to shin | | Lift the opponent's leg with your shin as you roll back, and bring the other leg around the hip. | transition: shin-to-shin, slx
+seated-arm-drag | both | Arm drag from seated guard | seated-guard, arm-drag-standing, back-control | Pull an arm across by the wrist and triceps and come up behind the opponent's hip. | technique
+seated-collar-drag | both | Collar drag from seated guard | seated-guard, collar-drag | Pull the opponent's head down past your hip as you move out to the side and come up on top or behind. | technique
+wrestle-up | both | Wrestle up from seated guard | seated-guard, single-leg-finishes | Take a leg from the seat and stand into a single leg instead of sweeping from the back. | technique | jones
+seated-ankle-pick | both | Ankle pick from seated guard | seated-collar-drag, ankle-pick | Pull the head forward and pick the near ankle as you come up to your knees. | technique
+tripod-sweep | both | Tripod sweep | supine-guard, kuzushi | Hold one ankle, push the same-side hip with a foot and hook behind the other knee to drop the opponent back. | technique
+sickle-sweep | both | Sickle sweep | tripod-sweep | When the opponent steps the hooked leg back, chop the standing leg from behind with your shin instead. | technique
+tripod-to-sickle | both | Chain the tripod and sickle sweeps | | Switch which leg hooks as the opponent steps out of one sweep and into the other. | transition: tripod-sweep, sickle-sweep
+supine-to-slx | both | Enter single-leg X from supine guard | | Lift the hips to the opponent's knee with a foot on the hip and wrap the leg as you swing under. | transition: supine-guard, slx | ryan
+dummy-sweep | both | Dummy sweep | seated-guard, kuzushi | Hold an ankle and the same-side arm from the seat and fall to that side so the opponent has no post. | technique
+
+@chapter O-butterfly | Butterfly guard
+butterfly-guard | both | Hold butterfly guard | seated-guard, underhook, head-position | Sit with both insteps hooked inside the opponent's thighs and your head and hands ahead of theirs. | position | ryan
+butterfly-sweep | both | Butterfly hook sweep | butterfly-guard, kuzushi | With an underhook or overhook and the far arm trapped, fall to your side and lift with the hook to turn the opponent over. | technique | ryan
+butterfly-arm-drag | both | Arm drag from butterfly guard | butterfly-guard, seated-arm-drag | Drag an arm across and use the hook to lift the opponent's leg out of the way as you take the back. | technique
+butterfly-sumi-gaeshi | both | Lift the opponent overhead from butterfly | butterfly-sweep, sumi-gaeshi | Roll straight back with both hooks or with a clamp on the shoulder, and send the opponent over your head to follow into mount. | technique
+butterfly-guillotine | both | Guillotine from butterfly guard | butterfly-guard, guillotine-high-elbow | Take the chin strap when the opponent's head drops, and use a hook to lift their hips as you finish. | technique | danaher
+butterfly-to-slx | both | Elevate from butterfly into single-leg X | butterfly-sweep | Lift the opponent with a hook when they base against the sweep, and drop under the lifted leg. | transition: butterfly-guard, slx | danaher
+butterfly-to-x | both | Move from butterfly to X-guard | butterfly-sweep | When the opponent stands up out of the hooks, slide under one leg and cross the feet in front of the other hip. | transition: butterfly-guard, x-guard
+butterfly-sweep-to-back | both | Take the back when the butterfly sweep is posted | | When the opponent posts a hand or leg to stop the sweep, drag the arm and move behind. | transition: butterfly-sweep, butterfly-arm-drag
+butterfly-snap-down | both | Snap down to the front headlock from butterfly | butterfly-guard, snap-down, front-headlock | Pull the head down between your knees from a collar tie and come up over it. | technique
+butterfly-shoulder-crunch | both | Shoulder crunch from butterfly | butterfly-guard, overhook | Clamp both arms around one shoulder to break the opponent down and sweep to that side. | technique
+
+@chapter O-dlr | De la Riva and reverse de la Riva
+dlr | both | Hold de la Riva guard | supine-guard, wrist-control | Hook a leg around the outside of the opponent's lead leg, instep inside the thigh, with a hand on the ankle and the other foot on the far hip or knee. | position | musumeci
+dlr-off-balance | both | Off-balance from de la Riva | dlr, kuzushi | Stretch the opponent with the hook and the far foot so that they must post a hand or step. | technique
+dlr-tripod-sweep | both | Sweep backwards from de la Riva | dlr-off-balance, tripod-sweep | Hold the ankle, push the far hip or knee away and extend the hook to drop the opponent on their seat. | technique
+dlr-ball-and-chain | gi | Ball and chain sweep | dlr-off-balance, gi-pants-grips | Hold both ankles or a sleeve, lift the opponent onto your shins and tip them over your shoulder. | technique
+dlr-to-slx | both | Move from de la Riva to single-leg X | | Pass the hooking leg under and around to the hip as the opponent squares up. | transition: dlr, slx
+dlr-to-x | both | Move from de la Riva to X-guard | | Bring the far foot behind the opponent's other knee and swing under them. | transition: dlr, x-guard
+dlr-back-take | both | Take the back from de la Riva | dlr-off-balance, back-control | Turn the opponent away with the hook and a grip on the belt or hip, and sit up behind them. | technique
+berimbolo | both | Berimbolo | dlr-off-balance, inversion, back-control | Sit the opponent down from de la Riva, invert towards their hips and spin under until you come up behind them. | technique | musumeci
+baby-bolo | both | Baby bolo | berimbolo | Make the same spin without fully inverting, coming up on a single leg or the back from a seated de la Riva. | technique
+crab-ride | both | Hold the crab ride | berimbolo | Sit behind the opponent's hips with both insteps hooked behind their knees, steering them to expose the back. | position | musumeci
+crab-ride-to-back | both | Take the back from the crab ride | | Extend the hooks to tip the opponent forward or onto a hip and climb up to a seat belt. | transition: crab-ride, back-control | musumeci
+berimbolo-to-leg-drag | both | Come up into a leg drag from the berimbolo | | When the opponent sits their hips down to hide the back, finish the spin on top with their leg across your hip. | transition: berimbolo, leg-drag
+berimbolo-def | both | Defend the berimbolo | base, back-step | Keep the hips down and facing the opponent, strip the hook, and step over or drag the leg as they invert. | defense: berimbolo
+dlr-hook-strip | both | Clear the de la Riva hook | combat-base, back-step | Turn the knee out and push the hooking foot off the thigh, or step back over it. | defense: dlr
+rdlr | both | Hold reverse de la Riva guard | supine-guard, knee-shield | Hook a leg from inside to outside around the opponent's lead leg, knee pointing in, with a frame on their knee or shoulder. | position
+rdlr-sweep | both | Sweep from reverse de la Riva | rdlr, kuzushi | Hold the far ankle or sleeve and turn the opponent over the hooked leg as they put weight on it. | technique
+kiss-of-the-dragon | both | Kiss of the dragon | rdlr, inversion, back-control | Invert between the opponent's legs from reverse de la Riva and come out behind them. | technique
+rdlr-to-saddle | nogi | Invert from reverse de la Riva into cross ashi | rdlr, inversion | Spin under the hooked leg and bring your outside leg across the hip to lock an inside-leg triangle. | transition: rdlr, cross-ashi | jones
+rdlr-to-slx | both | Move from reverse de la Riva to single-leg X | | Kick the hooking leg through to the hip as the opponent stands tall. | transition: rdlr, slx
+dlr-rdlr-switch | both | Switch between de la Riva and reverse de la Riva | | Change the hook from outside to inside, and back, as the opponent turns their knee in or out. | transition: dlr, rdlr
+rdlr-def | both | Shut down reverse de la Riva | combat-base, crossface | Drive the knee to the mat across the opponent's bottom leg and control the head before they can invert. | defense: rdlr
+
+@chapter O-x | Single-leg X, X-guard and K-guard
+slx | both | Hold single-leg X (ashi garami as a guard) | supine-guard, inside-position | Lie under one of the opponent's legs with a foot on their hip, your knees pinched around the thigh and their ankle held by your ribs. | position | danaher
+slx-sweep | both | Sweep from single-leg X | slx, technical-standup | Tip the opponent back or sideways by extending the hips, and stand up with the leg. | technique
+slx-to-x | both | Switch between single-leg X and X-guard | | Bring the outside foot across behind the far knee, or back to the hip, as the opponent shifts weight. | transition: slx, x-guard
+x-guard | both | Hold X-guard | slx | Sit under the opponent with one leg on your shoulder and your feet crossed on their other leg, at the hip and behind the knee. | position
+x-guard-sweep | both | Technical stand-up sweep from X-guard | x-guard, technical-standup | Stretch the opponent's legs apart, come up on a hand with their leg on your shoulder, and run them down. | technique
+x-guard-back-sweep | both | Sweep backwards from X-guard | x-guard | Push the far knee away with both feet so the opponent sits, and follow them up. | technique
+x-guard-to-back | both | Take the back from X-guard | x-guard, back-control | Pass the leg on your shoulder overhead and come up behind when the opponent leans forward to stay standing. | technique
+x-guard-def | both | Get out of X-guard | base, back-step | Lower your hips, free the far leg from the hooks, and turn to face the opponent's knees. | defense: x-guard
+slx-def | both | Clear single-leg X from standing | base, hand-fighting | Push the foot off your hip, turn your knee out and step the trapped leg back behind the opponent's knee line. | defense: slx
+k-guard | both | Hold K-guard | supine-guard, inversion | From your back, hug the opponent's lead leg at the knee with one arm and place the knee of your far leg in front of their hip, your body turned sideways under them. | position | giles
+k-guard-to-backside-5050 | nogi | Enter backside 50/50 from K-guard | | Kick the free leg through and over the trapped leg while rolling under, to come out behind the knee. | transition: k-guard, backside-5050 | giles
+k-guard-to-saddle | nogi | Enter cross ashi from K-guard | | Thread the far leg between the opponent's legs and across the hip as they pull away. | transition: k-guard, cross-ashi | giles
+k-guard-matrix | both | Take the back through the matrix from K-guard | k-guard, back-control | Spin under the opponent, passing between their legs to come out behind the hips. | technique | giles
+k-guard-armbar | both | Armbar and triangle from K-guard | k-guard, armbar, triangle-finish | When the opponent posts an arm inside your legs, swing the free leg over the shoulder and attack the arm or the neck. | technique | giles
+
+@chapter O-gi | Gi guards
+collar-sleeve-guard | gi | Hold collar-and-sleeve guard | supine-guard, gi-collar-sleeve-grips | Hold a cross collar and the opposite sleeve with a foot on the hip and the other on the biceps. | position | musumeci
+collar-sleeve-triangle | gi | Triangle from collar and sleeve | collar-sleeve-guard, triangle-finish | Pull the sleeve across and kick the biceps foot through over the shoulder. | technique
+collar-sleeve-omoplata | gi | Omoplata from collar and sleeve | collar-sleeve-guard, omoplata-finish | When the opponent pulls the sleeve arm back, let the leg follow it over the shoulder. | technique
+collar-sleeve-sweep | gi | Scissor and tripod sweeps from collar and sleeve | collar-sleeve-guard, scissor-sweep, tripod-sweep | Use the collar to pull the opponent forward over a kneeling leg, or the sleeve and ankle to drop a standing one. | technique
+spider-guard | gi | Hold spider guard | supine-guard, gi-collar-sleeve-grips | Hold both sleeves and put the feet on the biceps, straightening and bending the legs to steer the arms. | position
+spider-sweep | gi | Sweep from spider guard | spider-guard, kuzushi | Stretch one arm away and pull the other across while cutting an angle, to tip the opponent sideways or overhead. | technique
+spider-triangle | gi | Triangle from spider guard | spider-guard, triangle-finish | Release one foot, pull that sleeve in and close the legs as the arm passes between them. | technique
+lasso-guard | gi | Hold lasso guard | spider-guard | Wind a leg around the outside of the opponent's arm and over the shoulder while holding the sleeve. | position
+lasso-sweep | gi | Sweep from lasso guard | lasso-guard, kuzushi | Lift and turn the wrapped arm while blocking the far leg, rolling the opponent over the lasso side. | technique
+lasso-omoplata | gi | Omoplata from lasso guard | lasso-guard, omoplata-finish | Let the lasso leg slide over the shoulder as the opponent drives in to pass. | technique
+lapel-guard | gi | Tie up a leg or an arm with the lapel | dlr, gi-lapel-feed | Feed the opponent's own lapel around their leg, or yours, and hold it to fix their posture. | position
+worm-guard | gi | Hold the worm guard | lapel-guard | Pass the lapel under the opponent's leg and over your own shin from de la Riva, binding their hip to your leg. | position
+lapel-guard-sweep | gi | Sweep from a lapel guard | lapel-guard, kuzushi | Use the bound lapel to keep the opponent's weight forward and turn them over the tied leg. | technique
+sit-up-guard | gi | Hold sit-up guard | dlr, seated-guard | Sit up from de la Riva, hugging the lead leg with an arm while keeping the hook. | position
+sit-up-guard-sweep | gi | Sweep from sit-up guard | sit-up-guard, single-leg-finishes | Come up on the hugged leg and finish as a single leg or by tipping the opponent over the hook. | technique
+spider-lasso-def | gi | Break spider and lasso grips | gi-grip-breaks, posture | Circle the hands under and out, kick the leg off the biceps, or step back to stretch and break the sleeve grip. | defense: spider-guard, lasso-guard
+lapel-guard-def | gi | Free a bound lapel | gi-grip-breaks, back-step | Strip the grip on the lapel or back-step around the tied leg before the opponent can sweep. | defense: lapel-guard

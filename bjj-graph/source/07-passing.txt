@@ -1,0 +1,86 @@
+# Guard passing: principles, opening the closed guard, loose and tight passes, passing each guard, pass chains.
+# Format: see 01-fundamentals.txt.
+
+@unit Guard passing
+
+@chapter P-concepts | Principles of passing
+passing-posture | both | Keep a safe posture in front of a guard | combat-base, posture, elbow-knee | Keep the elbows in, the head up and the weight where the guard player cannot off-balance you or reach your arms and neck. | concept
+passing-lines | both | Pass by beating the feet, the knees and the hips in turn | passing-posture, guard-concept | Treat a pass as getting past each layer of the legs and then fixing the hips and the head before the guard is rebuilt. | concept | ryan
+passing-grips | both | Win the grips before passing | passing-posture, hand-fighting | Strip the guard player's grips and take your own on the ankles, knees or hips first. | technique | ryan
+loose-vs-tight | both | Choose between loose and tight passing | passing-lines | Pass at a distance with movement around the legs, or chest to chest with pressure through them, and switch when one is stopped. | concept | ryan
+headquarters | both | Hold the headquarters position | passing-posture | Stand over one of the opponent's legs with your shin across the thigh, the leg pinched between your knees, facing an open guard. | position
+split-squat-position | both | Split the legs and control the bottom leg | headquarters | Step between the legs and pin the lower one with your shin or hip so the top leg is the only frame left. | position | ryan
+pass-consolidate | both | Settle the pin after a pass | passing-lines, side-control | Block the hip and the head as you clear the legs, and stay tight until the opponent stops recovering. | technique
+
+@chapter P-closed | Opening the closed guard
+cg-top-posture | both | Posture in the closed guard | closed-guard, passing-posture | Sit back on the heels with a straight spine and the hands on the hips or the biceps, elbows inside the knees. | defense: cg-posture-break
+cg-open-standing | both | Open the closed guard standing | cg-top-posture, base | Control a sleeve or the hips, stand one leg at a time, and push a knee down while your hips drive forward. | technique | ryan
+cg-open-kneeling | both | Open the closed guard on the knees | cg-top-posture | Put a knee in the tailbone, step the other knee back and wide, and press the opponent's knee to the mat. | technique
+cg-open-log-splitter | both | Open the closed guard with a knee between the legs | cg-open-standing | Stand, bring a knee up between the opponent's thighs and sit your weight back down on it. | technique
+sao-paulo-pass | both | Pass the closed guard without opening it (Sao Paulo pass) | cg-top-posture, underhook, crossface | Underhook an arm, flatten your chest onto the opponent, walk your hips to the side until the legs open, and settle past them. | technique
+double-ankle-sweep-def | both | Keep your balance when standing in the closed guard | cg-open-standing | Keep the hips forward and a grip on the collar or an arm so that the ankles cannot be pulled out from under you. | defense: double-ankle-sweep
+cg-open-to-pass | both | Pass at the moment the closed guard opens | passing-grips | Catch a knee or an ankle as the legs unlock and go straight into a pass before an open guard is set. | transition: cg-open-standing, knee-cut
+
+@chapter P-loose | Loose passes
+toreando | both | Toreando (bullfighter) pass | passing-grips | Hold the shins or knees, throw the legs to one side and step around them to the hip. | technique | ryan
+x-pass | both | X-pass | toreando | Pin one ankle to the mat, step across with the outside leg and drop the knee onto the belly or beside the hip. | technique
+leg-drag | both | Leg drag pass | passing-grips, crossface | Pull one leg across your body to your far hip, pin it there with your hips and take the head and the far side. | technique
+long-step-pass | both | Long step pass | headquarters, long-step | From a leg held between your knees, take a wide backward step around the top leg and settle beside the hip. | technique
+float-pass | nogi | Float over the legs | toreando, base | Post the hands on the opponent's chest or shins and keep your hips above their knees, light on your feet, until a side opens. | technique | ryan
+cartwheel-pass | both | Cartwheel pass | toreando | Post the hands on the opponent and wheel the legs over to the far side when the near side is blocked. | technique
+leg-pin-pass | both | Pin a leg with the shin and pass | toreando, combat-base | Push a knee to the mat, staple it with your shin and move around it to the hip. | technique
+north-south-pass | both | Pass to north-south | toreando, north-south | Go around the legs all the way to the head when the opponent turns to follow you to the side. | technique | ryan
+knee-on-belly-pass | both | Pass straight to knee on belly | toreando, knee-on-belly | Throw the legs aside and land the shin across the belly before the opponent can turn in. | technique
+toreando-side-switch | both | Pass side to side | toreando | Throw the legs one way, and when the opponent turns to face you, redirect them the other way and pass behind the knees. | technique | ryan
+vs-supine-guard | both | Pass the supine open guard | toreando, leg-pin-pass | Control the ankles, take the feet off your hips and move around or over the knees. | technique
+
+@chapter P-tight | Pressure passes
+knee-cut | both | Knee cut (knee slice) pass | headquarters, underhook, crossface | Slide the knee across the opponent's thigh to the mat with an underhook on the far side and your head low beside theirs. | technique
+over-under-pass | both | Over-under pass | passing-grips, head-position | Hug one leg under and the other over with your shoulder in the belly, walk towards the under side and free your leg. | technique
+double-under-pass | both | Double-under (stack) pass | passing-grips, base | Scoop both legs onto your shoulders, fold the opponent's knees towards their face and move around to the side. | technique
+smash-pass | both | Smash pass | split-squat-position | Fold both knees to one side, pin them with your chest and hips, and walk around behind them. | technique
+leg-weave | both | Leg weave pass | smash-pass | Thread an arm between the opponent's legs to pin the bottom thigh while your hips flatten the top one. | technique
+body-lock-pass | both | Body lock pass | body-lock, passing-lines | Lock the hands around the lower back with your chest on the belly, trap one leg between yours and walk your hips past the other knee. | technique | ryan, giles
+body-lock-pass-side-switch | both | Switch sides in the body lock pass | body-lock-pass | When the opponent's knee blocks one side, step over to the other with the lock kept tight. | technique | ryan
+stack-armbar-awareness | both | Keep the arms safe while stacking | double-under-pass | Keep the elbows tight and the head up so the arm cannot be pulled across and locked or caught in a triangle while you stack. | defense: armbar-closed-guard, triangle-closed-guard
+folding-pass | both | Folding pass | knee-cut, split-squat-position | Collapse the opponent's knees together and to one side from headquarters, then step over them. | technique
+
+@chapter P-half | Passing half guard
+half-guard-top | both | Hold top half guard | half-guard, base | Keep your weight on the opponent's upper body with one leg caught, and stop them from getting to their side. | position
+hg-top-crossface-underhook | both | Flatten half guard with a cross-face and underhook | half-guard-top, crossface, underhook | Turn the head away with the shoulder and lift the far arm, so the opponent's back is flat and they cannot turn in. | technique | ryan, danaher
+hg-pass-knee-slide | both | Slide the knee through half guard | hg-top-crossface-underhook, knee-cut | Bring the trapped knee to the mat across the opponent's hip and free the foot with your other foot. | technique | ryan
+hg-pass-tripod | both | Tripod to free the knee in half guard | hg-top-crossface-underhook | Lift the hips high on the head and toes to pull the knee out past the opponent's legs. | technique | danaher
+hg-pass-hip-switch | both | Hip switch pass from half guard | half-guard-top, underhook | Turn to face the legs, sit your hip beside the opponent's and work the trapped foot free with your hand or other leg. | technique
+hg-pass-to-mount | both | Pass half guard straight to mount | hg-pass-tripod, mount | Bring the freed knee across the belly instead of to the side, keeping the cross-face. | technique | ryan
+hg-pass-knee-shield | both | Pass the knee shield | half-guard-top, smash-pass | Push the shield down and across, or step over it, so your chest reaches the opponent's chest. | defense: knee-shield
+hg-pass-z-guard | both | Deal with a high Z-guard | hg-pass-knee-shield, long-step-pass | Back the hips out to take your weight off the shield, control the top knee and pass around or under it. | defense: z-guard
+hg-pass-back-step | both | Back-step out of half guard | half-guard-top, back-step | Step the free leg over and behind you to face the legs, and free the knee from the other side. | technique
+deep-half-def | both | Shut down deep half | half-guard-top, overhook | Win the underhook on the far arm, sit your hips back and free your leg, or step over the head. | defense: deep-half
+lockdown-def | both | Free the leg from the lockdown | half-guard-top, base | Stay heavy on the head, straighten and turn your trapped leg, and push the top hook off with your free foot. | defense: lockdown
+kimura-from-top-half | both | Kimura from top half guard | half-guard-top, kimura-trap | Take the figure-four on the near arm when it reaches for an underhook, and use it to pass or to finish. | technique | danaher
+arm-triangle-from-half | both | Arm triangle from top half guard | hg-top-crossface-underhook, arm-triangle | Push the near arm across the face from the cross-face, lock the head and arm, and pass to the far side to finish. | technique
+
+@chapter P-open | Passing the open guards
+vs-butterfly | both | Pass butterfly guard | passing-posture, body-lock-pass | Flatten the opponent with head and chest, kill a hook by stepping over it or pinning the knees, and pass around. | defense: butterfly-guard
+vs-seated-guard | both | Pass seated guard | passing-grips, snap-down | Push the opponent to their back or pull the head down, and pass as they change position. | defense: seated-guard
+vs-dlr | both | Pass de la Riva guard | dlr-hook-strip, knee-cut, leg-drag | Clear the hook and the far foot, then cut the knee through or drag the leg. | technique
+vs-rdlr | both | Pass reverse de la Riva guard | rdlr-def, knee-cut | Drive the knee in and cut across, or step around the hooking leg to the back side. | technique
+vs-slx | both | Pass from single-leg X | slx-def, back-step | Free the heel from the hip, turn the knee out and sit back over the top leg or step around. | technique
+vs-spider-lasso | gi | Pass spider and lasso guard | spider-lasso-def, toreando | Break one sleeve grip, pin that leg and pass to the side of the freed arm. | technique
+vs-collar-sleeve | gi | Pass collar-and-sleeve guard | gi-grip-breaks, passing-posture, leg-drag | Strip the collar grip, take the foot off the hip and pass on the collar side. | defense: collar-sleeve-guard
+vs-k-guard | both | Shut down K-guard | passing-posture, back-step | Turn the trapped knee out, keep your hips back and step the leg free before the opponent can roll under. | defense: k-guard
+vs-inversion | both | Pass an inverting guard | passing-lines, crossface | Follow the hips as the opponent inverts, pin them on their shoulders or step over to the far side. | defense: retention-inversion
+
+@chapter P-chain | Pass chains
+toreando-to-knee-cut | both | Chain the toreando and the knee cut | | When the opponent sits up or turns in to stop the toreando, step in and cut the knee across. | transition: toreando, knee-cut | ryan
+knee-cut-to-back-step | both | Chain the knee cut and the back step | long-step-pass | When the opponent wins the underhook against the knee cut, step back over to the other side. | transition: knee-cut, hg-pass-back-step
+knee-cut-to-leg-drag | both | Chain the knee cut and the leg drag | | When the opponent frames the knee cut away with the top leg, take that leg across. | transition: knee-cut, leg-drag
+toreando-to-leg-drag | both | Chain the toreando and the leg drag | | When the opponent pummels a leg back inside the toreando grips, drag that leg across your hip. | transition: toreando, leg-drag
+over-under-to-double-under | both | Chain the over-under and the stack | | Move the over arm under the leg, or back, as the opponent frames against one or the other. | transition: over-under-pass, double-under-pass
+body-lock-to-mount | both | Pass the body lock to mount | | Walk the hips over both knees instead of past one and settle on top. | transition: body-lock-pass, mount | ryan
+loose-to-tight | both | Change from a loose pass to a tight one | loose-vs-tight | Use a toreando to bring the knees together or the hips off line, then drop into a body lock or half guard pass. | transition: toreando, body-lock-pass | ryan
+headquarters-options | both | Choose a pass from headquarters by the opponent's frames | dilemma | Knee cut if the far side is open, long step or smash if the knee shield comes across, back-step if the underhook is lost. | transition: knee-cut, long-step-pass, smash-pass
+leg-drag-to-back | both | Take the back from the leg drag | | When the opponent turns away from the leg drag, follow the hips and put the hooks in. | transition: leg-drag, back-control
+knee-cut-to-darce | both | Catch a D'Arce from the knee cut | | When the opponent turns in with an underhook against the knee cut, thread the arm under it and across the neck. | transition: knee-cut, darce
+pass-to-turtle-attack | both | Follow a turning opponent from the pass to turtle | | When the opponent turns to the knees to avoid the pin, stay on the hips and take the top of turtle. | transition: toreando, turtle-top
+pass-to-leg-lock | nogi | Fall back from a pass to a leg lock | passing-lines | When the opponent's feet and hooks hold you off, sit back on a leg instead of forcing the pass. | transition: headquarters, cross-ashi | jones

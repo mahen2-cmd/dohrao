@@ -1,0 +1,53 @@
+# Half guard from the bottom: knee shield and Z-guard, underhook, deep half, lockdown, half butterfly, octopus.
+# Passing the half guard is in 07-passing.txt. Format: see 01-fundamentals.txt.
+
+@unit Half guard
+
+@chapter H-position | Position and survival
+half-guard | both | Hold half guard on your side | guard-concept, frames, elbow-knee | Trap one of the opponent's legs between yours while lying on your side, with frames or an underhook stopping them from flattening you. | position | giles
+hg-crossface-def | both | Stop the cross-face and the flattening in half guard | half-guard, crossface | Block the cross-facing arm at the biceps or with your hand by your ear, and keep your shoulder off the mat. | defense: hg-top-crossface-underhook
+hg-flat-recovery | both | Recover from flat half guard | hg-crossface-def, bridge, shrimp | When flattened under a cross-face and underhook, bridge to make room, bring the inside knee or elbow in, and get back to your side. | defense: hg-top-crossface-underhook
+hg-reguard | both | Recover full guard from half guard | half-guard, shrimp | Frame, shrimp the hips away and bring the trapped-side knee through to closed or open guard. | technique
+knee-shield | both | Hold the knee shield | half-guard | Put the shin of your top leg across the opponent's hip or belly as a frame that keeps their chest off you. | position
+z-guard | both | Hold the Z-guard | knee-shield, collar-tie | Raise the knee shield high into the chest or shoulder and add a collar tie or a frame on the far arm, so that the opponent carries your weight on their upper body. | position | jones
+hg-underhook | both | Win the underhook in half guard | half-guard, underhook, reverse-shrimp | Swim the top arm under the opponent's arm to their back and get your head low on their ribs, on your side. | technique | giles
+dogfight | both | Come up to the dogfight | hg-underhook, turn-to-knees | Use the underhook to rise to your knees beside the opponent, still holding their leg with yours, hip to hip. | position
+
+@chapter H-sweep | Sweeps and back takes
+hg-knee-lever | both | Knee lever sweep | hg-underhook, kuzushi | With the opponent's weight forward over you, flare your trapped-side knee outward to lift their leg and turn them over the side with no post. | technique | giles
+hg-old-school | both | Old school sweep | dogfight | From the underhook, reach for the far foot, come up to your knees and drive across the opponent to put them on their back. | technique
+hg-dogfight-knee-tap | both | Finish the dogfight with a knee tap | dogfight, knee-tap | From the dogfight, drive forward with the underhook and block the far knee to put the opponent down. | technique
+hg-wrestle-up-single | both | Wrestle up to a single leg from half guard | dogfight, single-leg-finishes | Come up on the trapped leg and finish it as a single-leg takedown. | technique | jones
+hg-back-take | both | Take the back from the half guard underhook | hg-underhook, back-control | Duck your head out behind the opponent's arm as they cross-face or lean, and climb onto the back. | technique | giles
+hg-roll-under | both | Roll-under sweep | hg-underhook, forward-roll | When the opponent overhooks and drives into your underhook, dive under them and roll them over you. | technique
+hg-kimura-sweep | both | Kimura sweep from half guard | half-guard, kimura-trap | Take a kimura grip on the arm that overhooks or posts, and use it to tip the opponent over your head or to the side. | technique
+hg-waiter-sweep | both | Waiter sweep | deep-half | From deep half, lift the opponent's far foot onto your palm like a tray and extend to tip them back. | technique
+hg-homer-sweep | both | Homer Simpson sweep | deep-half | From deep half, run on your side in a circle towards the opponent's back until they fall forward over their trapped leg. | technique
+hg-deep-half-back | both | Come out the back door from deep half | deep-half, back-control | Slip out behind the opponent's trapped leg to their back when they lean forward to stop the sweeps. | technique
+hg-plan-b | both | Hook the far leg and sweep (plan B) | hg-old-school | When the opponent whizzers hard against the old school sweep, hook their far leg with your arm and roll them the other way. | technique
+underhook-to-knee-lever | both | Chain the underhook get-up and the knee lever | | If the opponent drives into you to stop the get-up, sweep them the way they push; if they sit back, come up. | transition: dogfight, hg-knee-lever | giles
+knee-lever-to-back | both | Chain the knee lever and the back take | | When the opponent posts wide to stop the knee lever, their arm leaves your head free to duck out behind it. | transition: hg-knee-lever, hg-back-take | giles
+
+@chapter H-deep | Deep half, lockdown and half butterfly
+deep-half | both | Hold deep half guard | half-guard, reverse-shrimp | Get under the opponent's hips with their trapped leg on your shoulder and your head on their thigh, outside their arms. | position | giles
+deep-half-entry | both | Enter deep half guard | deep-half, knee-shield | Dive under from a knee shield or an underhook when the opponent's weight comes forward over you. | technique
+lockdown | both | Hold the lockdown | half-guard | Triangle your legs around the trapped leg and stretch it out to break the opponent's base. | position
+lockdown-whip-up | both | Whip up to the underhook from the lockdown | lockdown, hg-underhook | Stretch the leg, lift the opponent with double underhooks and come onto your side with one underhook as they land. | technique
+electric-chair | both | Electric chair sweep | lockdown-whip-up | From the lockdown, hook the opponent's free leg over your shoulder and split their legs to sweep or to attack the groin. | technique
+half-butterfly | both | Hold half butterfly guard | knee-shield, butterfly-guard | Put the instep of your top leg under the opponent's far thigh while still trapping the near leg. | position | giles
+half-butterfly-sweep | both | Sweep from half butterfly | half-butterfly, butterfly-sweep | Lift with the hook while pulling the upper body over the side where you hold the arm. | technique | giles
+half-butterfly-to-slx | both | Elevate from half butterfly into the legs | half-butterfly | Lift the opponent with the hook and swing under into single-leg X or a deeper leg entanglement. | transition: half-butterfly, slx | giles
+coyote-guard | both | Underhook the far leg from half guard | hg-underhook | From the underhook position, hug the far leg at the knee instead of the back to stop the whizzer and the back step. | technique
+
+@chapter H-z | Z-guard and octopus attacks
+zg-arm-drag | both | Arm drag from Z-guard | z-guard, cg-arm-drag-back | Pull the far arm across your knee shield and come up behind the shoulder. | technique | jones
+zg-shoulder-crunch | both | Shoulder crunch sweep from Z-guard | z-guard, overhook, sumi-gaeshi | Clamp the opponent's near shoulder with both arms, slip a hook in and throw them over your head or to the side. | technique | jones
+zg-kimura | both | Kimura from Z-guard | z-guard, kimura-trap | Take the figure-four on the near arm when it posts or reaches over the shield, and attack or sweep with it. | technique | jones
+choi-bar | both | Choi bar | z-guard, armbar | From a high knee shield with the near arm controlled across you, swing the other leg over the head and lock the elbow from underneath. | technique | jones
+zg-triangle | both | Triangle from Z-guard | z-guard, triangle-finish | When the opponent pushes the knee shield down and across, shoot that leg over the shoulder. | technique
+zg-to-legs | both | Enter the legs from Z-guard | z-guard | Kick the knee shield through between the opponent's legs when they stand or lean back, and take single-leg X or a cross ashi. | transition: z-guard, slx | jones
+zg-loop-choke | gi | Loop choke from the knee shield | knee-shield, loop-choke | Hold the cross collar from the knee shield and catch the head as the opponent drives in low. | technique
+octopus-guard | both | Hold the octopus guard | knee-shield, hip-heist | Sit up from half guard and reach your arm over and behind the opponent's back, your head outside their shoulder. | position | jones
+octopus-sweep | both | Sweep or take the back from octopus guard | octopus-guard, back-control | Pull the opponent forward with the arm over their back and come up on top, or climb onto the back when they resist. | technique | jones
+whizzer-vs-underhook | both | Answer the half guard underhook with a whizzer | overhook, base | From on top, overhook the underhooking arm, drive your hip down and keep your head on the far side so you cannot be swept or passed behind. | defense: hg-underhook
+darce-vs-underhook | both | Catch a D'Arce on the half guard underhook | darce, half-guard-top | Thread your arm under the underhooking arm and across the neck when the opponent's head is low. | defense: hg-underhook

@@ -69,7 +69,8 @@ export function skillsOf(id, graph, summary) {
       },
       joined: summary.joined,
       name: fold(n.name),
-      rest: fold(`${n.description} ${unit} ${chapter} ${n.section ?? ''} ${summary.name}`),
+      // A skill may name the teachers it is credited to (the jiu-jitsu graph does).
+      rest: fold(`${n.description} ${unit} ${chapter} ${n.section ?? ''} ${(n.instructors ?? []).join(' ')} ${summary.name}`),
     };
   });
 }

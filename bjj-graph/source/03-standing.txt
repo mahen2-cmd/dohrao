@@ -1,0 +1,72 @@
+# Standing: ties and setups, wrestling takedowns, judo throws, pulling guard, and their defenses.
+# Format: see 01-fundamentals.txt.
+
+@unit Standing
+
+@chapter T-setup | Ties and setups
+standing-position | both | Fight for position on the feet | stance, hand-fighting, head-position | Use stance, grips and head position to stay safe from attacks while setting up your own. | position
+gi-standing-grips | gi | Win the grip fight standing in the gi | standing-position, gi-collar-sleeve-grips, gi-grip-breaks | Take a collar and sleeve on your terms, and strip the opponent's strong grips before attacking. | technique
+snap-down | both | Snap down | collar-tie, kuzushi | Pull the head sharply to the mat from a collar tie when the opponent leans in, so their hands touch the floor. | technique | danaher
+arm-drag-standing | both | Arm drag standing | wrist-control, kuzushi | Pull an arm across the opponent's body by the wrist and triceps and step to the outside of it, towards their back. | technique
+duck-under | both | Duck under | collar-tie, level-change | Lift the opponent's elbow from a collar tie, drop your level and pass your head under the arm to come out behind. | technique
+slide-by | both | Slide by | collar-tie, underhook | Knock the opponent's arm across as they push in, and slide past it to their side or back. | technique
+two-on-one-attacks | both | Attack from the two-on-one | two-on-one, kuzushi | From the Russian tie, pull the opponent forward to reach a leg, or move behind the held arm. | technique
+standing-back-control | both | Control the back standing | body-lock, standing-position | Hold a body lock from behind with your head tight to the back and your hips close, following the opponent's steps. | position
+mat-return | both | Return a standing opponent to the mat from behind | standing-back-control | Lift and turn, trip a leg, or drag the opponent down to their hip from a rear body lock. | technique
+standing-back-def | both | Defend a rear body lock standing | hand-fighting, base | Lower the hips, fight the hands apart, and turn in or roll for a leg or a kimura grip before you are returned to the mat. | defense: standing-back-control
+
+@chapter T-wrestle | Wrestling takedowns
+double-leg | both | Double-leg takedown | penetration-step, head-position | Shoot in under the arms, hold both legs behind the knees with your head on the outside, and drive across the opponent. | technique
+blast-double | both | Blast double | double-leg | Run straight through the opponent from the shot with the shoulder in the hips, without dropping to a knee. | technique
+single-leg | both | Single-leg takedown | penetration-step, head-position | Take one leg with both arms, head on the inside against the chest, and stand up with the leg held between your knees. | technique
+single-leg-finishes | both | Finish the single leg | single-leg | Bring the opponent down by pulling the leg back and circling (running the pipe), by lifting the leg high and tripping the other, or by blocking the far knee. | technique
+high-crotch | both | High crotch | single-leg, level-change | Shoot with your head on the outside and your arm high between the legs, then lift or turn the corner. | technique
+ankle-pick | both | Ankle pick | collar-tie, level-change | Pull the head down over one foot from a collar tie and pick up that ankle as the weight lands on it. | technique
+knee-tap | both | Knee tap | underhook, kuzushi | Drive forward with an underhook and block the far knee with your free hand so the opponent falls over it. | technique
+body-lock-takedown | both | Take down from a body lock with a trip | body-lock, kuzushi | Lock the hands around the waist, pull the hips in, and hook a leg from the inside or the outside as you turn the opponent over it. | technique
+low-single | both | Low single | single-leg | Shoot to the ankle with your head outside the knee and drive the shin back. | technique
+collar-drag | both | Collar drag | collar-tie, kuzushi | Pull the opponent past you by the collar or the back of the neck while you step out of the way, to reach the legs or the back. | technique
+single-to-double | both | Switch from a single leg to a double | | When the opponent hops back and squares up on one leg, reach across for the far knee and drive. | transition: single-leg, double-leg
+snap-to-front-headlock | both | Go from a snap down to the front headlock | | As the hands hit the mat, cover the head with your chest and take the chin and an arm. | transition: snap-down, front-headlock
+arm-drag-to-back-standing | both | Take the back standing from an arm drag | | Follow the drag by stepping behind and locking the hands around the waist. | transition: arm-drag-standing, standing-back-control
+collar-drag-to-ankle-pick | both | Chain the collar drag and the ankle pick | | Threaten the drag, and when the opponent pulls back and steps in to recover, pick the near ankle. | transition: collar-drag, ankle-pick
+double-leg-def-sprawl | both | Defend the double leg with a sprawl and cross-face | sprawl, crossface | Throw the hips back onto the opponent's shoulders, turn their head with a cross-face and circle behind. | defense: double-leg
+shot-def-hands | both | Stop a shot with the hands and head | stance, hand-fighting | Block the shoulders or the head with the hands and lower your level before the opponent reaches your legs. | defense: double-leg, single-leg
+single-leg-def-whizzer | both | Defend the single leg with a whizzer | overhook, sprawl | Overhook the arm that holds your leg, drive the hip down and push the head away to break the lock. | defense: single-leg
+single-leg-def-limp-leg | both | Free the leg from a single leg | single-leg-def-whizzer | Turn the knee out, point the toes and kick the leg straight down through the opponent's hands. | defense: single-leg
+kimura-vs-single-leg | both | Counter the single leg with a kimura | kimura-trap | Take a kimura grip on the arm that holds your leg and use it to roll the opponent over or to turn behind them. | defense: single-leg
+guillotine-vs-shot | both | Catch a guillotine against a shot | guillotine-high-elbow | Wrap the neck as the opponent shoots with their head low or on the outside, and finish standing or by sitting to guard. | defense: double-leg
+takedown-to-pass | both | Land past the legs from a takedown | double-leg, side-control | Finish a takedown already clear of the opponent's knees, so that you start in a pin rather than in a guard. | technique
+
+@chapter T-judo | Throws and trips
+osoto-gari | both | Major outer reap (osoto gari) | kuzushi, collar-tie | Push the opponent's weight onto one heel and sweep that leg away from behind with your own. | technique
+ouchi-gari | both | Major inner reap (ouchi gari) | kuzushi, underhook | Hook the inside of the opponent's far leg from between their legs and drive them backwards over it. | technique
+kouchi-gari | both | Minor inner reap (kouchi gari) | kuzushi | Sweep the inside of the near heel forward as the opponent steps or shifts weight onto it. | technique
+kosoto-gari | both | Minor outer reap (kosoto gari) | kuzushi | Hook or sweep the outside of the near heel while pushing the opponent back over it. | technique
+foot-sweep | both | Foot sweep (de ashi barai) | kuzushi | Sweep a foot sideways at the moment it is about to take weight. | technique
+hip-throw | both | Hip throw (o goshi) | underhook, kuzushi | Turn in with your hips below and across the opponent's, an arm around the waist, and lift them over. | technique
+seoi-nage | both | Shoulder throw (seoi nage) | kuzushi, level-change | Turn in under the opponent's arm with your back to their chest and load them over your shoulder. | technique
+uchi-mata | both | Inner thigh throw (uchi mata) | hip-throw, overhook | Turn in and lift the opponent's inner thigh with the back of your leg while pulling them forward over it. | technique | danaher
+harai-goshi | both | Sweeping hip throw (harai goshi) | hip-throw | Turn in and sweep both of the opponent's legs away with your outstretched leg. | technique
+tai-otoshi | gi | Body drop (tai otoshi) | gi-standing-grips, kuzushi | Turn in, block the opponent's far ankle with your extended leg and pull them over it with the hands. | technique
+tomoe-nage | both | Circle throw (tomoe nage) | kuzushi, breakfall | Sit under the opponent with a foot on their hip and throw them over your head. | technique
+sumi-gaeshi | both | Corner throw (sumi gaeshi) | overhook, breakfall | Fall back under the opponent and lift them over with an instep hooked inside the thigh. | technique
+drop-seoi | gi | Drop shoulder throw | seoi-nage, gi-standing-grips | Enter the shoulder throw by dropping to both knees under the opponent. | technique
+ouchi-to-uchi-mata | both | Chain the inner reap and the inner thigh throw | | Attack one, and as the opponent steps away from it, enter the other on the leg they have loaded. | transition: ouchi-gari, uchi-mata
+kouchi-to-seoi | both | Chain the minor inner reap and the shoulder throw | | Use the reap to make the opponent step and lean forward, then turn in under them. | transition: kouchi-gari, seoi-nage
+throw-def-hips | both | Defend a throw with the hips and grips | base, hand-fighting | Lower the hips, block the opponent's hip with your hand, and break the grip they pull with before they can turn in. | defense: hip-throw, seoi-nage, uchi-mata, harai-goshi
+trip-def | both | Defend a trip or reap | base | Step the attacked leg back out of reach and square your weight over both feet. | defense: osoto-gari, ouchi-gari, kouchi-gari, kosoto-gari
+uchi-mata-def-counter | both | Counter the inner thigh throw | throw-def-hips | Let the lifting leg swing past by pulling your own leg out of the way, and turn the opponent over as they overbalance. | defense: uchi-mata
+
+@chapter T-pull | Pulling guard
+guard-pull | both | Pull guard | guard-concept, breakfall, connection | Sit to a guard with grips already made, putting a foot on the hip and breaking the opponent's posture as you go down. | technique
+guard-pull-closed | both | Pull closed guard | guard-pull, closed-guard | Step on the hip, sit, and swing the legs around the waist with the opponent's posture already broken. | technique
+guard-pull-open-gi | gi | Pull to a collar-and-sleeve or de la Riva guard | guard-pull, collar-sleeve-guard, dlr | Sit from collar and sleeve grips straight into an open guard that is already attacking. | technique | musumeci
+guard-pull-seated | nogi | Sit to seated guard | guard-pull, seated-guard | Sit down out of range without grips and begin from seated guard with the hands and shins in front. | technique
+guard-pull-to-slx | both | Pull straight into single-leg X | guard-pull, slx | Sit under the opponent's lead leg and take it between your legs as you land, ready to sweep or attack the leg. | technique
+guard-pull-to-sweep | both | Sweep straight from the guard pull | guard-pull, kuzushi | Time the pull so the opponent is already falling over a blocked ankle or knee when you reach the mat. | technique
+double-guard-pull | gi | Come up from a double guard pull | guard-pull, technical-standup | When both players sit, win the top by coming up first with grips on the legs, or attack the legs from the seat. | technique | musumeci
+imanari-roll | nogi | Imanari roll | inversion, cross-ashi | Roll under a standing opponent from the feet, catching a leg and landing in a leg entanglement. | technique
+flying-armbar | both | Flying armbar and triangle | armbar, triangle, guard-pull-closed | Jump the legs up around a standing opponent's shoulder and neck from grips and land in the lock. | technique
+guard-pull-def | both | Punish a guard pull | combat-base, takedown-to-pass | Step back out of the foot on the hip and move past the legs as the opponent sits, before the guard is formed. | defense: guard-pull
+failed-shot-to-guard | both | Sit to guard from a stopped shot | | When a single leg is stuffed, keep hold of the leg and sit under it into a guard instead of staying under the sprawl. | transition: single-leg, slx

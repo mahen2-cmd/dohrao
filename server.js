@@ -78,7 +78,7 @@ const TYPES = {
 };
 
 /** The knowledge graphs' pages and data; the rest of each folder (sources, scripts) is not served. */
-const GRAPH_DIRS = ['physics-graph', 'calculus-graph', 'probability-graph', 'knowledge-graph', 'portuguese-graph', 'electrodynamics-graph', 'robotics-graph'];
+const GRAPH_DIRS = ['physics-graph', 'calculus-graph', 'probability-graph', 'knowledge-graph', 'portuguese-graph', 'electrodynamics-graph', 'robotics-graph', 'bjj-graph'];
 const GRAPH_FILES = GRAPH_DIRS.flatMap((dir) => ['index.html', 'graph-data.js', 'graph.json'].map((name) => join(dir, name)));
 
 const exists = (file) => access(file).then(() => true, () => false);
@@ -232,7 +232,7 @@ async function appFiles(root) {
 async function staticFile(path, req, res) {
   if (path === '/') path = '/index.html';
   // The knowledge graphs: pages of their own beside the app, at physics-graph/,
-  // calculus-graph/, probability-graph/, knowledge-graph/ (the subjects joined), portuguese-graph/, electrodynamics-graph/ and robotics-graph/. Each page addresses its script relative to itself, so the folder's
+  // calculus-graph/, probability-graph/, knowledge-graph/ (the subjects joined), portuguese-graph/, electrodynamics-graph/, robotics-graph/ and bjj-graph/. Each page addresses its script relative to itself, so the folder's
   // address must end in a slash.
   for (const dir of GRAPH_DIRS) {
     if (path === `/${dir}`) return res.writeHead(301, { Location: `${dir}/` }).end();
