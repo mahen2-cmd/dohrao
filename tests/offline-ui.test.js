@@ -94,3 +94,43 @@ test('a reload no longer safe once the copy is written is left for the next safe
   assert.equal(await waiting, false);
   assert.equal(reloaded, 0);
 });
+
+const quiet = { hidden: false, dialogOpen: false, menuOpen: false, typing: false, held: false, answering: false };
+
+test('looking for changes made elsewhere waits while it could interrupt someone', async () => {
+  const { mayCheck } = await import('../js/offline.js');
+  assert.equal(mayCheck(quiet), true);
+  for (const busy of Object.keys(quiet)) assert.equal(mayCheck({ ...quiet, [busy]: true }), false, busy);
+});
+
+test('the server is looked at every so often, but only when it may be', async (t) => {
+  const { CHECK_EVERY, keepChecking } = await import('../js/offline.js');
+  assert.equal(CHECK_EVERY, 10_000);
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  let checks = 0;
+  let may = true;
+  const look = keepChecking({ may: () => may, check: () => checks++ });
+  assert.equal(checks, 0);
+  t.mock.timers.tick(CHECK_EVERY);
+  assert.equal(checks, 1);
+  t.mock.timers.tick(CHECK_EVERY * 2);
+  assert.equal(checks, 3);
+  may = false;
+  t.mock.timers.tick(CHECK_EVERY * 5);
+  look();
+  assert.equal(checks, 3);
+  // Coming back to the window looks at once, without waiting for the next turn.
+  may = true;
+  look();
+  assert.equal(checks, 4);
+});
+
+test('a card on screen counts as answered elsewhere once its schedule has moved', async () => {
+  const { movedElsewhere } = await import('../js/offline.js');
+  const card = { id: 'c1', front: 'um', reps: 2, due: 100, state: 2 };
+  assert.equal(movedElsewhere(card, { ...card, front: 'uma' }), false);
+  assert.equal(movedElsewhere(card, { ...card, reps: 3, due: 900 }), true);
+  assert.equal(movedElsewhere(card, { ...card, due: 900 }), true);
+  assert.equal(movedElsewhere(null, card), false);
+  assert.equal(movedElsewhere(card, null), false);
+});

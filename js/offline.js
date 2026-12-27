@@ -71,3 +71,30 @@ export async function reloadAfter(written, { safe, reload, ms = COPY_WAIT }) {
   reload();
   return true;
 }
+
+/** How often an open page looks for changes made on another device. */
+export const CHECK_EVERY = 10_000;
+
+/**
+ * Whether the page may look for changes now: only in view, and never while the redraw they bring
+ * could interrupt someone, with a dialog or menu open, a field being typed in, a pointer held down
+ * or dragging, or a card's answer on screen.
+ */
+export function mayCheck({ hidden, dialogOpen, menuOpen, typing, held, answering }) {
+  return !(hidden || dialogOpen || menuOpen || typing || held || answering);
+}
+
+/** Run `check` every CHECK_EVERY when it `may()`. Returns what looks at once, on the same terms. */
+export function keepChecking({ may, check }) {
+  const look = () => {
+    if (may()) check();
+  };
+  setInterval(look, CHECK_EVERY);
+  return look;
+}
+
+/** Whether a card's schedule differs between `before` and `after`, as when answered on another device. */
+export function movedElsewhere(before, after) {
+  if (!before || !after) return false;
+  return ['reps', 'due', 'state'].some((key) => before[key] !== after[key]);
+}

@@ -17,7 +17,7 @@ import { pileSeries } from './pile.js';
 import { recentStudy, rightShare } from './progress.js';
 import { currentEndpoint, pushState, registerWorker, subscribe, unsubscribe, workerVersion } from './push.js';
 import { DEFAULT_MINUTE } from './reminders.js';
-import { IOS_HINT, NEEDS_CONNECTION, chipText, isNetworkError, reloadAfter, safeToReload, shouldRetryFirstAnswers } from './offline.js';
+import { IOS_HINT, NEEDS_CONNECTION, chipText, isEditing, isNetworkError, keepChecking, mayCheck, movedElsewhere, reloadAfter, safeToReload, shouldRetryFirstAnswers } from './offline.js';
 import { mediaNames, mediaUrl, prefetch } from './offline-media.js';
 import { audioStatus, downloadAudio, ttsUrl } from './audio-download.js';
 import { deckClips, hasSpeech, heardOnly, sideSpeech, speaksSide, urduShown } from './speech-parts.js';
@@ -4523,8 +4523,14 @@ function renderStudy(deck) {
   }
 }
 
-/** Whether an answer is being typed on the study screen right now. */
-const typingAnswer = () => route().view === 'study' && document.activeElement?.classList.contains('typed-answer');
+/**
+ * Whether an answer is being typed on the study screen right now. A desktop's box has the keyboard
+ * from the start and keeps it across a redraw, so while it is empty nothing is being typed.
+ */
+const typingAnswer = () => {
+  const box = document.activeElement;
+  return route().view === 'study' && !!box?.classList.contains('typed-answer') && (isPhone() || box.value !== '');
+};
 
 /** The answer box of a typed card, with the accent letters under it. Enter checks. */
 function answerBox(expected) {
@@ -7027,8 +7033,68 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   if (reloadWhenSafe()) return;
   if (!document.querySelector('dialog[open]') && route().view !== 'study') render();
-  if (!document.querySelector('dialog[open]')) store.refresh();
+  if (!document.querySelector('dialog[open]')) takeChanges();
 });
+
+// Whether a pointer is held down or something is being dragged: a redraw would drop it. A native drag
+// ends the pointer's events with a pointercancel, so the two are kept apart; and a drop whose row is
+// redrawn away sends no dragend, so the drop itself ends it too.
+let pointerHeld = false;
+let dragging = false;
+for (const [type, set] of Object.entries({
+  pointerdown: () => { pointerHeld = true; dragging = false; },
+  pointerup: () => { pointerHeld = false; },
+  pointercancel: () => { pointerHeld = false; },
+  dragstart: () => { dragging = true; },
+  dragend: () => { dragging = false; },
+  drop: () => { dragging = false; },
+})) window.addEventListener(type, set, { passive: true, capture: true });
+
+/** Whether a field outside a dialog is being typed in; a ticked box keeps the focus but takes no typing. */
+function typingNow() {
+  const el = document.activeElement;
+  if (el?.classList.contains('typed-answer')) return typingAnswer();
+  return isEditing(el) && !['checkbox', 'radio'].includes(el.type) && !el.closest('dialog');
+}
+
+const menuOpen = () => !!document.querySelector('details.menu[open]');
+
+/** Whether redrawing the page now would interrupt someone. */
+const redrawInterrupts = () => typingNow() || menuOpen() || pointerHeld || dragging;
+
+// Set when a change that came in is not drawn yet, as it would have interrupted.
+let drawLater = false;
+
+/** Take what another device changed. A card on the study screen that was answered there gives way to the next. */
+async function takeChanges() {
+  if (drawLater && !redrawInterrupts()) {
+    drawLater = false;
+    render();
+  }
+  const shown = session.cardId && { ...store.card(session.cardId) };
+  if (!(await store.refresh())) return;
+  if (!shown || route().view !== 'study' || session.cardId !== shown.id || session.revealed || session.typed) return;
+  if (!movedElsewhere(shown, store.card(shown.id))) return;
+  session.cardId = null;
+  if (redrawInterrupts()) drawLater = true;
+  else render();
+}
+
+// Changes made here are sent at once; those made on another device are looked for while the page is
+// in view, and as its window is clicked back into, which is no visibility change.
+const lookForChanges = keepChecking({
+  may: () =>
+    mayCheck({
+      hidden: document.hidden,
+      dialogOpen: !!document.querySelector('dialog[open]'),
+      menuOpen: menuOpen(),
+      typing: typingNow(),
+      held: pointerHeld || dragging,
+      answering: (route().view === 'study' && session.revealed) || (route().view === 'practice' && practice.revealed),
+    }),
+  check: takeChanges,
+});
+window.addEventListener('focus', lookForChanges);
 
 // Pictures asked for in this page's life. One that failed is dropped from here, so the next pass
 // tries it again.
@@ -7092,9 +7158,10 @@ try {
   if (signedIn) account = loaded.user ?? (loaded.fromCopy ? null : (await api.me().catch(() => null))?.user) ?? {};
   store.onStorageChange((message) => {
     fetchPictures();
-    // A redraw while someone types an answer would swap the box under them, closing a phone's
-    // keyboard or cutting a word being composed. The next check or answer draws the change.
-    if (!typingAnswer()) render();
+    // A redraw while someone types would swap the box under them, closing a phone's keyboard or
+    // cutting a word being composed. The next check or answer draws the change.
+    drawLater = !store.storageInfo().signedOut && redrawInterrupts();
+    if (!drawLater) render();
     if (message) toast(message);
   });
   applyTheme();
