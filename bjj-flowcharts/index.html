@@ -102,7 +102,8 @@ ol.path, ul.list { list-style: none; margin: 0; padding: 0; }
 .xlink:hover { background: var(--wash); }
 .xlinks { list-style: none; margin: 0; padding: 0; }
 .xlinks a { display: grid; grid-template-columns: 26px 1fr; gap: 0 8px; padding: 7px 8px; border-radius: 8px; font-size: 13.5px; line-height: 1.3; color: var(--ink); text-decoration: none; }
-.xlinks a:hover { background: var(--wash); }
+.xlinks a:hover, .xlinks .watch:hover { background: var(--wash); }
+.xlinks .watch { display: grid; grid-template-columns: 26px 1fr; gap: 0 8px; width: 100%; padding: 7px 8px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 13.5px; line-height: 1.3; color: var(--ink); text-align: left; cursor: pointer; }
 .xlinks .arrow { text-align: center; color: var(--link); font-weight: 600; }
 .xlinks small { display: block; color: var(--link); font-size: 11.5px; }
 .chap { font-size: 11.5px; color: var(--muted); padding: 10px 8px 3px; display: flex; gap: 7px; align-items: center; }
@@ -538,7 +539,7 @@ function setCourse(c, opts) {
   legend.innerHTML = c.stages.map((s, i) => '<button data-u="' + i + '" style="--c:var(--s-' + (i % COLORS) + ')" title="Jump to ' + esc(s.name) + '"><span class="dot"></span>' + esc(s.name) + '</button>').join('');
   legend.scrollLeft = 0;
   if (opts.keep) return;
-  history.replaceState(null, '', '#' + c.id);
+  address(c.id);
   renderPanel(); updateBanner(); fitReadable(0);
 }
 function select(n, opts) {
@@ -547,7 +548,7 @@ function select(n, opts) {
   sel = n; anc = closure(n, 'parents'); desc = closure(n, 'children'); kids = new Set(n.children);
   if (isolate) setLayout(computeLayout(route()));
   renderPanel(); openSheet(true); updateBanner();
-  history.replaceState(null, '', '#' + n.id);
+  address(n.id);
   if (isolate) fitReadable();
   else if (opts.pan === 'gentle') { // only move if the step is off screen or hidden behind the sheet
     const p = layout.pos.get(n), ins = insets(), sx = p.x * view.k + view.x, sy = p.y * view.k + view.y;
@@ -558,7 +559,7 @@ function select(n, opts) {
 function clearSel() {
   const was = sel, alone = isolate; forget();
   if (alone) { setLayout(fullLayout); if (was) centerOn(was, 0.62, 0); }
-  history.replaceState(null, '', '#' + course.id);
+  address(course.id);
   renderPanel(); updateBanner(); dirty = true;
 }
 function setIsolate(on) {
@@ -576,8 +577,22 @@ document.getElementById('bannerBtn').onclick = () => setIsolate(false);
 picker.addEventListener('change', () => { setCourse(courseById.get(picker.value)); if (!phone.matches) openSheet(true); picker.blur(); });
 
 // ---------------------------------------------------------------- panel
+// Shown inside an app that has the courses' videos (it sets courseCharts on its window), a step
+// offers the moments that teach it: HOST.videos(course id) names that course's videos, or is null
+// when the app does not have the course; HOST.play(course id, video, seconds, title) plays one.
+const HOST = (() => { try { return (window.parent !== window && window.parent.courseCharts) || null; } catch (e) { return null; } })();
+const videosOf = c => (HOST && HOST.videos(c.id)) || null;
+const clock = t => (t >= 3600 ? Math.floor(t / 3600) + ':' + String(Math.floor(t % 3600 / 60)).padStart(2, '0') : Math.floor(t / 60)) + ':' + String(t % 60).padStart(2, '0');
+// The host keeps the address (this page has none of its own there); alone, the page keeps it.
+const address = id => { if (HOST) HOST.address(id); else history.replaceState(null, '', '#' + id); };
+function watchHtml(n) {
+  const names = n.video && videosOf(n.course); if (!names) return '';
+  const list = n.video.filter(m => names[m.v - 1]);
+  return list.length ? '<h3>Watch it <em>' + list.length + '</em></h3><ul class="xlinks">' + list.map(m =>
+    '<li><button class="watch" data-v="' + m.v + '" data-t="' + m.t + '"><span class="arrow">\u25B6</span><span>Video ' + m.v + ' at ' + clock(m.t) + '<small>' + esc(names[m.v - 1]) + '</small></span></button></li>').join('') + '</ul>' : '';
+}
 // Where a step is taught as a skill of the jiu-jitsu knowledge graph: its address there.
-const relatedHref = r => G.related[r.graph].page + '#' + encodeURIComponent(r.id);
+const relatedHref = r => (HOST ? 'https://dohrao.app/' + G.related[r.graph].page.replace(/^\.\.\//, '') : G.related[r.graph].page) + '#' + encodeURIComponent(r.id);
 function stepRow(n, cls) {
   return '<li><button class="skill ' + (cls || '') + '" data-id="' + esc(n.id) + '" style="--c:' + colorVar(n) + '">' +
     '<span class="n blank"><span class="dot"></span></span>' +
@@ -585,6 +600,7 @@ function stepRow(n, cls) {
 }
 const rows = (title, list, note) => list.length ? '<h3>' + title + ' <em>' + (note || list.length) + '</em></h3><ul class="list">' + list.slice().sort((a, b) => a.i - b.i).map(n => stepRow(n)).join('') + '</ul>' : '';
 const BASIS = {
+  videos: 'Written from chapter-by-chapter summaries of the course\u2019s own videos, so it follows what the course teaches; the summaries were made by machine from the spoken words, so a detail may be off.',
   outline: 'Written from the course\u2019s published chapter list and general knowledge of jiu-jitsu, not from watching it. The course may arrange or teach things differently.',
   general: 'No chapter list was published for this course, so this chart is inferred from its title and general knowledge of the subject. Treat it as a guide to the topic, not to the course.',
 };
@@ -600,8 +616,9 @@ function renderPanel() {
   h += '<div class="stats"><div><b>' + anc.size + '</b>steps can lead here</div><div><b>' + n.children.length + '</b>' + (n.children.length === 1 ? 'thing' : 'things') + ' can follow</div><div><b>' + ends.length + '</b>ways it can end</div></div>';
   h += '<div class="actions">' + (anc.size + desc.size ? '<button class="btn primary" id="aIso">' + (isolate ? 'Show whole chart' : 'Show only these routes') + '</button>' : '') +
     (anc.size + desc.size && !isolate ? '<button class="btn" id="aFit">Zoom to routes</button>' : '') + '<button class="btn" id="aClose">Close</button></div>';
+  h += watchHtml(n);
   if (n.related) h += '<h3>Learn it in the jiu-jitsu map <em>' + n.related.length + '</em></h3><ul class="xlinks">' + n.related.map(r =>
-    '<li><a href="' + relatedHref(r) + '"><span class="arrow">\u2197</span><span>' + esc(r.name) + '<small>Opens the jiu-jitsu knowledge graph</small></span></a></li>').join('') + '</ul>';
+    '<li><a href="' + relatedHref(r) + '"' + (HOST ? ' target="_blank" rel="noopener"' : '') + '><span class="arrow">\u2197</span><span>' + esc(r.name) + '<small>Opens the jiu-jitsu knowledge graph</small></span></a></li>').join('') + '</ul>';
   if (!n.parents.length) h += '<p class="hint">' + (n.kind === 'concept' ? 'A principle the steps after it rest on.' : 'The flow begins here.') + '</p>';
   h += rows('Comes from', n.parents);
   const theirs = n.children.length && n.children.every(c => c.kind === 'decision');
@@ -640,6 +657,7 @@ function introHtml() {
 body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.id) { select(byId.get(b.dataset.id)); return; }
+  if (b.classList.contains('watch')) { if (sel) HOST.play(sel.course.id, +b.dataset.v, +b.dataset.t, sel.name); if (phone.matches) openSheet(false); return; }
   if (b.dataset.course) { setCourse(courseById.get(b.dataset.course)); if (phone.matches) openSheet(false); return; }
   if (b.id === 'aIso') setIsolate(!isolate);
   else if (b.id === 'aFit') { const [x0, y0, x1, y1] = boxOf(route()); fitBox(x0, y0, x1, y1, 0.9); if (phone.matches) openSheet(false); }
@@ -689,7 +707,7 @@ document.addEventListener('keydown', e => {
 
 // ---------------------------------------------------------------- picker, legend + start
 document.getElementById('counts').textContent = courses.length + ' courses \u00b7 ' + nodes.length + ' steps';
-picker.innerHTML = G.units.map(u => '<optgroup label="' + esc(u.teacher + ': ' + u.name) + '">' + courses.filter(c => c.unit === u.id).map(c => '<option value="' + esc(c.id) + '">' + esc(c.title) + '</option>').join('') + '</optgroup>').join('');
+picker.innerHTML = G.units.map(u => '<optgroup label="' + esc(u.teacher + ': ' + u.name) + '">' + courses.filter(c => c.unit === u.id).map(c => '<option value="' + esc(c.id) + '">' + (videosOf(c) ? '\u25B6 ' : '') + esc(c.title) + '</option>').join('') + '</optgroup>').join('');
 legend.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const list = layout.list.filter(n => n.s === +b.dataset.u); if (!list.length) return;
@@ -698,7 +716,7 @@ legend.addEventListener('click', e => {
 
 // The address names a course, or one step of one.
 function openAddress() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  const id = HOST ? HOST.start() : decodeURIComponent(location.hash.slice(1));
   if (byId.has(id)) { if (byId.get(id) !== sel) select(byId.get(id)); }
   else if (courseById.has(id)) { if (courseById.get(id) !== course || sel) setCourse(courseById.get(id)); }
   else if (!course) setCourse(courses[0]);

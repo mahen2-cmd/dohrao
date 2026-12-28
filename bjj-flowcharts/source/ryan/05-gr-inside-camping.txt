@@ -5,64 +5,83 @@
 @year 2025
 @volumes 8
 @url https://bjjfanatics.com/products/systematically-attacking-the-guard-3-0-inside-camping-by-gordon-ryan
-@basis outline
-@summary Inside camping means settling with one leg between theirs, their bottom foot trapped under you, and staying there in balance until the knees are beaten. You enter from seated or supine guard, camp with the head high while there is room, drop to a low head camp when shoulder posts or a locked low knee shield demand it, and leave only for a pin, a leg ride or a better camp.
+@basis videos
+@summary Inside camping sets your body weight on their frames from a split squat with their bottom foot trapped, and waits. You camp high headed against short frames and low headed against long ones, kill hooks, underhooks and knee levers, and when a knee overextends or knee and elbow come apart you beat the top knee, then the bottom knee, into a pin, a leg ride, outside camping or chest to chest half guard.
 
 @stage enter | Entering the camp
-why-camp | concept | Stay close and let them tire, do not race | | Camping swaps speed for position: you hold a stable spot inside their legs where they must work and you need not. It suits older and less athletic passers because nothing depends on outrunning the guard. | see: loose-vs-tight
-vs-seated | start | They sit up in seated guard | | Seated, hands out to fight yours, feet on the mat. | see: vs-seated-guard
-vs-supine | start | They lie back in supine guard | | On their back with the feet between you. | see: vs-supine-guard
-hand-fight-step | technique | Hand fight, then step inside | why-camp, vs-seated | Clear or tie up the hands so they cannot grab the leg, and step your lead foot between their legs. | see: inside-position
-if-same-side | decision | If your foot lands at the hamstring straight ahead | hand-fight-step | Your lead foot is under the leg directly in front of it (straight hamstring). |
-if-cross-side | decision | If your foot lands at the far hamstring | hand-fight-step | Your lead foot has crossed to the other leg (cross hamstring). |
-straight-to-camp | technique | Drive the knee forward and sit them back | if-same-side | Push in behind the knee so they fall to the hip on that side, and lower yourself over the bottom leg. |
-cross-to-camp | technique | Knock the knee across and settle on the bottom leg | if-cross-side | Turn their knees to one side with your shin, so the leg you stepped to becomes the bottom leg under you. |
-trap-ankle | technique | Trap an ankle and step over it | vs-supine | Pin one foot to the mat with a hand or shin and step so that leg is underneath you. |
-toreando-in | technique | Toreando, then step back inside | vs-supine | Throw the legs aside; as they turn to face you the knees open, and your foot goes between them. | see: toreando, loose-to-tight
-step-in | technique | Crossover, crescent or high step inside | vs-supine | Three ways to bring a leg past their feet: cross it in front of your other leg, swing it in an arc around the foot, or lift it high over the shin. |
+carry-weight | concept | Set up camp on their frames and let them tire | | A control-based system that runs on time, not speed: they carry your weight on their frames until they overextend. It suits long matches and less athletic passers. | at: 1@0:08, 8@21:01, 8@57:55; see: loose-vs-tight
+frame-distance | concept | Choose head height by the distance of their frames | carry-weight | Short-range frames call for the high head camp; long-range frames such as double shoulder posts call for the low head camp. Moving between them keeps your weight on them the whole time. | at: 1@8:24, 7@16:49, 6@0:08
+vs-seated | start | They sit up in seated guard | | You are standing over a seated opponent and want a leg inside quickly. | at: 2@0:09; see: vs-seated-guard
+vs-supine | start | They lie back in supine guard | | On their back with their feet toward you. The setups differ from those against a seated player. | at: 1@25:45; see: vs-supine-guard
+vs-ankle-grip | start | They hold your ankle in a de la Riva guard | | Outside or reverse de la Riva with a grip on your ankle. | at: 3@0:09, 2@8:24
+hand-fight | technique | Hand fight and fake until a leg gets inside | vs-seated | Strip and re-grip constantly: ankles, wrist, wrist and elbow, shoulder posts, head pulls, faking with the lead leg so they cannot tell which side you will step to. | at: 2@0:39; see: inside-position
+straight-step | technique | Step to the straight hamstring first | hand-fight | Stepping straight ahead keeps their hip pinned and stops an immediate wrestle up or takedown. | at: 2@1:40
+cross-step | technique | From a cross hamstring step, flatten them first | hand-fight | A seated player can wrap this leg and bump you forward. Lift the ankle and push the shoulder to put them from butt to back, cover the hip with your knee, then shuffle across. | at: 2@6:48, 2@1:40
+step-in | technique | Toreando, crossover, crescent or high step in | vs-supine | The crossover step works when you are on the centerline, the crescent step from further out to the side, and the high step passes the legs. | at: 2@14:43, 2@8:24; see: toreando
+if-grab-ankle | decision | If they catch your ankle or pinch their legs | step-in | The loose pass stalls because they control your ankle. That is the cue to engage on your terms. | at: 2@8:24, 2@14:43
+strip-grip | technique | Drop to a split squat and strip the grip | if-grab-ankle, vs-ankle-grip | Whenever an ankle is held, strip the grip and walk, or sprawl, straight into camping. | at: 2@8:24, 3@0:09
+split-squat | position | Split squat with a leg inside | straight-step, cross-step, strip-grip | The doorway to both camps: one leg between theirs, them flat on their back. | at: 1@25:45, 2@6:48; see: split-squat-position
+if-short-frames | decision | If they frame at short range | frame-distance, split-squat | A knee shield and a cross shoulder post held close to their body. | at: 1@8:24
+if-long-frames | decision | If they push you away with long frames | frame-distance, split-squat | Double shoulder posts or extended arms hold you at a distance. | at: 1@8:24, 6@0:08
+hybrid | technique | Sit in a hybrid camp against mid-range frames | frame-distance, split-squat | Lower your head but keep the body sprawled as in the high camp, bottom knee extended to block a butterfly hook, and float between the three positions. | at: 7@18:17; back: split-squat
 
 @stage high | High head inside camping
-high-camp | position | High head inside camp | straight-to-camp, cross-to-camp, trap-ankle, toreando-in, step-in | Head up, chest tall, one leg between theirs with their bottom foot trapped. Three connections hold it: your shin or knee on the bottom leg, a hand on the top knee and a hand on the shoulder or head. | see: headquarters, split-squat-position
-balance | concept | Stay balanced and crowd the hips | high-camp | Keep your hips over your feet and close to theirs. If you lean on them a push or pull tips you; if you drift back the foot escapes. | see: passing-posture
-if-foot-escaping | decision | If the bottom foot starts to slip out | balance | They pull the trapped leg toward their chest to recover a full guard. |
-retrap-foot | technique | Step back over the foot and re-pinch | if-foot-escaping | Follow the leg with your hips and close your knees around the shin again before the knee clears. | back: high-camp
-if-top-knee | decision | If the top knee blocks you | balance | Their upper knee points into your chest or hip like a knee shield. |
-beat-top-knee | technique | Push the top knee down and across | if-top-knee | Use a V grip on the knee, or pull the far shoulder toward you so the knee loses its line, and bring your hip over the thigh. |
-if-bottom-knee | decision | If the bottom knee comes up inside | balance | The knee of the trapped leg rises between you, sometimes very high toward your chest. |
-beat-bottom-knee | technique | Pin the bottom knee with your shin | if-bottom-knee | Drive your knee over theirs to flatten it back to the mat. Against a very high knee, step around it rather than push straight into it. | see: leg-pin-pass
-if-knee-lever | decision | If they knee lever to off-balance you | high-camp | They lift your trapped-side foot with their legs while pulling you over. | see: hg-knee-lever
-stop-lever | technique | Widen your base and change body position | if-knee-lever | Post the free leg out, drop your hip back onto the bottom leg and move to the second stance, turned more side-on. | back: high-camp
-convert | technique | Convert to another camp | beat-top-knee, beat-bottom-knee | If the pass is not clean, move to outside camping beside the hip, to a cross thigh pin with your shin over the leg, or to half guard, and return inside when it reopens. | back: high-camp
-
-@stage answers | Hooks, extended legs and shields
-if-butterfly-hook | decision | If they insert a butterfly hook | high-camp | The top shin hooks under your thigh. | see: half-butterfly
-kill-hook | technique | Kill the hook with a V grip or false grip | if-butterfly-hook | Push the hooking knee down and away with a V grip, or cup the shin with a thumbless grip and peel it out, then sit on the leg. | see: vs-butterfly; back: high-camp
-if-extend-legs | decision | If they extend the legs to push you off | high-camp | Feet on your hips or straight legs to make distance. |
-force-half | technique | Force half guard | if-extend-legs, convert | Straight legs cannot frame: step in, bring your chest down and take half guard with the head. | see: half-guard-top
-if-low-shield | decision | If they move to a low knee shield | high-camp | The top shin slides across your hips. | see: knee-shield
-split-and-ride | technique | Split the legs and ride them | if-low-shield, beat-top-knee | Drive your knee between the thighs, then slide across and sit on the legs, or take a collar tie and pull the head down as you step to the leg ride. | see: knee-cut
-if-forced-low | decision | If shoulder posts or a locked shield hold you out | high-camp, if-low-shield | Both hands post on your shoulders, or the low knee shield is locked with the feet and will not fold. | see: frames
-drop-head | technique | Drop to a low head camp | if-forced-low | Bring your head down to their chest or hip line under the posts. |
+high-camp | position | High head inside camp | if-short-frames | Three points of connection: your hip to their tailbone, a hand posting the bottom knee down, and a pull on the shoulder to wedge you in. Foot by the hip line with active toes and the knee off the floor. | at: 3@4:32, 1@18:57; see: headquarters
+float | concept | Float with relaxed weight, do not drive | high-camp | Light forward pressure toward the far shoulder with a relaxed arm, circling toward the hips to keep them flat. Going stiff or overdriving the shoulder invites the knee lever. | at: 3@8:28, 4@9:22; see: passing-posture
+if-foot-escaping | decision | If they strip your hand or get the foot to your hip | float | The trapped bottom leg is on its way back to a guard. | at: 3@11:19
+retrap | technique | Back to the knee, stuff the foot and step over it | if-foot-escaping | Re-pummel your hand to the knee each time. If the foot reaches the hip, back step, stuff it and step back over, or lift your knee so your shin blocks it. | at: 3@11:19, 8@32:53; back: high-camp
+if-underhook | decision | If they punch an underhook or reach to scoop | float | The far arm comes under yours, or they push you out to the side. | at: 4@0:08
+v-grip | technique | Change the shoulder pull to a V-grip in the armpit | if-underhook | Your chin sits over their elbow and the underhook collapses. If they push you sideways, also change the knee post to a V-grip on the throat and circle back to the hips. | at: 4@0:08, 8@34:30, 4@9:22; back: high-camp
+if-knee-lever | decision | If they shoot a knee lever | float | They lever your leg to off-balance you and shrimp. | at: 4@5:44; see: hg-knee-lever
+stop-lever | technique | Base a hand out and bring knees to elbows | if-knee-lever | Post the free hand and cover their hips as they shrimp. If an underhook follows, take a cross shoulder post with your head on their shoulder, chin down, and finish chest to chest. | at: 4@5:44; back: high-camp
+if-butterfly-hook | decision | If they slide a butterfly hook in | float | Butterfly half guard shuts camping down, which is why the hip stays on the tailbone. | at: 5@9:31, 3@1:06; see: half-butterfly
+kill-hook | technique | V-grip the heel to the butt and clear the hook | if-butterfly-hook | Pin their heel to their butt, bring your elbow to your hip and clear the hook as you come back to the centerline. Dropping from high head to low head also stops it. | at: 5@9:31, 8@22:20; see: vs-butterfly; back: high-camp
+if-top-knee | decision | If they overextend the top knee | high-camp | The top leg pushes too far and loses its line. | at: 3@14:36, 8@23:53
+beat-top-knee | technique | Shoot the shoulder past the top knee | if-top-knee | Sprawl or hip switch past it the moment you feel it, then step over the bottom knee and drag it back to half guard. If the bottom knee will not clear, take a head and arm crossface and a high tripod. | at: 3@14:36, 8@23:53, 8@56:28
+if-bottom-knee | decision | If they cannot keep the bottom knee to their chest | high-camp, beat-top-knee | The bottom knee usually fails first under steady pressure down and away. | at: 3@17:35
+beat-bottom-knee | technique | Sweep the bottom knee low and climb knee to elbow | if-bottom-knee | Step outside with your knee, blade your body and climb until you are chest to chest, stuffing the leg so it cannot return to your hip. | at: 3@17:35, 8@56:28
+if-ankle-exposed | decision | If the bottom knee rides high and shortens the ankle | high-camp, beat-top-knee | A high knee or a low foot leaves the ankle exposed. | at: 3@23:49
+pommel-over | technique | Lean forward and pommel your leg over the ankle | if-ankle-exposed | Bring your leg over into a cross shin pin, where they can no longer reach your ankle. Or recapture the ankle and windshield wiper over with a hip switch. | at: 3@23:49, 8@27:54, 8@23:53
+if-low-shield | decision | If they move to a low knee shield | high-camp | The top shin drops across your hips. | at: 4@21:30; see: knee-shield
 
 @stage low | Low head inside camping
-low-camp | position | Low head inside camp | drop-head | Head low and inside, hips back, same trapped foot. Three contacts: head on the body, a hand inside their arm and your leg on the bottom leg, with a wide stable stance. |
-if-double-post | decision | If both hands still post on you | low-camp | Stiff arms on your shoulders or head. |
-clear-posts | technique | Clear the posts with an inside bicep tie | if-double-post | Swim a hand inside and cup the bicep, lifting the elbow so that arm cannot push, then walk your chest past it. | see: pummeling
-if-underhook | decision | If they reach for an underhook | low-camp | An arm comes under yours to lift you or to come up. | see: hg-underhook
-counter-underhook | technique | Whizzer or pummel back in | if-underhook | Clamp the arm and drop your shoulder on it, or swim back inside before they build height. | see: whizzer-vs-underhook; back: low-camp
-if-knee-elbow-open | decision | If their knee and elbow come apart | low-camp, clear-posts | A gap opens between the near knee and elbow. | see: elbow-knee
-knee-slide | technique | Knee slide through the gap | if-knee-elbow-open | Slide your knee over the thigh into the gap. If they stop it halfway, stay as a cross thigh pin. | see: knee-cut
-if-knee-elbow-closed | decision | If they keep knee and elbow together | low-camp | No gap for the knee. |
-high-step | technique | High step over the top leg | if-knee-elbow-closed | Lift the free leg over their top knee to the far side, hips turned toward their legs. | see: long-step-pass
-back-step-or-pummel | technique | Backstep, or front pummel | high-step | If they follow your leg, backstep through; if they block that, bring the foot in front of their knee and slide across. | see: back-step
-if-scoop | decision | If they scoop under your leg | low-camp, high-step | An arm wraps under the thigh to go under you. |
-enforce-half | technique | Sit down on the scoop and keep half guard | if-scoop | Drop your hip on the arm, hide the ankle and take the head. They are flat in half guard with an arm stuck. |
-if-lose-head | decision | If you lose the low head position | low-camp | They get under your chin or push your head outside. |
-back-to-high | technique | Posture back up to the high head camp | if-lose-head | Do not fight to stay low. Lift the chest and take the three high connections again. | back: high-camp
+test-lock | technique | Test a locked shield with a sprawl and hip thrust | if-low-shield | If their legs are locked and the test fails, post on the leg, come to a split squat and drive your head to the far shoulder with hips back and up. | at: 5@20:30
+low-camp | position | Low head inside camp | if-long-frames, test-lock | Head on the far shoulder, a V-grip on the top ankle to stop the inversion, a hand pushing the bottom knee down. It tires their abdominals by keeping the knees away from the chest. | at: 6@2:09, 1@18:57
+push-pull | concept | Balance push and pull pressure | low-camp | Lean slightly into the far shoulder when they push; sit slightly back on your heels when they pull the knees in. Too much lean gets you swept, too little lets the shoulder off the floor. | at: 6@5:06
+if-double-post | decision | If they post on both shoulders | push-pull | Two long frames keep your head off them. | at: 6@9:33; see: frames
+clear-posts | technique | Pull the posts down, slip them or roll around them | if-double-post | Walk back so the frames drop and come over them, walk your shoulders so the grips slip, or shoulder roll around the frame. Be quick, before they change to a cross post or close their feet. | at: 6@9:33, 8@27:08; back: low-camp
+bicep-tie | technique | Strip a post with an inside bicep tie and jump the knee | if-double-post | Clear one post with the inside elbow, bring the inside knee in and jump the other knee outside their hip, landing with a wide base against knee levers. | at: 6@13:57; see: pummeling
+if-underhook-low | decision | If they come in with an underhook | push-pull | Your hips are high here, so they struggle to build height. | at: 6@26:48; see: hg-underhook
+stop-underhook | technique | V-grip the armpit or lift their leg with your knee | if-underhook-low | Catch the armpit as the underhook comes and push the bottom knee down, or lift their leg with your knee to their hip, then flatten them. | at: 6@26:48, 8@34:30
+if-invert | decision | If they try to invert | low-camp | They spin under to recover or scoop your leg. | at: 7@8:28
+post-knee-throat | technique | Post the knee, or the throat if your foot drifts up | if-invert | Foot on their hip line: post the knee. Foot nearer the shoulder line: post the throat instead. Then circle back to the hips. | at: 7@8:28; back: low-camp
+if-scoop | decision | If they reach for a scoop grip on your far leg | low-camp | Reaching overextends them. | at: 7@10:46
+scoop-to-half | technique | Shuffle inside and cross your ankles into half guard | if-scoop | Control the space between their knees. If the scoop is already deep, accept it, bring your top leg to the trapped leg and front pommel or back step to flank. | at: 7@10:46, 8@54:10
+if-head-moved | decision | If they move your head off the shoulder | low-camp | They shorten the frames again or return to a cross shoulder post. | at: 7@16:49, 8@35:25
+back-to-high | technique | Sprawl back to the high head camp | if-head-moved | Do not fight for the low head. Go high for a pommel, and drop again when the double post returns. | at: 7@16:49, 8@35:25, 8@39:14; back: high-camp
+
+@stage legs | Leg riding, pins and passes
+crush-legs | technique | Turn the shoulder down and crush their knees together | if-low-shield | Throw your hips back so their knees close. With the legs wedged you can ride them and they cannot push away. | at: 4@21:30, 8@28:58
+ride-legs | technique | Ride the crushed legs and bring knee to elbow | crush-legs | They usually extend the top leg to recover: drive your top knee past the hip line and bring your knee to your elbow as they do. If they keep the knees in, walk the leg out and pummel behind the ankle. | at: 5@5:03, 8@28:58, 8@49:55
+split-legs | technique | Split the legs with an inside ankle grip | crush-legs | Hold the bottom ankle while your top hip wedges the other leg, then slide your knee forward between them. A cross shoulder V-grip stops the underhook. | at: 4@23:35, 8@53:30
+cranial-shift | technique | Backhand frame and punch the underhook | split-legs | When the far elbow opens to push, frame on your own head, drive to the far shoulder and lock the underhook. If their elbows stay disciplined, flank first to open them. Alternate attacks upstairs and downstairs. | at: 5@0:08, 5@3:04, 8@30:52; see: crossface
+knee-slide-hip | technique | Knee slide through to the hip | split-legs | With the inside elbow position, lock up and pass. Without it, go inside the hip and move to north-south and a high tripod. | at: 4@25:35; see: knee-cut
+if-disconnect | decision | If their knee and elbow come apart | high-camp, low-camp | Two to four minutes of camping wears the connection down. | at: 7@0:08, 7@1:37; see: elbow-knee
+knee-slide-shin | technique | Knee slide to the shin and flank | if-disconnect | With no underhook, slide close to their body to the shin, keep your posture, take a reverse collar tie and shoot the knee forward. | at: 7@1:37
+high-step | technique | Go to the shoulder and high step to the hip | if-disconnect | When the connection fades, post the shoulder and bring your foot up to their hip to pass. | at: 7@5:18, 1@25:45; see: long-step-pass
+shin-pin | position | Cross shin pin | pommel-over, split-legs | You are postured up with your shin pinning their legs and your ankle out of reach. | at: 3@27:25, 4@29:34; see: leg-pin-pass
+over-back-scoop | technique | Knee to the hip, over-back grip and ankle scoop | shin-pin | Work over the knee to the head. As they strip the collar tie, reach over the back, collapse your chest over the knee, scoop the ankle and open your elbow to get hip to hip. | at: 3@27:25, 4@29:34
+if-move-away | decision | If they move away from the pin | shin-pin, knee-slide-shin | They shrimp or turn away to make distance. | at: 3@32:03, 3@39:13
+flank-outside | technique | Collar tie, elbow inside and pop up outside | if-move-away | Drop a straight collar tie, let their knees come back, slice your elbow inside and pop up beside them. A V-grip on the ankle and a hip switch also gets you behind the legs. | at: 3@32:03, 8@46:26
+scurry-half | technique | Step inside and scurry the knee outside their hip | if-move-away | Force chest to chest half guard with their knee and elbow kept apart. | at: 3@39:13
+if-reconnect | decision | If they rejoin knee and elbow after the knee slide | knee-slide-shin, knee-slide-hip | The gap you slid into closes again. | at: 7@5:18
+cross-thigh | position | Cross thigh pin | if-reconnect, shin-pin, split-legs | Your shin pins their thigh with your knee slid up between the legs, closing the door so they cannot shrimp, knee lever or scoop. Pass or leg ride from here. | at: 3@35:04, 7@5:18, 4@32:06
+step-to-mount | technique | Step over the top knee and cross your ankles | cross-thigh | Slide an elbow inside to lock up, step your knee over their top knee, cross the ankles and step over the far foot. If they block with knee to elbow, sprawl past and camp on the other side. | at: 4@32:06, 8@48:18
+backtrack | technique | Backtrack into the legs, or give the guard back | cross-thigh | With no pass on, keep your knee between their legs. You can also let them recover on your terms and camp again so they burn more energy. | at: 3@38:04, 3@41:08; back: high-camp
 
 @stage finish | Leaving the camp
-turn-head | technique | Turn their head away before you settle | beat-top-knee, beat-bottom-knee, knee-slide, split-and-ride | As the knees clear, take a crossface or head position so their face turns away (the cranial shift). | see: crossface
-side-control | finish | Side control | turn-head, back-step-or-pummel | Chest down, head turned, near hip blocked. | see: side-control, pass-consolidate
-shin-pin | finish | Shin pin or cross thigh pin | knee-slide, convert, split-and-ride | Your shin lies across their thigh or thighs with their knees pointing away. A stable pin to move up from. | see: leg-pin-pass
-leg-ride | finish | Leg ride | split-and-ride, back-step-or-pummel | Sitting on both legs, behind the knees, able to go to side control or the back. |
-half-top | finish | Chest to chest half guard | force-half, enforce-half | Head and underhook with one leg to free. | see: hg-top-crossface-underhook
+side-control | finish | Side control | over-back-scoop, knee-slide-hip, cranial-shift, high-step, scoop-to-half | Hip to hip with the head and shoulders controlled. | at: 3@27:25, 4@25:35; see: side-control, pass-consolidate
+north-south | finish | North-south | knee-slide-hip, knee-slide-shin, over-back-scoop | Where the flank takes you when there is no inside elbow or they recover toward you. | at: 4@25:35, 7@1:37, 4@29:34; see: north-south
+mount | finish | Mount | step-to-mount, ride-legs | Reached by stepping over from the cross thigh pin, or by riding the legs up above the knee. | at: 4@32:06, 8@49:55
+outside-camp | finish | Outside camping | flank-outside, knee-slide-shin | You have outflanked the legs and camp beside them, passing from there. | at: 3@32:03, 8@46:26, 7@1:37
+half-top | finish | Chest to chest half guard on your terms | beat-top-knee, beat-bottom-knee, stop-lever, bicep-tie, stop-underhook, scoop-to-half, ride-legs, scurry-half, cranial-shift | They are flat with their frames gone, which is one of the two outcomes camping is built to force. | at: 3@17:35, 5@5:03, 3@39:13; see: hg-top-crossface-underhook

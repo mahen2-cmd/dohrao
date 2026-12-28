@@ -18,7 +18,7 @@ for (const c of g.courses) {
   for (const f of ['id', 'title', 'teacher', 'unit', 'attire', 'url', 'basis', 'summary']) if (typeof c[f] !== 'string' || !c[f]) problems.push(`${c.id}: missing ${f}`);
   if (!units.has(c.unit)) problems.push(`${c.id}: unknown series ${c.unit}`);
   if (!/^https:\/\/bjjfanatics\.com\/products\/[a-z0-9-]+$/.test(c.url)) problems.push(`${c.id}: odd address ${c.url}`);
-  if (!['outline', 'general'].includes(c.basis)) problems.push(`${c.id}: basis is ${c.basis}`);
+  if (!['videos', 'outline', 'general'].includes(c.basis)) problems.push(`${c.id}: basis is ${c.basis}`);
 }
 for (const n of g.nodes) {
   for (const f of ['id', 'name', 'unit', 'chapter', 'section', 'stage', 'kind', 'description']) if (typeof n[f] !== 'string' || !n[f]) problems.push(`${n.id}: missing ${f}`);
@@ -64,6 +64,9 @@ for (const c of g.courses) {
   const count = kind => steps.filter(n => n.kind === kind).length;
   if (steps.length < 28 || steps.length > 80) problems.push(`${c.id}: ${steps.length} steps`);
   if (!count('start') || count('finish') < 3 || count('decision') < 5) problems.push(`${c.id}: ${count('start')} starts, ${count('decision')} decisions, ${count('finish')} finishes`);
+  const timed = steps.filter(n => n.video).length;
+  if (c.basis === 'videos' && timed < steps.length * 0.6) problems.push(`${c.id}: written from the videos, but only ${timed} of ${steps.length} steps name a moment`);
+  for (const n of steps) for (const m of n.video || []) if (!(m.v >= 1 && Number.isInteger(m.v) && m.t >= 0 && Number.isInteger(m.t))) problems.push(`${n.id}: a moment that is not {v, t}`);
   for (const s of c.stages) if (!steps.some(n => n.stage === s.id)) problems.push(`${c.id}: stage ${s.id} is empty`);
   const names = new Set();
   for (const n of steps) { if (names.has(n.name.toLowerCase())) problems.push(`${n.id}: its name is used twice in the chart`); names.add(n.name.toLowerCase()); }
@@ -78,4 +81,5 @@ const of = kind => g.nodes.filter(n => n.kind === kind).length;
 console.log(`${g.courses.length} courses in ${g.units.length} series, ${g.nodes.length} steps, ${g.nodes.reduce((s, n) => s + n.prerequisites.length, 0)} arrows, ${g.nodes.reduce((s, n) => s + (n.back || []).length, 0)} loops back.`);
 console.log(`${of('start')} starts, ${of('position')} positions, ${of('decision')} decisions, ${of('technique')} techniques, ${of('finish')} finishes, ${of('concept')} principles.`);
 console.log(`${g.nodes.filter(n => n.related).length} steps point into the jiu-jitsu knowledge graph. ${g.courses.filter(c => c.basis === 'general').length} charts had no chapter list to go by.`);
+console.log(`${g.courses.filter(c => c.basis === 'videos').length} charts are written from the course's videos; ${g.nodes.filter(n => n.video).length} steps name the moment that teaches them.`);
 for (const t of [...new Set(g.courses.map(c => c.teacher))]) console.log(`${t}: ${g.courses.filter(c => c.teacher === t).length} courses.`);

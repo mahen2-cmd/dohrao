@@ -11,9 +11,10 @@
 //   @series   one of the series below
 //   @attire   gi, nogi or both
 //   @year, @volumes, @url   facts about the course
-//   @basis    outline (written from the published chapter list and general knowledge of the
-//             subject) or general (no chapter list was published; written from the title and
-//             general knowledge only). No chart is written from watching the course.
+//   @basis    videos (written from chapter-by-chapter summaries of the course's own videos, so
+//             most steps name the moment of the video that teaches them), outline (written from
+//             the store's published chapter list and general knowledge of the subject) or general
+//             (no chapter list was published; written from the title and general knowledge only).
 //   @summary  one or two sentences, in our own words, on what the system is
 //
 // and then the chart, a stage at a time, in the order the flow runs:
@@ -31,6 +32,8 @@
 // chart never runs in a circle. A start has none. extras, optional, is any of
 //   back: <ids>   steps of this chart the flow returns to from here (a loop, shown as a link)
 //   see: <ids>    skills of the jiu-jitsu knowledge graph (../bjj-graph) that teach this step
+//   at: <moments> where the course's videos teach this step, most useful first, at most three,
+//                 each <video>@<time>: 3@12:34 is 12 minutes 34 seconds into the third video
 // separated by a semicolon. A file with a header and no steps is a course not written yet.
 'use strict';
 const fs = require('fs');
@@ -58,7 +61,8 @@ const SERIES = [
 ];
 const ATTIRE = { gi: 'Gi', nogi: 'No-gi', both: 'Gi and no-gi' };
 const KINDS = ['start', 'position', 'decision', 'technique', 'finish', 'concept'];
-const BASIS = ['outline', 'general'];
+const BASIS = ['videos', 'outline', 'general'];
+const MIN_TIMED = 0.6; // of a chart written from the videos, the share of steps that name a moment
 const HEADER = ['course', 'teacher', 'series', 'attire', 'year', 'volumes', 'url', 'basis', 'summary'];
 const MIN_STEPS = 28, MAX_STEPS = 80, MAX_NAME = 58, MAX_DESCRIPTION = 320;
 const list = text => (text ? text.split(',').map(s => s.trim()).filter(Boolean) : []);
@@ -104,11 +108,17 @@ function readCourse(file) {
     for (const f of from) if (!byLocal.has(f)) err(at, `"${local}" comes from "${f}", which is not written above it`);
     if (kind === 'start' && from.length) err(at, `start "${local}" must not come from anything`);
     if (kind !== 'start' && kind !== 'concept' && !from.length) err(at, `"${local}" comes from nothing; only a start or a concept may`);
-    const step = { local, kind, name, from: [...new Set(from)], description, stage: stage.id, back: [], see: [], at };
+    const step = { local, kind, name, from: [...new Set(from)], description, stage: stage.id, back: [], see: [], video: [], line: at };
     for (const extra of (extraText || '').split(';').map(s => s.trim()).filter(Boolean)) {
-      const m = /^(back|see):\s*(.*)$/.exec(extra);
-      if (!m) { err(at, `"${extra}" is neither back: nor see:`); continue; }
-      step[m[1]] = list(m[2]);
+      const m = /^(back|see|at):\s*(.*)$/.exec(extra);
+      if (!m) { err(at, `"${extra}" is none of back:, see: and at:`); continue; }
+      if (m[1] !== 'at') { step[m[1]] = list(m[2]); continue; }
+      for (const moment of list(m[2])) {
+        const t = /^(\d+)@(?:(\d+):)?(\d+):(\d\d)$/.exec(moment);
+        if (!t || +t[1] < 1) { err(at, `"${moment}" is not a moment like 3@12:34`); continue; }
+        step.video.push({ v: +t[1], t: (+t[2] || 0) * 3600 + +t[3] * 60 + +t[4] });
+      }
+      if (step.video.length > 3) err(at, `"${local}" names ${step.video.length} moments; at most 3`);
     }
     for (const s of step.see) if (!bjjById.has(s)) err(at, `"${local}" points to "${s}", which the jiu-jitsu knowledge graph does not have`);
     byLocal.set(local, step);
@@ -124,7 +134,9 @@ function readCourse(file) {
   const course = { id, file: rel, head, stages, steps, errors };
   if (!steps.length) return course; // not written yet
 
-  if (!BASIS.includes(head.basis)) err(0, '@basis must be outline or general');
+  if (!BASIS.includes(head.basis)) err(0, '@basis must be videos, outline or general');
+  const timed = steps.filter(s => s.video.length).length;
+  if (head.basis === 'videos' && timed < steps.length * MIN_TIMED) err(0, `only ${timed} of ${steps.length} steps name a moment of the videos (at:); a chart written from the videos needs ${Math.ceil(steps.length * MIN_TIMED)}`);
   if (!head.summary) err(0, '@summary is missing');
   else if (head.summary.length > 420) err(0, `@summary is ${head.summary.length} characters, over 420`);
   if (steps.length < MIN_STEPS || steps.length > MAX_STEPS) err(0, `${steps.length} steps; a chart has ${MIN_STEPS} to ${MAX_STEPS}`);
@@ -133,16 +145,16 @@ function readCourse(file) {
   for (const s of steps) for (const f of s.from) next.set(f, (next.get(f) || 0) + 1);
   const names = new Map();
   for (const s of steps) {
-    if (names.has(s.name.toLowerCase())) err(s.at, `"${s.local}" has the same name as "${names.get(s.name.toLowerCase())}"`);
+    if (names.has(s.name.toLowerCase())) err(s.line, `"${s.local}" has the same name as "${names.get(s.name.toLowerCase())}"`);
     names.set(s.name.toLowerCase(), s.local);
     for (const b of s.back) {
-      if (!byLocal.has(b)) err(s.at, `"${s.local}" goes back to "${b}", which is not in this chart`);
-      else if (b === s.local) err(s.at, `"${s.local}" goes back to itself`);
+      if (!byLocal.has(b)) err(s.line, `"${s.local}" goes back to "${b}", which is not in this chart`);
+      else if (b === s.local) err(s.line, `"${s.local}" goes back to itself`);
     }
     const follows = next.get(s.local);
-    if (s.kind === 'finish' && follows) err(s.at, `finish "${s.local}" has steps after it; make it a position, or use back:`);
-    if (s.kind !== 'finish' && !follows && !s.back.length) err(s.at, `"${s.local}" leads nowhere; only a finish may end a line`);
-    if (s.kind === 'decision' && follows + s.back.length < 1) err(s.at, `decision "${s.local}" has no answer`);
+    if (s.kind === 'finish' && follows) err(s.line, `finish "${s.local}" has steps after it; make it a position, or use back:`);
+    if (s.kind !== 'finish' && !follows && !s.back.length) err(s.line, `"${s.local}" leads nowhere; only a finish may end a line`);
+    if (s.kind === 'decision' && follows + s.back.length < 1) err(s.line, `decision "${s.local}" has no answer`);
   }
   for (const st of stages) if (!steps.some(s => s.stage === st.id)) err(0, `stage "${st.id}" has no steps`);
   if (!steps.some(s => s.kind === 'start')) err(0, 'no start');
@@ -194,6 +206,7 @@ const nodes = ordered.flatMap(c => c.steps.map(s => {
     stage: s.stage, kind: s.kind, description: s.description, prerequisites: s.from.map(f => `${c.id}.${f}`),
   };
   if (s.back.length) node.back = s.back.map(b => `${c.id}.${b}`);
+  if (s.video.length) node.video = s.video;
   if (s.see.length) node.related = s.see.map(id => ({ graph: 'jiu-jitsu', id, name: bjjById.get(id).name }));
   return node;
 }));
@@ -201,7 +214,7 @@ const nodes = ordered.flatMap(c => c.steps.map(s => {
 const graph = {
   title: 'Jiu-jitsu instructional flowcharts',
   related: { 'jiu-jitsu': { page: '../bjj-graph/', title: bjj.title } },
-  source: 'One flowchart for each technique course by John Danaher and Gordon Ryan sold on BJJ Fanatics, checked against the store in December 2026. Each chart is our own summary of the system a course teaches: the positions, what the opponent may do, the answer to each, and where it ends. They are written from the published chapter lists and from general knowledge of jiu-jitsu, not from watching the courses, and nothing is copied from them; a chart may differ from what a course shows.',
+  source: 'One flowchart for each technique course by John Danaher and Gordon Ryan sold on BJJ Fanatics, checked against the store in December 2026. Each chart is our own summary of the system a course teaches: the positions, what the opponent may do, the answer to each, and where it ends. Most are written from chapter-by-chapter summaries of the course\u2019s own videos, and their steps name the moment of the video that teaches them; the rest are written from the published chapter lists and general knowledge of jiu-jitsu. Each chart says which. Nothing is copied from the courses, and a chart may differ in detail from what a course shows.',
   units,
   chapters: courses.map(c => ({ id: c.id, title: c.title, unit: c.unit })),
   courses,

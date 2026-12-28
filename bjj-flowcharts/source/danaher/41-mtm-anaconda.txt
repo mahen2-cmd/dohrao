@@ -5,68 +5,91 @@
 @year 2025
 @volumes 8
 @url https://bjjfanatics.com/products/master-the-move-the-anaconda-strangle-by-john-danaher
-@basis outline
-@summary The anaconda built around one finishing position: from a front headlock you thread the arm under the neck and out behind the far armpit, then get the opponent off their knees and onto their side with your body at a right angle to theirs (the T position), where it is strongest. It reaches that position from turtle, takedown defence, passing, pins, guard and the back, with fallbacks if they will not go down.
+@basis videos
+@summary The anaconda as a head and arm strangle with one finishing place, the T position. Two problems run through it: break them down to the hip opposite the trapped arm, and keep their elbow forward of yours. From the front headlock you roll outside or inside by which knee is down; the same finish comes off takedown defence, guard passing, pins, guard and the back, with a go-behind, guillotine and D'Arce as partners.
 
-@stage headlock | The front headlock and the lock
-front-headlock | start | You hold a front headlock | | Their head is under your chest with a chin strap and you control one arm. They are on their knees or bent over. | see: front-headlock
-t-is-the-goal | concept | Every entry aims at the T position | | The lock alone rarely finishes a kneeling opponent, who can still post, drive and turn. The work of the system is to put them on their side with you perpendicular across their shoulders. | see: position-before-submission
-if-arm-outside-reach | decision | If you cannot reach through to the far armpit | front-headlock | They keep the elbow tight to the knee, so only the head and near arm are yours. |
-headlock-strangle | technique | Strangle with the front headlock itself | if-arm-outside-reach | Chin strap deep, their near arm trapped across the neck by your chest and other arm. This older strangle is where the anaconda comes from, and it makes them move the far arm. | see: fhl-guillotine
-if-elbow-opens | decision | If the far elbow comes away from their knee | front-headlock, headlock-strangle | They post, reach for your leg or try to stand, and a gap appears under the armpit. |
-thread-the-arm | technique | Thread under the neck and out behind the armpit | if-elbow-opens | The chin-strap arm slides across the throat and under the far arm until your hand shows behind the shoulder, head and arm now inside the loop. | see: fhl-anaconda
-lock-hands | technique | Lock the hands and hide the locking hand | thread-the-arm | Close a figure-four on your own biceps, or a palm-to-palm grip when the arm is too thick to reach. Bury the exposed hand against their back or under your body, because that hand is what they will peel. | see: anaconda, hand-locks
-locked-on-knees | position | Anaconda locked, they are still on their knees | lock-hands, t-is-the-goal | Two problems remain: the loop is not yet tight around head and arm, and they still have base. Both are solved by breaking them down. |
+@stage lock | The front headlock and the two problems
+front-headlock | start | You hold a front headlock | | Their head is under your chest and you control an arm. The anaconda is a head and arm strangle from here and needs no special athleticism: you control their elbow and fold the chin to the chest. | see: front-headlock; at: 1@0:07
+two-problems | concept | Two problems: the far hip and their elbow | | Everything answers two problems. Break them down to the hip opposite the trapped arm, and stop their elbow drawing back toward their own hip. Whether you start on top, underneath or neutral, you control head and arm, break them down and form the T. | see: position-before-submission; at: 2@0:12, 8@0:12
+one-or-two-steps | concept | One-step and two-step anacondas | two-problems | One step: lock the figure four at once and walk into the strangle. Two steps: break them down first with a palm to palm or five-finger grip, then convert to the figure four. Be strong at both. | at: 2@23:08
+fhl-strangle | technique | The wrestlers' front headlock strangle | front-headlock | The older strangle the anaconda grew from. Bend the outside wrist 90 degrees, cut it shallow behind the armpit, lock palm up, pass their elbow across and drop shoulder to shoulder. Keep the lock visible and use your head to pin the arm. | see: fhl-guillotine; at: 1@3:22, 1@9:11
+olympic-roll | technique | Olympic roll, or the reverse roll the other way | fhl-strangle | Roll them across your shoulders with the trapped arm locked, your head inside the arm. The reverse roll goes the other way with their head under your stomach. Fake one and explode into the other: resisting one makes the other easy. | see: fhl-roll; at: 1@13:32, 1@17:05
 
-@stage breakdown | Getting to the T position
-if-base-on-knees | decision | If they stay square on their knees in turtle | locked-on-knees | Weight even, far hand on the mat. |
-outside-roll | technique | Roll through to the outside | if-base-on-knees | Drop your shoulder under them on the side of the trapped arm and roll, pulling them over you onto their side. Doing it in two steps, first loading them and then rolling, keeps the lock from loosening. | see: fhl-roll
-if-drive-into-you | decision | If they drive forward into you | locked-on-knees | They push with the legs to stand or to run you over. |
-inside-roll | technique | Roll through to the inside | if-drive-into-you | Go the other way: tuck your head under their chest towards the far side and let their drive carry them over. | see: fhl-roll
-if-wont-roll | decision | If they sit back and sprawl their weight | locked-on-knees | They sink the hips so there is nothing to roll. |
-step-over-or-hook | technique | Step over the back, or hook a leg, and tip them | if-wont-roll | Throw a leg over their back and sit to the far side, or hook the near leg with yours and pull it out as you fall to your hip. |
-t-position | position | T position: they are on their side, you lie across | outside-roll, inside-roll, step-over-or-hook | Your body is at a right angle to theirs, chest on the back of the trapped shoulder, their head and arm folded into your chest. | see: anaconda
-if-turn-to-knees | decision | If they try to turn back to their knees | t-position | They post the bottom knee and fight to face the mat. |
-use-legs | technique | Walk your hips in and hook their leg | if-turn-to-knees | Move your hips towards theirs and trap the top leg with yours, so they are bent in half and cannot rebuild a base. | back: t-position
-if-peel-hand | decision | If they peel your locking hand | t-position | Their free hand finds your fingers or wrist. | see: anaconda-def
-rehide-hand | technique | Re-lock deeper with the hand hidden | if-peel-hand | Shrug the elbow of the strangle arm forward, slide the grip further up the biceps and press the hand between your chest and their back. | back: t-position
-anaconda-finish | finish | Anaconda strangle | t-position, use-legs | Bring your elbows together, expand your chest into the back of the head and walk your hips towards theirs until their own shoulder closes the far side of the neck. | see: anaconda
+@stage breakdown | Breaking them down from the front headlock
+if-near-knee-down | decision | If the knee on the trapped-arm side is on the mat | front-headlock, two-problems | That knee on the mat is the signal to go to the outside. | at: 3@8:46
+outside-roll | technique | Punch the outside arm through and roll outside | if-near-knee-down, one-or-two-steps | The one-step entry. Drive the outside arm all the way through until your hands meet behind their elbow, your elbow far from theirs. Reinforce with your head and a hand on the stomach and roll them over. | see: fhl-anaconda; at: 3@0:16
+two-step-olympic | technique | Palm to palm, elbow across, Olympic roll | if-near-knee-down, one-or-two-steps | The two-step entry. Lock palm to palm, drive their elbow across the body, put your head in the hole and roll them through to a hip. Only then do you change the grip. | see: fhl-roll; at: 3@9:53
+if-near-knee-up | decision | If that knee comes up off the mat | front-headlock | An outside move will not work now: go the opposite way. | at: 3@8:46
+inside-breakdown | technique | Step a knee over the head and sit to a hip | if-near-knee-up | With a five-finger grip on the chin or triceps, step your knee over their head, sit to a hip and lever them over. Hook a leg over their elbow to hold it while you cinch up. | at: 3@13:47
+knee-block-breakdown | technique | Knee behind the arm as a block, then sit | if-near-knee-up | Put one knee behind their arm so it cannot go back, step the other leg over the head and sit to your hip. The arm stays stuck while you tighten. | at: 3@18:27
+if-elbows-lift | decision | If they lift their elbows off the mat to stand | front-headlock | The arm is rising and about to escape backward. | at: 3@21:24
+leg-hook-sag | technique | Hook a leg over the elbow, sag and sit down | if-elbows-lift | Throw your leg over their elbow and arm, sag your weight over the head and sit down to bring them to the mat. | at: 3@21:24
 
-@stage entries | Entries from standing and from top
-they-shoot | start | They shoot for your legs | | Single leg, double leg or locked hands behind your knees. | see: double-leg-def-sprawl
-hands-to-floor | technique | Get their hands off your leg and onto the floor | they-shoot | Sprawl, block the head down and break the grip on the leg. The entry only opens once their palms are on the mat and their head is under your chest. | see: sprawl, shot-def-hands
-if-hold-the-leg | decision | If they keep hold of a leg | hands-to-floor | The single or the locked double is still on. |
-anaconda-over-leg | technique | Thread the anaconda while they hold the leg | if-hold-the-leg | Their arms are out in front and away from the neck. Reach under the neck and far arm from above, lock, and sit or roll to the side so that the roll frees your leg. | see: guillotine-vs-shot
-standing-tie | start | You are both standing | | They are bent forward under a collar tie, or they attack with a throw. | see: snap-down
-sit-back-entry | technique | Snap, thread and sit back | standing-tie | Pull the head down, thread the arm while still on your feet and sit to your hip, bringing them to the mat on their side. A throw attempt that puts the head under your arm gives the same counter. | see: snap-to-front-headlock
-passing | start | You are passing guard | | You are over a seated or supine opponent, or in their half guard. | see: passing-posture
-if-sit-up-or-underhook | decision | If they sit up or reach for an underhook | passing | Their head comes forward under your chest. From half guard it is the underhook that brings it there. |
-pass-entry | technique | Circle head to head and thread | if-sit-up-or-underhook | Step around until you face their legs from above their head, an inverted north-south, and reach under the neck and the reaching arm. | see: knee-cut-to-darce, darce-vs-underhook
-on-a-pin | start | You hold side control or mount | | They are flat under you and starting to escape. | see: side-control
-if-turn-in-or-kip | decision | If they turn in hard or kip to escape | on-a-pin | Turning to their knees or throwing the hips up brings head and near arm together under you. | see: mount-kipping-escape
-pin-entry | technique | Catch the head and arm as they come up | if-turn-in-or-kip | Let them turn, drop the arm under the neck and out behind the far armpit, and fall to your side so they land already in the T. |
-entry-locked | position | Locked from an entry, already off their knees | anaconda-over-leg, sit-back-entry, pass-entry, pin-entry | Most of these entries finish with them on a hip. Square your body across theirs. | back: t-position
+@stage finish | The T position and the finish
+t-step | technique | T-step: throw your body into the T | outside-roll, olympic-roll | Lift your hips and take one big first step so your body lands across theirs and your hand reaches the shoulder quickly. The order is: choose the direction, control the elbow, T-step, then walk in. | at: 2@43:19, 3@0:16
+convert-grip | technique | Turn one hand inside the other and lead with the elbow | two-step-olympic, inside-breakdown, knee-block-breakdown, leg-hook-sag | Do not reach the strangle hand to the far biceps, which exposes it. Turn the back of one hand into the palm of the other, lift your hips a little and throw the elbow forward. A leg on their arm holds it while you pump the grip tight. | see: hand-locks; at: 2@26:11, 2@30:08, 2@34:16
+t-position | position | T position: they are on the far hip, you lie across | t-step, convert-grip | Your biceps blocks one side of the neck and their own shoulder the other, their head turned and folded down. Your elbow is well forward of theirs. Support hand right up on the shoulder, not the lat, and elbows pinched together. | see: anaconda; at: 2@4:18, 2@8:36, 2@7:33
+if-they-walk-away | decision | If they post on your hips or walk away | t-position | They try to make distance and straighten out. | at: 2@13:30
+walking-finish | technique | Walk after them and close the elbow | if-they-walk-away | Follow with your legs so the head stays folded, then bring your elbow to your sternum. Walking forward is the main way to finish. | at: 2@13:30
+if-they-push-elbow-out | decision | If they grab their own hand and push the elbow out | t-position | They make a frame to open the loop. | see: anaconda-def; at: 2@16:23
+knee-over-elbow | technique | Throw your leg over the elbow and pinch it in | if-they-push-elbow-out | Press the arm down with your leg only long enough to pinch it back in, then go back to walking. | at: 2@16:23; back: walking-finish
+if-a-leg-is-near | decision | If you can catch one of their legs | t-position | The top or bottom leg comes within reach of yours. | at: 2@20:12
+trap-the-leg | technique | Break the leg back and lock your ankles round it | if-a-leg-is-near | With a leg trapped they cannot walk away, so you walk forward and close. | at: 2@20:12, 2@22:39
+anaconda-finish | finish | Anaconda strangle | walking-finish, trap-the-leg, t-position | Elbow driven to the sternum with their head compressed. | see: anaconda; at: 2@13:30, 2@22:39
 
-@stage bottom | Entries from guard and the back
-in-guard | start | You are on the bottom | | Seated or butterfly guard, with their head low in front of you. | see: seated-guard
-if-arm-in-guillotine-stalls | decision | If your arm-in guillotine is defended | in-guard | You have head and arm but they drive across or posture so the guillotine will not finish. | see: guillotine-arm-in
-guillotine-to-anaconda | technique | Slide the guillotine through to the anaconda | if-arm-in-guillotine-stalls | Feed the strangle hand deeper under the armpit, lock the figure-four and turn to your side. | see: guillotine-to-darce
-if-head-down-in-guard | decision | If they put the head down and push in | in-guard | A front headlock from underneath. |
-sumi-gaeshi-entry | technique | Front headlock sumi gaeshi, lock as they land | if-head-down-in-guard | Hook under a thigh, roll them over your shoulder with the headlock and thread the arm while they are on their side. Or heist up to your knees first and enter from on top. | see: butterfly-sumi-gaeshi, butterfly-snap-down
-on-the-back | start | You are on their back | | They turn towards you and slide down to escape. | see: back-control
-if-they-turn-in-from-back | decision | If they turn in under your arm | on-the-back | Their head passes under your armpit with the arm trapped beside it. |
-reverse-kata-gatame | technique | Hold reverse kata gatame and re-thread | if-they-turn-in-from-back | Keep head and arm with your chest behind their shoulder, then slide the lower arm through under the neck to the anaconda lock. | see: arm-triangle
-bottom-locked | position | Locked from guard or the back | guillotine-to-anaconda, sumi-gaeshi-entry, reverse-kata-gatame | You are on your side with the loop closed. Bring your body perpendicular. | back: t-position
+@stage takedowns | Against takedowns and a standing opponent
+they-shoot | start | They shoot for your legs | | Single leg, high crotch, double leg or a locked double. | see: double-leg-def-sprawl
+hands-first | concept | Defend the takedown first, hands to the mat | they-shoot | Never try an anaconda while their hands are locked on your legs or on each other. Fight the takedown, split the hands and get them to the mat, then attack. | at: 4@0:12
+down-block | technique | Down block before the hands arrive | hands-first | A blocking arm stops the shot before they reach your legs. | see: shot-def-hands; at: 4@2:47
+if-single-leg | decision | If they have a single leg | hands-first | One leg is held. | at: 4@5:37
+single-defence | technique | Tight waist, head down, angle and break the grip | if-single-leg | Hold a tight waist, keep the head down and reach inside the ankle to make an angle. Lift their elbow or wrist to break the grip. | at: 4@5:37
+if-high-crotch-or-double | decision | If it is a high crotch or a double leg | hands-first | Their head is outside, or both legs are held. | at: 4@9:38
+turn-to-head | technique | Pass the head inside, or turn your chest to it | if-high-crotch-or-double | On a high crotch, move their head from outside to inside with your forearm. On a double, turn your chest toward the head. When they change to a single, take the ankle and lift to break the grip. | at: 4@9:38
+if-locked-double | decision | If they lock their hands round your hips | hands-first | A locked double leg. | at: 4@15:17
+roll-them-through | technique | Go over the top and roll them through | if-locked-double | One hand round the stomach, the other on the outside of the ankle, and roll them. As they switch to a leg, use the single leg defence. | at: 4@15:17; back: single-defence
+elbow-to-mat | position | Front headlock with their elbow on the mat | down-block, single-defence, turn-to-head | Now choose the roll: outside with the figure four, or inside with the five-finger grip. | see: snap-to-front-headlock; at: 4@2:47, 4@5:37; back: if-near-knee-down, if-near-knee-up
+if-they-stand-up | decision | If they stand up to escape the headlock | elbow-to-mat, front-headlock | They get to their feet with you still on the head and arm. | at: 4@20:14
+sit-down-drag | technique | Foot inside theirs and fall to the side | if-they-stand-up | Take the figure four as they rise, put your foot just inside their foot and fall sideways, not backward, looking where you want them to land. Drive the elbow to the sternum. | at: 4@20:14; back: t-position
+knee-wedge | technique | Knee behind their elbow, then step into the T | if-they-stand-up | Your knee hooks behind the elbow so it cannot pull back. Lock the figure four and step foot to foot. | at: 4@25:22; back: t-position
+uki-waza | technique | Trip the far foot as they stand | if-they-stand-up | With a palm to palm grip, block their far foot with your leg as they come up and they fall straight into the T. Never break and relock the grip: a pushing elbow will undo it. | at: 4@27:49; back: t-position
 
-@stage alternatives | When they will not break down
-if-cannot-break-down | decision | If nothing puts them on their side | locked-on-knees | Wide base, heavy hips, and they follow every roll. |
-go-behind | technique | Let go and go behind | if-cannot-break-down | Keep the chin strap, release the lock and spin behind while their hands are busy defending the neck. | see: fhl-go-behind
-back-finish | finish | Back exposure: you are behind them | go-behind | Take the seat belt and the hooks. | see: fhl-to-back
-olympic-roll | technique | Olympic roll from the front headlock | if-cannot-break-down, headlock-strangle | With chin strap and trapped arm, drop your head under their chest and roll them across you. The reverse roll goes to the other side when they brace against the first. | see: fhl-roll
-olympic-finish | finish | Front headlock roll strangle | olympic-roll | You come up on top after the roll with the headlock tightened across the neck. |
-guard-pull-anaconda | technique | Pull guard with the lock on | if-cannot-break-down | Sit under them and close your legs around the body, so they carry your weight on the neck and cannot back out. |
-guard-pull-finish | finish | Anaconda from guard | guard-pull-anaconda | Angle to the side of the trapped arm and squeeze from underneath. |
-if-pull-head-out | decision | If they start to pull the head out | t-position, locked-on-knees | The head is slipping back through the loop. |
-switch-guillotine | finish | Switch to the guillotine | if-pull-head-out | As the trapped arm leaves, shorten the grip under the chin and finish with a high elbow or arm-in guillotine. | see: guillotine-high-elbow
-if-arm-shifts | decision | If they bring the trapped elbow down and turn away | t-position | The arm slides so that your hand now shows at the neck rather than the armpit. |
-switch-darce | finish | Switch to the D'Arce | if-arm-shifts | Release and thread from the armpit side to the neck instead. It is the same strangle entered from the other end. | see: darce-anaconda-switch, darce
+@stage guard | Against guard, from pins and from underneath
+passing | start | You are passing a seated or supine guard | | The anaconda moves you from attacking turtle to attacking guard, mixing passing with upper body submissions. | see: passing-posture; at: 5@0:12
+vs-seated | technique | Chin strap a seated opponent and roll forward | passing | Catch the head with a chin strap and roll forward over them. Never separate your hands: the back of one hand stays inside the other wrist. | at: 5@7:19
+vs-supine | technique | Squat over a supine opponent so the head lifts | passing | One foot inside their legs makes them lift the head to grip. Flip your arm over the top to catch the triceps, bring your body up and trap the arm with your chin. | at: 5@13:54
+on-a-pin | start | You hold mount or side control | | They start to escape and the head comes up. | see: side-control
+if-they-kip | decision | If they kip up from under mount | on-a-pin | The hips are the first battle, but once their knees leave the ground, attack the head. | see: mount-kipping-escape; at: 6@0:12
+kip-counter | technique | Shorten your legs, grip the triceps and dismount | if-they-kip | Keep your legs short so they cannot enter ashi garami, dismount to the side and walk your hand through to the front headlock. | at: 6@0:12; back: t-position
+if-they-underhook | decision | If they dig for an underhook under side control | on-a-pin | They turn in to come up. | see: darce-vs-underhook; at: 6@5:22
+whizzer-step-over | technique | Whizzer, capture the head and step over | if-they-underhook | Block the underhook with a whizzer, take the head and step over them. If they grab an ankle, flip back the way you came to free it. | at: 6@5:22
+inverted-north-south | position | Inverted north-south with the front headlock | vs-seated, vs-supine, whizzer-step-over | You have rolled over their body and face the ceiling. Elbows pinched together so they cannot turn to their knees. Every guard attack passes through here. | at: 5@0:57, 5@5:11
+up-and-over | technique | Bridge up and over and trap the arm with your legs | inverted-north-south | Throw your body up and over, scissor your legs across the chest or pin their elbow with a leg, and walk your hand to the shoulder with the hands still locked. | at: 5@5:11, 5@0:57, 6@5:22; back: t-position
+on-bottom | start | You are in seated guard or both on your knees | | Their head is low in front of you. | see: seated-guard
+arm-in-guillotine | technique | Arm-in guillotine, then walk into the anaconda | on-bottom | Angle outside their knees, catch the head with a five-finger grip and put your second foot over the back so they cannot jump your legs. Close your elbows as they pry them open, trap their elbow with your knee and walk in. | see: guillotine-arm-in; at: 6@10:35; back: t-position
+if-guillotine-weak | decision | If the guillotine has no pressure | arm-in-guillotine | They are safe in it but still held. | at: 6@10:35
+sumi-gaeshi | technique | Butterfly hooks and sumi gaeshi | if-guillotine-weak | Change to butterfly hooks and flip them over; they land in the same finish. | see: butterfly-sumi-gaeshi; at: 6@10:35; back: t-position
+heist | technique | Heist up onto one knee to a front headlock | on-bottom | From two knees, come up on one knee so your hips are above theirs, pull back and catch the triceps to bring their elbows to the mat. Roll outside if you can; if it is blocked, reverse and walk round the corner. | at: 6@17:37; back: if-near-knee-down
+
+@stage partners | From the back, the guillotine and the D'Arce
+behind-them | start | You are behind them at turtle or on the back | | One or two hooks in. | see: back-control
+reverse-kata-gatame | technique | Seated or reverse kata gatame from behind | behind-them | Block the knee for a hook, break their balance and drop to a hip with a tight waist. Pass the arm over, grip your own thigh and sit into the strangle. With two hooks, make one shallow and one deep. | see: arm-triangle; at: 7@0:12, 7@2:37
+if-they-push-out | decision | If they push out to inverted north-south | reverse-kata-gatame | They turn to face you and slide out. | at: 7@0:12
+catch-elbow-with-leg | technique | Catch the elbow with your leg and walk to the T | if-they-push-out | The hold from the back is a bridge to the anaconda in front. | at: 7@0:12, 7@2:37; back: t-position
+kata-gatame-finish | finish | Strangle from the seated kata gatame | reverse-kata-gatame | They stay and you finish where you sit. | at: 7@0:12
+if-elbow-far-back | decision | If their elbow stays far back | front-headlock | The further forward the elbow, the easier the anaconda; the further back, the more it is a guillotine. | at: 7@4:41
+high-wrist-guillotine | technique | High wrist guillotine with a centreline shift | if-elbow-far-back | Shift your head across to the opposite shoulder, grip your own elbow and sit to the floor, the V of your arm covering both sides of the neck. | see: guillotine-high-elbow; at: 7@4:41
+if-they-roll-out | decision | If they turn out and roll | high-wrist-guillotine | They try to spin free of the strangle. | at: 7@10:13
+follow-the-roll | technique | Follow the roll and finish in whichever phase it stops | if-they-roll-out | Finish at once, or when they stop and you are on the back, or after the momentum carries you both round to the seated start. Be ready in all three. | at: 7@10:13
+guillotine-finish | finish | Guillotine | high-wrist-guillotine, follow-the-roll | The anaconda's partner when the elbow will not come forward. | see: fhl-guillotine; at: 7@4:41
+if-knee-behind-elbow | decision | If you are behind their elbow, not in front | front-headlock, t-position | The anaconda works in front of the elbows. With your knee behind the elbow it is a D'Arce, the mirror image with the grip reversed. | see: darce-anaconda-switch; at: 7@12:59
+darce | technique | D'Arce: head close, walk the hand to the shoulder | if-knee-behind-elbow | Bring your head close to theirs and keep your hand outside their arm. With short arms or broad shoulders, bar the back of the head, lock palm to palm and bump them down with a three-quarter nelson first. | see: darce; at: 7@12:59, 7@18:09
+darce-finish | finish | D'Arce strangle | darce | Drive the strangling elbow up into the armpit toward your sternum instead of squeezing. If they roll back, follow, step over to mount and finish there. | see: fhl-darce; at: 7@20:16, 7@18:09
+
+@stage fallback | When they will not break down
+if-cannot-break-down | decision | If they cannot be broken down to a hip | front-headlock, elbow-to-mat | Their base beats every roll. | at: 8@1:01
+chin-strap-go-behind | technique | Chin strap and go behind | if-cannot-break-down | The default. Shoulder to shoulder with your weight on their shoulder and elbow, and a thigh pry behind the elbow so they cannot trap your arm as you circle. | see: fhl-go-behind; at: 8@1:01
+behind-finish | finish | You are behind them | chin-strap-go-behind | The headlock has become back exposure. | see: fhl-to-back; at: 8@1:01
+hanging-strangle | technique | Hang your weight in the front headlock strangle | if-cannot-break-down | Wrist cut into the triceps, head in, elbow pinched to your ribs. Hang your bodyweight and turn the hips to strangle them in turtle, rolling through again and again. | see: fhl-roll; at: 8@6:28, 1@9:11
+headlock-finish | finish | Front headlock strangle | hanging-strangle, fhl-strangle | Finished on their knees or after the roll. | at: 8@6:28
+closed-guard-anaconda | technique | Pull them into closed guard with the lock on | if-cannot-break-down | Figure four if your arms are long. With short arms go elbow to elbow, holding your own elbow, your shoulder pressed to theirs so the hands stay connected. | at: 8@14:49
+closed-guard-finish | finish | Anaconda from closed guard | closed-guard-anaconda | Elbows pinched to your ribs with their weight on the neck. | at: 8@14:49

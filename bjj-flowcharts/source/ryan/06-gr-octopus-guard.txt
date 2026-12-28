@@ -5,75 +5,96 @@
 @year 2026
 @volumes 8
 @url https://bjjfanatics.com/products/systematically-dismantling-octopus-guard-other-low-percentage-moves-by-gordon-ryan
-@basis outline
-@summary How to shut down the octopus guard, where the bottom player reaches over your back from half guard or side control, plus the buggy choke and the D'Arce. The answer to the overback is to win the battle of the knees, keep your hips between theirs, flatten them and pin the far hip, taking the back when they bridge or heist; the buggy and D'Arce are met with head position and hip control.
+@basis videos
+@summary How to shut down the over-back grip (octopus guard) from top half guard, butterfly half guard and side control, with defences to the buggy choke and the D'Arce. The upper body grip matters less than the lower body: keep your knees on their hips and their hips between your knees, flatten them with a reach-back cross face or elbow cut, dominate the far hip, and go to the back when they bridge or heist.
 
-@stage read | Reading the overback
-shoulders-vs-hips | concept | They win your shoulders, so you win their hips | | An arm over your back controls your upper body only while their hips can turn and rise. Pin or turn the hips and the grip is just an arm left out of position. | see: pin-concept
-knees | concept | Win the battle of the knees | shoulders-vs-hips | Whoever gets a knee inside decides the next step. Keep your hips between their knees and theirs outside yours. There is a threshold of position past which the move works; your job is to hold them short of it. | see: inside-position
-half-overback | start | They reach over your back from half guard | | You are on top in half guard; they sit up on an elbow and throw the top arm over your back to the lat or far hip. | see: octopus-guard
-hook-overback | start | They do it from butterfly half guard | | The same reach with a butterfly hook under your thigh. | see: half-butterfly
-side-overback | start | They reach over your back from under side control | | You have passed, and they turn in and throw an arm over your back to start a heist. | see: side-control
-buggy-start | start | They set up a buggy choke | | From under side control or a near pass they bring a leg up toward your neck and reach under it to lock hands. |
-darce-start | start | You are caught in a D'Arce | | Their arm is under your arm and across your neck, as happens when your own underhook is countered. | see: darce
+@stage read | Reading the over-back grip
+knees-hips | concept | The player whose knees dominate the hips wins | | Most people watch the upper body grips, but the fight is decided below: keep your knees glued to their hips and their hips between your knees. | at: 5@45:31, 1@9:33, 7@36:17; see: inside-position
+height | concept | It is a battle of height | knees-hips | They want a high elbow near your shoulder line so your hands stay on the floor and you stay low. You want your hands free and your body tall above them. | at: 1@9:33, 8@56:08
+checkpoints | concept | Choose the checkpoint you fight back from | | You can stop the grip at the window between elbow and ribs, let it set and reach back for the cross face, or deal with it when the knee straightens or they heist. Each stage is more dangerous than the last. | at: 1@28:41
+trade-battles | concept | Lose the shoulders, win the hips | knees-hips | If you cannot win at the shoulders or with an elbow cut, dominate the hips by controlling a leg or driving a knee to the far hip. Winning one battle lets you recover the other. | at: 1@32:36; see: pin-concept
+half-overback | start | They reach over your back from half guard | | A scrambling grip for getting off the bottom, not a true guard. Here you are still entangled in their legs, which gives you control of the heist. | at: 2@0:09, 1@0:09; see: octopus-guard
+hook-overback | start | They do it from butterfly half guard | | The same grip with a butterfly hook that can lift or off-balance you. | at: 4@0:08; see: half-butterfly
+side-overback | start | They reach over your back from under side control | | You have less leg and hip control here, so expect the bridge and heist at once. | at: 5@0:08; see: side-control
+buggy-start | start | They set up a buggy choke | | From under side control they turn in, reach through the far leg and lock hands and legs like a kata gatame. It needs very long limbs, and it must be stopped before the legs lock. | at: 6@4:55, 6@1:11
+darce-start | start | You are caught in a D'Arce | | Do not rely on peeking your head out: with their weight on the crown of your head you cannot lift it. | at: 7@0:08, 7@2:10; see: darce
 
-@stage half | Overback from half guard
-if-wrist-first | decision | If they first control your inside wrist | half-overback | They hold your crossface wrist to make room for the reach. |
-free-wrist | technique | Free the wrist and return the crossface | if-wrist-first | Circle the hand out and put the crossface back before the shoulder gets past your arm. | see: crossface
-reach-back-crossface | technique | Reach back for the crossface | half-overback, knees | Once the arm is over, bring your near arm back around their head from behind the shoulder and drive it to the mat so they are folded under you. | see: hg-top-crossface-underhook
-if-second-underhook | decision | If they add an underhook with the other arm | reach-back-crossface | The free arm goes under your body to help the turn. |
-kill-underhook | technique | Sink your hip and pin the underhook | if-second-underhook | Drop your near hip to the mat on that arm and keep your head low so nothing lifts. | see: whizzer-vs-underhook
-if-grab-leg | decision | If they grab your leg or hamstring | reach-back-crossface | The overback hand slides down to your far leg, or they hug the hamstring to tip you. |
-sprawl-leg | technique | Kick the leg back and put the weight on their shoulder | if-grab-leg | Take the leg out of reach, kneeling or standing, and drive your chest down through the shoulder they reached with. |
-turk | technique | Turk their leg | reach-back-crossface, kill-underhook, sprawl-leg | Hook your free leg under their near thigh and lift it, so the hips are turned and they cannot bridge back into you. | see: wedges
-if-bridge | decision | If they bridge into you | turk, reach-back-crossface | They drive off the far foot to roll you over the overback. | see: octopus-sweep
-bridge-back-take | technique | Step behind the bridge | if-bridge | Post, let the bridge lift their hips off the mat and step your leg behind them, chest to their back. |
-if-back-fails | decision | If they fall back flat before the hooks go in | bridge-back-take | They give up the bridge and return to their back. |
-far-hip | technique | Dominate the far hip | if-back-fails, turk | As the hips return to the floor, put a knee or hand on the far hip and build height above them. |
-elbow-cut | technique | Cut your elbow back inside | far-hip, reach-back-crossface | Slice your elbow down between their arm and body so the overback arm ends up under your armpit and is no longer a grip. |
-if-they-elbow-cut | decision | If they cut their elbow inside yours | elbow-cut | They pummel back for an inside frame or underhook. |
-recapture-knee | technique | Recapture the bottom knee | if-they-elbow-cut | Pin their lower knee again with your shin so the hips stay turned. | back: far-hip
-hip-pins | technique | Hold a far hip pin or cross hip pin | far-hip, elbow-cut | Sit high with your knee on the far hip, or lie across the hips. Move between the two and the elbow cut as they react. |
-if-heist | decision | If they heist up to their knees | hip-pins, reach-back-crossface | They post and turn to all fours under the overback. | see: hip-heist
+@stage half | Over-back from top half guard
+if-wrist-first | decision | If they start with a grip on your inside wrist | checkpoints, half-overback | They hold the wrist to make room for their head to come through. | at: 2@1:32
+seal-elbow | technique | Strip the grip or seal your elbow to your ribs | if-wrist-first | With the elbow sealed to your ribs and hip there is no window for the head. Then reach for the far wrist and put them flat. | at: 2@1:32; see: crossface
+if-overback-set | decision | If they get the arm over your back | half-overback, checkpoints | The grip is in and they want their weight on your hands. | at: 2@4:42
+reach-back | technique | Shoot a reach-back cross face | if-overback-set | Elbow deep and arm straight, pushing to a head over head position so their weight comes off your hands. Do not grab your own leg or theirs. | at: 2@4:42, 8@35:11; see: hg-top-crossface-underhook
+flattened | position | They are flat under the reach-back cross face | reach-back, seal-elbow | Follow with leg rides or passes. | at: 2@4:42, 2@10:21
+trap-arm | technique | Trap their arm across the body and pass | flattened | Take three-quarter mount or push the knee down. If they pull the arm back, an inside bicep tie with an underhook opens the elbow. | at: 2@10:21; see: hg-pass-knee-slide
+if-grab-ankle | decision | If they grab your ankle to bridge you | if-overback-set | A hand leaves your back for your ankle. | at: 2@17:44
+lean-forward | technique | Lean all your weight forward, then reach back | if-grab-ankle | Your weight forward kills the bridge, and the grab has left your hands free for the cross face. | at: 2@17:44; back: flattened
+if-weight-on-hands | decision | If they keep your hands pinned to the floor | if-overback-set | A strong over-back: you cannot lift a hand to reach back. | at: 2@33:04, 3@8:21
+turk | technique | Hip-switch turk to rotate them | if-weight-on-hands | Sit toward their chest, lift with your leg and put their hip up on your knee with their feet off the floor. Then knee to the far hip, the back, three-quarter mount or north-south. | at: 2@33:04; see: wedges
+elbow-cut | technique | Sag back and elbow cut | if-weight-on-hands | Sag diagonally toward their bottom leg and drive your shoulder into their armpit, then body lock or claw grip to flatten them. Do it before a knee can slide behind your back. | at: 3@8:21, 8@30:39, 8@49:29
+if-overwrap | decision | If they overwrap your knee or hook a kosoto | if-overback-set | Their arm or foot catches your leg to throw you over. | at: 3@40:19
+thigh-pry | technique | Drive the far leg back and pry the far thigh | if-overwrap | A far side thigh pry on their hips. Answer the roll with a backhanded arm lock and figure-four the legs to get behind them. | at: 3@40:19
+
+@stage hips | Bridge, heist and the far hip
+if-bridge | decision | If they bridge hard into you | if-overback-set, turk | Closed knees are easy to bridge over; if you base wide their knee slides inside your hip. | at: 3@0:09, 2@38:18; see: octopus-sweep
+open-knee | technique | Post on the thigh and open your knee to their hip | if-bridge | Do not base out on the inside knee. Open the knee so their hips fall between your legs, bottom knee still trapped, and invite them on top. | at: 3@0:09, 2@38:18
+if-fall-back | decision | If they drop back to the floor after the bridge | open-knee | The bridge fails and their hips come back down. | at: 3@6:22
+hook-leg | technique | Hook their leg and come up on top | if-fall-back | Hook as you open the knee. As they pull back, take an underhook and slide to the back, or figure-four the legs to flatten them. | at: 3@6:22
+if-heist | decision | If they heist up to their knees | if-overback-set, open-knee | They high step up to get out from under. | at: 3@37:17, 2@21:11; see: hip-heist
+knee-to-hip | technique | Slide your knee to their hip and get behind the elbow | if-heist | Blade your hips and put theirs between your knees. Jerk the leg or post on the knee, keep your hip outside your foot. If they stand, elbow cut into a double leg or turtle attacks. | at: 3@37:17, 2@21:11, 8@25:28
+crotch-lock | technique | Lock a crotch lock or wedge with a hamstring grip | open-knee, knee-to-hip | Force their hands to the floor with your own over-back, knee and elbow connected. You now decide where they go and can cut angles to the back. | at: 3@4:39, 2@38:18, 8@53:05
+thigh-pry-turtle | technique | Open the knee, pry the far thigh and cover the hips | if-heist | Do not lock a back head and arm when their hips are not between your knees. Post, pry the far thigh and get behind them to attack the turtle. | at: 2@27:19, 2@21:11
+far-hip | technique | Come up and put your knee on the far hip | trade-battles, height, if-fall-back, turk, elbow-cut, hook-leg | When their far hip returns to the floor, control it with your knee. If their near knee came inside, push that foot and knee down first. This shuts the over-back down. | at: 3@10:28, 8@31:22, 8@41:45
+if-they-elbow-cut | decision | If they elbow cut back inside | far-hip | They tuck the elbow to cut back across your hips. | at: 3@17:24, 8@29:12
+steal-elbow | technique | Steal the inside elbow first, or threaten sumi gaeshi | if-they-elbow-cut | Keep your elbow back over the hip. If they take the position, grip the leg for the sumi gaeshi or use a guillotine or front headlock grip, knee still on the far hip. | at: 3@17:24, 8@29:12, 8@35:11; back: far-hip
+if-own-hamstring | decision | If they grab inside their own hamstring | far-hip | The grip blocks your elbow cut. | at: 3@25:57
+build-height | technique | Lengthen, build height and touch the far hip | height, if-own-hamstring | Make your body long and tall. A four-point base creates the space for an elbow cut when they follow you. | at: 3@25:57; back: elbow-cut
+cross-hip | technique | Cross hip pin with alternating knees | far-hip | When one knee cannot reach the far hip, go high across with the other toward the armpit, then blade it low into the near hip. Alternate until one gets through. | at: 3@31:23
 
 @stage hook | Butterfly half guard
-knee-space | technique | Control the space between their knees | hook-overback, knees | Keep a hand or your knee between their knees so the hook cannot lift and the bottom knee cannot follow you. | see: vs-butterfly
-if-overextend | decision | If they overextend the hook | knee-space | They kick the hook high to lift you, by themselves or when you bait it. |
-if-knee-inside | decision | If they bring the knee inside | knee-space | The hooking knee comes across to block your chest. |
-step-over-cut | technique | Step over and cut through | if-overextend, if-knee-inside | Step over the leg and drive your knee through to the far side of it. |
-if-kosoto-hook | decision | If they hook outside your ankle | knee-space | A foot hooks behind your heel to trip you backward. |
-clear-kosoto | technique | Step out of the hook and re-pin the knee | if-kosoto-hook | Lift the foot over theirs, put it back wide and return your hand between the knees. | back: knee-space
+knee-space | technique | Pinch your knees and scissor your legs | hook-overback | Control the space between your knees: bottom knee closed to the floor so the hook is hard to insert, legs scissored if it gets deep. Stop the side to side lift before you pass. | at: 4@2:10, 4@0:08; see: vs-butterfly
+if-overextend | decision | If they extend the hook | knee-space | Bait it: near knee glued to their hip, then open your far leg at the last moment. | at: 4@7:34
+step-over | technique | Push the leg down and step over or cut through | if-overextend, knee-space | Post high with your elbow close to your ribs. Post on the far hip with ankles crossed so they cannot scoot or sit up, and hold the bottom leg. | at: 4@3:34, 4@7:34, 8@20:40
+if-knee-inside | decision | If their knee comes inside to full butterfly | knee-space | The knees have been separated. | at: 4@9:30
+pin-hip-cutback | technique | Pin the top hip, then elbow cutback as they scoot | if-knee-inside | Pin the hip with a hand or step over and catch the leg. When they scoot around, the elbow cutback returns them to the floor on the opposite side. | at: 4@9:30, 8@49:29, 8@23:17
+if-kosoto | decision | If they hook your ankle for a lower leg shift | knee-space | The kosoto hook, a low-percentage position. | at: 4@15:34
+hide-ankles | technique | Cross your ankles, sprawl the leg and clear the grip | if-kosoto | Feet glued to the floor leave no ankle to hook. If hooked, sprawl the leg back and away, then get your far hand behind their elbow and take the over-back off. | at: 4@15:34; back: knee-space
 
-@stage side | Overback from side control
-prevent | technique | Keep head and hips heavy to prevent the reach | side-overback | Hold the crossface, block the near hip and keep your chest low so the far arm cannot swing over. | see: side-control-follow
-no-turk | concept | No leg to turk, but the legs are easy to step over | side-overback | Past the guard you cannot turk, so a heist is harder to stop. In return the legs are free to step over, and the elbow cut is easy unless their knee is inside. |
-flatten-side | technique | Flatten them without a turk | no-turk, prevent | Walk your hips toward their head and drive the reaching shoulder back to the mat with your chest. |
-step-over-legs | technique | Step over the legs | no-turk | Swing a leg over both of theirs to sit toward mount as they turn in. | see: side-to-mount-step
-back-track-half | technique | Backtrack into half guard | no-turk | Put a leg back between theirs on purpose. Now you have a leg to turk and the half guard answers apply. | back: turk
-if-thigh-post | decision | If they post on your thigh | flatten-side, prevent | A hand pushes your thigh away to make room for the knee. |
-answer-post | technique | Collapse the post and cut the elbow back | if-thigh-post | Step that leg back so the arm straightens, then elbow cut over it. If the knee comes inside, cut through it. |
-if-lock-hamstring | decision | If they lock a hand inside their own hamstring | flatten-side | They grab their own leg to hold the turn in. |
-break-lock | technique | Pin the hips and peel the knee away | if-lock-hamstring | Sit on the far hip so the hold has no use, and push the knee down until the hand slips. |
+@stage side | Over-back from side control
+no-legs | concept | Less hip control, but the legs are free to step over | side-overback | In half guard you control the heist but struggle to step over. In side control they cannot pull your leg, so stepping over and leg riding are easier, but the heist comes faster. | at: 5@8:54, 5@0:08
+if-two-on-one | decision | If they turn shoulder down with a two-on-one | side-overback | They hold your inside wrist to start the reach. | at: 5@3:35
+knee-over-bicep | technique | Split your knees and put a knee over the bicep | if-two-on-one | Touch their hip with the knee, cover the triceps with your chest to limit the arm, then strip or pommel the grip. | at: 5@3:35
+blade-knee | technique | Blade your body and glue your knee to their hip | no-legs | Their knee must not get outside your hip. Reach back for the cross face only while the hip is controlled; if they are down on a shoulder with the elbow in, take your own over-back and turn your hips in. | at: 5@2:07, 5@22:31, 8@33:13
+flatten-step-over | technique | Flatten them and step over the legs | blade-knee | Post on the far hip, or turn your hips into their chest and circle them to the floor. Threaten big steps over the legs, since your leg is not trapped. | at: 5@18:05, 8@50:41; see: side-to-mount-step
+if-heist-side | decision | If they heist with no leg of yours to hold | blade-knee | There is no lower body connection to slow them. | at: 5@29:28, 5@11:49
+elbow-cut-side | technique | Open your hips around theirs and elbow cut | if-heist-side | Get your knees around their hips before a leg catches, sag away and elbow cut as they rise, into a tight waist, body lock or top head and arm. If they cut back high over the shoulder, post the knee and hook for the sumi gaeshi. | at: 5@11:49, 5@29:28, 8@32:16
+if-knee-in | decision | If they extend a leg into your hip | blade-knee | Their knee or foot gets to your hip line. | at: 5@15:49
+wedge-far-hip | technique | Wedge the far hip and drive your knee back in | if-knee-in | Or pummel your knee over their ankle and push their knee back between your legs. Harder here than from half guard. | at: 5@15:49, 8@37:19; back: blade-knee
+if-lock-hamstring | decision | If they hook their own hamstring | blade-knee | They hold their leg to keep the turn in. | at: 5@34:17
+separate-grip | technique | Push the shoulder down and away to pop the grip | if-lock-hamstring | Push the shoulder, not the leg: tension in the arm separates the hands. A belly whizzer and far thigh pry stop them posturing up. | at: 5@34:17
+backtrack-half | technique | Backtrack into their legs on purpose | no-legs | Give up the pass for half guard, where you control the heist and the half guard answers apply. | at: 5@8:54, 8@32:16; back: far-hip
 
-@stage buggy | Buggy choke counters
-if-buggy-far | decision | If the buggy comes from the far side leg | buggy-start | The leg over your neck is the one farther from you. |
-buggy-head | technique | Fix head position and pin the hips | if-buggy-far | Keep your head up and to the hip side, out of the loop, and sit your weight on their hips so the leg cannot climb. |
-buggy-north-south | technique | Walk to north south | buggy-head | Move toward their head. The angle opens the leg and the lock slides off. | see: side-to-north-south
-if-buggy-near | decision | If the buggy comes from the near side leg | buggy-start | They use the leg next to you. |
-short-elbow | technique | Keep the elbow short and ride the leg | if-buggy-near | Pull your elbow tight to your ribs so nothing threads behind it, and sit on the leg in a leg ride. |
-belly-down | technique | Put them belly down | short-elbow, buggy-head | Turn them over the trapped leg until they face the mat. |
-late-buggy | technique | Late escape: posture and peel the leg | if-buggy-far, if-buggy-near | If it is locked, make your neck long, hand fight the grip behind the knee and drive the knee off your shoulder. | back: buggy-head
+@stage buggy | Buggy choke defence
+head-over-shoulder | technique | Keep your head over their shoulder | buggy-start | With the head there the buggy is impossible. Glue your hand to the floor so they cannot pummel. | at: 6@6:52
+if-head-under | decision | If your head is under their armpit | buggy-start | The far side buggy is on its way. | at: 6@6:52
+pin-hips | technique | Drive the head up and pin the hips with a short elbow | if-head-under | Head toward the centerline, then cross a knee or shorten your elbow onto their hip so they cannot raise the hips. Without your shoulder inside there is no strangle. | at: 6@6:52, 6@15:11
+mount-or-north-south | technique | Go straight to mount or north-south | head-over-shoulder, pin-hips | Mount with a shin, or shorten the elbow and walk your hand to the near hip for north-south. Either removes the buggy and what follows it. | at: 6@19:10, 6@1:11; see: side-to-north-south
+if-buggy-locked | decision | If they fully lock the buggy | if-head-under | Too late to stop it from the top. | at: 6@20:36
+bridge-through | technique | Pull them on top, wedge the legs and bridge | if-buggy-locked | Give up top position. With their legs wedged to the floor, bridge and walk your shoulder over the arm to break the grip. | at: 6@20:36
+if-near-side | decision | If they use the near side leg | buggy-start | The near side buggy is looser because your chest is not wedged. | at: 6@24:36
+near-defence | technique | Move the head behind the shoulder or shorten the elbow | if-near-side | Shorten the elbow and split the legs, wrap the hamstring or cross the hip. Or drag the leg back and step over their knee to catch the ankle in half guard. | at: 6@24:36, 6@29:01
+near-late | technique | Lean forward and four point out | if-near-side | If it locks, lean forward to a four-point, shake and pull the arm out, or tuck your jaw inside the strangle. | at: 6@32:01
 
 @stage darce | D'Arce escapes
-if-darce-loose | decision | If the D'Arce is not yet locked | darce-start | The arm is through but the hands are apart. | see: darce-def
-wrist-pull | technique | Wrap the wrist or elbow and pull it out | if-darce-loose | Catch the choking arm at the wrist or elbow from the inside and pull it away from your neck. It still works if they invert, as long as you keep the wrist. |
-if-darce-locked | decision | If the D'Arce is locked | darce-start | Hands connected and they sprawl. |
-follow-chest | technique | Follow their chest | if-darce-locked | Keep turning toward them so your chest stays on theirs and there is no room to squeeze. |
-peek-out | technique | Peek out behind them, or pull them into guard | follow-chest | Slide your head out the back and come up behind, or wrap the legs around them so the strangle loses its angle. | see: fhl-def-peek-out
+match-chest | technique | Point your chest the same way as theirs | darce-start | Chest down against chest down, chest up against chest up, with legs and hips apart. Track them as they roll and the finish gets much harder. | at: 7@7:44, 7@40:34
+if-belly-down | decision | If they stay belly down | match-chest | The standard sprawled finish. | at: 7@18:20
+inside-wrist | technique | Thumb inside the wrist, bury the jaw and pull down | if-belly-down | Sprawl the far leg back, pull the wrist down and pump your shoulders forward until the grip separates. An overwrap of the elbow high at the armpit is the alternative. | at: 7@18:20, 7@21:03; see: darce-def
+if-roll | decision | If they roll belly up toward your head | match-chest | They invert to finish. | at: 7@26:14
+follow-roll | technique | Turn belly up and follow every rotation | if-roll | Put pressure on their chest, bridge your shoulders across and pull the wrist at each pause. Work a second hand inside; repeated pulls loosen the grip until it slips. | at: 7@26:14, 7@29:48
+closed-guard | technique | Sit into closed guard or hook through to the back | match-chest | Throw a hand across the far hip briefly and sit to guard, where your legs control their hips. Higher reward, with the risk of being cracked down into the strangle. | at: 7@11:17
 
 @stage finish | Finishing
-pass-half | technique | Pass the flattened half guard | hip-pins, elbow-cut, turk, free-wrist | Their arm is stuck over or under you and the hips are pinned: free the knee and slide through. | see: hg-pass-knee-slide
-back | finish | Back take | bridge-back-take, if-heist, belly-down, peek-out | Follow the hips as they turn, seat belt and hooks. | see: turtle-to-back-seatbelt
-mount | finish | Mount | if-back-fails, step-over-legs, pass-half, step-over-cut | Slide or step the leg over as they flatten. | see: hg-pass-to-mount
-side-control | finish | Side control held | pass-half, answer-post, break-lock, flatten-side, buggy-north-south | They are flat, the reach is gone and the pin is yours again. | see: side-control
-free-neck | finish | Neck free and facing them | wrist-pull, peek-out | The strangle is off and you are back in a neutral or guard position. |
+back | finish | Back take | turk, thigh-pry, hook-leg, crotch-lock, thigh-pry-turtle, knee-to-hip, far-hip, elbow-cut-side, closed-guard | Height lets you slide behind as they heist or turn, with a far wrist and far waist or a cross body ride. | at: 3@4:39, 8@33:13, 8@37:19; see: turtle-to-back-seatbelt
+mount | finish | Three-quarter mount or mount | trap-arm, turk, far-hip, cross-hip, step-over, flatten-step-over, mount-or-north-south | Even when their elbow cutback works they end up under three-quarter mount, not on top. Step to mount when they turn toward you. | at: 4@3:34, 8@55:15, 8@53:05; see: hg-pass-to-mount
+side-control | finish | Side control or north-south held | knee-over-bicep, flatten-step-over, separate-grip, mount-or-north-south, near-defence | They are flat, their hips are between your knees and the grip is gone. | at: 5@18:05, 6@19:10; see: side-control
+half-top | finish | Chest to chest half guard with a body lock | trap-arm, elbow-cut, pin-hip-cutback, elbow-cut-side, near-defence | The elbow cut ends in a body lock on a flattened opponent. | at: 8@49:29, 8@23:17, 3@8:21
+free-neck | finish | Neck free | bridge-through, near-late, inside-wrist, follow-roll, closed-guard | The grip has separated and the strangle is gone. | at: 7@29:48, 6@20:36

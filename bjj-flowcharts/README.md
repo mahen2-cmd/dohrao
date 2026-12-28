@@ -11,11 +11,25 @@ step (`index.html#ets-leglocks.grip-heel`).
 
 ## What the charts are, and are not
 
-The courses are paid products. Each chart is our own summary, written from the
-course's published chapter list and from general knowledge of jiu-jitsu. None
-was written from watching a course, nothing is copied from one, and a chart may
-arrange or explain things differently from the course it is named after. The
-page says so on every chart, and links to the course's page at the store.
+The courses are paid products. Each chart is our own summary of a course, and
+says on its page which of two ways it was written:
+
+- **From the videos** (72 charts). The BJJ AI app holds a library of the
+  courses' videos and a summary of every chapter of each, made by machine from
+  the spoken words. These charts follow those summaries, so they follow what the
+  course teaches, and most steps name the moment that teaches them (`at:`,
+  below). A summary can be wrong in a detail, and so can a chart.
+- **From the store's chapter list** (17 charts, the courses the library does not
+  have). Written from the published list of chapter titles and general knowledge
+  of jiu-jitsu; a chart may arrange or explain things differently from its course.
+
+Nothing is copied from a course, and every chart links to the course's page at
+the store.
+
+On its own this page does not show the moments, because it has no videos. The
+BJJ AI app shows the same page inside its Flowcharts section (its
+`scripts/course_charts.py` copies `index.html` and `graph-data.js` there), and
+in it a step has a "Watch it" list that plays the video from that moment.
 
 Left out, because they do not teach a system that can be drawn as a flow:
 Gordon Ryan's match analyses (My Evolution Your Revolution), his strength and
@@ -36,7 +50,9 @@ An arrow joins a step to what can follow it. A chart never runs in a circle:
 where the flow returns to an earlier step (a recovery that puts you back in the
 position), the step says so with `back:` and the page shows it as a dotted link.
 A step may point to the skills of the jiu-jitsu knowledge graph (`../bjj-graph`)
-that teach it.
+that teach it (`see:`), and name up to three moments of the course's videos
+(`at: 3@12:34` is 12 minutes 34 seconds into the third video the library has
+of that course).
 
 To the app this is one more knowledge graph: its series are the areas, its
 courses the chapters, and a step's `prerequisites` are the steps that lead to

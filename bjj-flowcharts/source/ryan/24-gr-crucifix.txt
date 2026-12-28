@@ -5,69 +5,92 @@
 @year 2024
 @volumes 8
 @url https://bjjfanatics.com/products/systematically-attacking-the-crucifix-by-gordon-ryan
-@basis outline
-@summary Two crucifixes run as one system: the mounted crucifix when you are chest to chest on top, and the back crucifix when you are chest to their back. You reach them from pins, mount, the front headlock, turtle and failed back attacks, trap one arm with your legs and the other with your hands, and finish with a kimura, a one-arm strangle, an arm lock or a triangle, changing hold whenever they free an arm or the head.
+@basis videos
+@summary Two crucifixes run as one system. The mounted crucifix, chest to chest from side control, north-south or a stalled mount, leads to the kimura and the triangles. The back crucifix, chests facing the same way from turtle or a high crotch, is attacked belly down and belly up with strangles and arm locks. A rule book says where to go when they free an arm, the head or the hips.
 
-@stage mounted-entries | Reaching the mounted crucifix
-chest-rule | concept | Chest to chest or chest to back decides which | | Facing them from on top, with their chest up, you build the mounted crucifix. Behind them, with your chest on their back, you build the back crucifix. As they turn you change from one to the other instead of losing the arms. | see: crucifix
-side-start | start | You hold side control or north-south | | They are flat on their back with elbows tight and hands framing. | see: side-control
-mount-start | start | You are in mount and they are holding on | | They hug your body or keep their elbows glued in so you cannot climb. | see: mount
-isolate-near-arm | technique | Trap the near arm with a leg | side-start, chest-rule | Walk the near elbow away from their ribs and step over it with your top leg, or scoop it with your bottom leg. A cross-face that blocks the head keeps them from turning in to pull it back. | see: kesa-armlock
-north-south-entry | technique | Turn towards north-south and catch the arm | side-start | Rotating around the head drags the near arm above their shoulder, where your knees can close on it as you settle back to their side. | see: side-to-north-south
-if-unlocked-hands | decision | If their hands are apart under mount | mount-start | They push on your hips or knees with separate hands. |
-mount-climb-to-crucifix | technique | Slide a knee over one arm and turn off to the side | if-unlocked-hands | Pin one wrist to the mat, bring your knee over that upper arm and dismount to that side with the arm caught between your legs. | see: mount-high
-if-locked-hands | decision | If they lock their hands around you | mount-start | They clasp over your back to hold you down, or under their own chest after turning to a side. |
-break-lock-to-crucifix | technique | Lift an elbow out of the lock and step over it | if-locked-hands | Hands locked over your back leave both elbows high: post, turn your hips and take one with your leg. Hands locked under the chest mean they have turned, so follow behind to the back crucifix. |
-mounted-crucifix | position | Mounted crucifix | isolate-near-arm, north-south-entry, mount-climb-to-crucifix, break-lock-to-crucifix | You sit at their side with the near arm held between your legs and your chest over theirs. They have one arm left to defend with, and you have two hands. | see: crucifix
+@stage mounted-entries | Building the mounted crucifix
+chest-rule | concept | Which crucifix depends on where the chests point | | In the mounted crucifix your chest faces theirs. In the back crucifix both chests point the same way. If they point opposite ways behind them, a back roll puts you under side control. | at: 1@2:33, 1@0:08; see: crucifix
+side-start | start | You hold side control | | They are flat under you with both arms defending. | at: 1@9:23; see: side-control
+isolate-far-arm | technique | Isolate the far arm with an inside biceps tie | side-start, chest-rule | Lift the far arm just enough to pummel your hand inside and lock a figure four, open the elbow and drop your head inside their wrist. Tuck ear and shoulder so they cannot punch the underhook back in. | at: 1@9:23
+if-near-elbow-loose | decision | If the near elbow is loose | isolate-far-arm | You test the near elbow and it moves away from the ribs. | at: 1@12:42
+top-knee-over-biceps | technique | Slide your top knee over the biceps | if-near-elbow-loose | The top knee goes over the upper arm and pins it above your leg. | at: 1@12:42; see: kesa-armlock
+if-near-elbow-tight | decision | If the near elbow is tight | isolate-far-arm | The elbow stays glued to the body. | at: 1@12:42
+bottom-knee-then-switch | technique | Circle to the hip, bottom knee across, switch legs | if-near-elbow-tight | Circle towards the hip and slide the bottom knee across the biceps first, then change legs. | at: 1@12:42
+if-legs-cannot-trap | decision | If the legs cannot trap it | isolate-far-arm | Neither knee gets over the arm. | at: 1@17:42
+head-block-cross-face | technique | Head block cross-face and post on the head | if-legs-cannot-trap | Swipe the near elbow across, switch to a head block cross-face and post a hand on their head to pin the arm. If they lift the hand, use a V-grip on the elbow with knee to elbow connection. | at: 1@17:42, 3@2:39
+north-south-start | start | You are in north-south | | All you need here is one of your elbows inside one of theirs. | at: 2@15:29; see: side-to-north-south
+knee-elbow-over-biceps | technique | Connect knee and elbow over the biceps | north-south-start | Join your knee to your elbow over their biceps, slide the leg across and pin the hand before you go on to the kimura, cross-face or biceps tie. | at: 2@15:29
+mount-start | start | Your attacks from mount have stalled | | Their hands are locked or the arm will not go over the head, so you dismount and backtrack to side control with a crucifix. | at: 3@0:08; see: mount
+if-hands-unlocked | decision | If their hands are not locked | mount-start | The arms are separate but will not lift. | at: 3@2:39
+v-grip-slide-over | technique | V-grip inside the elbow and slide over the arm | if-hands-unlocked | With a head block cross-face, bring the elbow across and post on the head, then V-grip inside their elbow and slide up and over the arm to the crucifix or a triangle. | at: 3@2:39; see: mount-high
+if-hands-locked-over-back | decision | If they lock their hands over your back | mount-start | They hug you down from underneath. | at: 3@5:40
+shoulder-crunch-split | technique | Shoulder crunch to split the hands | if-hands-locked-over-back | Take a shoulder crunch grip, arch your back to separate the hands and bring your elbow inside their shoulder. Keep the hips low so their knees cannot come in, then slide the knee over the biceps. | at: 3@5:40
+if-hands-locked-under-chest | decision | If they lock their hands under their chest | mount-start | They have turned and hidden the hands. | at: 3@8:04
+walk-arm-across | technique | Pin with the shoulder crunch and walk the arm across | if-hands-locked-under-chest | Pin head and shoulders, open the elbow and walk the arm across their centre line. They must let the elbow go or show the back; when they pull the elbow back, come inside it and slide over. | at: 3@8:04
+mounted-crucifix | position | Mounted crucifix | top-knee-over-biceps, bottom-knee-then-switch, head-block-cross-face, knee-elbow-over-biceps, v-grip-slide-over, shoulder-crunch-split, walk-arm-across | Chest to chest at their side, the near arm pinned above your leg and the far arm in your hands. Hug the arm up with your forearm off the floor so you can strike or pull them up. | at: 1@21:08, 1@2:33; see: crucifix
 
 @stage mounted-attacks | Attacking from the mounted crucifix
-hold-near-arm | technique | Keep the near arm trapped | mounted-crucifix | Squeeze your knees and keep your hips heavy on the shoulder so the elbow cannot slide down to their ribs. Everything else depends on this arm staying put. |
-isolate-far-arm | technique | Isolate the far arm | hold-near-arm | Reach across, peel the far wrist away from the neck and pin it to the mat or to their chest. |
-if-bend-far-arm | decision | If they keep the far arm bent and pull it in | isolate-far-arm | The arm fights back towards their body with the elbow bent. |
-far-arm-kimura | finish | Far-arm kimura | if-bend-far-arm, isolate-far-arm | Figure-four the far wrist and take the hand towards the mat behind them. With the near arm trapped they cannot turn to follow it. | see: kimura
-if-turn-in | decision | If they turn in towards you | hold-near-arm | They roll onto the trapped shoulder and try to come up on an elbow. |
-dorsal-kimura | technique | Take a kimura grip from behind the shoulder | if-turn-in | As the shoulder lifts, lock the figure-four from behind it. From this dorsal grip you can bring them back flat for the kimura or swing a leg over the head. | see: t-kimura
-dorsal-to-kimura | finish | Kimura from the dorsal grip | dorsal-kimura | Pull them back onto the shoulder and rotate around the head to finish. | see: kimura-side
-yoko-sankaku | technique | Lock a side triangle | dorsal-kimura | Step over the head and close your legs around head and arm from the side, keeping the figure-four. | see: kimura-to-triangle
-if-turn-away | decision | If they turn away from you | hold-near-arm | They roll to the far side to pull the trapped arm out behind them. |
-crucifix-to-back-triangle | technique | Throw a leg over for the back triangle | if-turn-away | Their turn puts the shoulder between your legs: lock a back triangle, or a wrong-way triangle if they stop halfway. | see: rear-triangle
-triangle-to-mount | technique | Roll them up and sit on top | yoko-sankaku, crucifix-to-back-triangle | Use the locked legs to turn them onto their back and come up to a mounted triangle. | see: triangle-mount
-triangle-finish | finish | Triangle strangle or arm lock | yoko-sankaku, crucifix-to-back-triangle, triangle-to-mount | Side, back, wrong-way or mounted: tighten the lock on the neck, or attack the arm that is inside it. | see: triangle-arm-attacks
+keep-elbow-above-leg | technique | Stay above the elbow and stay chest to chest | mounted-crucifix | Keep a leg above their near elbow, and swish the other leg in whenever it slips. Chest pressure and tension through your elbows and knees stop the bridge and keep the arm from sliding out. | at: 1@21:08, 2@6:36
+mounted-kimura | technique | Kimura on the far arm | keep-elbow-above-leg | Tuck your elbow to your hip so they cannot bridge the shoulder down and pull their hand to the floor. If they grip their own hip, bend the wrist with a figure four. Step over the head and finish on the power line. | at: 1@25:11, 7@1:48; see: kimura-side
+if-hand-extends-away | decision | If they stretch the hand too far to reel in | mounted-kimura | The far hand is extended out of reach of the lock. | at: 2@0:08
+dorsal-kimura | technique | Re-underhook and pull them up to a dorsal kimura | if-hand-extends-away | Take the underhook again, post the hand and pull them up, wedging their back with your knee before you lift the hand so the shoulder cannot return to the floor. | at: 2@0:08; see: t-kimura
+swish-leg-to-yoko-sankaku | technique | Pin the hand to the hip and swish the leg over | dorsal-kimura | If they cannot lock their hands, keep the hand pinned to their hip and bring the leg over, ankle touching the floor so they cannot pummel inside. Pull the far elbow off the ground to finish the side triangle. | at: 2@3:34, 7@7:01; see: kimura-to-triangle
+shimmy-to-back-triangle | technique | Foot on the hip and shimmy under to a back triangle | keep-elbow-above-leg | Stretch their limbs long with knees and elbows apart so there is no bridge, step a foot on the hip and shimmy under to lock the back triangle. | at: 2@6:36, 7@15:02; see: rear-triangle
+if-explode-up-on-top | decision | If they explode up on top of you | shimmy-to-back-triangle | They drive up as you go underneath. | at: 2@6:36
+reverse-triangle | technique | Lock the reverse triangle | if-explode-up-on-top | With them above you, close the triangle facing the other way instead of fighting back to the first one. | at: 2@6:36
+if-pull-knee-down | decision | If they pull your knee down to block the triangle | keep-elbow-above-leg | You threaten the triangle and their hands come to your knee. | at: 2@13:10
+knee-inside-to-mount | finish | Shoot the knee inside the armpit and take mount | if-pull-knee-down | Their block opens the space between armpit and elbow: slide the knee in and settle into mount. The triangle was a positional tool here, not the finish. | at: 2@13:10; see: triangle-mount
 
 @stage back-entries | Reaching the back crucifix
-front-headlock-start | start | You have a front headlock and they grab your leg | | From under your chest they reach for a single leg. | see: front-headlock
-turtle-start | start | You are beside their turtle | | They are on elbows and knees with a small gap between elbow and knee. | see: turtle-top
-back-start | start | You are on the back and the arm trap fails | | You tried to pin an arm with your leg and they pulled it free, turning to a hip. | see: back-arm-trap
-high-crotch-rule | concept | An arm high between your legs is already caught | front-headlock-start | When they reach deep for your leg their arm passes between your thighs. You can even offer the leg, or let a knee slide be caught, to draw the arm there. |
-crackdown | technique | Crack them down to a hip and keep them there | high-crotch-rule | Weight on their shoulder, your trapped leg bent and heavy, their head held down. They must not get their hips under them or come up into the single leg. | see: single-leg-def-whizzer
-heist-to-crucifix | technique | Heist your hips over to the crucifix | crackdown | Swing your free leg back and over so both legs close on the arm that was holding you, and turn to face their back. |
-turtle-set-up | technique | Hook the near arm with your leg from turtle | turtle-start, back-start | Open the elbow with a pull on the wrist or by threatening the neck, slide your knee in behind the arm and scoop it back with your foot. | see: back-crucifix-switch
-kneeling-crucifix | position | Crucifix on top of turtle | heist-to-crucifix, turtle-set-up, break-lock-to-crucifix | Their near arm is trapped in your legs and you are across their upper back, with them still on their knees. | see: crucifix
-if-stay-tight | decision | If they stay tight on their knees | kneeling-crucifix | They hide the far arm under them and do not move. |
-garrote-kneeling | finish | One-arm strangle from the kneeling crucifix | if-stay-tight | Slide the forearm across the throat and finish as a garrote, your chest pressing the back of the head. | see: rnc-one-handed
-roll-them-through | technique | Roll them through to their back | if-stay-tight, kneeling-crucifix | Take the far arm or wrap the head and roll over your shoulder, pulling them over you so they land belly up between your legs. |
-if-pull-arm-in-turtle | decision | If they start to pull the trapped arm out | kneeling-crucifix | The elbow is sliding back through your knees. |
-crotch-lock-ride | technique | Switch to a crotch lock | if-pull-arm-in-turtle | Give up the arm before it is gone and lock your arms through at their hip so you stay on top of the turtle, then hunt the arm again. | back: turtle-set-up
+high-crotch-start | start | You have a front headlock and they get a high crotch | | It may be baited, come in a scramble or come off a cross knee slide. Watch for the cross grab of your hamstring: that arm is the way in. | at: 3@12:06; see: front-headlock
+if-crack-you-down | decision | If they crack you down | high-crotch-start | They pull you to a hip to finish the takedown. | at: 3@17:09
+whizzer-and-heist | technique | Belly whizzer, post the triceps, heist the knee free | if-crack-you-down, high-crotch-start | A belly whizzer and a posted triceps keep you attached, and their triceps pinned between your legs stops the double leg. Post on the wrist, pull in by their hamstring, free your knee and point it away. | at: 3@17:09, 3@12:06; see: single-leg-def-whizzer
+turtle-start | start | You ride their turtle | | You are on top with a cowboy ride. | at: 4@0:38, 4@0:08; see: turtle-top
+blade-knee-grip-wrist | technique | Blade the knee behind the arm and take the wrist | turtle-start | As the knee goes in behind their arm, grip the inside of the wrist at once and pull it outside the line of the elbow so they cannot roll you. Open the arm along the mat, scissor your legs and hide your ankle from their leg trap. | at: 4@0:38; see: back-crucifix-switch
+failed-arm-trap-start | start | Your arm trap from the back fails | | On the underhook side they step over your bottom hook. | at: 6@16:21; see: back-arm-trap
+straight-to-crucifix | technique | Go straight to the back crucifix | failed-arm-trap-start | As they step over the hook, move directly to the back crucifix. From the overhook side, grab the wrist, lift the elbow and pummel underneath before going to the kimura. | at: 6@16:21
+belly-down-crucifix | position | Back crucifix with them belly down | whizzer-and-heist, blade-knee-grip-wrist, straight-to-crucifix | One arm is trapped by your legs and hips and pinned under weight, and they are on their knees or flat on their front. Their elbow must not get free and their hands must not rejoin. | at: 4@0:08, 4@5:03; see: crucifix
 
-@stage back-crucifix | The belly-up back crucifix
-back-crucifix | position | Belly-up back crucifix | roll-them-through | You are under and behind them, both on your backs: one arm in your legs, the other controlled by your arm, their neck open. | see: crucifix
-escape-routes | concept | Shut the routes out: arm, head and hips | back-crucifix | They escape by freeing the leg-trapped arm, by sliding the head down past your arm, by lifting the hips to turn in, or by rolling backward over you. Each grip you hold is there to stop one of these. |
-control-near-and-head | technique | Control the near arm and the head | escape-routes | Keep your legs crossed high on the trapped arm and an arm around the head or under the chin, so they cannot slide down towards your hips. |
-control-far-arm | technique | Control the far arm | control-near-and-head | Hook it at the wrist or underhook it at the elbow and stretch it away from their neck. |
-garrote | finish | Garrote strangle | control-far-arm, control-near-and-head | With both of their arms stretched out, one forearm across the throat is enough. | see: crucifix-attacks
-hara-gatame | finish | Hara gatame arm lock | control-far-arm | Straighten the leg-trapped arm across your hips or stomach and lift into the elbow. | see: crucifix-attacks
-if-raise-hips | decision | If they bridge their hips up to turn | control-near-and-head | They lift off you to rotate and face you. |
-take-the-back | finish | Take the back | if-raise-hips | The space under their hips is room for your hooks: release the legs from the arm and slide to regular back control. | see: back-control
-if-head-to-floor | decision | If they slide the head down to the floor | control-near-and-head | They scoot towards your hips and get the head past your arm, turning onto a side. |
-switch-to-kimura | technique | Switch to a kimura on the far arm | if-head-to-floor | As they turn the far arm bends in front of you. Lock the figure-four and come up on top. | see: kimura-trap
-if-back-roll | decision | If they roll backward over you | control-near-and-head | They kick their legs over their head to roll out over your shoulder. |
-follow-back-roll | technique | Follow the roll on top | if-back-roll | Keep the arms and let them go over. You arrive on top of turtle or in the mounted crucifix with the same arm trapped. | back: mounted-crucifix
+@stage belly-down | Belly down: strangle, crotch lock or roll
+if-chin-rises | decision | If the chin comes up | belly-down-crucifix | The neck opens for your free hand. | at: 4@5:03
+punch-elbow-across | technique | Punch the elbow across the neck | if-chin-rises | With the arm pinned under your weight, your free arm goes straight across for the single-arm strangle. | at: 4@5:03; see: rnc-one-handed
+if-chin-tucked | decision | If the chin is tucked | belly-down-crucifix | The jaw covers the neck. | at: 4@5:03
+phoenix-eye-walk-wrist | technique | Phoenix eye behind the jaw and walk the wrist across | if-chin-tucked | Dig a phoenix eye grip in behind the jaw and walk the wrist across to the strangle. | at: 4@5:03, 5@12:02
+if-post-up | decision | If they post up to posture | belly-down-crucifix | They push up on the free hand. | at: 4@15:03
+take-them-backwards | technique | Take them backwards and figure four the arm | if-post-up | Use your extension and your knee to take them back over, then figure four the arm, keeping your ankle hidden so they cannot trap it and roll you. They land belly up. | at: 4@15:03
+front-roll-through | technique | Back head and arm, then front roll through | belly-down-crucifix | Do not use a power half: you have no diagonal control here. Take a back head and arm, press your shoulder on the back of their head and front roll. If their hips land between your knees, catch the arm for a body triangle. | at: 4@10:31, 7@12:31
 
-@stage unifying | When they free something
-if-free-near-arm | decision | If they free the leg-trapped arm | escape-routes, hold-near-arm | The arm slips out of your legs. |
-follow-to-crotch-lock | technique | Stay on top with a crotch lock | if-free-near-arm | Lock at the hip as they turn to their knees so you keep top position, and set the leg hook again. | back: turtle-set-up
-if-free-far-arm | decision | If they free the hand-held arm | control-far-arm | The far arm tears loose and they begin turning towards it. |
-t-kimura | technique | Lock a T kimura | if-free-far-arm, switch-to-kimura | Catch the arm in a figure-four with your body at a right angle behind their shoulder. | see: t-kimura
-t-kimura-finishes | finish | Kimura or side triangle from the T kimura | t-kimura | Finish the shoulder, or step over the head and lock the side triangle with the grip kept. | see: kimura-to-triangle
-if-free-head | decision | If they free the head | escape-routes | The head slips under your arm but both arms are still held. |
-back-to-crucifix | technique | Re-wrap the head and reset | if-free-head | With the arms still yours they have gone nowhere: walk your shoulders back under them and take the head again. | back: control-near-and-head
+@stage belly-up | The belly-up back crucifix
+belly-up-crucifix | position | Belly-up back crucifix | take-them-backwards, front-roll-through | They lie on top of you facing the ceiling, carrying their own weight, one arm in your legs and one in your hands. | at: 5@0:09; see: crucifix
+four-escapes | concept | They have four ways out and chain them | belly-up-crucifix | Free the far arm, free the near arm, drop the head to the floor, or back roll. Be ready to follow whichever way they go. | at: 5@0:09
+control-near-shoulder | technique | Control the near shoulder | four-escapes | A kimura grip, a backhanded arm or a figure four backhanded arm stops their hand splitting yours. If the kimura slips, close the gap by touching your own shoulder, or underhook for a moment. | at: 5@5:23
+top-leg-scissor | technique | Trap the far arm with the top leg | four-escapes | Trap with the top leg rather than a triangle, so you can take the back if the hips rise. Knees to the ceiling, then pull one knee to your chest to pin the wrist with calf and ankle, and add a cross-face. | at: 5@7:37, 7@7:01
+control-defensive-hand | technique | Grip the four fingers and dig under the chin | control-near-shoulder, top-leg-scissor | Hold their defensive hand over the knuckle line. When the chin rises, pull your knees to your chest and punch the hand in; when it is tucked, use the phoenix eye or a wrist flick, then shoot the shoulder forward to get the elbow across. | at: 5@12:02, 7@22:42; see: crucifix-attacks
+if-strip-your-grip | decision | If they strip your grip on the hand | control-defensive-hand | The defensive hand gets loose. | at: 5@19:46
+hand-high-touch-head | technique | Bring your hand high and touch their head | if-strip-your-grip | Your arm against their head keeps the defensive hand outside. | at: 5@19:46; back: control-defensive-hand
+if-neck-unreachable | decision | If you cannot reach the neck | control-defensive-hand | The chin and hand keep you out. | at: 5@19:46
+if-turn-the-jaw | decision | If they turn the jaw away from the strangle | control-defensive-hand | Each strangle threat makes the head turn. | at: 7@3:16, 7@25:42
+wrist-to-wrist-cross-face | technique | Lock wrist to wrist across the face | if-neck-unreachable, if-turn-the-jaw | A wrist-to-wrist cross-face controls the head and stretches the far arm. Bridge into it, or scissor your legs so the knees open towards their hand and attack the trapped forearm. | at: 5@19:46, 7@3:16
+if-hips-rise | decision | If they lift their hips | four-escapes | They bridge up to take the pressure off the arm. | at: 5@24:39, 6@0:08
+pendulum-knee-under | technique | Pendulum a knee under the hip | if-hips-rise | Keep pressure with one leg, swing the other knee under their hip and close it towards your far hip to keep the arm trapped, with two hooks or a body triangle. | at: 5@24:39, 7@15:02
+if-drop-the-head | decision | If they shimmy the head to the floor | four-escapes | They slide down to free their legs. | at: 5@26:41
+scissor-up-to-mount | technique | Punch the hand down, scissor and step over to mount | if-drop-the-head | Punch the hand down, scissor your legs and come up on top, then step over the head to the mount side and return to the kimura series. | at: 5@26:41, 6@7:31; back: mounted-kimura
+if-back-roll | decision | If they back roll | four-escapes | They go over the top of you. | at: 5@29:37, 6@0:08
+kimura-or-build-height | technique | Keep the kimura behind the back, or build height | if-back-roll | A kimura held behind the back forces them to roll again. If the hand is in front, hug the shoulder, post on your hands and build height, heisting the knee out, to stay out of bottom side control. | at: 5@29:37, 6@0:08; back: belly-down-crucifix
+
+@stage rule-book | The rule book and the finishes
+rule-book | concept | Read hips, head and arms, and never stop moving | four-escapes | Hips low with their back on your chest: attack the neck and the far arm. Hips rising: take the back. Moving down and away: scissor the near arm and kimura. | at: 6@0:08, 7@25:42
+if-free-near-arm | decision | If they free the near arm | rule-book, belly-down-crucifix | The arm your legs held comes out. | at: 6@3:03, 4@8:31
+build-height-switch-legs | technique | Come up, reach between the legs, switch your legs | if-free-near-arm | Come up to an elbow, build height and reach between their legs. Catch the hamstring, bring your knees together to the correct hip and clamp the elbow two-on-one so no double leg is possible. | at: 6@3:03, 4@8:31
+if-free-far-arm | decision | If they free the far arm | rule-book | The arm your hands held gets loose. | at: 6@7:31
+t-kimura-near-arm | technique | Lock a T-kimura on the near arm at once | if-free-far-arm | Skip the risky backhanded arm. If they shoot up, punch the kimura to the far hip. If the far arm is gone completely, shrimp out to the T-kimura and go to the side triangle. | at: 6@7:31, 7@0:08; see: t-kimura
+if-turn-towards-you | decision | If they turn towards you to turtle | rule-book | They rotate in to face you. | at: 7@1:48
+underhook-step-over-head | technique | Underhook and step over the head | if-turn-towards-you | The underhook stops the turn to turtle and lets you step over the head to the mounted crucifix. | at: 7@1:48; back: mounted-kimura
+if-crucifix-is-lost | decision | If your legs get trapped and it slips away | rule-book | They control your legs and the arm is going. | at: 7@5:18, 7@9:18
+release-to-front-headlock | finish | Let the arm go for a front headlock or guillotine | if-crucifix-is-lost | Release the near arm and move to the front, or punch an underhook and come on top. The crucifix only had to start the sequence. | at: 7@5:18, 7@9:18
+crotch-lock | finish | Crotch lock | build-height-switch-legs | Tilt forward into the crotch lock, and from there a cross body ride or a turtle heist. | at: 4@8:31, 6@3:03
+back-take | finish | Take the back | pendulum-knee-under, top-leg-scissor | Their hips rose, so you are behind them with hooks or a body triangle and the arm still caught. | at: 5@24:39; see: back-control
+strangle-finish | finish | Single-arm strangle or garrote | punch-elbow-across, phoenix-eye-walk-wrist, control-defensive-hand | Your elbow is across the neck while your legs hold the arm that would defend it. | at: 4@5:03, 5@12:02, 7@22:42; see: crucifix-attacks
+cross-face-finish | finish | Cross-face or forearm lock | wrist-to-wrist-cross-face | The cross-face with the forearm trapped finishes on its own, or the scissoring legs break the forearm. | at: 5@19:46, 7@22:42
+triangle-finish | finish | Side, back or reverse triangle | swish-leg-to-yoko-sankaku, shimmy-to-back-triangle, reverse-triangle, t-kimura-near-arm | The arm you trapped is inside the triangle with the head. | at: 2@3:34, 2@6:36; see: triangle-arm-attacks
+kimura-finish | finish | Kimura | mounted-kimura, dorsal-kimura, t-kimura-near-arm, straight-to-crucifix | Hand behind the back, your elbow at your hip, finished over the head on the power line. | at: 1@25:11, 7@12:31; see: kimura
