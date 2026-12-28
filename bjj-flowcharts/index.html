@@ -600,6 +600,7 @@ function stepRow(n, cls) {
 }
 const rows = (title, list, note) => list.length ? '<h3>' + title + ' <em>' + (note || list.length) + '</em></h3><ul class="list">' + list.slice().sort((a, b) => a.i - b.i).map(n => stepRow(n)).join('') + '</ul>' : '';
 const BASIS = {
+  map: 'Drawn from the course charts themselves: how the positions those courses teach lead into one another. It is a guide to where each course fits, not a course.',
   videos: 'Written from chapter-by-chapter summaries of the course\u2019s own videos, so it follows what the course teaches; the summaries were made by machine from the spoken words, so a detail may be off.',
   outline: 'Written from the course\u2019s published chapter list and general knowledge of jiu-jitsu, not from watching it. The course may arrange or teach things differently.',
   general: 'No chapter list was published for this course, so this chart is inferred from its title and general knowledge of the subject. Treat it as a guide to the topic, not to the course.',
@@ -617,6 +618,8 @@ function renderPanel() {
   h += '<div class="actions">' + (anc.size + desc.size ? '<button class="btn primary" id="aIso">' + (isolate ? 'Show whole chart' : 'Show only these routes') + '</button>' : '') +
     (anc.size + desc.size && !isolate ? '<button class="btn" id="aFit">Zoom to routes</button>' : '') + '<button class="btn" id="aClose">Close</button></div>';
   h += watchHtml(n);
+  if (n.charts) h += '<h3>Courses that teach this <em>' + n.charts.length + '</em></h3><ul class="list">' + n.charts.map(id => courseById.get(id)).filter(Boolean).map(c =>
+    '<li><button class="skill" data-course="' + esc(c.id) + '"><span class="n blank"><span class="dot"></span></span><span>' + (videosOf(c) ? '\u25B6 ' : '') + esc(c.title) + '<small>' + esc(c.teacher) + ' \u00b7 ' + c.nodes.length + ' steps</small></span></button></li>').join('') + '</ul>';
   if (n.related) h += '<h3>Learn it in the jiu-jitsu map <em>' + n.related.length + '</em></h3><ul class="xlinks">' + n.related.map(r =>
     '<li><a href="' + relatedHref(r) + '"' + (HOST ? ' target="_blank" rel="noopener"' : '') + '><span class="arrow">\u2197</span><span>' + esc(r.name) + '<small>Opens the jiu-jitsu knowledge graph</small></span></a></li>').join('') + '</ul>';
   if (!n.parents.length) h += '<p class="hint">' + (n.kind === 'concept' ? 'A principle the steps after it rest on.' : 'The flow begins here.') + '</p>';
@@ -632,8 +635,8 @@ function introHtml() {
   const c = course, unit = unitById.get(c.unit);
   const links = c.nodes.reduce((s, n) => s + n.parents.length, 0);
   let h = '<div class="intro"><div class="crumb">' + esc(c.teacher) + ' \u00b7 ' + esc(unit.name) + '</div><h2>' + esc(c.title) + '</h2><p class="desc">' + esc(c.summary) + '</p>';
-  h += '<ul class="facts"><li><b>' + esc(c.attire) + '</b></li><li>' + c.year + '</li>' + (c.volumes ? '<li>' + c.volumes + ' volumes</li>' : '') + '<li>' + c.nodes.length + ' steps, ' + links + ' arrows</li></ul>';
-  h += '<p class="note">' + BASIS[c.basis] + ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener">The course at BJJ Fanatics \u2197</a></p></div>';
+  h += '<ul class="facts"><li><b>' + esc(c.attire) + '</b></li>' + (c.year ? '<li>' + c.year + '</li>' : '') + (c.volumes ? '<li>' + c.volumes + ' volumes</li>' : '') + '<li>' + c.nodes.length + ' steps, ' + links + ' arrows</li></ul>';
+  h += '<p class="note">' + BASIS[c.basis] + (c.url ? ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener">The course at BJJ Fanatics \u2197</a>' : '') + '</p></div>';
   h += '<h3>How to read it</h3><ul class="key">' +
     '<li><span class="k start"></span><span><b>Start</b>: a position or situation the flow begins from.</span></li>' +
     '<li><span class="k decision"></span><span><b>If they\u2026</b>: what the opponent does. Follow the one you meet.</span></li>' +

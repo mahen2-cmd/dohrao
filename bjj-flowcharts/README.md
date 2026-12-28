@@ -5,6 +5,12 @@ BJJ Fanatics (the list was checked against the store in December 2026). A chart
 shows the system a course teaches as a flow: where you start, what the opponent
 may do, what you do about it, and where each line ends.
 
+The first chart, "The whole game", is a map of all of them: how the positions
+lead into one another from the feet to the finish and back out of trouble. Each
+of its boxes lists the course charts that teach it (`charts:` in its source,
+`source/all/00-whole-game.txt`), and every course is on it somewhere; the build
+fails if one is not.
+
 Open `index.html` in a browser and pick a course. Add `#` and a course id to
 open on that course (`index.html#ets-leglocks`), or a step's id to open on that
 step (`index.html#ets-leglocks.grip-heel`).

@@ -15,10 +15,10 @@ const courses = new Map(g.courses.map(c => [c.id, c]));
 
 if (g.chapters.length !== g.courses.length || g.chapters.some((c, i) => c.id !== g.courses[i].id || c.title !== g.courses[i].title || c.unit !== g.courses[i].unit)) problems.push('chapters and courses do not match');
 for (const c of g.courses) {
-  for (const f of ['id', 'title', 'teacher', 'unit', 'attire', 'url', 'basis', 'summary']) if (typeof c[f] !== 'string' || !c[f]) problems.push(`${c.id}: missing ${f}`);
+  for (const f of ['id', 'title', 'teacher', 'unit', 'attire', 'basis', 'summary', ...(c.basis === 'map' ? [] : ['url'])]) if (typeof c[f] !== 'string' || !c[f]) problems.push(`${c.id}: missing ${f}`);
   if (!units.has(c.unit)) problems.push(`${c.id}: unknown series ${c.unit}`);
-  if (!/^https:\/\/bjjfanatics\.com\/products\/[a-z0-9-]+$/.test(c.url)) problems.push(`${c.id}: odd address ${c.url}`);
-  if (!['videos', 'outline', 'general'].includes(c.basis)) problems.push(`${c.id}: basis is ${c.basis}`);
+  if (c.basis !== 'map' && !/^https:\/\/bjjfanatics\.com\/products\/[a-z0-9-]+$/.test(c.url)) problems.push(`${c.id}: odd address ${c.url}`);
+  if (!['videos', 'outline', 'general', 'map'].includes(c.basis)) problems.push(`${c.id}: basis is ${c.basis}`);
 }
 for (const n of g.nodes) {
   for (const f of ['id', 'name', 'unit', 'chapter', 'section', 'stage', 'kind', 'description']) if (typeof n[f] !== 'string' || !n[f]) problems.push(`${n.id}: missing ${f}`);

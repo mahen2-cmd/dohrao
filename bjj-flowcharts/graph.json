@@ -9,6 +9,11 @@
  "source": "One flowchart for each technique course by John Danaher and Gordon Ryan sold on BJJ Fanatics, checked against the store in December 2026. Each chart is our own summary of the system a course teaches: the positions, what the opponent may do, the answer to each, and where it ends. Most are written from chapter-by-chapter summaries of the course’s own videos, and their steps name the moment of the video that teaches them; the rest are written from the published chapter lists and general knowledge of jiu-jitsu. Each chart says which. Nothing is copied from the courses, and a chart may differ in detail from what a course shows.",
  "units": [
   {
+   "id": "whole-game",
+   "name": "The whole game",
+   "teacher": "All courses"
+  },
+  {
    "id": "enter-the-system",
    "name": "Enter The System",
    "teacher": "John Danaher"
@@ -80,6 +85,11 @@
   }
  ],
  "chapters": [
+  {
+   "id": "whole-game",
+   "title": "The whole game: every course on one map",
+   "unit": "whole-game"
+  },
   {
    "id": "ets-leglocks",
    "title": "Leglocks: Enter The System",
@@ -527,6 +537,41 @@
   }
  ],
  "courses": [
+  {
+   "id": "whole-game",
+   "title": "The whole game: every course on one map",
+   "teacher": "All courses",
+   "unit": "whole-game",
+   "attire": "Gi and no-gi",
+   "basis": "map",
+   "summary": "How the positions of jiu-jitsu lead into one another, from the feet to the finish and back out of trouble. Each box names the course charts that teach it: pick a box, then open the course you want.",
+   "stages": [
+    {
+     "id": "feet",
+     "name": "On the feet"
+    },
+    {
+     "id": "guard",
+     "name": "Guard: you underneath"
+    },
+    {
+     "id": "passing",
+     "name": "Passing: you on top"
+    },
+    {
+     "id": "pins",
+     "name": "Pins, turtle and the back"
+    },
+    {
+     "id": "finish",
+     "name": "The finish"
+    },
+    {
+     "id": "trouble",
+     "name": "When you are losing"
+    }
+   ]
+  },
   {
    "id": "ets-leglocks",
    "title": "Leglocks: Enter The System",
@@ -3954,6 +3999,1312 @@
   }
  ],
  "nodes": [
+  {
+   "id": "whole-game.on-the-feet",
+   "name": "Both of you are standing",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "start",
+   "description": "Every match starts here. Stance, movement and what scores decide whether you look for a takedown, a front headlock or your own guard.",
+   "prerequisites": [],
+   "charts": [
+    "f2f-1",
+    "fw-standing",
+    "gr-scrimmage-beginners",
+    "s2g-takedowns"
+   ]
+  },
+  {
+   "id": "whole-game.hand-fight",
+   "name": "Win the grips and the head position",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "technique",
+   "description": "Fight for inside hand position, wrists, collar ties and underhooks before you attack. The takedown comes from the grip, not the other way round.",
+   "prerequisites": [
+    "whole-game.on-the-feet"
+   ],
+   "charts": [
+    "f2f-1",
+    "fw-standing",
+    "gr-scrimmage-beginners",
+    "mtm-arm-drags",
+    "s2g-upper-body"
+   ]
+  },
+  {
+   "id": "whole-game.if-tied-up",
+   "name": "If they stand tall and tie up with you",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "decision",
+   "description": "Chest to chest or collar and elbow, with their legs out of reach: work on the upper body.",
+   "prerequisites": [
+    "whole-game.hand-fight"
+   ],
+   "charts": [
+    "s2g-upper-body",
+    "gr-scrimmage-upper"
+   ]
+  },
+  {
+   "id": "whole-game.upper-body-takedown",
+   "name": "Throw or trip from the upper body",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "technique",
+   "description": "Body locks, underhook and overhook throws, foot sweeps and trips, from the clinch or from behind them.",
+   "prerequisites": [
+    "whole-game.if-tied-up"
+   ],
+   "charts": [
+    "s2g-upper-body",
+    "gr-scrimmage-upper",
+    "f2f-2",
+    "f2f-3"
+   ]
+  },
+  {
+   "id": "whole-game.if-legs-in-reach",
+   "name": "If their legs are in reach",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "decision",
+   "description": "Their hands are busy or their stance is square, and a leg is closer than their head.",
+   "prerequisites": [
+    "whole-game.hand-fight"
+   ],
+   "charts": [
+    "s2g-takedowns",
+    "gr-scrimmage-lower"
+   ]
+  },
+  {
+   "id": "whole-game.leg-takedown",
+   "name": "Shoot for the legs",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "technique",
+   "description": "Singles, doubles and ankle picks, then the finish: run the pipe, lift, or come up behind them.",
+   "prerequisites": [
+    "whole-game.if-legs-in-reach"
+   ],
+   "charts": [
+    "s2g-takedowns",
+    "gr-scrimmage-lower",
+    "f2f-2",
+    "fw-standing"
+   ]
+  },
+  {
+   "id": "whole-game.if-head-drops",
+   "name": "If their head drops below yours",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "decision",
+   "description": "You snapped them down, or they shot and you sprawled on top of the shot.",
+   "prerequisites": [
+    "whole-game.hand-fight",
+    "whole-game.leg-takedown"
+   ],
+   "charts": [
+    "ets-front-headlock",
+    "gr-front-headlock",
+    "gr-scrimmage-submissions"
+   ]
+  },
+  {
+   "id": "whole-game.front-headlock",
+   "name": "Front headlock",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "position",
+   "description": "You are over their head and one arm. From here you strangle, spin behind, or drive them to their side.",
+   "prerequisites": [
+    "whole-game.if-head-drops"
+   ],
+   "charts": [
+    "ets-front-headlock",
+    "gr-front-headlock",
+    "gr-scrimmage-submissions",
+    "mtm-anaconda"
+   ]
+  },
+  {
+   "id": "whole-game.scrimmage",
+   "name": "The scramble on the mat",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "position",
+   "description": "Nobody has settled into a guard or a pin yet: hips, underhooks and whizzers decide who ends up on top or behind.",
+   "prerequisites": [
+    "whole-game.leg-takedown",
+    "whole-game.upper-body-takedown",
+    "whole-game.front-headlock"
+   ],
+   "charts": [
+    "s2g-scrimmage",
+    "gr-scrimmage-score",
+    "gr-whizzer-underhook"
+   ]
+  },
+  {
+   "id": "whole-game.if-you-sit",
+   "name": "If you would rather play guard",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "decision",
+   "description": "You are the lighter or less experienced wrestler, or the rules reward it: go down on your own terms.",
+   "prerequisites": [
+    "whole-game.hand-fight"
+   ],
+   "charts": [
+    "fw-standing",
+    "ageless-bottom-nogi",
+    "ageless-bottom-gi"
+   ]
+  },
+  {
+   "id": "whole-game.pull-guard",
+   "name": "Sit or pull to guard",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "feet",
+   "kind": "technique",
+   "description": "Sit to a seated guard, or pull them into closed or half guard with your grips already in place.",
+   "prerequisites": [
+    "whole-game.if-you-sit"
+   ],
+   "charts": [
+    "gr-seated-guard",
+    "ageless-bottom-gi",
+    "ageless-bottom-nogi"
+   ]
+  },
+  {
+   "id": "whole-game.seated-guard",
+   "name": "Open guard, seated",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "position",
+   "description": "You sit facing a standing or kneeling opponent. Your hands and feet stay inside theirs, ready to wrestle up, drag or shoot under.",
+   "prerequisites": [
+    "whole-game.pull-guard"
+   ],
+   "charts": [
+    "gr-seated-guard",
+    "nw-open-guard",
+    "gff-open-guard",
+    "mtm-sumi-gaeshi",
+    "mtm-shoulder-crunch"
+   ]
+  },
+  {
+   "id": "whole-game.supine-guard",
+   "name": "Open guard, on your back",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "position",
+   "description": "They stand over you. Feet on hips and hooks behind the knees keep them in front of you and off balance.",
+   "prerequisites": [
+    "whole-game.pull-guard",
+    "whole-game.seated-guard"
+   ],
+   "charts": [
+    "gr-supine-guard",
+    "gff-open-guard",
+    "nw-open-guard-sweeps",
+    "ageless-bottom-nogi",
+    "ageless-bottom-gi"
+   ]
+  },
+  {
+   "id": "whole-game.closed-guard",
+   "name": "Closed guard",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "position",
+   "description": "Your legs are locked round their waist. Break the posture first, then turn it into an attack or a sweep.",
+   "prerequisites": [
+    "whole-game.pull-guard"
+   ],
+   "charts": [
+    "nw-closed-guard",
+    "gff-closed-guard",
+    "gr-closed-guard"
+   ]
+  },
+  {
+   "id": "whole-game.half-guard-bottom",
+   "name": "Half guard, you underneath",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "position",
+   "description": "You hold one leg. On your side with an underhook or a knee shield you attack; flat with your head controlled you are being passed.",
+   "prerequisites": [
+    "whole-game.pull-guard",
+    "whole-game.seated-guard",
+    "whole-game.supine-guard"
+   ],
+   "charts": [
+    "nw-half-guard",
+    "gff-half-guard",
+    "gr-half-guard",
+    "gr-whizzer-underhook"
+   ]
+  },
+  {
+   "id": "whole-game.if-they-start-passing",
+   "name": "If they get past your feet",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "decision",
+   "description": "Your first line of defence is gone, but they have not pinned your head and hips yet.",
+   "prerequisites": [
+    "whole-game.seated-guard",
+    "whole-game.supine-guard",
+    "whole-game.half-guard-bottom"
+   ],
+   "charts": [
+    "gff-guard-retention",
+    "fw-guard",
+    "gr-guard-retention"
+   ]
+  },
+  {
+   "id": "whole-game.retain-guard",
+   "name": "Frame, turn and put your legs back in front",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "technique",
+   "description": "Knee and elbow together, hips square to them, a leg back inside. Recover the guard before it becomes a pin escape.",
+   "prerequisites": [
+    "whole-game.if-they-start-passing"
+   ],
+   "back": [
+    "whole-game.supine-guard"
+   ],
+   "charts": [
+    "gff-guard-retention",
+    "fw-guard",
+    "gr-guard-retention"
+   ]
+  },
+  {
+   "id": "whole-game.if-off-balance",
+   "name": "If you take their balance away",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "decision",
+   "description": "Their weight is over their hands or onto one leg, and their posts are gone on one side.",
+   "prerequisites": [
+    "whole-game.seated-guard",
+    "whole-game.supine-guard",
+    "whole-game.closed-guard",
+    "whole-game.half-guard-bottom"
+   ],
+   "charts": [
+    "nw-open-guard-sweeps",
+    "gff-closed-guard",
+    "nw-half-guard"
+   ]
+  },
+  {
+   "id": "whole-game.sweep",
+   "name": "Sweep, or wrestle up, to the top",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "technique",
+   "description": "Tip them the way they cannot post, or stand up into a single leg, and come up on top.",
+   "prerequisites": [
+    "whole-game.if-off-balance"
+   ],
+   "charts": [
+    "nw-open-guard-sweeps",
+    "mtm-sumi-gaeshi",
+    "gff-half-guard",
+    "gr-half-guard",
+    "gr-seated-guard",
+    "gff-open-guard"
+   ]
+  },
+  {
+   "id": "whole-game.if-arm-crosses",
+   "name": "If an arm crosses your centre line",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "decision",
+   "description": "Their elbow is pulled past your chest, so nothing stands between you and their back.",
+   "prerequisites": [
+    "whole-game.seated-guard",
+    "whole-game.closed-guard",
+    "whole-game.half-guard-bottom"
+   ],
+   "charts": [
+    "mtm-arm-drags",
+    "fw-submissions"
+   ]
+  },
+  {
+   "id": "whole-game.drag-to-the-back",
+   "name": "Arm drag to the back",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "technique",
+   "description": "Pull the arm across, move your hips out to the side and climb behind them.",
+   "prerequisites": [
+    "whole-game.if-arm-crosses"
+   ],
+   "charts": [
+    "mtm-arm-drags",
+    "fw-submissions",
+    "gr-closed-guard"
+   ]
+  },
+  {
+   "id": "whole-game.if-posture-breaks",
+   "name": "If their posture breaks or a hand posts",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "decision",
+   "description": "Their head is down or a hand is on the mat: an arm or the neck is there to take.",
+   "prerequisites": [
+    "whole-game.closed-guard",
+    "whole-game.supine-guard"
+   ],
+   "charts": [
+    "nw-closed-guard",
+    "gr-closed-guard",
+    "gff-closed-guard"
+   ]
+  },
+  {
+   "id": "whole-game.attack-from-guard",
+   "name": "Attack an arm or the neck from guard",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "technique",
+   "description": "Triangle, arm bar, kimura, omoplata and the guillotine, each feeding the others when they defend.",
+   "prerequisites": [
+    "whole-game.if-posture-breaks"
+   ],
+   "charts": [
+    "ets-triangles",
+    "ets-armbars",
+    "ets-kimura",
+    "mtm-omoplata",
+    "gr-guillotine"
+   ]
+  },
+  {
+   "id": "whole-game.if-legs-in-front",
+   "name": "If their legs are in front of you",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "decision",
+   "description": "They stand or kneel square to you with a leg you can get under or around.",
+   "prerequisites": [
+    "whole-game.seated-guard",
+    "whole-game.supine-guard",
+    "whole-game.half-guard-bottom"
+   ],
+   "charts": [
+    "nw-open-guard",
+    "ets-leglocks",
+    "gr-legs"
+   ]
+  },
+  {
+   "id": "whole-game.enter-the-legs",
+   "name": "Get under them and entangle a leg",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "guard",
+   "kind": "technique",
+   "description": "Shoot your hips under theirs into an ashi garami. From there you sweep, come up, or attack the leg.",
+   "prerequisites": [
+    "whole-game.if-legs-in-front"
+   ],
+   "charts": [
+    "ets-leglocks",
+    "gr-legs",
+    "nw-open-guard",
+    "gr-supine-guard"
+   ]
+  },
+  {
+   "id": "whole-game.in-their-guard",
+   "name": "On top, in front of their guard",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "position",
+   "description": "You are on your feet or knees with their legs between you. Deal with the legs, then the hips, then the head.",
+   "prerequisites": [
+    "whole-game.upper-body-takedown",
+    "whole-game.leg-takedown",
+    "whole-game.scrimmage",
+    "whole-game.sweep"
+   ],
+   "charts": [
+    "gr-guard-passing",
+    "nw-guard-passing",
+    "gff-passing",
+    "fw-passing",
+    "ageless-top-nogi",
+    "ageless-top-gi"
+   ]
+  },
+  {
+   "id": "whole-game.if-guard-closed",
+   "name": "If they close their guard round you",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "decision",
+   "description": "Their ankles are locked behind your back. Nothing can be passed until it is open.",
+   "prerequisites": [
+    "whole-game.in-their-guard"
+   ],
+   "charts": [
+    "gff-passing",
+    "gr-guard-passing",
+    "ageless-top-gi"
+   ]
+  },
+  {
+   "id": "whole-game.open-closed-guard",
+   "name": "Posture up and open the closed guard",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "technique",
+   "description": "Win the posture and the grips, then stand or wedge a knee in to break the ankles apart.",
+   "prerequisites": [
+    "whole-game.if-guard-closed"
+   ],
+   "charts": [
+    "gff-passing",
+    "gr-guard-passing",
+    "ageless-top-nogi"
+   ]
+  },
+  {
+   "id": "whole-game.if-they-keep-distance",
+   "name": "If their legs are long and free",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "decision",
+   "description": "They push you away with their feet and keep space between your chest and theirs.",
+   "prerequisites": [
+    "whole-game.in-their-guard",
+    "whole-game.open-closed-guard"
+   ],
+   "charts": [
+    "nw-guard-passing",
+    "gr-guard-passing-2",
+    "gr-athletic-opponents"
+   ]
+  },
+  {
+   "id": "whole-game.loose-pass",
+   "name": "Pass around the legs",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "technique",
+   "description": "Control both legs, move them aside and step past the feet: toreando, leg drag and the outside passes.",
+   "prerequisites": [
+    "whole-game.if-they-keep-distance"
+   ],
+   "charts": [
+    "mtm-toreando",
+    "gr-guard-passing-2",
+    "nw-guard-passing",
+    "gr-athletic-opponents",
+    "fw-passing"
+   ]
+  },
+  {
+   "id": "whole-game.if-you-get-close",
+   "name": "If you get your chest to their hips",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "decision",
+   "description": "You are inside their knees with a grip on the body, so they cannot make distance again.",
+   "prerequisites": [
+    "whole-game.in-their-guard",
+    "whole-game.open-closed-guard"
+   ],
+   "charts": [
+    "gr-body-lock",
+    "gr-inside-camping"
+   ]
+  },
+  {
+   "id": "whole-game.tight-pass",
+   "name": "Pass through the legs with pressure",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "technique",
+   "description": "Body lock, knee cut, over-under and camping between the knees: slow passes that leave no room to turn.",
+   "prerequisites": [
+    "whole-game.if-you-get-close"
+   ],
+   "charts": [
+    "gr-body-lock",
+    "mtm-knee-cut",
+    "gr-inside-camping",
+    "gr-guard-passing"
+   ]
+  },
+  {
+   "id": "whole-game.if-they-catch-half",
+   "name": "If they catch one of your legs",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "decision",
+   "description": "Most passes end up here: you are in half guard on top, and the pass is not finished.",
+   "prerequisites": [
+    "whole-game.loose-pass",
+    "whole-game.tight-pass"
+   ],
+   "charts": [
+    "gr-half-guard-passing",
+    "gff-half-guard-passing",
+    "gr-half-guard-2"
+   ]
+  },
+  {
+   "id": "whole-game.half-guard-pass",
+   "name": "Flatten them and free the leg",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "technique",
+   "description": "Win the head and the underhook, put their shoulders on the mat, then slide the knee out to mount or the side.",
+   "prerequisites": [
+    "whole-game.if-they-catch-half"
+   ],
+   "charts": [
+    "gr-half-guard-passing",
+    "gff-half-guard-passing",
+    "gr-half-guard-2",
+    "gr-octopus-guard",
+    "gr-whizzer-underhook"
+   ]
+  },
+  {
+   "id": "whole-game.if-they-attack-your-legs",
+   "name": "If they entangle your legs from underneath",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "decision",
+   "description": "They got under you into an ashi garami and are looking for a heel or a sweep.",
+   "prerequisites": [
+    "whole-game.in-their-guard"
+   ],
+   "charts": [
+    "pd-legs-to-passing",
+    "pd-legs-to-back",
+    "pd-leg-lock-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.beat-the-leg-attack",
+   "name": "Clear the knee line, then pass or take the back",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "passing",
+   "kind": "technique",
+   "description": "Hide the heel and pull the knee free first. Their commitment to your leg then opens the pass or their back.",
+   "prerequisites": [
+    "whole-game.if-they-attack-your-legs"
+   ],
+   "charts": [
+    "pd-legs-to-passing",
+    "pd-legs-to-back"
+   ]
+  },
+  {
+   "id": "whole-game.side-control",
+   "name": "Side control and north-south",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "pins",
+   "kind": "position",
+   "description": "Chest on chest across them. Hold the head and far arm, then move to mount, the back, or an arm.",
+   "prerequisites": [
+    "whole-game.loose-pass",
+    "whole-game.tight-pass",
+    "whole-game.half-guard-pass",
+    "whole-game.beat-the-leg-attack"
+   ],
+   "charts": [
+    "nw-side-control",
+    "gr-side-control",
+    "gff-half-guard-passing",
+    "ageless-top-nogi",
+    "ageless-top-gi"
+   ]
+  },
+  {
+   "id": "whole-game.mount",
+   "name": "Mount",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "pins",
+   "kind": "position",
+   "description": "Astride the chest. Climb high, take away the elbows, and make them choose between an arm and the neck.",
+   "prerequisites": [
+    "whole-game.side-control",
+    "whole-game.half-guard-pass"
+   ],
+   "charts": [
+    "nw-mount",
+    "gr-mount"
+   ]
+  },
+  {
+   "id": "whole-game.if-they-turn-to-knees",
+   "name": "If they turn to their knees",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "pins",
+   "kind": "decision",
+   "description": "They give up the pin to avoid being flattened, and you are beside or over a turtled opponent.",
+   "prerequisites": [
+    "whole-game.loose-pass",
+    "whole-game.tight-pass",
+    "whole-game.side-control",
+    "whole-game.scrimmage",
+    "whole-game.front-headlock"
+   ],
+   "charts": [
+    "gr-turtle",
+    "gff-strangles"
+   ]
+  },
+  {
+   "id": "whole-game.turtle-top",
+   "name": "You are on top of their turtle",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "pins",
+   "kind": "position",
+   "description": "Break them down to a hip, get a hook in, or trap an arm for the crucifix.",
+   "prerequisites": [
+    "whole-game.if-they-turn-to-knees"
+   ],
+   "charts": [
+    "gr-turtle",
+    "gff-strangles",
+    "ets-back-attacks",
+    "ets-front-headlock"
+   ]
+  },
+  {
+   "id": "whole-game.crucifix",
+   "name": "Crucifix",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "pins",
+   "kind": "position",
+   "description": "One of their arms is trapped by your legs and the other by your arms, leaving the neck and an arm unguarded.",
+   "prerequisites": [
+    "whole-game.turtle-top",
+    "whole-game.side-control"
+   ],
+   "charts": [
+    "gr-crucifix",
+    "mtm-side-crucifix",
+    "mtm-back-crucifix"
+   ]
+  },
+  {
+   "id": "whole-game.if-they-turn-away",
+   "name": "If they turn their back under a pin",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "pins",
+   "kind": "decision",
+   "description": "Bridging and turning away from mount or the side shows you the space behind their shoulders.",
+   "prerequisites": [
+    "whole-game.mount",
+    "whole-game.side-control"
+   ],
+   "charts": [
+    "nw-mount",
+    "gr-mount",
+    "fw-submissions"
+   ]
+  },
+  {
+   "id": "whole-game.the-back",
+   "name": "The back",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "pins",
+   "kind": "position",
+   "description": "Chest to their back with hooks or a body triangle. The most dominant position there is: stay aligned behind them.",
+   "prerequisites": [
+    "whole-game.turtle-top",
+    "whole-game.if-they-turn-away",
+    "whole-game.drag-to-the-back",
+    "whole-game.beat-the-leg-attack",
+    "whole-game.scrimmage",
+    "whole-game.crucifix"
+   ],
+   "charts": [
+    "ets-back-attacks",
+    "gr-back",
+    "fw-submissions"
+   ]
+  },
+  {
+   "id": "whole-game.if-they-recover-guard",
+   "name": "If they get a knee back in",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "pins",
+   "kind": "decision",
+   "description": "Your pin loosened and a leg came between you.",
+   "prerequisites": [
+    "whole-game.side-control",
+    "whole-game.mount"
+   ],
+   "back": [
+    "whole-game.in-their-guard"
+   ],
+   "charts": [
+    "nw-side-control",
+    "gr-side-control"
+   ]
+  },
+  {
+   "id": "whole-game.strangle-from-the-back",
+   "name": "Strangle from the back",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "finish",
+   "kind": "finish",
+   "description": "Rear naked strangle first, with the collar strangles in the gi and the arm triangle and rear triangle behind it.",
+   "prerequisites": [
+    "whole-game.the-back",
+    "whole-game.crucifix"
+   ],
+   "charts": [
+    "ets-back-attacks",
+    "gr-back",
+    "gff-strangles",
+    "fw-submissions"
+   ]
+  },
+  {
+   "id": "whole-game.front-strangle",
+   "name": "Guillotine, anaconda or darce",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "finish",
+   "kind": "finish",
+   "description": "Strangles from in front of them, arm in or arm out, from standing, guard or the top of turtle.",
+   "prerequisites": [
+    "whole-game.front-headlock",
+    "whole-game.attack-from-guard",
+    "whole-game.turtle-top"
+   ],
+   "charts": [
+    "ets-front-headlock",
+    "gr-front-headlock",
+    "gr-guillotine",
+    "mtm-anaconda"
+   ]
+  },
+  {
+   "id": "whole-game.arm-bar",
+   "name": "Arm bar",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "finish",
+   "kind": "finish",
+   "description": "Juji gatame from anywhere: isolate the arm, control the head and shoulder, break the grip, extend.",
+   "prerequisites": [
+    "whole-game.attack-from-guard",
+    "whole-game.mount",
+    "whole-game.side-control",
+    "whole-game.the-back"
+   ],
+   "charts": [
+    "ets-armbars",
+    "gr-armbar",
+    "mtm-ude-gatame"
+   ]
+  },
+  {
+   "id": "whole-game.triangle",
+   "name": "Triangle",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "finish",
+   "kind": "finish",
+   "description": "One arm in and one out between your legs: front, side, rear and reverse triangles.",
+   "prerequisites": [
+    "whole-game.attack-from-guard",
+    "whole-game.mount",
+    "whole-game.side-control",
+    "whole-game.the-back"
+   ],
+   "charts": [
+    "ets-triangles",
+    "gr-triangles"
+   ]
+  },
+  {
+   "id": "whole-game.kimura-grip",
+   "name": "Kimura grip",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "finish",
+   "kind": "position",
+   "description": "A figure-four on their wrist. It is a lock when the hand goes behind the back, and a handle to move them when it does not.",
+   "prerequisites": [
+    "whole-game.attack-from-guard",
+    "whole-game.side-control",
+    "whole-game.half-guard-bottom",
+    "whole-game.turtle-top"
+   ],
+   "back": [
+    "whole-game.the-back"
+   ],
+   "charts": [
+    "ets-kimura",
+    "gr-kimura"
+   ]
+  },
+  {
+   "id": "whole-game.shoulder-lock",
+   "name": "Kimura, americana or omoplata",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "finish",
+   "kind": "finish",
+   "description": "The bent-arm locks on the shoulder, with your arms or with your legs.",
+   "prerequisites": [
+    "whole-game.kimura-grip",
+    "whole-game.mount",
+    "whole-game.attack-from-guard"
+   ],
+   "charts": [
+    "ets-kimura",
+    "gr-kimura",
+    "mtm-american-lock",
+    "mtm-omoplata",
+    "mtm-shoulder-crunch"
+   ]
+  },
+  {
+   "id": "whole-game.leg-entanglement",
+   "name": "Leg entanglement",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "finish",
+   "kind": "position",
+   "description": "Your legs control one of theirs above the knee: straight ashi, outside ashi, cross ashi or 50-50.",
+   "prerequisites": [
+    "whole-game.enter-the-legs",
+    "whole-game.beat-the-leg-attack"
+   ],
+   "charts": [
+    "ets-leglocks",
+    "gr-legs"
+   ]
+  },
+  {
+   "id": "whole-game.leg-lock",
+   "name": "Heel hook, ankle lock, toehold or knee bar",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "finish",
+   "kind": "finish",
+   "description": "Control the knee line, then break at the heel, ankle or knee.",
+   "prerequisites": [
+    "whole-game.leg-entanglement"
+   ],
+   "charts": [
+    "ets-leglocks",
+    "gr-legs",
+    "mtm-ankle-lock",
+    "mtm-toehold"
+   ]
+  },
+  {
+   "id": "whole-game.if-the-finish-slips",
+   "name": "If they get out of the hold",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "finish",
+   "kind": "decision",
+   "description": "The submission is gone but your grips are not. Use what is left to come up on top or go behind them.",
+   "prerequisites": [
+    "whole-game.leg-entanglement",
+    "whole-game.kimura-grip"
+   ],
+   "back": [
+    "whole-game.in-their-guard",
+    "whole-game.the-back"
+   ],
+   "charts": [
+    "gr-legs",
+    "ets-kimura",
+    "pd-legs-to-back"
+   ]
+  },
+  {
+   "id": "whole-game.you-are-pinned",
+   "name": "You are pinned underneath",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "start",
+   "description": "Side control, north-south, mount or knee on belly. Protect your neck and arms, then make space.",
+   "prerequisites": [],
+   "charts": [
+    "gff-pin-escapes",
+    "nw-positional-escapes",
+    "pd-pin-escapes",
+    "ageless-bottom-nogi",
+    "ageless-bottom-gi"
+   ]
+  },
+  {
+   "id": "whole-game.escape-the-pin",
+   "name": "Frame, bridge and get a knee inside",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "technique",
+   "description": "Elbow escape back to guard, or bridge and turn to your knees. The best escapes leave you attacking.",
+   "prerequisites": [
+    "whole-game.you-are-pinned"
+   ],
+   "back": [
+    "whole-game.half-guard-bottom",
+    "whole-game.supine-guard"
+   ],
+   "charts": [
+    "gff-pin-escapes",
+    "nw-positional-escapes",
+    "pd-pin-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.they-have-your-back",
+   "name": "They are on your back",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "start",
+   "description": "Win the hand fight for your neck first, then get your shoulders to the mat and turn in.",
+   "prerequisites": [],
+   "charts": [
+    "pd-back-escapes",
+    "nw-positional-escapes",
+    "gff-pin-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.escape-the-back",
+   "name": "Clear the strangle hand and slide out",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "technique",
+   "description": "Beat the top hand, put your back on the mat on the side of the under hook, and turn to face them.",
+   "prerequisites": [
+    "whole-game.they-have-your-back"
+   ],
+   "back": [
+    "whole-game.half-guard-bottom",
+    "whole-game.in-their-guard"
+   ],
+   "charts": [
+    "pd-back-escapes",
+    "nw-positional-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.you-are-turtled",
+   "name": "You are in turtle or a front headlock",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "start",
+   "description": "Elbows tight to your knees and your head up. Do not stay: move before they settle.",
+   "prerequisites": [],
+   "charts": [
+    "pd-turtle-escapes",
+    "gff-pin-escapes",
+    "pd-guillotines"
+   ]
+  },
+  {
+   "id": "whole-game.escape-the-turtle",
+   "name": "Roll to guard, sit out or stand up",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "technique",
+   "description": "Take their grip off your head or hip, then turn to face them or come up on a leg.",
+   "prerequisites": [
+    "whole-game.you-are-turtled"
+   ],
+   "back": [
+    "whole-game.supine-guard",
+    "whole-game.on-the-feet"
+   ],
+   "charts": [
+    "pd-turtle-escapes",
+    "gff-pin-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.you-are-caught",
+   "name": "You are caught in a submission",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "start",
+   "description": "A lock or strangle is on. There is an early escape, a late one, and a moment after which there is none.",
+   "prerequisites": [],
+   "charts": [
+    "nw-submission-escapes",
+    "pd-joint-lock-escapes",
+    "pd-strangle-escapes",
+    "pd-leg-lock-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.if-it-is-a-joint-lock",
+   "name": "If it is an arm or shoulder lock",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "decision",
+   "description": "Arm bar, kimura, americana or omoplata: the elbow or shoulder is being isolated.",
+   "prerequisites": [
+    "whole-game.you-are-caught"
+   ],
+   "charts": [
+    "pd-joint-lock-escapes",
+    "nw-submission-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.free-the-arm",
+   "name": "Line up the arm and turn out of the lock",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "technique",
+   "description": "Keep the elbow below their hips, stack or turn the thumb the safe way, and pull the arm back to your body.",
+   "prerequisites": [
+    "whole-game.if-it-is-a-joint-lock"
+   ],
+   "back": [
+    "whole-game.in-their-guard",
+    "whole-game.you-are-pinned"
+   ],
+   "charts": [
+    "pd-joint-lock-escapes",
+    "nw-submission-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.if-it-is-a-strangle",
+   "name": "If it is a strangle",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "decision",
+   "description": "Guillotine, triangle, arm triangle or a strangle from the back: time is shorter than with a joint lock.",
+   "prerequisites": [
+    "whole-game.you-are-caught"
+   ],
+   "charts": [
+    "pd-strangle-escapes",
+    "pd-guillotines",
+    "nw-submission-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.free-the-neck",
+   "name": "Take the pressure off, then take the grip apart",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "technique",
+   "description": "Turn your chin and shoulders to make room, fight the hands, and move your body to the side where the hold is weak.",
+   "prerequisites": [
+    "whole-game.if-it-is-a-strangle"
+   ],
+   "back": [
+    "whole-game.in-their-guard",
+    "whole-game.they-have-your-back"
+   ],
+   "charts": [
+    "pd-strangle-escapes",
+    "pd-guillotines",
+    "nw-submission-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.if-it-is-a-leg-lock",
+   "name": "If it is a leg lock",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "decision",
+   "description": "They hold your leg in an entanglement and are reaching for the heel or the foot.",
+   "prerequisites": [
+    "whole-game.you-are-caught"
+   ],
+   "charts": [
+    "pd-leg-lock-escapes",
+    "nw-submission-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.free-the-leg",
+   "name": "Hide the heel and free the knee",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "technique",
+   "description": "Turn the knee to hide the heel, clear their top leg, and pull your knee out past their hips.",
+   "prerequisites": [
+    "whole-game.if-it-is-a-leg-lock"
+   ],
+   "charts": [
+    "pd-leg-lock-escapes",
+    "nw-submission-escapes"
+   ]
+  },
+  {
+   "id": "whole-game.if-they-hold-on",
+   "name": "If they hang on to your leg as you leave",
+   "unit": "whole-game",
+   "chapter": "whole-game",
+   "section": "Gi and no-gi",
+   "stage": "trouble",
+   "kind": "decision",
+   "description": "They are still tied to the leg while you are already free above the knee.",
+   "prerequisites": [
+    "whole-game.free-the-leg"
+   ],
+   "back": [
+    "whole-game.beat-the-leg-attack",
+    "whole-game.leg-entanglement"
+   ],
+   "charts": [
+    "pd-legs-to-passing",
+    "pd-legs-to-back",
+    "pd-leg-lock-escapes"
+   ]
+  },
   {
    "id": "ets-leglocks.six-skills",
    "name": "Six skills in order, three ashi garami families",

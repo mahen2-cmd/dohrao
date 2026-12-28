@@ -426,8 +426,13 @@ test('the jiu-jitsu flowcharts are served, one chart for each course', async (t)
   assert.equal((await call(port, 'GET', 'bjj-flowcharts/source/danaher/01-ets-leglocks.txt')).status, 404);
   assert.equal((await call(port, 'GET', 'bjj-flowcharts/graph-data.js')).status, 200);
   const graph = JSON.parse((await call(port, 'GET', 'bjj-flowcharts/graph.json')).text);
-  assert.equal(graph.courses.length, 89);
-  assert.deepEqual([...new Set(graph.courses.map((c) => c.teacher))], ['John Danaher', 'Gordon Ryan']);
+  // The map of the whole game first, then a chart for each of the 89 courses.
+  assert.equal(graph.courses.length, 90);
+  assert.deepEqual([...new Set(graph.courses.map((c) => c.teacher))], ['All courses', 'John Danaher', 'Gordon Ryan']);
+  const [map] = graph.courses;
+  assert.equal(map.basis, 'map');
+  const onMap = new Set(graph.nodes.filter((n) => n.chapter === map.id).flatMap((n) => n.charts ?? []));
+  assert.deepEqual([...onMap].sort(), graph.courses.slice(1).map((c) => c.id).sort(), 'every course is on the map, and nothing else');
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const skills = new Set(JSON.parse((await call(port, 'GET', 'bjj-graph/graph.json')).text).nodes.map((n) => n.id));
   for (const n of graph.nodes) {
@@ -445,7 +450,7 @@ test('the jiu-jitsu flowcharts are served, one chart for each course', async (t)
       assert.ok(n.kind === 'finish' ? !after.has(n.id) : after.has(n.id) || n.back?.length, n.id);
       if (n.kind === 'start') assert.deepEqual(n.prerequisites, [], n.id);
     }
-    assert.match(course.url, /^https:\/\/bjjfanatics\.com\/products\//);
+    if (course !== map) assert.match(course.url, /^https:\/\/bjjfanatics\.com\/products\//);
   }
 });
 
@@ -473,7 +478,7 @@ test('the admin shares a graph, and it joins that person\'s list', async (t) => 
   const all = (await call(port, 'GET', 'api/graphs', { cookie: admin })).json;
   assert.ok(all.length >= 8 && all.every((g) => g.skills > 100 && g.people.length === 0));
   assert.ok(all.some((g) => g.id === 'bjj-graph' && g.name === 'Brazilian jiu-jitsu' && g.lanes.length === 10));
-  assert.ok(all.some((g) => g.id === 'bjj-flowcharts' && g.name === 'Jiu-jitsu instructional flowcharts' && g.lanes.length === 14));
+  assert.ok(all.some((g) => g.id === 'bjj-flowcharts' && g.name === 'Jiu-jitsu instructional flowcharts' && g.lanes.length === 15));
   // Each one listed opens.
   for (const g of all) assert.equal((await call(port, 'GET', `${g.id}/`)).status, 200);
   assert.deepEqual((await call(port, 'GET', 'api/graphs', { cookie: ben.cookie })).json, []);
