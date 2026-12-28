@@ -297,7 +297,7 @@ function fitBox(x0, y0, x1, y1, maxK, ms) {
 function fitAll(ms) { fitBox(0, 0, layout.width, layout.height, 1, ms); }
 // Fit the chart if it stays readable, otherwise show its beginning at a readable size.
 function fitReadable(ms) {
-  const pad = phone.matches ? 20 : 50, ins = insets(), minK = phone.matches ? 0.78 : 0.56;
+  const pad = phone.matches ? 20 : 50, ins = insets(), minK = phone.matches ? 0.78 : HOST ? 0.85 : 0.56; // inside an app the chart has the whole screen: start larger
   const k = Math.min((vw - pad * 2) / layout.width, (vh - ins.b - pad * 2) / layout.height, 1);
   if (k >= minK) return fitAll(ms);
   // Begin where the flow begins: the top row, as much of its width as fits, from the middle out.
