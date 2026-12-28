@@ -1,0 +1,79 @@
+@course Master the Move: Toreando Guard Pass
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2026
+@volumes 7
+@url https://bjjfanatics.com/products/master-the-move-toreando-guard-pass-by-john-danaher
+@basis outline
+@summary A loose, standing pass built on movement: approach safely, put the opponent on their back, throw or pin the legs to one side and arrive beside the hip. From there you post and settle, or, when they turn to follow, change side, cross-step to north-south or knee on belly, or tighten into a leg drag, knee cut or smash pass.
+
+@stage approach | The approach
+misdirection | concept | Make them defend the wrong side | | Legs are faster than a passer who runs straight around them. The pass works when their knees and feet have been sent one way just before you go the other, so every action starts with a move that draws a reaction. | see: toreando-side-switch
+stay-loose | concept | Stay free to move until you are past the knees | | Loose passing trades connection for mobility. Keep your weight on your own feet and your hips back until the legs are beaten, then connect and become heavy. | see: loose-vs-tight
+facing-supine | start | They are on their back, feet towards you | | A supine open guard with the knees up and the feet ready to push or hook. | see: vs-supine-guard
+facing-seated | start | They are seated | | They sit up with the hands forward, ready to grip a leg or wrestle up. | see: vs-seated-guard
+facing-side-on | start | They lie on one hip, side on to you | | One shoulder and one hip point at you, the top leg guards and the bottom leg hides. |
+stance-contact | technique | Step in staggered and take the shins | stay-loose, facing-supine | Read which leg is forward, come in with one foot ahead and your hips back, and put your hands on the shins or knees before anything of theirs touches you. | see: passing-posture, passing-grips
+if-grab-your-legs | decision | If they reach for your ankles or hook a leg | stance-contact | A hand on your heel or a foot behind your knee is the start of a sweep or a leg entry. |
+clear-and-reset | technique | Strip the grip and step back out | if-grab-your-legs | Your first duty is defence. Kick the foot free, push the hooking leg down and reset your stance before you try to pass. | see: dlr-hook-strip; back: stance-contact
+if-sit-up-early | decision | If they stay seated | facing-seated | Sitting, they can turn faster and their hands can reach you. |
+force-supine | technique | Put them on their back | if-sit-up-early | Push the head or shoulders, or lift both ankles, so the back goes to the mat. If a hand posts, pass straight round that side while it is busy. |
+if-side-on-stance | decision | If they stay side on | facing-side-on | The top knee and elbow close the near side and there is no pair of shins to hold. |
+square-them-up | technique | Move to the back side to turn them | if-side-on-stance | Step towards their back so they must either square up to face you or give you the back side. Take the top leg as it turns. |
+shins-held | position | You hold both legs, they are supine | stance-contact, force-supine, square-them-up | Your hands control the shins, knees or ankles and your hips are out of reach of their feet. | see: toreando
+
+@stage throw | Beating the legs
+double-toes | technique | Pin both feet to the mat on one side | shins-held, misdirection | Push both shins across and down until the toes touch the mat, with your arms straight and your weight over them, and walk round the other way. |
+single-toes | technique | Pin one foot to the mat and step past it | shins-held | Drive only the near foot to the floor and step around it, using your other hand to block the far knee from coming across. |
+reverse-toes | technique | Pin the feet towards their back side | shins-held | Send the legs the opposite way, so their knees point away from you, and come in behind the hips. |
+two-on-one-throw | technique | Throw one leg by with both hands | shins-held | Take a single leg with two hands and throw it across their centre line like opening a door, stepping into the space behind it. | see: x-pass
+reverse-throw | technique | Throw the leg by the other way | shins-held, misdirection | Throw the leg outwards instead of across, so they are turned away from you and you arrive behind the knees. |
+if-feet-on-hips | decision | If they get their feet on your hips | shins-held | Their soles push your hips back and keep you at the end of their legs. |
+sit-out-toreando | technique | Turn your hips out from under the feet | if-feet-on-hips | Push the knees down and rotate your hips away as in a sit out, so the feet slide off and you land beside their hip. |
+cross-step | technique | Cross-step past the hip line | shins-held | With the legs held to one side, bring your rear foot across in front of the other in one long step so that your hips are past theirs before they can turn. | see: long-step-pass
+two-handed-pass | technique | Push both knees aside with two hands | shins-held, misdirection | A hand on each knee, drive both to one side and hold them together there. Start it one way and finish the other. |
+j-point | position | Beside the hip with the legs behind you (the J point) | double-toes, single-toes, reverse-toes, two-on-one-throw, reverse-throw, sit-out-toreando, cross-step, two-handed-pass | You have turned the corner but are not yet chest to chest. Their legs point away and they are starting to turn back in. |
+
+@stage beside | Fighting beside the hip
+hip-knee-post | technique | Post on the hip and the knee | j-point | One hand pins the near hip to the mat, the other keeps the top knee from returning. They cannot turn in or bring a leg through. |
+hip-head-post | technique | Post on the hip and the head | j-point | When the knee is already beaten, move the second hand to the head or shoulder so the upper body cannot follow you either. |
+settle | finish | Knee on belly or side control | hip-knee-post, hip-head-post | Bring a knee across the belly or drop chest to chest, and only now give up your mobility. | see: knee-on-belly-pass, pass-consolidate
+if-far-leg-comes | decision | If the far leg swings across | j-point | They turn in and the top leg comes over to put a knee or foot in front of you. | see: retention-high-leg
+swim-far-leg | technique | Swim under the far leg | if-far-leg-comes | Thread your arm inside the incoming leg and lift it over your head or shoulder, so it passes behind you. | back: j-point
+far-ankle | technique | Hold the far ankle down | if-far-leg-comes | Catch the far ankle early and keep it on the mat. A leg that cannot rise cannot come across. | back: j-point
+reverse-scoop | technique | Scoop the leg from underneath, palm up | if-far-leg-comes | Take the leg with a reverse scooping grip behind the knee or calf and carry it across your body, turning their hips away from you. |
+pressure-drag | finish | Pressure leg drag | reverse-scoop | With the leg carried across, put your chest and hip on it and pin it to the mat on the far side, so their hips stay turned away while you settle behind them. | see: leg-drag
+if-near-leg-hooks | decision | If the near leg pummels back inside | j-point | The bottom leg sneaks a knee or hook back in front of your hip. | see: retention-leg-pummel
+pommel-outside | technique | Pummel your leg back outside theirs | if-near-leg-hooks | Circle your shin around their knee so that your leg is on the outside again. | back: j-point
+knee-shuck | technique | Shuck the knee past you | if-near-leg-hooks | Meet the knee with your hand as it arrives and push it on in the direction it is already going, so it overshoots. | back: j-point
+if-turn-to-face | decision | If they turn fully to face you | j-point | Hips and shoulders both rotate and the guard is nearly back. | see: retention-vs-toreando
+backtrack | technique | Go back to the side you came from | if-turn-to-face | Their turn has opened the first side again. Take the legs back with you and return. | back: j-point
+patty-cake | technique | Tap the knees from side to side | if-turn-to-face | Push one knee, then the other, with alternate hands, changing side each time they catch up, until one push is late. | back: j-point
+high-step | finish | High step over the legs | if-turn-to-face | Lift the near leg high over their knees and put the foot down beyond their hip. | see: float-pass
+drop-to-half | finish | Drop to top half guard | if-turn-to-face | If one leg will be caught whatever you do, choose it: fall in with a crossface and underhook already set. | see: hg-top-crossface-underhook
+
+@stage north-south | Crossover step and north-south
+if-chase-with-knees | decision | If they keep turning to follow your hips | j-point | Wherever you step sideways, their knees are there first. |
+crossover-step | technique | Step across towards the head | if-chase-with-knees, misdirection | Cross your feet and move along their body to the shoulder line instead of around the hip. A feint one way before the step makes it land. |
+crossover-kob | finish | Knee on belly from the crossover step | crossover-step | The trailing knee drops straight on to the stomach as you arrive. | see: knee-on-belly
+if-sit-up-away | decision | If they sit up and turn away | crossover-step | They come up facing away from you to get to their knees. |
+reverse-body-lock | finish | Reverse body lock and tackle | if-sit-up-away | Lock around the waist from behind the shoulder, facing their legs, and drive them down to the side. |
+ns-tripod | position | North-south tripod | crossover-step | You are above their head on your hands and feet with your hips high, looking down their body. The legs have a long way to travel to reach you. | see: north-south-pass
+if-legs-fly-up | decision | If they throw the legs up at you | ns-tripod | They invert or kick the feet overhead to catch your head or arms. | see: vs-inversion
+camp | technique | Stay in the tripod and wait | if-legs-fly-up | Keep your hips high and your hands on the knees. They cannot hold the legs up for long, and you move in when they drop. | back: ns-tripod
+ns-toes | technique | Push the toes to the mat from above | ns-tripod | From the head end, send both feet down to one side and walk your hips to the other. |
+ns-pin | finish | North-south pin | ns-toes | Lower your chest on to theirs with your elbows blocking the hips. | see: north-south
+
+@stage tighten | Tightening into other passes
+if-knees-split | decision | If their knees come apart | shins-held | In defending the throw their legs open. |
+toreando-knee-cut | finish | Knee cut | if-knees-split | Drop a knee across the nearer thigh and take the underhook. | see: toreando-to-knee-cut
+if-knees-stack | decision | If their knees fall together to one side | shins-held | Both knees point the same way with one on top of the other. |
+smash | finish | Smash pass | if-knees-stack | Sit your hips on the stacked knees and walk around behind them. | see: smash-pass
+arm-weave | finish | Arm weave pass | if-knees-stack | Thread an arm between or under the legs and out to the mat, so the arm itself holds the knees together while you step round. | see: leg-weave
+if-leg-straight | decision | If a leg straightens to push you | shins-held | One foot extends at your hip or chest. |
+leg-drag | technique | Drag the leg across your hip | if-leg-straight | Use your own sideways movement: as you step, pull the straight leg across to your far hip and close your knees on it. A throw-by with both hands does the same thing faster. | see: toreando-to-leg-drag
+far-side-drag | technique | Drag the far leg instead | if-leg-straight | Reach across for the further leg and pull it over the near one, which turns both hips at once. |
+leg-drag-pin | finish | Leg drag to the back or side | leg-drag, far-side-drag | Their hips are turned away. Drop your chest behind the shoulder, or move from the drag into a knee cut if they turn back. | see: leg-drag, knee-cut-to-leg-drag
+if-sit-up-mid-pass | decision | If they sit up as you pass | shins-held | They come from supine to seated in the middle of the pass to grab your leg or body. |
+side-body-lock | finish | Side body lock | if-sit-up-mid-pass | Meet them from the side with your hands locked around the waist, head on the chest, and put them back down beyond their legs. | see: body-lock-pass

@@ -1,0 +1,84 @@
+@course New Wave Jiu Jitsu: Open Guard vol 2: Sweeps and Reversals
+@teacher danaher
+@series new-wave
+@attire nogi
+@year 2021
+@volumes 8
+@url https://bjjfanatics.com/products/new-wave-jiu-jitsu-open-guard-vol-2-sweeps-and-reversals-by-john-danaher
+@basis outline
+@summary No-gi guard offense without sleeves and collars to hold: against a standing passer you come up into wrestling shots or tip them with tripod and X-guard sweeps, against a kneeling one you lift with sumi gaeshi, and between the two you threaten triangles, arm bars and guillotines and use the hip heist to snap down and go behind. Each attack is paired with another so that one defense opens the next.
+
+@stage strategy | Distance and dilemmas
+seated-vs-standing | start | You are seated, they are standing | | You sit in front of a standing opponent with nothing to hold except wrists, the head and the legs. | see: seated-guard
+facing-kneeling | start | They are on their knees in front of you | | A kneeling opponent is close, low and stable, with hands free to hold you. | see: butterfly-guard
+distance-dilemma | concept | Far away they can be shot on, close they can be swept | seated-vs-standing | A standing passer has to choose a distance. If they stay out of reach of your feet, you have room to get up into a takedown. If they step in to pass, their legs are within reach of your hooks. | see: dilemma
+five-dilemmas | concept | Pair every attack with its opposite | seated-vs-standing, facing-kneeling | The course ends on five pairings: push with pull, under with over, contracting them with extending them, leg attacks with positional attacks, and upper body with lower body. A defense to one half should walk into the other. | see: dilemma
+
+@stage shots | Wrestling reversals from seated
+if-stay-far | decision | If they stay out of reach of your feet | distance-dilemma | They stand back with their hands down, waiting for an opening to run around your legs. |
+come-up-to-shoot | technique | Get a handle, get your hips up and shoot | if-stay-far | Take a wrist, the head or an ankle, post a hand and a foot, lift your hips off the mat and drive into their legs. A shot from seated starts lower than a standing shot, so the legs are closer and the head is already below their hands. | see: wrestle-up, technical-standup
+ankle-pick | technique | Pick the ankle | come-up-to-shoot | Pull the head or the wrist down over the lead leg, cup the heel and drive forward so they sit. | see: seated-ankle-pick
+knee-pull | technique | Pull behind the knee as you rise | come-up-to-shoot | Hook a hand behind the near knee and pull it to your chest as you come to your knees, which folds the leg and sits them down. |
+if-leg-steps-back | decision | If they step the held leg back | ankle-pick, knee-pull | The leg you were holding is gone, but stepping it back brings the other one forward. |
+switch-knee-pull | technique | Switch to the other knee | if-leg-steps-back | Let go at once and pull behind the knee that has just come forward, or drive through both legs for a double leg. | see: double-leg
+if-reach-for-you | decision | If they reach down to hold your head or wrist | come-up-to-shoot | An arm is extended toward you. |
+seated-arm-drag | technique | Arm drag and come up behind | if-reach-for-you | Catch the wrist, pull the upper arm across your body and bring your hips up into the space behind their shoulder. | see: seated-arm-drag
+if-step-as-you-rise | decision | If they step while you are coming up | come-up-to-shoot | A foot is moving and carries little weight for a moment. |
+foot-sweep | technique | Sweep the stepping foot (ashi waza) | if-step-as-you-rise | From your knees or feet, with a hold on the upper body, sweep the foot in the direction it is already travelling. | see: foot-sweep
+two-phase | position | They are down on a hip or their hands, not yet held | ankle-pick, knee-pull, switch-knee-pull, foot-sweep | No-gi reversals often come in two phases: first they go down, then they try to scramble up before you settle. The second phase decides who ends on top. |
+control-scramble | technique | Follow them up and keep the leg | two-phase | Stay on the leg or hips as they turn to their knees, keep your head tight to them and keep driving. Taking them forward as they rise is often easier than pushing them back again. | see: single-leg-finishes
+
+@stage sweeps | Sweeps under a standing opponent
+if-step-close | decision | If they step into range of your feet | distance-dilemma | A foot is next to your hips and you can reach an ankle with your hand. |
+tripod | technique | Tripod sweep | if-step-close | Hold one ankle, put a foot on the hip of the same leg and hook behind the other ankle, then push and pull so they fall back. The reverse and outside versions change which foot pushes and which hooks as they turn. | see: tripod-sweep, tripod-to-sickle
+double-shin | technique | Lift with both shins | if-step-close | With their feet level, put both shins against the front of theirs, hold the ankles or knees and roll back to load them onto your shins before tipping them to one side. |
+double-kouchi | technique | Reap both heels (double kouchi gari) | if-step-close | Hook your feet behind both heels, or over the top of the feet in the shoelace version, and drive your knees or hands into their legs so they cannot step back and sit down. | see: kouchi-gari
+irimi-ashi-sweep | technique | Sweep from irimi ashi garami | if-step-close | With one leg between yours, a foot on the hip and their ankle under your arm, tilt them back over the trapped leg. If the feet are together, hold both legs and do the same. | see: slx, slx-sweep
+if-second-leg-near | decision | If their second leg comes close | irimi-ashi-sweep | They step the far leg over you to keep balance. |
+x-guard | position | X-guard | if-second-leg-near | Both of your feet are hooked on the far leg, at the knee and the hip, and the near leg rests on your shoulder. Holding both legs or clasping over the near leg are variations on the same hold. | see: x-guard, slx-to-x
+if-x-weight-back | decision | If they sit their weight back in X-guard | x-guard | They resist being stretched by leaning away from the far leg. |
+x-heist | technique | Heist up with the leg on your shoulder | if-x-weight-back | Post a hand, bring your hips up underneath you and stand with their leg carried on your shoulder or held at the foot, then run them down. | see: x-guard-sweep
+if-x-weight-forward | decision | If they lean forward to push your knees down | x-guard | Their hands come to your legs and their weight shifts over the far leg. |
+x-scissor | technique | Scissor the far leg out | if-x-weight-forward | Extend the hooks to stretch their base and scissor your legs so the far leg is kicked away from under them. | see: x-guard-back-sweep
+if-lean-over-you | decision | If they lean their weight over you | if-step-close | They push forward to smash your legs, with their head past your hips. |
+take-them-forward | technique | Take them forward, not back | if-lean-over-you | Lift with your feet or shins in the direction they are already leaning, so they go over your head or onto their hands, and come up behind their hips. | back: two-phase
+
+@stage sumi | Sumi gaeshi on a kneeling opponent
+upper-body-grip | technique | Take an upper body grip from butterfly | facing-kneeling, five-dilemmas | Sit up with hooks inside their thighs and hold collar and elbow, both triceps, two overhooks, an over-under or a body lock. Each grip gives the same lift a different handle. | see: butterfly-guard, pummeling
+sumi-gaeshi | technique | Fall to your shoulder and lift (sumi gaeshi) | upper-body-grip | Pull them onto you, fall back onto one shoulder, not flat on your back, and lift with the hook on the other side so they turn over that shoulder. | see: butterfly-sweep, butterfly-sumi-gaeshi
+if-post-hand | decision | If they post a hand to stop the sweep | sumi-gaeshi | A hand goes to the mat on the side you are sweeping to. |
+arm-trap-sumi | technique | Trap the posting arm or change direction | if-post-hand | Hold the posting arm to their body and sweep over it again, or sweep straight back to the other side. The butterfly lift works in both directions and the post only defends one. |
+if-underhook-you | decision | If they pummel in an underhook | upper-body-grip | Their arm comes under yours and their shoulder rises. |
+shoulder-crunch | technique | Crunch the shoulder and sweep | if-underhook-you | Lock your hands over the shoulder of the underhooking arm, pull it tight to your chest and lift with the hook on that side. | see: butterfly-shoulder-crunch
+if-sit-back | decision | If they sit back on their heels | upper-body-grip | They pull their weight away so there is nothing to lift. |
+forward-shift | technique | Shift your hips forward under them | if-sit-back | Scoot your hips in between their knees, keeping the grip, until you are underneath them again, then lift, or keep coming up to put them on their back. |
+sumi-scramble | technique | Roll up on top before they recover | sumi-gaeshi, arm-trap-sumi, shoulder-crunch, forward-shift | Keep the grip through the roll and follow them over, so you arrive on top as they land and they have no time to turn to their knees. |
+
+@stage submissions | Triangles, arm bars and guillotines
+if-arm-reaches-in | decision | If an arm reaches in past your knee | upper-body-grip, five-dilemmas | One arm is forward and the other is back. |
+triangle-entry | technique | Control the arm and shoot the triangle | if-arm-reaches-in | Hold one arm, with two hands on the elbow, hand to hand, an overtie, a pinch on the lat or an overhook and wrist, push or pull it out of the way and throw your leg over that shoulder. | see: triangle
+if-posture-out | decision | If they pull the head back before you lock | triangle-entry | The head is out, but one arm and shoulder are still between your legs. |
+clamp | position | The clamp | if-posture-out | Your legs hold their shoulder and arm with their head outside, and your hands hold the trapped arm. They cannot posture away and cannot pass. | see: cg-top-lock
+if-drive-into-clamp | decision | If they drive forward into the clamp | clamp | They stack into you to free the arm. |
+rolling-triangle | technique | Roll under to the triangle | if-drive-into-clamp | Roll over your shoulder under them and bring the leg across the neck as you turn, finishing with the triangle locked. |
+if-pull-arm-back | decision | If they pull the arm back out | clamp | The arm straightens as they pull away. |
+inverted-armbar | technique | Hold the straight arm for an inverted arm bar | if-pull-arm-back | Keep the wrist on your shoulder, turn your hips and press your knees down above the elbow as it straightens. | see: straight-armlock-guard
+triangle-finish | finish | Triangle | triangle-entry, rolling-triangle | The legs are locked around the head and one arm, with the angle cut. | see: triangle-finish
+armbar-finish | finish | Arm bar (juji gatame) | inverted-armbar, triangle-entry | The arm is isolated and straightened across your hips or under your knees. | see: armbar, triangle-to-armbar
+if-head-low | decision | If their head comes down in front of you | upper-body-grip, come-up-to-shoot | They bend forward to hold your legs or hips, or to defend a sweep. |
+guillotine-entry | technique | Snap the head down and wrap the neck | if-head-low | Pull the head down sharply and wrap it, with the wrist high under the chin for the high wrist version or with their arm inside when it comes in with the head. | see: guillotine-high-elbow, guillotine-arm-in, butterfly-guillotine
+guillotine-finish | finish | Guillotine | guillotine-entry | They stay in front of you with the neck held, and you finish seated or by rolling them. | see: guillotine
+
+@stage heist | Hip heist and go-behinds
+hip-heist | technique | Hip heist to your knees | if-head-low, guillotine-entry, five-dilemmas | Post a hand and the opposite foot, lift your hips, bring the other leg back underneath you and come up over them. It also works from a whizzer or an underhook, and it turns a seated guard into a top position. | see: hip-heist
+front-headlock | position | You are above their head with a front headlock | hip-heist | They are on hands and knees with your chest on their shoulders. | see: front-headlock, butterfly-snap-down
+if-stay-down | decision | If they stay down and square to you | front-headlock | They wait on all fours with their head inside. |
+block-and-go-behind | technique | Block a knee or hand and go behind | if-stay-down | Stop the near knee or the near hand from following you, then circle to that side. An arm drag across does the same job. | see: fhl-go-behind
+if-turn-to-face | decision | If they turn to keep facing you | block-and-go-behind | They follow your circling. |
+misdirect-go-behind | technique | Start one way and go behind the other | if-turn-to-face | Step to one side so they turn after you, then change direction and pass behind the shoulder they have just turned away. |
+if-come-up | decision | If they rise up into you | front-headlock | They lift their head and chest and start to stand. |
+front-body-lock | technique | Lock the body from the front and go behind | if-come-up | Close your hands around their body under the arms as they rise, turn them and step around to the back. | see: body-lock
+if-drive-in | decision | If they drive in on your hips | front-headlock, hip-heist | They shoot forward for your legs with the neck still exposed. |
+heist-guillotine | technique | Guillotine and roll through | if-drive-in | Wrap the neck as you heist, and if they knock you over, roll with it and come up on top with the strangle still held. | see: guillotine-vs-shot, guillotine-to-mount
+back-finish | finish | Behind them with control | block-and-go-behind, misdirect-go-behind, front-body-lock, seated-arm-drag | You hold a body lock or seat belt from behind and can take the back. | see: fhl-to-back
+top-finish | finish | On top | control-scramble, tripod, double-shin, double-kouchi, x-heist, x-scissor, sumi-scramble, heist-guillotine | They are on their back or hip and you are above their legs, having scored the reversal. | see: scoring

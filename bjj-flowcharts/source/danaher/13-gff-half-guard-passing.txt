@@ -1,0 +1,72 @@
+@course Half Guard Passing and Dynamic Pins: BJJ Fundamentals - Go Further Faster
+@teacher danaher
+@series go-further-faster
+@attire gi
+@year 2020
+@volumes 8
+@url https://bjjfanatics.com/products/half-guard-passing-and-dynamic-pins-bjj-fundamentals-go-further-faster-by-john-danaher
+@basis outline
+@summary Passing by choice through half guard (the course's 4.6.3 system): force the opponent into half guard, win cross-face and underhook from a fixed starting position, free the knee by one of several methods and finish in a three-quarter side or mount position. The second half is dynamic pinning: holding with wedges and inside position, and changing pins as they move instead of clinging to one.
+
+@stage forcing | Forcing half guard
+facing-guard | start | You are on top facing their open guard | | Their legs are free. You would rather meet one trapped leg and a flat opponent than two free legs. | see: passing-posture
+already-in-half | start | You are on top in their half guard | | One of your legs is held between theirs. | see: half-guard-top
+why-half-guard | concept | Choose half guard as the road to the pass | | From top half guard you are already chest to chest and past one leg, with their hips pinned by your weight. Forcing the fight there swaps a hard, open problem for a slow and controlled one. | see: loose-to-tight
+force-half-guard | technique | Pin a knee to the mat and step over it | facing-guard, why-half-guard | Push one of their knees to the floor, put your knee over that thigh on the inside, and lower your chest. A knee cut, an over under or a smash that stalls ends in the same place. | see: leg-pin-pass, knee-cut
+if-knee-shield | decision | If they wedge a knee shield in | force-half-guard, already-in-half | Their top shin is across your chest or hip and holds your weight off. | see: hg-pass-knee-shield
+clear-knee-shield | technique | Push the shield down and close your knees | if-knee-shield | Turn the knee down towards the mat with your hand and hip, slide your chest over the top of it and bring both of your knees tight around their bottom leg. | see: hg-pass-z-guard
+if-lockdown | decision | If they lock your leg with crossed feet | already-in-half | Their feet triangle around your shin and stretch it: the scorpion or lockdown. | see: lockdown
+clear-lockdown | technique | Take the stretch out and unhook the feet | if-lockdown | Slide your hips down towards their feet so the leg is no longer extended, then kick or peel their top foot off with your free foot. | see: lockdown-def
+if-deep-half | decision | If they dive under your hips | already-in-half | Their head goes below your thigh and they hug the leg from underneath. | see: deep-half
+clear-deep-half | technique | Sit your hips back and get the head out | if-deep-half | Keep your hips low, cross-face from the far side or take the near arm with an overhook, and scoot back until their head is in front of your hip again. | see: deep-half-def
+starting-position | position | Fundamental starting position, low and square | force-half-guard, clear-knee-shield, clear-lockdown, clear-deep-half | Hips low on theirs, both of your knees close to their bottom leg, head down, hands ready for the head and the far arm. Their sweeps and back takes are shut before you start. | see: half-guard-top
+
+@stage upper-body | Winning the upper body
+set-crossface | technique | Set the cross-face | starting-position | Drive your arm under their head from the near side until your shoulder turns their chin away. A turned head cannot follow the hips, so they cannot face you. | see: crossface
+set-underhook | technique | Win the far underhook | set-crossface | Swim the other arm under their far arm to the shoulder blade and lift, so both of their shoulders are flat. | see: hg-top-crossface-underhook, underhook
+if-they-underhook-first | decision | If they get their own underhook | starting-position | Their arm is under your armpit and they are coming up onto an elbow. | see: hg-underhook
+answer-their-underhook | technique | Overhook hard and put them back down | if-they-underhook-first | Whizzer the arm, drive your weight through that shoulder and cross-face from the other side so they fall onto their back, then pummel your arm back inside. | see: whizzer-vs-underhook; back: set-underhook
+if-they-block-underhook | decision | If they keep their far elbow shut | set-crossface | No room to pummel under the far arm. |
+half-kata-gatame | technique | Lock head and arm: half kata gatame | if-they-block-underhook | Push their near arm across their face and close your cross-face around head and arm together with your head tight beside theirs. | see: arm-triangle-from-half
+lapel-crossface | technique | Feed a lapel to the cross-face hand | if-they-block-underhook | Pass their far lapel, or your own, behind their neck into your cross-face hand. The cloth holds the head turned so your other hand is free to work on the knee. | see: gi-lapel-feed
+top-head-and-arm | technique | Hold over the top of the head and arm | if-they-block-underhook | Sit your hips towards their head and wrap the head and near arm from above, as in a scarf hold, with your weight on their upper chest. | see: kesa-gatame
+head-block | technique | Block the head with your own | if-they-block-underhook | Place your forehead or temple on the mat beside their face on the far side so they cannot turn in, which leaves both of your hands free for their hips and knee. | see: head-position
+double-underhooks | technique | Take both underhooks | set-underhook | Underhook both arms and lift their elbows, flattening both shoulders with your head in the middle of the chest. |
+chest-to-chest | position | Chest to chest with their shoulders flat | set-underhook, half-kata-gatame, lapel-crossface, top-head-and-arm, head-block, double-underhooks | Whichever grip you hold, their head is controlled and they cannot turn in. Only your knee is still caught. |
+
+@stage free-the-knee | Freeing the knee
+free-leg-position | technique | Set your free leg before you pull | chest-to-chest | The free leg is either posted out wide for base or drawn in as a wedge against their hip. Choose it by which way they push, and keep the foot away from their hooks. |
+if-legs-clamped | decision | If their legs clamp tight on your knee | free-leg-position | The knee will not slide through on pressure alone. |
+foot-methods | technique | Use your free foot or come onto the ball of the foot | if-legs-clamped | Push their top knee or thigh away with the laces of your free foot, or rise onto the ball of the trapped foot so the knee lifts and their grip slides down to the ankle. | see: hg-pass-tripod
+post-methods | technique | Post a hand or elbow on their knee and tripod | if-legs-clamped | Keeping the head controlled with one arm, post the other hand or elbow on their top knee, square your hips and tripod up so the knee comes out above their thighs. | see: hg-pass-tripod
+shake-and-zigzag | technique | Shake the knee out, changing its direction | if-legs-clamped | Wag the trapped knee from side to side in small movements, pointing it first towards their hip and then to the mat, so it gains a little each time. |
+knee-on-the-floor | position | Your inside knee is through to the floor | foot-methods, post-methods, shake-and-zigzag | The knee is past their thighs and only the shin or foot is still held. Wedge your knees against their near or far hip so they cannot re-trap it. | see: hg-pass-knee-slide
+perpendicular-rule | concept | Finish at right angles to the leg that holds you | knee-on-the-floor | The foot comes out easily when your shin travels across their legs, not along them. Each of the finishing positions is a way of turning yourself perpendicular. |
+if-they-turn-in | decision | If they stay facing you on their side | perpendicular-rule | Their knees point at you and they frame against your hips. |
+three-quarter-side | technique | Slide to three-quarter side and kick the foot free | if-they-turn-in | Bring your hips to the side of theirs as in side control with the cross-face still heavy, and free the foot. If they follow, sit out with your hips facing their head and pull it free from there. | see: hg-pass-hip-switch
+if-they-turn-away | decision | If they turn their knees away from you | perpendicular-rule | Their legs fall to the far side and their hips twist away. |
+reverse-three-quarter | technique | Sit through to reverse three-quarter side | if-they-turn-away | Turn your hips to face their legs, sit on their near hip and push the knees away with your hand while your foot slips out behind you. | see: hg-pass-back-step
+if-they-stay-flat | decision | If they lie flat and wait | perpendicular-rule | Both of their shoulders and both hips are on the mat. |
+three-quarter-mount | technique | Climb to three-quarter mount and pull the foot | if-they-stay-flat | Bring your free knee over their belly so you sit almost in mount, and draw the last foot out with your other foot pushing on their thigh. | see: hg-pass-to-mount
+if-half-butterfly | decision | If they slip a butterfly hook under your thigh | starting-position, free-leg-position | A half butterfly: one leg holds yours while the other foot lifts your free leg. | see: half-butterfly
+pass-half-butterfly | technique | Kill the hook with low hips and a wide knee | if-half-butterfly | Keep your weight low and forward so the hook has nothing to lift, control the head and the hooking knee, and walk your free leg back over the foot until the hook falls off. | back: chest-to-chest
+pass-to-side | finish | Passed to side control | three-quarter-side, reverse-three-quarter | The foot is out and you hold them from the side. | see: side-control, pass-consolidate
+pass-to-mount | finish | Passed straight to mount | three-quarter-mount | You sit in mount with the upper-body grip you passed with. | see: mount
+
+@stage dynamic-pins | Holding with dynamic pins
+holding-a-pin | start | You hold a pin and they begin to escape | | Side control, north-south, knee on belly, mount or the back: wherever you are, they are pushing, shrimping or bridging. | see: pin-concept
+wedges-and-inside | concept | Pin with wedges and inside position, then follow | holding-a-pin | A pin is your wedges around their head, shoulders and hips, on a good base. No single pin survives every movement, so you keep the wedges close and move to the next pin when this one starts to fail. | see: wedges, inside-position
+if-they-push | decision | If they push you away with frames | wedges-and-inside | Their arms straighten against your neck, shoulder or hip. |
+move-round-the-frame | technique | Go round the push to a new angle | if-they-push | Do not push back. Walk towards north-south or to the other side so the frame points at nothing, and settle again. | see: side-to-north-south
+if-they-shrimp | decision | If they shrimp to bring a knee in | wedges-and-inside | Their hips move away and a knee comes towards your hip. |
+follow-or-rise | technique | Follow the hips, or rise to knee on belly | if-they-shrimp | Block the near hip with your knee or hand and walk with them. If the knee is already coming in, pop up to knee on belly, and switch to the other side if they turn. | see: side-control-follow, side-to-knee-on-belly
+step-over-to-mount | technique | Step over to mount from your knees | follow-or-rise, move-round-the-frame | When their knees drop or their elbow opens, slide or step your knee across the belly without lifting your chest. | see: side-to-mount-knee, side-to-mount-step
+if-they-bridge | decision | If they bridge to roll you | wedges-and-inside | Their hips lift and they turn hard to one side. |
+ride-the-bridge | technique | Widen your base and ride it | if-they-bridge | Post a hand or leg on the side they bridge to, let the bridge pass under you and drop your weight again as their hips come down. | see: mount-maintain
+if-they-turn-their-back | decision | If they turn away onto their side | follow-or-rise, ride-the-bridge | Escaping mount or side control, they roll to a hip and show you their back. |
+take-the-back | technique | Slide behind them to rear mount | if-they-turn-their-back | React to the turn, cause it by lifting their elbow, or thread a leg in first: keep your chest on their shoulder blade, seat belt the upper body and put the hooks in. | see: mount-to-back, side-control-to-back
+if-they-escape-the-back | decision | If they slide their shoulders to the mat | take-the-back | They slip a hook and start to turn in to face you. |
+back-to-mount | technique | Come over the top to mount | if-they-escape-the-back | Free your bottom foot from under them, keep the seat belt and swing your leg across as they turn. | see: back-to-mount; back: ride-the-bridge
+back-held | finish | Rear mount held with diagonal control | take-the-back | At the least you keep one hook and the seat belt arm on the opposite side, so they are wedged across the diagonal and cannot turn either way. | see: back-control, back-follow
+mount-held | finish | Mount kept through their escapes | step-over-to-mount, ride-the-bridge | You manage their hips with your feet and knees, staying low when they bridge and climbing when they push. | see: mount-low, mount
+side-pin-held | finish | Side pin kept by moving with them | move-round-the-frame, follow-or-rise | You never fought their strength directly: each escape took them into the next pin. | see: side-control

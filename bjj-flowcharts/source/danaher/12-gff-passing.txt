@@ -1,0 +1,70 @@
+@course Passing the Guard: BJJ Fundamentals - Go Further Faster
+@teacher danaher
+@series go-further-faster
+@attire gi
+@year 2020
+@volumes 8
+@url https://bjjfanatics.com/products/passing-the-guard-bjj-fundamentals-go-further-faster-by-john-danaher
+@basis outline
+@summary Guard passing as one model: negate the guard's grips and hooks, gain an advantage from a staging position such as the split squat, then complete with a high-percentage pass and get through the frames to a pin. It starts with opening the closed guard, covers seven core passes, how to shut down the dangerous gi guards and stay on top, and uses side-to-side pressure to beat late defence.
+
+@stage closed-guard | Opening the closed guard
+inside-closed-guard | start | You are inside their closed guard | | Their legs are locked behind you and they are pulling your head down. Nothing can be passed until the ankles are uncrossed. | see: cg-top-posture
+posture-and-grips | technique | Posture up with hands on their hips and chest | inside-closed-guard | Back straight, head over hips, one hand pinning the lapels at the chest and one at the hip, elbows in. From here they cannot pull you forward or get an angle. | see: posture
+if-they-break-posture | decision | If they pull you down again | posture-and-grips | Your head is over their chest and your hands are on the mat or tied up. |
+recover-posture | technique | Free the grips and climb back up | if-they-break-posture | Strip the collar or sleeve grip, walk your hands down their body to the hips and straighten one vertebra at a time. Do not attempt to open the guard from broken posture. | see: gi-grip-breaks; back: posture-and-grips
+open-kneeling | technique | Open on the knees with a knee post | posture-and-grips | Step one knee out to the side as a post, put the other knee against their tailbone, sit your hips back and wedge an elbow or forearm on the thigh until the ankles pop apart. | see: cg-open-kneeling, cg-open-log-splitter
+if-they-hold-tight | decision | If the legs stay locked against kneeling pressure | open-kneeling | Their legs are too long or too strong to be opened from the knees. |
+open-standing | technique | Stand up and open with height | if-they-hold-tight, posture-and-grips | Control a sleeve, step up one foot at a time, straighten with your hips forward and push down on a knee, or lift their hips off the mat so their own weight opens the ankles. | see: cg-open-standing, double-ankle-sweep-def
+no-procrastination | concept | Pass the moment the guard opens | open-kneeling, open-standing | A guard that has just opened has no grips and no hooks yet. Waiting gives the bottom player time to build an open guard, so the opening and the first passing step are one action. | see: cg-open-to-pass
+
+@stage negate | Negating the open guard
+facing-open-guard | start | You face an open guard | | They are on their back or seated with feet and hands reaching for you. | see: passing-posture
+negate-advantage-complete | concept | Negate, gain advantage, then complete | no-procrastination, facing-open-guard | Every pass has the same order: first remove what makes the guard dangerous, then reach a position where you are ahead, and only then commit to the pass itself. Skipping a stage is how passers get swept. | see: passing-lines
+if-collar-cuff-biceps | decision | If they hold collar and cuff with a foot on your biceps | negate-advantage-complete | Your posture is pulled down and one arm is stretched away from your body. | see: vs-collar-sleeve
+break-collar-cuff | technique | Free the arm, then strip the collar grip | if-collar-cuff-biceps | Circle the stretched hand under their ankle to take the foot off your biceps, posture up with both hands on the collar grip and step back until it tears off. | see: gi-grip-breaks
+if-de-la-riva | decision | If they hook your lead leg from outside or inside | negate-advantage-complete | A de la Riva hook wraps round the outside of your knee, or a reverse de la Riva hook comes from the inside as you turn. | see: vs-dlr, vs-rdlr
+clear-leg-hooks | technique | Turn the knee out and push the hook off | if-de-la-riva | Point the hooked knee outward and sink your weight on it, strip the heel grip and push their foot down past your thigh. Against the reverse hook, pin the hooking knee to the mat and square your hips. | see: dlr-hook-strip, rdlr-def
+if-spider-or-lasso | decision | If their feet control your arms: spider or lasso | negate-advantage-complete | With your sleeves held, a foot on one or both biceps or a shin wrapped around your arm steers your shoulders. | see: vs-spider-lasso
+clear-spider-lasso | technique | Bring the elbows in and circle the hands free | if-spider-or-lasso | Step back to take the slack, pull your elbows to your ribs so their legs bend, then circle a hand under the ankle to break the cuff grip. Against a lasso, drop the knee on that side over their thigh and turn the elbow in. | see: spider-lasso-def
+if-ashi-garami | decision | If they get under you into ashi garami | negate-advantage-complete | A leg is wrapped with their foot on your hip and they are loading your weight over them. | see: vs-slx
+clear-ashi | technique | Free the knee and turn the foot out | if-ashi-garami | Push their top knee down, point your trapped knee outward and step the foot back past their hip before you are tilted. | see: slx-def
+if-you-are-off-balanced | decision | If they pull or push you off balance | negate-advantage-complete | A grip you could not break is being used to tip you forward or back. |
+push-when-pulled | technique | Go with the force and keep your feet under you | if-you-are-off-balanced | Step in when pulled and back when pushed so your base moves with you. If you do fall, post, keep your elbows in and get back to your feet or knees facing them before they come up. | see: base; back: facing-open-guard
+connections-broken | position | Their grips and hooks are off | break-collar-cuff, clear-leg-hooks, clear-spider-lasso, clear-ashi | For a moment nothing connects them to you. Take your own grips on the knees, ankles or trousers now. | see: passing-grips
+
+@stage staging | Staging positions
+split-squat | position | Split squat: shin over one leg, other foot wide | connections-broken, no-procrastination | One shin pins a leg to the mat while your other leg is posted out and back. You control their hip with one hand and reach for the head with the other; passes launch to both sides from here. | see: headquarters, split-squat-position
+knee-drop | position | Knee drop: your knee pins their thigh | connections-broken | You drop one knee across their thigh or shin with your weight through it, nailing that leg down while you stay upright and mobile. | see: leg-pin-pass
+double-knee | position | Both knees down, their legs held together | connections-broken | You kneel low with both of your knees controlling their legs and your chest over their knees, stopping any re-guard through the middle. |
+outside-advantage | position | Outside their legs at an angle | connections-broken | You stand beside their legs instead of in front, grips on the knees or ankles, already past the line of the feet. |
+if-both-feet-still-inside | decision | If their feet stay on your hips or inside | split-squat, knee-drop | They are pinned by one leg but still frame with the soles of the feet. |
+negate-both-feet | technique | Push the feet down and flatten them | if-both-feet-still-inside | Force the free foot to the mat or between your legs and drive their knees away from their chest, so their back lies flat and the legs can no longer push. | see: vs-supine-guard
+side-to-side | concept | Threaten one side to pass on the other | split-squat, knee-drop, double-knee, outside-advantage, negate-both-feet | A guard can be strong in one direction at a time. Pressure to one side makes them commit frames and hips there, and the pass is finished on the side they just left. | see: toreando-side-switch
+
+@stage completion | Completing the pass
+if-knees-to-chest | decision | If they curl up with knees high and hips light | side-to-side | Their legs are bent in front of you and both can be scooped. |
+double-under | technique | Double under pass | if-knees-to-chest | Thread both arms under the legs, lock around the hips, lift and stack their knees towards their face, then walk around with your shoulder heavy. | see: double-under-pass, stack-armbar-awareness
+if-one-leg-low | decision | If one leg is low and the other frames high | side-to-side | From a staging position one leg is pinned under you and the other knee is up. |
+over-under | technique | Over under pass | if-one-leg-low | One arm goes over the pinned leg and one under the raised leg, head on their hip, and you drive over the low leg. If they turn hard, switch to both under. | see: over-under-pass, over-under-to-double-under
+knee-cut | technique | Knee cut pass | if-one-leg-low | Slide the shin across their thigh towards the mat with an underhook and collar or cross-face, hips low, and free the trailing foot last. | see: knee-cut
+smash-pass | technique | Smash the knees together and walk around | if-one-leg-low | Fold the high knee across onto the low one, pin both with your hips and chest so their hips turn away, and step behind the legs. | see: smash-pass
+if-legs-extended | decision | If they keep distance with long legs | side-to-side | Their feet reach for your hips and biceps and there is no weight to pin. |
+toreando | technique | Toreando pass | if-legs-extended | Grip both trousers at the knees or shins, push the legs aside or pin them to the mat and step around to the hip, dropping a knee or shoulder on them. | see: toreando
+leg-drag | technique | Leg drag | if-legs-extended | Pull one leg across your body and pin it on your hip, crossing their legs and turning their hips away, then drop your weight behind the knee. | see: leg-drag, toreando-to-leg-drag
+if-they-follow-your-step | decision | If they turn their hips to follow | toreando, knee-cut | Their knee comes back across as you go round. |
+long-step | technique | Long step behind the leg | if-they-follow-your-step | Swing your outside leg back and around in a long arc, turning your hips past their knee to land behind it. | see: long-step-pass, knee-cut-to-back-step
+past-the-hips | position | Past the hips, at the shoulder line | double-under, over-under, knee-cut, smash-pass, toreando, leg-drag, long-step | The legs are beaten, but the pass only counts when the head and shoulders are held. This last stretch is where most passes are lost. | see: pass-consolidate
+
+@stage frames | Through the frames to the pin
+if-they-frame | decision | If they frame on your neck, shoulder or hip | past-the-hips | Stiff arms or forearms keep your chest from landing. |
+beat-the-frames | technique | Change distance, angle or direction | if-they-frame | Back out so a straight arm has nothing to push, walk to an angle the frame does not cover, or reverse direction. Otherwise attack the frame itself: pin the elbow, swim under it or go over it for the head. | back: side-to-side
+if-they-invert | decision | If they invert to bring the legs back | past-the-hips | They roll onto their shoulders and spin their feet towards you. |
+beat-inversion | technique | Pin the hips and step round the legs | if-they-invert | Drop your weight on the back of their thighs or hips while they are upside down and walk to the side their back faces. | see: vs-inversion
+if-they-turn-to-turtle | decision | If they turn to their knees | past-the-hips | They give up the pass to avoid the pin, turning either in towards you or away. |
+follow-to-turtle | technique | Follow the turn and stay on their hips | if-they-turn-to-turtle | When they turn in, sprawl and take the front headlock or spin behind. When they turn out, keep your chest on their back and take a hook or a seat belt. | see: pass-to-turtle-attack
+if-they-prop-up | decision | If they prop on an elbow to sit up | past-the-hips | They post an arm under themselves and stiff-arm you to come up. |
+collapse-the-prop | technique | Take away the propping arm | if-they-prop-up | Pull the posted elbow forward or drive their shoulder back over it, and put your chest on theirs as they fall. |
+pinned-chest-to-chest | finish | Pass complete: pinned chest to chest | beat-the-frames, beat-inversion, collapse-the-prop | You hold their head and hips from the side, with no frame between you. | see: side-control
+top-of-turtle | finish | On top of turtle, moving to the back | follow-to-turtle | They avoided the pin and gave you a better attack. | see: turtle-top
+north-south-or-mount | finish | Carried on to mount or north-south | beat-inversion, beat-the-frames | Their defence left one side open and you kept moving until you held a stronger pin. | see: north-south-pass

@@ -1,0 +1,72 @@
+@course Master The Move: The Toehold
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2026
+@volumes 6
+@url https://bjjfanatics.com/products/master-the-move-the-toehold-by-john-danaher
+@basis outline
+@summary The toehold as a lock that needs only the foot and a bent knee, so it appears where other leg locks do not: from top position, paired with the kneebar, inside 50/50, as a counter when your own leg is entangled, and from a reverse closed guard. The figure four is the main grip, with hand-over-hand, palm-to-palm and Estima variations for each situation.
+
+@stage entries | Mechanics and entries
+needs-only-the-foot | concept | The toehold attacks what other locks leave behind | | A heel hook needs the heel and a held knee. An ankle lock needs a straight leg. The toehold needs a bent knee and a foot you can reach, which is what people give you while they defend the other two. | see: toe-hold
+figure-four | concept | Hand on the toes, forearm under the ankle | | One hand covers the toes on the little-toe side, the other arm passes under the ankle to hold your own wrist. Keep their knee bent and still, then take the toes towards their hip and across. The knee has to be fixed or the whole leg simply turns. | see: joint-lock-mechanics
+on-top | start | You are on top, in half guard or over their legs | | You are passing and one of their legs is between or beside yours. | see: half-guard-top
+on-bottom | start | You are underneath with a leg entangled | | From guard you hold one of their legs in an ashi garami or a single-leg X. | see: slx
+spin-entry | technique | Spin to face the legs | on-top, needs-only-the-foot | Turn right round over their thigh so you face their feet, sit your hips on or beside the upper leg and hug the lower leg to your chest. The preferred way in from on top. | see: kneebar-from-top
+back-step-entry | technique | Back-step over the leg | on-top | Swing your rear leg back and over to sit on the far side of the leg you were passing, arriving turned away from their head with the shin in your arms. | see: back-step
+reach-back-entry | technique | Reach back for the foot without turning | on-top | When their foot is curled near your hip, as in half guard or a knee cut, take the toes with the near hand and thread the other arm under the ankle while you stay chest down. | see: toe-hold-from-top
+outside-turn | technique | Turn to the outside from ashi garami | on-bottom | Roll over your outside shoulder, away from them, keeping the leg. You come out facing the foot with their knee bent across your hips. | see: outside-ashi
+if-kick-straight | decision | If they kick the leg straight | spin-entry, back-step-entry, outside-turn | The first problem: an extended leg has no bend for the lock to work on. |
+if-hide-foot | decision | If they tuck the foot away | spin-entry, back-step-entry, reach-back-entry | The second problem: the foot goes behind their other leg or under your body and the toes cannot be covered. |
+if-turn-with-it | decision | If they turn their whole body with the twist | reach-back-entry, outside-turn | The third problem: the knee is not held, so hips and leg rotate together and nothing is strained. |
+
+@stage kneebar | Kneebar and toehold together
+kneebar-seat | position | Facing their feet with the leg between yours | if-kick-straight, if-hide-foot | You sit across the thigh with your knees closed above their knee and the shin against your chest. | see: kneebar
+double-trouble | technique | Tie up the second leg as well | kneebar-seat, if-turn-with-it | Catch the free leg with an arm or under your own legs. With both legs held they cannot turn, push you away or step over. | see: double-trouble
+if-keep-straight | decision | If they keep the leg long | double-trouble | They hold the leg extended to deny the toehold. |
+kneebar-finish | finish | Kneebar | if-keep-straight | Hold the heel to your shoulder and push your hips through the back of the knee. | see: kneebar
+if-bend-knee | decision | If they bend the knee to save it | double-trouble | The heel is pulled back towards their own hip and the foot arrives in front of your hands. | see: kneebar-def
+figure-four-finish | finish | Figure-four toehold | if-bend-knee | Cover the toes, lock the figure four, pin their knee with your legs and chest and turn the foot. | see: kneebar-toe-hold
+hand-over-hand | finish | Hand-over-hand toehold | if-bend-knee | When there is no time or room to thread the arm, stack one hand on top of the other over the toes and drive them down with both arms and your chest. |
+if-turn-knee-out | decision | If they turn the knee out to ease the twist | double-trouble | They rotate the leg to follow the toehold, and the heel swings into view. |
+to-heel-hook | finish | Heel hook | if-turn-knee-out | Let go of the toes, scoop the heel that the turn exposed and finish there. The two locks cover each other's escapes. | see: heel-hook-grips
+
+@stage fifty | Toeholds in 50/50
+in-5050 | start | You are in 50/50 | | Your leg and theirs are crossed in the same way, each of you with the other's foot by the hip. | see: fifty-fifty
+proactive-5050 | technique | Go to the foot before they move | in-5050, figure-four | Their foot lies across your hip with the knee already bent by the position. Cover the toes and thread the figure four before any hand fight begins. |
+if-attack-your-heel | decision | If they sit up to attack your heel | in-5050 | They lean in and reach for your foot. Their own foot is unguarded while both hands are busy. | see: fifty-fifty-heel-def
+reactive-5050 | technique | Answer their attack with the toehold | if-attack-your-heel | Hide your heel first, then take their foot while their hands are on your leg. | see: counter-leg-lock
+if-foot-inside | decision | If the toes point in towards your centre | proactive-5050, reactive-5050 | The foot lies across your stomach. |
+inside-toehold | finish | Inside toehold | if-foot-inside | Grip from the inside edge and turn the foot outwards, away from your centre line. |
+if-foot-outside | decision | If the toes point out past your hip | proactive-5050, reactive-5050 | The foot hangs outside your hip line. |
+outside-toehold | finish | Outside toehold | if-foot-outside | Take the standard grip on the little-toe side and fold the foot in towards their own hip. | see: toe-hold
+if-foot-high | decision | If the foot rides up on your chest | proactive-5050, reactive-5050 | They push the leg deep to slip the knee line, and the foot ends up near your shoulder. |
+clavicle-toehold | finish | Clavicle toehold | if-foot-high | Trap the toes against your collar bone with both hands and turn your shoulders, using your chest as the lever. |
+
+@stage counters | Countering their entanglement
+caught | start | They hold your leg in an ashi garami | | Your leg is entangled in a straight, outside or cross ashi and their feet are on or across your hips. | see: leg-lock-defense-principles
+safe-first | technique | Make your knee and heel safe | caught | Turn the knee, hide the heel and break their hand connection before you reach for anything. | see: heel-slip
+if-foot-on-hip | decision | If their foot sits on your hip or belly | safe-first | In a straight or outside ashi the sole of one foot is against the front of your body. |
+estima | technique | Trap the foot against your stomach | if-foot-on-hip | Hook the toes with one hand, pass the other arm under the heel and hold the foot tight to your belly in a figure four. |
+estima-finish | finish | Estima lock | estima | Kneeling, standing or sitting, drive your hips forward into the foot while your arms turn it. | see: estima-lock
+if-feet-crossed | decision | If their feet are crossed in front of you | safe-first | In cross ashi or a tight straight ashi the top foot is exposed over the other. |
+palm-to-palm | technique | Clasp the foot palm to palm | if-feet-crossed | There is no room for a figure four. Join your palms around the toes and the outside edge of the foot and turn with both wrists and your body. |
+finger-grip | technique | Take the toes with the fingers alone | if-feet-crossed | A quick grip on the toes with one or both hands, used when you only have a moment. It rarely finishes on its own but makes them move the foot. |
+if-uncross | decision | If they pull the foot away to save it | palm-to-palm, finger-grip | They open their legs or take the foot off you to escape the grip. |
+leg-out | finish | Free your leg and come up | if-uncross | The entanglement has just been opened for you. Clear your knee and get on top. | see: ashi-escape, cross-ashi-escape
+counter-toehold | finish | Counter toehold | palm-to-palm | Their legs are busy holding yours, so their knee is already fixed. Turn the foot. | see: toe-hold
+
+@stage reverse-guard | Reverse closed guard
+enter-reverse-guard | technique | Close your legs around them facing their feet | spin-entry, back-step-entry | Instead of sitting on one leg, lock your legs around their waist from behind the hips while you face their feet. Both of their feet are now in front of your hands. |
+reverse-guard | position | Reverse closed guard | enter-reverse-guard | Your ankles are crossed around their middle, your chest faces their legs and they cannot easily turn to face you. |
+if-knees-shut | decision | If they clamp their knees together | reverse-guard | With the knees closed you cannot reach a single leg cleanly. |
+leg-pass | technique | Pass a leg across to get between the knees | if-knees-shut | Push one of their legs over to the far side of your body so that you sit between the knees with one leg isolated. | back: reverse-guard
+if-extend-legs | decision | If they straighten both legs | reverse-guard | The main problem here: long legs give no bend and let them push away from you. |
+fold-the-leg | technique | Follow the leg and fold it again | if-extend-legs | Stay closed around the waist, hug below the knee and wait or pull until the knee bends, then cover the toes at once. | back: reverse-guard
+reverse-guard-toehold | finish | Hand-over-hand toehold from reverse guard | reverse-guard | Stack both hands over the toes of the nearer foot and fold it to their hip while your closed legs hold the hips. |
+if-roll-through | decision | If they roll to unwind | reverse-guard | They turn over a shoulder, sometimes in a full circle. | see: toe-hold-def
+follow-360 | technique | Keep your legs closed and roll with them | if-roll-through | Go round with them as one piece without letting go of the foot. The lock is still there when the roll stops. | back: reverse-guard
+if-stand-up | decision | If they stand up | reverse-guard | They get to their feet with you hanging from the waist. |
+bring-down | technique | Pull an ankle and sit them back down | if-stand-up | Reach for an ankle with both hands and pull it through while your legs drag the hips back, so they fall to the seat. | back: reverse-guard
+reverse-guard-heel | finish | Heel hook from reverse closed guard | reverse-guard | When the toes are defended and the heel shows, open your legs into an entanglement on that leg and take the heel. | see: inside-heel-hook

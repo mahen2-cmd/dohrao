@@ -1,0 +1,75 @@
+@course Standing2Ground: Upper Body Takedowns
+@teacher danaher
+@series standing2ground
+@attire nogi
+@year 2023
+@volumes 8
+@url https://bjjfanatics.com/products/s2g3
+@basis outline
+@summary Upper-body takedowns for no-gi jiu-jitsu: get chest to chest with an opponent who stands bent over with the hips away, turn a stopped shot into the cow catcher, use sacrifice throws (uki waza, sumi gaeshi, ude gaeshi) on their forward pressure, and throw or trip from the overhook, the underhook, over-under and double ties, with lower-effort versions for less athletic players.
+
+@stage enter | Getting chest to chest
+hips-close | concept | Upper-body throws need their hips near yours | | The usual jiu-jitsu stance is bent over with the hips far back, which keeps the torso out of reach. Before any throw you must stand them up or bring them in. The reward is that you stay off your knees and tend to land in a strong pin. |
+bent-stance | start | You face a bent-over opponent | | Both standing, no-gi, their head forward and hips back, hands fighting yours. | see: standing-position
+threaten-legs | technique | Attack the legs to bring the upper body to you | hips-close, bent-stance | Shoot or fake at the legs. To defend they drop their hands and weight, and as you rise from the attempt your arms are already inside for underhooks or a body lock. | see: level-change
+if-they-shoot | decision | If they shoot on you | bent-stance | They change level and reach for a leg or both. |
+stop-shot | technique | Stop the shot and stay over them | if-they-shoot | Hips back, weight on their shoulders, an overhook or a hand on the head. Their own attack has put their upper body under yours. | see: double-leg-def-sprawl
+pummel | technique | Pummel for inside position | hips-close, bent-stance, threaten-legs | Swim your arms inside theirs one at a time until you hold an underhook, over-under or both underhooks. Drill it as a continuous exchange so the hands move without thought. | see: pummeling
+hip-joust | technique | Win the fight of the hips | pummel | Chest to chest, the one whose hip gets in front of or under the other's can throw. Keep stepping your hip in and turning theirs out, and never let them square their hips to yours for free. |
+clinch | position | Chest-to-chest clinch | hip-joust | You are upright and connected: over-under, an underhook, an overhook or a double tie. The grip you hold decides the throw. | see: underhook, overhook
+
+@stage cow | Cow catcher
+cow-catcher | position | Cow catcher: chin strap and tight waist | stop-shot | Above an opponent on hands and knees, one hand cups the chin and the other arm reaches around the waist to the far hip. You can take the chin first or the waist first. Driving the head one way and the hips the other tips them to their back. | see: front-headlock
+if-turn-to-face | decision | If they turn in to stop you going behind | cow-catcher | You threaten to run around to the back and they swing to follow, giving you the head and the far hip together. |
+if-elbow-open | decision | If their near elbow is away from the knee | cow-catcher | There is space between arm and thigh and their base on that side is weak. |
+drive-across | technique | Walk them over onto their back | if-turn-to-face, if-elbow-open | Lift the chin, pull the far hip toward you and walk your chest into them so they roll over their far shoulder. |
+if-elbow-tight | decision | If they keep the elbow tight and sit heavy | cow-catcher | They block the tip by gluing elbow to knee and leaning into you. |
+roll-through | technique | Roll through under them | if-elbow-tight | Keep both grips, drop your hip under them and roll in the direction they are leaning so they are carried over the top of you. |
+if-stand-in-cow | decision | If they stand up inside the hold | cow-catcher | They get their feet under them and rise with the head still held. |
+cow-standing-throws | technique | Hook a leg as they stand | if-stand-in-cow | Hook inside the thigh and drop to your side to roll them (yoko sumi gaeshi), or reap a leg from the inside and drive them backward (ouchi gari). | see: sumi-gaeshi, ouchi-gari
+cow-pin | finish | They land on their back under a chest-to-chest pin | drive-across, roll-through, cow-standing-throws | You finish in side control or across the chest with the head still controlled. | see: fhl-roll
+
+@stage sacrifice | Sacrifice throws
+if-drive-forward | decision | If they drive their weight forward into you | clinch, stop-shot | In a tie or on a shot they push hard, so they will follow if you fall. |
+uki-waza | technique | Uki waza: drop to your side and turn them over | if-drive-forward | Stretch a leg out beside their foot, fall to that side and pull them over in an arc. Set it up with an arm drag and a hand on the hip, a front headlock, or a two-on-one, which gives the strongest version, especially when they reach around your head. |
+lateral-drop | technique | Lateral drop from the overhook | if-drive-forward | With a deep overhook and the other hand under the far arm or on the wrist, step across in front of them as they push and fall to your overhook side, turning your chest to the mat as they go over. | see: overhook
+if-leg-caught | decision | If they have caught your leg | stop-shot | A single, a double or a high crotch is locked on and they are pushing into you. |
+sumi-vs-shot | technique | Sumi gaeshi against the leg attack | if-leg-caught | Hold a whizzer and their wrist, or their lat and wrist, against a single. Wrap the chest against a double. Hook inside a thigh with your instep, a butterfly hook if you are already seated, and sit back so their drive rolls them over you. | see: sumi-gaeshi
+if-arm-inside | decision | If an arm reaches deep past your side | clinch | An underhook or a stiff arm goes in far enough that you can wrap it above the elbow. |
+ude-gaeshi | technique | Ude gaeshi: roll them over the wrapped arm | if-arm-inside | Clamp the arm to your ribs with an overhook and your other hand, step outside their foot and drop so they roll over that shoulder. Keep the arm tight for the whole fall: a loose wrap only gives them your back. |
+arm-drag-sumi | technique | Drag an arm and sit under them for yoko sumi gaeshi | clinch | From an arm drag or a two-on-one, step deep, put the hook in and fall to your side, throwing them over your shoulder. The same throw works from your knees on the mat. | see: arm-drag-standing
+sacrifice-top | finish | Follow the roll and come up on top | uki-waza, lateral-drop, sumi-vs-shot, ude-gaeshi, arm-drag-sumi | Hold the grip through the throw and finish chest on chest before they can turn. |
+
+@stage ties | Throws from single ties
+overhook-tie | position | You hold an overhook | clinch, stop-shot | Your arm is wrapped over theirs above the elbow, with your other hand on a wrist, the neck or the far arm. | see: overhook
+if-push-overhook | decision | If they step in and push against the overhook | overhook-tie | Their hips come forward and close to yours. |
+overhook-hip-throws | technique | Half hip throw or tai otoshi from the overhook | if-push-overhook | Step your hip just across theirs and turn (uki goshi), or put a leg across in front of their shin and pull them over it (tai otoshi), with one hand if the other is busy. | see: hip-throw
+if-hips-back-overhook | decision | If they pull the hips back from the overhook | overhook-tie | They bend and back away so the hip throw has nothing to load. |
+overhook-leg-throws | technique | Uchi mata or harai goshi from the overhook | if-hips-back-overhook | Pull down on the overhook, turn in and sweep up between the legs (uchi mata) or across the outside of the near leg (harai goshi). If they step around the sweep, hook the back of their leg from outside and drive them back (kosoto gake). | see: uchi-mata, harai-goshi
+underhook-tie | position | You hold an underhook | clinch | Your arm is under theirs with the hand high on the back or shoulder and your head on that side. | see: underhook
+if-whizzer-in | decision | If they whizzer and lean in on your underhook | underhook-tie | They clamp over your arm and bring their hips toward you to hold you down. |
+underhook-hip-throws | technique | Hip throw from the underhook | if-whizzer-in | Step across for a half hip throw, or get the hips fully through for o goshi. Tai otoshi works when they are stepping. | see: hip-throw
+if-step-back-underhook | decision | If they step back to square off the underhook | underhook-tie | A foot retreats and the other is left forward with weight on it. |
+underhook-trips | technique | Kouchi trip or uchi mata from the underhook | if-step-back-underhook | Hook the forward heel from the inside and drive through them, or turn in for uchi mata if they bend. | see: kouchi-gari
+over-under | position | Over-under | clinch | One underhook and one overhook each, chests together. Whoever moves the hips first throws. | see: pummeling
+over-under-throws | technique | Hip in, or trip the leg they leave | over-under | Half hip throw on the underhook side, dropping to one knee or both if they are low. If they pull back, reap inside (ouchi gari) or step around and hook outside, calf against calf (kosoto gake). If they push, sit to uki waza. | see: ouchi-gari
+pinch-headlock | position | Pinch headlock or reverse lat grip | clinch | From an underhook, wrap the head with the other arm and join the hands so head and shoulder are squeezed together, or reach over the back to the far lat. Both glue their upper body to yours. |
+head-tie-throws | technique | Throw from the head tie or the lat | pinch-headlock | With the pinch headlock, half hip throw or trip a heel from inside or outside. With the reverse lat grip, reap the outside of the near leg (osoto gari) or sweep it with the hip in (harai goshi). | see: osoto-gari
+tie-throw-lands | finish | The throw lands and you hold the upper body | overhook-hip-throws, overhook-leg-throws, underhook-hip-throws, underhook-trips, over-under-throws, head-tie-throws | You keep the tie through the fall and arrive in side control or a head-and-arm pin. |
+
+@stage doubles | Double overhooks and underhooks
+if-they-double-under | decision | If they get both underhooks on you | clinch | They have the body lock position and you are left with two overhooks. |
+double-overhooks | position | Double overhooks | if-they-double-under | Clamp both arms above the elbows and keep your hips back so they cannot lock their hands low. It is a counter-attacking position, not a place to rest. |
+double-over-attacks | technique | Trip or drop from double overhooks | double-overhooks | As they press in, reap inside a leg (ouchi gari), step around and hook outside a heel or calf (kosoto gake), or step across and fall to the side for a lateral drop. | see: trip-def
+double-underhooks | position | Double underhooks | clinch, pummel | Both arms under theirs, hands locked low on the back or high under the armpits, hips close. | see: body-lock
+if-lean-back-doubles | decision | If they lean back and stiffen | double-underhooks | They straighten and push the hips forward to resist being bent. |
+double-under-trips | technique | Trip a heel or bend them backward | if-lean-back-doubles | Step around and hook behind a heel or put your calf behind theirs and drive (kosoto gake), or pull the lower back in and arch them over backward. | see: body-lock-takedown
+if-hips-away-doubles | decision | If they sink the hips back and widen | double-underhooks | They bend forward and spread the feet so you cannot get close. |
+double-under-throws | technique | Turn in with a high lock | if-hips-away-doubles | Lock the hands high, turn your hip in for uki goshi or put a leg across for tai otoshi. Uchi mata works if you hop after them until they tip (ken ken), and a prop on the ankle (sasae) catches them stepping. | see: uchi-mata
+doubles-down | finish | They go down inside your lock | double-over-attacks, double-under-trips, double-under-throws | You land on top with your arms still around the body, past the legs. |
+
+@stage easy | Lower-effort versions
+if-cannot-lift | decision | If they are too heavy or too strong to load | clinch | Getting your hips fully under them or lifting is not realistic for you today. |
+turn-and-fall | concept | Use rotation and falling weight, not lift | if-cannot-lift | Big hip throws demand flexibility, speed and a strong back. Half turns, leg blocks, small trips and falling sideways demand none of these and still take people down. |
+easy-set | technique | Drag, then block or trip | turn-and-fall | Arm drag and hold the lat or the hip, then put a leg across for tai otoshi, hook the near heel from inside (kouchi trip), or step the hip half across and turn (uki goshi). If they push back hard, fall for the lateral drop. | see: arm-drag-standing; back: lateral-drop
+easy-down | finish | A low throw puts them down beside you | easy-set | They fall from no great height, you stay balanced and move to the pin. |

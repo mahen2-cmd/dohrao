@@ -1,0 +1,73 @@
+@course Master The Move: Omoplata
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2026
+@volumes 6
+@url https://bjjfanatics.com/products/master-the-move-omoplata-by-john-danaher
+@basis outline
+@summary The omoplata treated as a riding position before it is a shoulder lock: enter from guard, half guard, on top or against a single leg, sit up on the outside hip with a post so you are higher than the opponent, stay attached through every roll and post, and then sweep, switch the knees to break the shoulder, or move to the cruciplata, triangle and arm bars.
+
+@stage entries | Getting a leg over the shoulder
+classic-problems | concept | The classic version lets them posture, roll or slip out | | Swinging a leg over and leaning forward gives a strong opponent time to stand tall, roll forward or pull the elbow free. Each stage here answers one of those problems before the lock is attempted. | see: omoplata
+closed-guard-bottom | start | You have them in closed guard | | They are on their knees inside your legs with the hands on your body. | see: closed-guard
+half-guard-bottom | start | You are in bottom half guard | | You are on your side with one of their legs held and they are trying to flatten you. | see: half-guard
+they-body-lock | start | They lock their hands around your waist | | From on top of your guard they hug your hips to pass, both arms low and committed. | see: retention-vs-body-lock
+you-on-top | start | You are on top and an arm is exposed | | You are over a turtled or flattened opponent, or in a scramble, and one of their arms is away from the body. |
+they-single-leg | start | They hold a single leg on you | | Their arms are wrapped around one of your legs with the head beside your hip. | see: single-leg-def-whizzer
+clamp | technique | Clamp the shoulder from closed guard | closed-guard-bottom | Open the guard, turn to an angle and bring one leg high across their back with the knee over the shoulder, pinning that arm against your hip while your hands hold the head or wrist. | see: cg-angle, omoplata-closed-guard
+trap-triangle | technique | Triangle your legs around the arm and shoulder | closed-guard-bottom | Lock a figure four with your legs over the shoulder and under the armpit, with the head outside. The shoulder is caught and they cannot pull it back. | see: cg-high-guard
+williams-guard | technique | Hold your own knee over their shoulder | closed-guard-bottom | Bring a knee over the shoulder and wrap your arm around your own leg with their arm trapped underneath. Their posture is broken and one arm is tied to you. |
+knee-lever-entry | technique | Use the knee lever from half guard | half-guard-bottom | Lift their trapped leg with your knee and foot to tip them forward. When they post an arm to save themselves, swing your top leg over that shoulder. | see: hg-knee-lever
+body-lock-counter | technique | Swing a leg over an arm of the body lock | they-body-lock | Their arms are stuck around your waist. Push the head to one side, turn your hips and bring the leg over the shoulder on the other. |
+stepover | technique | Step over the arm from on top | you-on-top | Step your leg in front of the shoulder and behind the arm, sit through and let the arm bend around your thigh. | see: crucifix
+single-leg-entry | technique | Overhook and sit through against the single leg | they-single-leg | Whizzer the arm that holds your leg, turn your back to them and sit, so that the held leg itself swings over their shoulder. | see: overhook
+leg-over | position | Leg over the shoulder, arm bent around your hip | clamp, trap-triangle, williams-guard, knee-lever-entry, body-lock-counter, stepover, single-leg-entry | You are side by side facing the same way, their arm is wrapped around your waist behind you and your leg crosses the back of their shoulder. | see: omoplata
+
+@stage control | Outside hip and post
+outside-hip-post | technique | Sit up on your outside hip with a hand posted | leg-over, classic-problems | Turn on to the hip furthest from them, post that hand on the mat and sit up. From your back you can only hold. From here you can move. |
+height | concept | Whoever is higher controls the shoulder | outside-hip-post | If your hips and chest are above their trapped shoulder, your weight keeps it down. If their shoulder rises above your hips, they are posturing out. |
+if-posture-up | decision | If they drive up before you are sitting | height | They lift the head and chest and start to stack or stand over you. | see: omoplata-def-posture
+kick-flat | technique | Extend your legs to put the shoulder back down | if-posture-up | Straighten the leg across their back and push away with your hips so they are stretched forward on to their chest. | back: outside-hip-post
+outside-hip-roll | technique | Roll over your outside hip to get above them | if-posture-up | Instead of fighting straight up, turn over the outside hip towards your knees. You arrive on top of the shoulder from the side. |
+first-grips | technique | Take the far hip and keep their arm bent | outside-hip-post, outside-hip-roll | Reach over the back to the far hip or waist so they cannot roll at once, and keep your near elbow tight so the trapped arm stays folded around you. | see: omoplata-finish
+ride | position | Seated beside them with the shoulder pinned | first-grips | You are upright next to their hip, legs holding the arm, an arm over their back. They are on their knees or flat. |
+
+@stage riding | Ride time
+ride-time | concept | Stay on for as long as they move | ride | The skill that matters most is remaining attached while they try everything. Each escape attempt costs them position if you follow it. | see: position-before-submission
+if-roll-inside | decision | If they roll forward over the trapped shoulder | ride-time | The classic escape: a forward roll over the near shoulder. | see: omoplata-def-roll
+follow-inside-roll | finish | Follow the roll and come up on top | if-roll-inside | Keep the leg over the arm, roll with them and sit up as they land on their back. | see: omoplata-sweep
+if-roll-outside | decision | If they roll over the far shoulder | ride-time | They turn the other way, across their own back. |
+follow-outside-roll | technique | Turn with them and re-sit | if-roll-outside | Let your legs go with the arm, switch your post to the other hand and sit up again beside them. | back: ride
+if-roll-across | decision | If they roll across your body or cartwheel | ride-time | They throw their hips over you, low as a roll or high as a cartwheel, to land on your other side. |
+follow-across | technique | Keep the arm and turn under them | if-roll-across | Hold the waist, stay tight to the shoulder and rotate on your hip as they go over, so they land with the arm still wrapped. | back: ride
+if-post-outside-leg | decision | If they step up the far leg | ride-time | The leg further from you posts on its foot to start standing. |
+far-leg-sweep | finish | Far leg sweep | if-post-outside-leg | Reach under and hook the posted leg, or catch its ankle, and drive them over it. |
+if-post-inside-leg | decision | If they step up the near leg | ride-time | The leg beside you comes up on its foot. |
+block-near-leg | technique | Block the near leg and take them forward | if-post-inside-leg | Hook or hug the near leg so it cannot carry weight and extend your legs to stretch them back to the mat. | back: ride
+if-sit-out | decision | If they sit out | ride-time | They throw the far leg through and turn their chest up to face you. | see: sit-out
+counter-sit-out | technique | Stay behind the shoulder as they turn | if-sit-out | Move your hips with theirs so the leg stays across the shoulder. If the arm comes free you are already behind them. | back: ride
+if-catch-your-arm | decision | If they trap your arm with their own legs | ride-time | In the scramble your posted or reaching arm ends up between their legs, and both of you hold an omoplata. |
+pull-arm-clear | technique | Free your arm before anything else | if-catch-your-arm | Bring your elbow back to your ribs and re-post out of reach. Their lock on you needs only a small turn to work. | back: ride
+
+@stage sweeps | Sweeps
+if-base-up | decision | If they base up on their hands and resist | ride | They are strong on all fours and will not go flat. |
+bicep-sweep | technique | Take away the far arm at the bicep | if-base-up | Reach across and control the far upper arm so that hand cannot post, then drive your weight over that corner. |
+outside-inside | technique | Push out, then pull in | if-base-up | Push them away so they brace back towards you, and use that return to tip them over your side. | see: dilemma
+far-ankle-hook | technique | Hook the far ankle with your hand | if-base-up | Reach beneath them to the far ankle and pull it in as you drive forward. |
+sweep-top | finish | On top, holding the arm | bicep-sweep, outside-inside, far-ankle-hook | They land on their back or side with the arm still caught and you are above them. | see: omoplata-sweep
+
+@stage finishing | Breaking and switching
+if-go-flat | decision | If they go flat on their chest | ride | They lie down to protect the shoulder, with the hand gripping their own body. |
+switch-knees | technique | Switch your knees | if-go-flat | Change your legs over so that your hips turn to face their head. The lock comes from that turn of your hips against the upper arm, not from leaning forward. |
+omoplata-finish | finish | Omoplata | switch-knees | With the hips turned and the far hip held, lift their wrist up their back. | see: omoplata-finish
+inverted-knee | technique | Finish with the knee turned in | if-go-flat | The other leg position: the knee over the shoulder points down towards the mat behind them and its weight pins the shoulder while you lift the forearm. |
+inverted-finish | finish | Omoplata with the inverted knee | inverted-knee | The shoulder is held by the knee and turned by the lift of the forearm. |
+cruciplata | position | Cruciplata | switch-knees, ride | Your legs hold one arm in the omoplata and you reach over the back for the far arm or the head, so both arms are spread as in a crucifix. | see: crucifix
+bicep-pin | technique | Pin the far arm at the bicep | cruciplata | Hold or kneel on the far upper arm so that hand cannot come back to defend the neck. |
+cruciplata-strangle | finish | Cruciplata strangle | bicep-pin | Slide an arm under the chin from behind and strangle with one arm while the legs hold the other shoulder. | see: crucifix-attacks
+if-straighten-arm | decision | If they straighten the trapped arm | ride | They push the arm long to slide the elbow out past your hip. | see: omoplata-to-armbar
+scoop-armbar | finish | Outside scoop arm bar | if-straighten-arm | Scoop the forearm from the outside with your arm, hold the wrist to your chest and extend your hips against the elbow. |
+if-pull-arm-and-face | decision | If they pull the arm out and turn in | ride | The elbow slips free and they come up facing you between your legs. |
+to-triangle | finish | Triangle | if-pull-arm-and-face | The leg that was over the shoulder goes across the back of the neck and the other closes over it. | see: omoplata-to-triangle
+head-scissor-armbar | finish | Head scissor arm bar | if-pull-arm-and-face | If the head comes through but the arm stays long, cross your legs around the head and extend the arm over your hip. | see: triangle-to-armbar

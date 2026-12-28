@@ -1,0 +1,77 @@
+@course Back Attacks Enter The System
+@teacher danaher
+@series enter-the-system
+@attire nogi
+@year 2018
+@volumes 8
+@url https://bjjfanatics.com/products/back-attacks-enter-the-system-by-john-danaher
+@basis outline
+@summary A strangle-first system for the back: get chest to back and hooks in, stay aligned behind the opponent as they try to slide out, win the hand fight by trapping an arm with your leg (the straitjacket), then slide the strangle hand in. When the neck stays shut, auxiliary attacks such as the rear triangle, the cross body ride and the crucifix take over.
+
+@stage entries | Getting behind them
+chest-to-back | concept | Connect chest to back before you chase hooks | | A hook without upper body control is easy to shake off. Tie your chest to their back with the arms first; the legs come in second. | see: seatbelt
+beside-turtle | start | You are beside a turtled opponent | | They are on elbows and knees, tight, and you are at their side with your chest on their back. | see: turtle-top
+four-point | start | They are on hands and feet, trying to stand | | From turtle they lift the knees and base on hands and feet with you still behind them. |
+they-turn-away | start | They turn away under your pin or pass | | Escaping side control, mount or a pass, they roll to their knees and show you their back. | see: side-control-to-back
+seat-belt | technique | Lock the seat belt from the near side | chest-to-back, beside-turtle, they-turn-away | One arm goes over the shoulder and one under the armpit, hands joined on their chest, your head beside theirs. | see: turtle-to-back-seatbelt
+if-elbows-tight | decision | If they keep elbows and knees closed | seat-belt | There is no gap between their elbow and thigh for a hook to go through. |
+foot-knee-entry | technique | Open the gap with a foot or a knee | if-elbows-tight | Step on the back of their thigh or calf to stretch the hip, or wedge your knee into the space behind the elbow, so that the leg can slide in. |
+near-hook | technique | Put in the near hook and pull them into your lap | seat-belt, foot-knee-entry | Hook the near leg, sit to your hip behind them and draw them back and over with the seat belt so the second hook has room to enter. | see: turtle-breakdown
+if-heavy-base | decision | If they base wide and will not come over | near-hook | They post on the far side and stay heavy on their knees, so pulling back does nothing. |
+rolling-entry | technique | Roll over your shoulder and carry them over | if-heavy-base | Keep the seat belt and the hook, tuck your head and roll across their line so that they land on top of you, back to chest, with the second hook coming in as they arrive. |
+four-point-ride | technique | Hook in while they carry you, then bring them down | four-point | With their hips high both hooks go in easily. Stay tied chest to back, then stretch them flat or pull them back to sit between your legs. | see: turtle-flatten
+rear-mount | position | Rear mount: seat belt and both hooks | near-hook, rolling-entry, four-point-ride | You are behind them, usually lying on one side, with both hooks in and the arms locked over and under. | see: back-control
+
+@stage control | Staying on the back
+alignment | concept | Keep your chest centred behind their shoulders | rear-mount | They escape by getting out of line: sliding their shoulders across and down until their back reaches the mat. Stay behind the centre of their back with your hips under theirs. |
+head-trap | concept | Keep their head trapped beside yours | rear-mount | Their shoulders cannot go where their head has not gone first. With your head tight against theirs and your arms closed, the head has no way past and the escape never starts. |
+underarm-side | position | You lie on the underarm side | alignment, head-trap | You have fallen toward the arm that goes under their armpit. The strangle arm is on top and free to work, and your top leg can reach their arm. This is the side to attack from. |
+overarm-side | position | You lie on the overarm side | alignment, head-trap | You have fallen toward the arm that goes over the shoulder. They can slide off more easily here and your strangle arm is underneath, so the side needs its own methods. |
+if-slide-out | decision | If they slide their shoulders toward the mat | underarm-side, overarm-side | They scoot down and across to put their back on the floor and turn to face you. |
+follow-hips | technique | Scoot your hips back under theirs | if-slide-out | Move your own body rather than hauling them back: shrimp behind them until your chest is centred on their back again. | see: back-follow; back: rear-mount
+if-back-flat | decision | If they get their back flat and turn in | follow-hips | You were late and the hooks are going. |
+come-to-mount | finish | Step over to mount | if-back-flat | Keep the top hook, follow their turn and come up to mount rather than fall to guard. You keep a dominant pin and can start again. | see: back-to-mount
+if-attack-bottom-hook | decision | If they trap or kick off your bottom hook | underarm-side | They cross their feet over it or push it off with the heel, the first step of sliding out. |
+protect-bottom-hook | technique | Re-pummel the hook or close a body triangle | if-attack-bottom-hook | Retract the foot and thread it back inside the thigh, or lock a body triangle so there is no single hook to remove. | see: body-triangle; back: underarm-side
+if-pin-your-arm | decision | If their weight pins your bottom arm | underarm-side, overarm-side | Lying on your side, the arm underneath is stuck between their body and the mat and cannot fight for grips. |
+through-movement | technique | Move them through to your other hip | if-pin-your-arm, overarm-side | Sit them up and carry them across your body to the opposite side while staying chest to back, which frees the pinned arm and changes which side you lie on. | back: underarm-side
+switch-arms | technique | Switch the seat belt arms | if-pin-your-arm | Swap which arm is over the shoulder and which is under, one at a time, so that the strangle arm is again the free one on top. | back: underarm-side
+
+@stage hands | Straitjacket: removing their hands
+deficit | concept | Two defending hands beat one strangle hand | underarm-side | They guard the neck with both hands and you attack it with one, so you are a hand short. Take one of their hands out of the fight before you go to the neck. | see: back-hand-fight
+hide-strangle-hand | technique | Hide the strangle hand, fight with the control hand | deficit | Keep the strangle hand out of reach behind their shoulder and neck. The underarm hand does the gripping, so they never get two hands on the arm that matters. |
+if-hands-apart | decision | If their hands defend apart | hide-strangle-hand | Each of their hands works on its own, one high at the neck and one lower. |
+straight-grips | technique | Take straight grips on the wrists | if-hands-apart | Each of your hands holds the wrist on its own side. Pull the wrist on your leg side down toward their hip. |
+if-two-on-one | decision | If both hands hold your strangle arm | hide-strangle-hand | They find the strangle arm anyway and hang on it with two hands. |
+cross-grips | technique | Reach across with a cross grip | if-two-on-one | The control hand reaches across to the far wrist, alone or with the second hand joining it, and peels that hand down and across their body. |
+trap-arm | technique | Step your top leg over the lowered arm | straight-grips, cross-grips | Push the wrist below the line of your knee, lift the top leg over the arm and close it against their body. The hook becomes a wedge across their arm. | see: back-arm-trap
+straitjacket | position | Straitjacket: one arm trapped by your leg | trap-arm | They have one hand left to defend and you have two to attack with. The deficit has turned in your favour. | see: straitjacket
+if-on-overarm-side | decision | If they keep you on the overarm side | overarm-side | They hold you on the weak side, where your top leg cannot easily reach an arm. |
+wedge-method | technique | Wedge them in place and trap the top arm | if-on-overarm-side | Block their turn with your head, knee and bottom elbow so they cannot slide off, then draw their upper arm down and pin it with your leg from this side. |
+side-switch | technique | Switch them to the underarm side | if-on-overarm-side | Use their push toward the mat to roll them across your body to the other hip, and run the normal arm trap there. | back: underarm-side
+if-free-arm | decision | If they pull the trapped arm free | straitjacket | They bend the elbow, turn the hips and drag the arm out from under your leg. | back: hide-strangle-hand
+
+@stage strangle | Strangling
+neck-penetration | technique | Slide the strangle hand in along the jaw | straitjacket, wedge-method | Start from behind the ear and move the hand along the jaw line, wrist bone first, until your elbow sits under the chin. Pull their last hand away with your control hand as you go. |
+if-last-hand-holds | decision | If their last hand holds your strangle arm | neck-penetration | The elbow is under the chin, but their one free hand stops you from locking the second arm. |
+one-handed-strangle | finish | One-handed strangle | if-last-hand-holds | Keep holding their wrist with the control hand. Close the strangle arm alone by gripping their far shoulder, pulling the elbow back and pressing your head and chest forward. | see: rnc-one-handed
+if-chin-down | decision | If they bury the chin | neck-penetration | Your forearm ends on the jaw rather than under it. |
+mandible-strangle | finish | Mandible strangle across the jaw | if-chin-down | Set the forearm along the line of the jaw so the pressure still closes the sides of the neck, and finish with the same squeeze. | see: rnc-over-jaw
+rear-naked-strangle | finish | Rear naked strangle | neck-penetration | Elbow under the chin, hand to your own biceps, second hand behind their head. Squeeze by bringing the elbows together and expanding the chest. | see: rnc-back, strangle-mechanics
+
+@stage auxiliary | Auxiliary attacks
+if-neck-shut | decision | If the arm is trapped but the neck stays shut | straitjacket | They accept the trap and hold the chin and last hand so well that the arm strangle stalls. |
+rear-triangle-entry | technique | Climb the trapping leg over the shoulder | if-neck-shut | Walk the leg that pins the arm up across the shoulder and neck and lock it behind your other knee, so one of their arms is inside your legs and one outside. | see: straitjacket-to-rear-triangle
+rear-triangle | finish | Rear triangle | rear-triangle-entry | Strangle with the legs from behind, or attack the arm caught inside the triangle if they defend the neck. | see: rear-triangle
+if-pull-arm-down | decision | If they drag your strangle arm down to their chest | hide-strangle-hand | Both of their hands pull your arm away from the neck and hold it against the chest, which leaves their own arm extended across you. |
+armbar-from-back | finish | Arm lock from the back | if-pull-arm-down | Keep their arm, turn your hips out to the side and bring your legs across the shoulder and head, clamping the shoulder from behind before you extend the elbow. | see: rnc-to-armbar, back-armbar
+if-clear-top-hook | decision | If they clear the top hook and turn to their knees | underarm-side, overarm-side | You lose one hook and the seat belt loosens as they come up to turtle. |
+cross-body-ride | position | Cross body ride | if-clear-top-hook | Keep the remaining hook deep on one leg and lie across their back toward the far side. They are stretched between the leg you hold and the upper body you control. | see: truck
+leg-attack | finish | Lock the hooked leg | cross-body-ride | With the leg laced, roll them to a shoulder and attack it: fold the calf over your shin, or split the hips by pulling the free leg away. | see: calf-slicer-truck, banana-split
+hammer-lock | finish | Hammer lock on the near arm | cross-body-ride | When they post or reach back, fold the arm behind their back and lift the wrist up the spine while the ride holds their hips. |
+twister | finish | Twister | cross-body-ride | Hold the hips one way with the laced leg, bring their far arm behind your head and turn the head and shoulders the other way. | see: twister
+ride-to-back | technique | Return from the ride to the back | cross-body-ride | When they turn away from the lock, replace the second hook and lock the seat belt again. | see: truck-to-back; back: rear-mount
+if-reach-back | decision | If an arm strays behind their body line | seat-belt, cross-body-ride | In turtle or during the transition they reach back for your leg or post an arm far from the ribs. |
+back-crucifix | position | Back crucifix | if-reach-back | Catch that arm with your legs and the other with your arms, and roll them face up on top of you with both arms spread. The neck has no hands left to guard it. | see: crucifix, back-crucifix-switch
+crucifix-strangle | finish | Strangle from the crucifix | back-crucifix | With both arms held, one arm goes around the unguarded neck. | see: crucifix-attacks
+crucifix-arm-lock | finish | Arm lock from the crucifix | back-crucifix | Straighten the arm held by your legs over your hip, or bend the arm held by your hands. |

@@ -1,0 +1,83 @@
+@course Ageless Jiu Jitsu: Winning When You're Older Or Less Athletic - Top Game Gi
+@teacher danaher
+@series ageless
+@attire gi
+@year 2023
+@volumes 8
+@url https://bjjfanatics.com/products/ageless-jiu-jitsu-winning-when-youre-older-or-less-athletic-top-game-gi-by-john-danaher
+@basis outline
+@summary A gi top game with little running in it: win the grip fight and take the opponent down with four low-risk attacks, pass with pressure (over-under, double under, long step, knee cut) and bring stubborn guards into half guard, hold pins and break down turtle, then finish with collar strangles, because a grip on the collar does the work that speed once did.
+
+@stage stand | Getting on top from standing
+grips-first | concept | Win the grip fight before you attack | | Standing in the gi is decided by who holds collar and sleeve. Four attacks that never put you underneath are enough, provided your grips are on and their strong hand is not. | see: gi-standing-grips
+standing | start | You are both standing | | You face each other and reach for lapel and sleeve. |
+if-same-stance | decision | If they stand with the same foot forward as you | standing | Same-side grips (ai-yotsu): your collar hand meets their sleeve hand. |
+if-opposite-stance | decision | If they stand with the opposite foot forward | standing | Opposite-side grips (kenka-yotsu): the lead hands fight for the inside line. |
+inside-collar-grip | technique | Take the collar inside their arm and control the sleeve | if-same-stance, if-opposite-stance, grips-first | Your collar hand goes inside their elbow and your other hand holds their sleeve. In opposite stance the inside position of the lead arm decides who can attack. | see: gi-collar-sleeve-grips
+if-strong-collar-hand | decision | If their strong hand holds your collar | inside-collar-grip | A stiff power grip keeps you away and steers your head. |
+strip-power-hand | technique | Break or pin the power hand | if-strong-collar-hand | Take the sleeve with two hands and snap it off as you step back, or hold the cuff down so the arm cannot push. | see: gi-grip-breaks; back: inside-collar-grip
+if-upright-and-stiff | decision | If they stand upright and push back | inside-collar-grip | They resist your pull with straight arms and a high head. |
+snap-down | technique | Snap them down with the collar | if-upright-and-stiff | Pull the collar down and towards you with your whole body as you step back. The lapel gives a far stronger handle than a no-gi collar tie. | see: snap-down
+if-hands-hit-mat | decision | If their hands or knees touch the mat | snap-down | The snap worked and they are bent over in front of you. |
+go-behind | technique | Go behind to the top of turtle | if-hands-hit-mat | Keep the collar, circle to the side and cover the hips. | see: snap-to-front-headlock
+if-recover-upright | decision | If they pull back up after the snap | snap-down | They straighten quickly and their weight goes to the heels. |
+ankle-or-knee-pick | technique | Pick the ankle or the knee | if-recover-upright | Steer the head over the lead leg with the collar, drop and catch the ankle from outside or inside, or the back of the knee, and drive them over it. | see: ankle-pick, collar-drag-to-ankle-pick
+if-step-forward | decision | If they step in and push forward | inside-collar-grip | Their weight comes onto the lead foot towards you. |
+collar-drag | technique | Collar drag | if-step-forward | Sit to the side and pull the collar past you, so they fall onto their hands where you were standing, then come up behind or on top. | see: collar-drag
+on-top-of-guard | position | You are on top, they turn to guard | ankle-or-knee-pick, collar-drag | They land on their back or hip and bring their legs in front of you. | see: takedown-to-pass
+
+@stage pass | Passing with pressure
+in-front-of-guard | start | You are already in front of their open guard | | They pulled guard or you are restarting on top. | see: passing-posture
+if-legs-low-and-loose | decision | If their knees are apart with the hips on the mat | on-top-of-guard, in-front-of-guard | There is room to put an arm under a leg. |
+over-under | technique | Over-under pass | if-legs-low-and-loose | One arm under a thigh gripping the belt or lapel, the other over the far leg, shoulder driving into the stomach. Walk around the under-arm side. | see: over-under-pass
+if-they-square-hips | decision | If they frame your head and square their hips | over-under | The usual trouble with the over-under: they push your head across and bring the far leg back in. |
+double-under | technique | Switch to double unders and stack | if-they-square-hips | Bring the second arm under the other leg, lift their hips onto your thighs and fold their knees towards the face. From this plough position you can come out on either side. | see: double-under-pass, over-under-to-double-under
+if-feet-and-hooks | decision | If they keep feet and hooks on you | on-top-of-guard, in-front-of-guard | De la Riva, reverse de la Riva, lasso or butterfly hooks hold you in front of them. |
+long-step-grips | technique | Grip trousers and collar, or the shoulder blade | if-feet-and-hooks | Supine: one hand on the knee and one on the collar or far trouser leg. Seated: reach over the back and grip the jacket at the scapula so they cannot sit up. | see: gi-pants-grips, passing-grips
+long-step | technique | Long step pass | long-step-grips | Pin the near leg, swing your rear leg in a long backwards step past the hooks and turn your hips to face them. It clears de la Riva, reverse de la Riva and the lasso. | see: long-step-pass, vs-rdlr, vs-dlr
+if-follow-with-legs | decision | If they turn their legs after you | long-step | The knees swing round to face you again. |
+long-step-finishes | technique | Drag the leg across, or walk around the head | if-follow-with-legs | Pull the near leg over your hip to a leg drag, switch to a grip inside the trouser leg to hold it, or keep walking past the head. | see: leg-drag, toreando-to-leg-drag
+back-from-pass | finish | Back take from the pass | long-step-finishes | They turn away to save the guard and you are already behind them with a collar. | see: leg-drag-to-back
+if-knee-between | decision | If one of your knees is between their legs | on-top-of-guard, in-front-of-guard | You stand or kneel in a split position over one of their legs. | see: headquarters
+knee-cut | technique | Knee cut with sleeve and lapel, or the far underhook | if-knee-between | Slide the knee across the thigh to the mat while the grips keep their shoulders flat. The far-side underhook is the strongest grip, with a hand or your head posted on the far side. | see: knee-cut
+if-shield-blocks-cut | decision | If a knee shield blocks the cut | knee-cut | Their shin stops your chest. |
+settle-into-half | technique | Fold the shield and settle into half guard | if-shield-blocks-cut | Push the knee down, drop your weight and accept half guard. For this game it is a place you want to be. | see: hg-pass-knee-shield, loose-to-tight
+side-from-pass | position | Past the legs, chest on chest | over-under, double-under, long-step, long-step-finishes, knee-cut | Hold the head and the far hip until they stop moving. | see: pass-consolidate
+
+@stage half | Passing half guard
+half-top | position | Half guard top, low with an underhook | settle-into-half | Chest on chest, head beside theirs. Most of your weight rests on them, so a slower passer can work here as long as needed. | see: half-guard-top
+free-the-knee | concept | Free the knee first, the foot follows | half-top | The pass is won once your knee is out past their thighs. The knee can point up towards mount, lie flat across the thigh, or turn away in a reverse position. | see: hg-pass-tripod
+if-no-crossface | decision | If they hide the head from your cross-face | half-top | The chin is tucked and the far arm frames. |
+lapel-crossface | technique | Cross-face with the lapel, or pass with half kata gatame | if-no-crossface | Feed their far lapel behind the neck to your cross-face hand, or trap the framing arm against their neck with your head. | see: hg-top-crossface-underhook, gi-lapel-feed, arm-triangle-from-half
+if-underhook-won | decision | If you have an underhook | half-top | Far side, near side or both. |
+head-block-pass | technique | Underhook and block the head | if-underhook-won | Far underhook with your head on the far side of theirs, or near underhook with the head blocked from the other side. Their shoulders are held. | see: crossface
+if-they-have-underhook | decision | If they have the underhook and you cannot get one | half-top | They are on their side and coming up. |
+reverse-half | technique | Sit through to reverse half guard | if-they-have-underhook | Whizzer, turn your hips to face their legs and sit through. From here you can push the knee off, or take a kimura with their own lapel wrapped round the arm. | see: hg-pass-hip-switch, whizzer-vs-underhook, kimura-from-top-half
+three-ways-out | technique | Take the knee out the way they leave open | free-the-knee, lapel-crossface, head-block-pass, reverse-half | Forward to mount, across in a knee slide, or backwards. Block one and they open another. | see: hg-pass-knee-slide, hg-pass-to-mount
+pinned | position | Pass complete: side pin or mount | three-ways-out, side-from-pass | Settle your weight and let them try the first escape before you attack. | see: side-control
+
+@stage pin | Pins and turtle
+if-still | decision | If they lie still under the side pin | pinned | They frame and wait. |
+change-pin | technique | Move to knee on belly or mount | if-still | Rise to knee on belly to force a reaction, or slide the knee across to mount and sit low. | see: side-to-knee-on-belly, side-to-mount-knee
+mount | position | Mount, stable | change-pin | Knees high under the armpits and a hand already in the collar. | see: mount, mount-maintain
+if-turn-away | decision | If they turn away from the pin | pinned, mount | They roll to their knees to escape. |
+rear-mount | position | Rear mount | if-turn-away | Collar and seat belt first, hooks second. | see: side-control-to-back, back-control
+turtle-top | position | On top of turtle | go-behind, if-turn-away | They are on elbows and knees with the arms tight. | see: turtle-top
+if-tight-turtle | decision | If they stay tight and will not open | turtle-top | No room for a hook. |
+turtle-breakdown | technique | Break them to a hip: tight waist, half nelson or claw | if-tight-turtle | Feed their lapel around the waist for a handle, lever the head with a power half nelson, or claw the far shoulder, and drive them onto one hip and then the other. | see: turtle-breakdown
+if-fall-to-back | decision | If they fall onto their back | turtle-breakdown | The breakdown goes all the way and they try to face you. |
+pin-again | technique | Follow to a side pin | if-fall-to-back | Keep the grips and land chest on chest. | back: pinned
+broken-down | position | Turtle broken to a hip, collar in hand | turtle-breakdown | Their base is gone and the neck is open from behind. | see: turtle-flatten
+
+@stage strangle | The collar is king
+collar-first | concept | One deep collar grip beats many quick attacks | pinned, mount, rear-mount, broken-down | Three strangles cover nearly every top position: the sliding collar from behind, the cross collar from in front and the Ezekiel with your own sleeve. Each starts with one hand deep in the collar. | see: strangle-mechanics
+if-behind-them | decision | If you are behind them | collar-first | Rear mount or a broken-down turtle. |
+sliding-collar | finish | Sliding collar strangle (okuri eri jime) | if-behind-them | Strangle hand high in the far collar, other hand pulling the near lapel down. Finish belly up with hooks or belly down as they flatten. | see: sliding-collar-choke, back-collar-choke
+if-no-hooks | decision | If you cannot get hooks in | if-behind-them | They keep the knees and elbows shut in turtle. |
+clock-or-crucifix | finish | Clock strangle or crucifix | if-no-hooks | Collar deep, hips on their shoulder, and walk towards the head. Or trap the near arm with your legs and strangle from the crucifix. | see: clock-choke, crucifix-attacks
+if-in-front | decision | If you are on top facing them | collar-first | Mount, side pin, or still passing. |
+cross-collar | finish | Cross collar strangle (juji jime) | if-in-front | From mount with both hands in. From the side or over a turtle, the one-sided form (kata juji jime). While passing, the first hand goes in as they defend the legs and the second finishes palm to palm, baseball-bat style. | see: cross-collar-mount, baseball-bat-choke, paper-cutter-choke
+if-hide-collar | decision | If they defend both collars | collar-first | Hands at the lapels, chin down. |
+ezekiel | finish | Ezekiel strangle (sode guruma) | if-hide-collar | Arm behind the head, grip your own sleeve and drive the other wrist across the throat, from mount or from behind. | see: ezekiel, ezekiel-mount
+if-arm-wraps-you | decision | If they wrap an arm around you from underneath | pinned | An underhook or an arm around your back leaves the elbow exposed. |
+ude-gatame | finish | Figure-four ude gatame or the skirt strangle | if-arm-wraps-you | Trap the wrist on your shoulder and lock a figure-four above the elbow to straighten it. If the arm hides, feed their jacket skirt across the neck and strangle with it. | see: straight-armlock-shoulder

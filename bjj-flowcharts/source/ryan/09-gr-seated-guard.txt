@@ -1,0 +1,81 @@
+@course Systematically Attacking From Open Guard Seated Position
+@teacher ryan
+@series sa-guard
+@attire nogi
+@year 2020
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-from-open-guard-seated-position-by-gordon-ryan
+@basis outline
+@summary Attacking from a seated guard by reading the opponent in front of you: against a standing square stance, trip the feet or enter the legs; against a staggered stance, win the far arm, foot-sweep or square them up; against a kneeling opponent, connect with upper-body grips and sticky hooks and sweep in whichever direction they are not posting, shifting forward on top or dropping into the legs.
+
+@stage seated | Sitting safely
+seated | start | You are seated, they have not engaged yet | | You sit facing an opponent who is choosing how to pass: standing square, standing with one foot forward, or kneeling in front of you. | see: seated-guard
+concave-shoulders | concept | Keep your shoulders rounded and hands in front | seated | Sit with the chest hollow, shoulders forward and hands ahead of your knees. From there you cannot easily be pushed flat or snapped down, and your hands reach their legs and wrists first. | see: seated-guard, posture
+manage-distance | concept | Decide the distance yourself | concave-shoulders | Scoot in to attack and scoot away or post to stand when they rush. Attacks are chosen by what is in reach: feet and ankles from far, wrists and elbows closer, head and body when they kneel. | see: retention-stiff-arm
+if-stand-square | decision | If they stand with feet level | manage-distance | Both feet are the same distance from you, so both ankles are in reach but neither knee is easy to wrap. |
+if-stand-staggered | decision | If they stand with one foot forward | manage-distance | They lead with one leg and keep the other back, hiding the far side of the body. |
+if-kneel | decision | If they drop to their knees in front of you | manage-distance | They come down to your level to close the distance with their upper body. |
+if-rush-past | decision | If they run around your legs | manage-distance | They sprint to an angle before you have a grip. |
+retain | technique | Turn to face, frame and reset | if-rush-past | Spin on your hips, put a stiff arm or shin in the way and get back to sitting square with rounded shoulders. | see: guard-rotation, retention-stiff-arm; back: manage-distance
+
+@stage square | Standing, feet level
+two-on-one | technique | Win a two-on-one or arm drag grip | if-stand-square | Catch a reaching wrist with both hands or drag it past you. It pulls their weight onto the front of their feet and stops them from moving away. | see: seated-arm-drag, two-on-one
+single-kouchi | technique | Hook one heel and enter ashi garami | if-stand-square, two-on-one | Hook behind one heel with your foot as a small inner reap, pull the knee over your hip and bring your other leg in to lock ashi garami. | see: shin-to-shin-to-slx
+double-kouchi | technique | Hook both heels and push them down (double kouchi) | if-stand-square, two-on-one | Hook your feet behind both of their heels and drive your knees or hands into their legs, or pull with a collar tie, so they sit to the mat and you follow up. | see: double-ankle-sweep
+if-step-back-kouchi | decision | If they pull their feet back out of the hooks | double-kouchi, single-kouchi | They step away or back-pedal as your feet touch their heels. |
+shin-to-shin | technique | Follow into shin to shin | if-step-back-kouchi | Scoot after them, put your shin across the front of theirs and hug the leg so every step carries you with it, then hook the far heel or lift into ashi. | see: shin-to-shin; back: single-kouchi
+ankle-pick | technique | Pick the ankle (kibisu gaeshi) | if-stand-square, two-on-one | Pull the wrist or head down over one foot, cup that heel with your free hand and drive forward through the knee as you come up. | see: seated-ankle-pick, ankle-pick
+if-sprawl-on-pick | decision | If they kick the foot back from the pick | ankle-pick | They sprawl the picked leg away, which leaves the other foot planted and their weight forward. |
+hands-to-feet-combo | technique | Chain hand attacks, foot hooks and leg entries | if-sprawl-on-pick | The foot that stays forward is hooked with a kouchi or wrapped for ashi garami; a failed hook sends you back to the pick. | back: single-kouchi, double-kouchi
+imanari | technique | Roll under to the legs (Imanari or reverse) | if-stand-square | When they stay out of reach of your hooks, roll over a shoulder between or outside their legs and come out with a leg trapped across your hips. | see: imanari-roll
+
+@stage staggered | Standing, one foot forward
+near-hand-fight | technique | Fight the near hand to get the far arm | if-stand-staggered | Occupy or clear the lead hand so they reach with the rear one, then take that far arm with a two-on-one or drag. | see: hand-fighting
+force-square | technique | Pull the far side forward to square them up | near-hand-fight | Dragging the far arm makes the back foot step level with the front one, and the square-stance attacks open again. | back: double-kouchi
+far-leg-entry | technique | Go under to the far leg for ashi or X-guard | near-hand-fight | With their weight pulled forward, slide your hips between the feet and wrap the rear leg, locking ashi garami or X-guard. | see: slx, x-guard
+de-ashi | technique | Foot sweep the lead leg (de ashi harai) | if-stand-staggered, near-hand-fight | As the front foot is about to take weight, sweep it across with the sole of your foot while pulling the arm on the same side. | see: foot-sweep
+if-turn-on-foot-sweep | decision | If they turn away to save their balance | de-ashi | They hop or turn their hips away from the sweep and show you a hip or their back. |
+de-ashi-back | technique | Come up behind them from the foot sweep | if-turn-on-foot-sweep | Keep the arm, stand up into their hip and lock your hands around the waist or take a seat belt. | see: seated-arm-drag
+if-plant-on-foot-sweep | decision | If they plant the foot back down square | de-ashi | The swept foot comes down beside the other one. |
+de-ashi-to-double | technique | Hook both heels straight away | if-plant-on-foot-sweep | They have squared themselves for you: go directly to the double heel hook and push. | back: double-kouchi
+long-shin-to-shin | technique | Enter shin to shin from distance | if-stand-staggered | Post a hand, scoot your hips in one move to their lead leg and stick your shin to theirs before they can circle away. | see: shin-to-shin; back: shin-to-shin
+
+@stage kneeling | Kneeling: hooks and elevation
+sticky-hooks | concept | Keep hooks stuck to them and grips above | if-kneel | Butterfly hooks stay glued inside their thighs while your arms hold the upper body. Push to make them push back, pull when they do: the upper body breaks balance, the hooks lift. | see: butterfly-guard, kuzushi
+four-quadrants | concept | Sweep to the corner they cannot post in | sticky-hooks | They can fall forward or back, left or right. Each grip removes one post, so a sweep must be able to change direction to the corner left open. | see: butterfly-sumi-gaeshi
+elbow-two-on-one | position | Two-on-one on the elbow | four-quadrants | Both of your hands control one arm above the elbow and pull it across your chest, taking away the post on that side. An arm drag gives the same picture. | see: butterfly-arm-drag
+elbow-sweep | technique | Sweep over the trapped arm | elbow-two-on-one | Fall to the trapped-arm side and lift with the hook on the other side; if they plant a foot, block that knee with your foot and wheel them over it (hiza guruma). | see: butterfly-sweep
+if-turn-shoulder | decision | If they pull the elbow back and turn the shoulder in | elbow-two-on-one | Their arm crosses your centre line as they try to rip it free. |
+drag-to-back | technique | Arm drag to the back | if-turn-shoulder | Let the arm go past, reach the far hip or lat and come up on your knees behind them, chest to back. | see: butterfly-arm-drag, butterfly-sweep-to-back
+under-over | position | Under-over grip | four-quadrants, elbow-two-on-one | You have an underhook on one side and an overhook on the other, chest connected, head on the underhook side. | see: underhook, overhook
+under-over-sweep | technique | Lift and turn with under-over | under-over | Lift on the underhook side and pull down on the overhook side, or reverse it with a knee block when they lean the other way. | see: butterfly-sweep
+if-post-hand | decision | If they post a hand to stop the sweep | under-over-sweep, elbow-sweep | The sweep stalls with them tilted over one posted hand. |
+forward-shift | technique | Shift forward over the post, forehead to the mat | if-post-hand | Instead of falling back again, drive your head forward and down to the mat beyond their shoulder and walk your hips up so they are carried over the posted hand. |
+if-sit-back-heavy | decision | If they sit back on their heels and hide their arms | sticky-hooks | They pull elbows in and lean away so no upper-body grip holds. |
+elevate-to-legs | technique | Elevate and enter irimi ashi or cross ashi | if-sit-back-heavy, under-over-sweep, elbow-sweep | Lift with one hook, slide your hips under the raised leg and lock straight ashi on the near leg or cross ashi when the leg comes across you. | see: butterfly-to-slx, butterfly-to-saddle
+if-step-leg-up | decision | If they step one foot up | sticky-hooks, elbow-two-on-one | They post a foot on the mat to stand or drive, often when a drag or two-on-one pulls them forward. |
+step-up-entry | technique | Wrap the raised leg or throw a side sumi gaeshi | if-step-leg-up | Shoot your hips under the raised knee for ashi or X-guard, or fall to your side and lift them over that leg (yoko sumi gaeshi). | see: butterfly-to-x
+
+@stage upper-body | Kneeling: head, shoulder and body grips
+kata-gatame-grip | position | Head and arm (kata gatame) from seated | under-over | When the under-over stalls, your underhook arm climbs around their neck with their arm trapped beside their head. |
+kata-trilemma | technique | Strangle, sweep or take the back | kata-gatame-grip | Squeeze and they must turn away, which gives the back; if they base to resist that, sweep or shift forward on top with the strangle still locked. | see: arm-triangle
+pinch-headlock | position | Pinch headlock from seated | under-over, kata-gatame-grip | Your overhook-side arm wraps over the back of the head and pins it to your shoulder while the other arm keeps an underhook or wrist. |
+headlock-sumi | technique | Sumi gaeshi in several directions | pinch-headlock | With the head held they cannot post with it: lift them straight overhead, to either side or backwards, depending on where their hands and knees are. | see: butterfly-sumi-gaeshi
+shoulder-crunch | position | Shoulder crunch | pinch-headlock | Their arm is wrapped over your shoulder and you lock your hands over the back of their shoulder, pulling it into your chest. | see: butterfly-shoulder-crunch
+crunch-sweep | technique | Sweep from the shoulder crunch | shoulder-crunch | The crunched arm cannot post: fall towards it and lift, or change direction overhead if they step around. | see: butterfly-shoulder-crunch
+if-pull-arm-from-crunch | decision | If they posture to pull the arm out | shoulder-crunch | They sit up and drag the trapped arm back. |
+crunch-to-triangle | technique | Shift forward into a triangle | if-pull-arm-from-crunch | Follow them up, bring your knee over the freed shoulder and lock the legs around head and remaining arm as you come on top or fall back. | see: triangle
+if-body-lock | decision | If they lock their hands around your waist | sticky-hooks | They win double underhooks and body lock you to pin your hips and pass. | see: retention-vs-body-lock
+double-over-sumi | technique | Double overhook sumi gaeshi | if-body-lock | Clamp over both of their arms, keep a hook in and throw them overhead or to a side before they flatten you. If they do settle, shift forward when they loosen. | see: butterfly-sumi-gaeshi
+double-unders | technique | Sweep with double underhooks | sticky-hooks | If you win both underhooks instead, lock your hands, lift them onto your hooks and turn them to either side; showing them an underhook can bait them into giving it. | see: butterfly-sweep
+if-collar-tie | decision | If they hold your head with a collar tie | sticky-hooks | They reach for your neck to snap you down or control posture, leaving that arm extended. |
+collar-tie-attacks | technique | Shoot the triangle or juji on the collar-tie arm | if-collar-tie | Swing your leg over the reaching arm's shoulder for the triangle, or pivot under it for the arm bar. | see: triangle, armbar
+guillotine | technique | Take your own collar tie to a guillotine | sticky-hooks, if-collar-tie | Your collar tie pulls the head down; wrap the neck when it drops and use the guillotine to finish or to force a sumi gaeshi. | see: butterfly-guillotine
+if-post-head-shoulder | decision | If they post their head or shoulder on your chest | sticky-hooks | They drive the head or a shoulder into you to pin your back to the mat. |
+answer-head-post | technique | Take the head or the arm beside it | if-post-head-shoulder | A head post is wrapped into the pinch headlock or guillotine; a shoulder post gives the two-on-one on that arm and the triangle behind it. | back: pinch-headlock, elbow-two-on-one
+
+@stage ends | Where the lines end
+on-top | finish | Sweep and come up on top | double-kouchi, ankle-pick, elbow-sweep, under-over-sweep, forward-shift, headlock-sumi, crunch-sweep, double-over-sumi, double-unders, kata-trilemma, step-up-entry, de-ashi | They are on their back or hip and you arrive on top, past or between the legs, with your grips still on. | see: wrestle-up
+back-finish | finish | Back take | de-ashi-back, drag-to-back, kata-trilemma | You are behind them with chest to back and hands locked, ready to add hooks. | see: back-control
+legs-finish | finish | Leg entanglement | single-kouchi, far-leg-entry, imanari, elevate-to-legs, step-up-entry, collar-tie-attacks, headlock-sumi | You hold an ashi garami, X-guard or cross ashi and attack the leg or sweep from it. | see: ashi-garami, cross-ashi
+submission-finish | finish | Triangle, arm bar or guillotine | crunch-to-triangle, collar-tie-attacks, guillotine, kata-trilemma | An upper-body submission caught as they reach, post or pull away. | see: triangle-finish

@@ -1,0 +1,66 @@
+@course Systematically Controlling Younger and Athletic Opponents Top Guard (Passing the Guard)
+@teacher ryan
+@series sa-passing
+@attire nogi
+@year 2026
+@volumes 10
+@url https://bjjfanatics.com/products/systematically-controlling-younger-and-athletic-opponents-top-guard-by-gordon-ryan
+@basis outline
+@summary A plan for passing people who are faster and fitter than you: do not play their movement game, play a control game. Read which kind of guard player is in front of you (classical jiu-jitsu, wrestler or MMA fighter, or scrimmage wrestler), pick the approach that fits, and bring them into one of a few heavy control positions where body weight does the work before you pass.
+
+@stage assess | Assess the opponent
+control-game | concept | Play a control game, not a movement game | | Speed and power-to-weight favour the younger athlete whenever both of you are moving freely. Positions where gravity and your body weight pin them take that advantage away, so every approach here aims at getting to one. | see: loose-vs-tight
+hierarchy | concept | Know your control positions in order | control-game | The heaviest are chest to chest half guard, the body lock and inside camping; half guard on their frames, stack passing and outside or north south camping hold less. Always move up the list when you can. |
+they-sit | start | They sit up in seated guard | | Seated in front of you, hands forward. | see: vs-seated-guard
+they-lie | start | They lie back in supine guard | | On their back with the feet between you. | see: vs-supine-guard
+assess | technique | Test them and map how they move | control-game, they-sit, they-lie | Use the first exchanges to ask questions: do they keep their back to the mat, do they come up to wrestle, do they scramble any way they can? A guard that can also stand up has a third direction to guard against. |
+if-classical | decision | If they play a classical guard and stay on the mat | assess | They want hooks, grips and sweeps and will stay under you. |
+if-wrestler | decision | If they come up to wrestle like a wrestler or MMA fighter | assess | They want a leg or an underhook to stand up and reverse you, in a mostly predictable way. | see: wrestle-up
+if-scrimmage | decision | If they scramble in every direction | assess | A scrimmage wrestler mixes guard, wrestling up, rolling and standing so you cannot predict the next move. |
+
+@stage classical | The classical guard player
+classical-seated | technique | Stand tall with a down block hand and feint | if-classical, they-sit | Keep one hand low to block grips on your lead leg; your head need not be low because no real shot is coming. Feint with the lead leg to draw their hands and feet. | see: passing-posture
+if-open-outside | decision | If they leave the outside open | classical-seated | The feint pulls their legs one way and the hip is exposed. |
+outside-pass | technique | Take the opportunistic outside pass | if-open-outside | Run around the legs while they are out of position, aiming at the shoulders and hips rather than the feet. | see: toreando
+if-square-up | decision | If they stay square and guarded | classical-seated | The outside is closed and their hands reach for you. |
+body-lock-setup | technique | Set up the body lock | if-square-up | Pull or push the head and arms to make them sit tall or reach, then change level and lock around the waist, or step a foot inside. | see: body-lock-pass
+classical-supine | technique | Work outside first against the supine guard | if-classical, they-lie | Grip the shins and toreando, or high step or crossover step around the legs. Loose passing is safe here because they will not chase you to their feet. | see: toreando, vs-supine-guard
+if-feet-high | decision | If their feet are high on you | classical-supine | Feet on your hips, chest or biceps with the hips lifted. |
+stack | technique | Stack them | if-feet-high | Scoop under the legs and drive their knees over their face so your weight sits on the hips. | see: double-under-pass
+if-follow-outside | decision | If they follow you to the outside | classical-supine | The legs track every sideways step. | see: retention-vs-toreando
+feint-out-step-in | technique | Feint the knee outside and step inside | if-follow-outside | Show the outside pass; as the legs follow, put the foot between them and start the inside game. | see: loose-to-tight
+
+@stage wrestler | The wrestler or MMA fighter
+wrestler-seated | technique | Lower your head and keep the down block ready | if-wrestler, they-sit | They will shoot from seated. Head lower than usual, hand low on the lead side, and do not expect free outside passes. | see: shot-def-hands
+flank | technique | Flank them | wrestler-seated | Move around to their side so they must turn or come up to face you. |
+if-turn-to-follow | decision | If they turn to follow the flank | flank | They spin to face you again before you arrive. |
+back-track | technique | Backtrack against the turn | if-turn-to-follow | Go back the other way the moment they commit to turning. Their momentum puts you beside or behind them. | see: toreando-side-switch
+if-come-up | decision | If they come up on a leg | wrestler-seated, flank | They rise with a single leg or an underhook. | see: hg-wrestle-up-single
+stuff-shot | technique | Block, sprawl and put them back down | if-come-up | Down block and crossface or whizzer, sprawl your hips and return their back to the mat before passing. | see: double-leg-def-sprawl, single-leg-def-whizzer
+step-inside | technique | Step inside | wrestler-seated, stuff-shot | With the hands dealt with, step a foot between the legs. Up close a wrestler has no room to shoot. | see: inside-position
+wrestler-supine | technique | Flank and backtrack on the supine wrestler | if-wrestler, they-lie | The same flank and backtrack work when they are on their back. Expect them to turn to their knees rather than recover guard. |
+if-turn-to-knees | decision | If they turn to their knees to stand | wrestler-supine, back-track, stack | They give you their back for a moment in order to get up. | see: turtle-from-guard
+chase-back | technique | Chase the back and stop the movement | if-turn-to-knees | Get your chest on their back and hands around the waist at once. Hold them down first, then look for hooks. | see: pass-to-turtle-attack
+
+@stage scrimmage | The scrimmage wrestler
+negate | concept | Take away their movement first | if-scrimmage | You cannot predict them, so do not try. Choose only positions that stop the hips and shoulders from moving, and keep to a few simple rules. |
+scrimmage-seated | technique | Down block, no flanking, go to the body lock | negate, they-sit | Moving around them invites a scramble. Stay in front, block the hands and lock the waist as early as you can. | see: body-lock
+put-supine | technique | Put their back on the mat at once | scrimmage-seated | Drive them flat with the lock or a push on the shoulders. Seated they can go anywhere; supine they have fewer options. |
+scrimmage-supine | technique | Close in on the supine guard | negate, they-lie, put-supine | Walk straight in with your knees close and hands on theirs, giving no space to invert or stand. |
+if-rdlr | decision | If they reach for reverse de la Riva | scrimmage-supine | A foot hooks behind your lead knee to start an inversion or come up. | see: rdlr
+deny-rdlr | technique | Deny the hook | if-rdlr | Turn the knee out, sit your weight on the leg and pin the top knee before they spin. | see: rdlr-def
+
+@stage control | Control positions and finishing
+body-lock | position | Body lock | body-lock-setup, scrimmage-seated, put-supine, step-inside | Hands locked around the waist, chest on the belly, their back flat. The hips cannot move, which answers speed. | see: body-lock-pass
+inside-camp | position | Inside camping | feint-out-step-in, step-inside, scrimmage-supine, deny-rdlr | One leg between theirs with the bottom foot trapped and your hips crowding theirs. The strongest answer to someone who will not stop moving. | see: headquarters
+outside-camp | position | Outside or north south camping | outside-pass, classical-supine, back-track | Past the feet beside the hip or over the head, holding rather than pinning. Good against a classical player, less so against wrestlers. | see: north-south-pass
+if-move-in-lock | decision | If they try to move inside your control | body-lock, inside-camp | They bridge, turn or try to stand while you hold them. |
+ride-it | technique | Ride the movement without letting go | if-move-in-lock | Follow with your hips and keep the lock or the trapped foot. Each burst costs them energy and you nothing. | back: body-lock, inside-camp
+half-chest | position | Chest to chest half guard | body-lock, inside-camp, stack, hierarchy | Head and underhook with all your weight through the chest. The top of the hierarchy. | see: hg-top-crossface-underhook
+turn-head | technique | Fix the head turn before you pass | half-chest, outside-camp | Make sure their face is turned away with a crossface or head block (the cranial shift) before freeing the last leg. Passing first lets an athlete bridge out. | see: crossface
+if-frames-back | decision | If they get frames back in half guard | half-chest | A knee shield or stiff arms return. | see: knee-shield
+beat-frames | technique | Stay heavy on the frames and work back in | if-frames-back | Half guard on their frames still holds them. Stuff or go around the shield without giving space. | see: hg-pass-knee-shield; back: half-chest
+side-control | finish | Side control | turn-head, outside-pass | Leg free, head turned, hips blocked. | see: side-control, pass-consolidate
+mount | finish | Mount | turn-head, body-lock | Slide the knee across from half guard or the body lock. | see: body-lock-to-mount, hg-pass-to-mount
+back | finish | Back control | chase-back, ride-it | They turn away to escape the weight and you are already behind them. | see: back-control
+north-south | finish | North south pin | outside-camp | Settle over the head when they turn hard at the hip. | see: north-south

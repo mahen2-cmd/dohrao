@@ -1,0 +1,78 @@
+@course Systematically Attacking The Half Guard and Scrimmaging: Whizzer vs Underhook
+@teacher ryan
+@series sa-guard
+@attire nogi
+@year 2026
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-the-scrimmage-half-guard-whizzer-vs-underhook-by-gordon-ryan
+@basis outline
+@summary The scramble that follows a half guard underhook, studied from both sides. With the underhook you kill the whizzer, keep them off balance, and choose between knee tap, body lock, roll through, far hook and far hip until you hold the back or a pin; with the whizzer you place it, keep their hands apart and beat the same attacks. Legs caught in between decide a lot, so each side learns to hook, shelve and extract them.
+
+@stage scrimmage | The underhook against the whizzer
+have-underhook | start | You came up on an underhook | | From half guard you have risen to your knees or a hip with an underhook, one leg still tangled with theirs, and they have answered with an overhook. | see: dogfight, hg-underhook
+have-whizzer | start | You hold the whizzer on their underhook | | You were on top in half guard, they came up on an underhook and you have wrapped an overhook over it. | see: whizzer-vs-underhook, overhook
+push-pull | concept | Never stop off-balancing them | have-underhook | The underhook starts with the advantage because it can reach the back, but only while they are moving. Drive in so they push back, then pull or circle; a still opponent will square up and pin your shoulder. | see: kuzushi
+battle-of-knees | concept | Read the knees: up or down | push-pull, have-whizzer | Whoever gets their knees off the mat first can drive. If both are kneeling it is a mat scramble for hooks and hips; if someone stands a leg up, singles, shelves and throws appear. | see: base
+hand-position | technique | Choose where your underhook hand goes | battle-of-knees | Hold a tight waist to stay glued to the hip, reach high on the back to lift the whizzer, or drop to the ankle to stop them stepping away. | see: underhook
+kill-whizzer | technique | Kill the whizzer | hand-position | Keep your elbow low and your head high on their chest, turn your shoulder up and in, and hook their near leg with yours so they cannot drive the overhook down. | see: hg-underhook
+
+@stage underhook-attacks | Attacking with the underhook
+if-square-and-resist | decision | If they stay on their knees and push back | kill-whizzer | They meet your drive head-on with weight forward. |
+far-knee-tap | technique | Tap the far knee | if-square-and-resist | Drive across with the underhook and block or pull the far knee with your free hand so they fall over it to their hip. | see: hg-dogfight-knee-tap, knee-tap
+if-post-far-leg | decision | If they step the far knee out to stop the tap | far-knee-tap | The far leg posts wide and their head comes down as they brace. |
+tap-to-headlock | technique | Switch to a pinch headlock or body lock | if-post-far-leg | Wrap the lowered head against your shoulder to turn them, or lock your hands around the waist and walk them down. | see: body-lock
+if-hard-whizzer | decision | If they crank a strong whizzer | kill-whizzer | They overcommit weight onto the overhook to drive your shoulder to the mat. |
+roll-through | technique | Roll through under the whizzer | if-hard-whizzer | Go with the pressure: duck your head under their chest and roll them across your back with the tight waist. | see: hg-roll-under
+if-post-on-roll | decision | If they post and stop the roll | roll-through | They base a hand or leg and stay on top as you turn under. |
+roll-to-back | technique | Come out behind them | if-post-on-roll | Their hips have gone past your head: keep the waist and climb to the back; if they turn to face you first, hook the near leg again and restart. | see: hg-back-take; back: kill-whizzer
+if-front-headlock | decision | If they drop the whizzer for a front headlock | kill-whizzer | They sprawl and reach over your head for the neck, often off a knee slide. | see: darce-vs-underhook
+counter-front-headlock | technique | Keep your head up and the waist tight | if-front-headlock | Posture the head into their ribs, hold the tight waist or ankle and keep driving, so the head lock has no room; if they already have it, peek out to the hip. | see: fhl-def-peek-out, fhl-def
+if-lean-over | decision | If they lean their weight over your back | kill-whizzer | Resisting the drive, they shift too far towards you. |
+cutback | technique | Cut back under them | if-lean-over | Change direction suddenly towards the side they are leaning from, so their own weight carries them over your hips. |
+if-give-up-whizzer | decision | If they let go of the whizzer | kill-whizzer | The overhook comes off to post or to turn and face you. |
+take-back-free | technique | Go straight behind | if-give-up-whizzer | With nothing over your arm, circle your chest to their back and lock the waist or seat belt. | see: hg-back-take
+if-invert | decision | If they roll or invert away | kill-whizzer | They granby or spin under to recover guard. | see: turtle-granby
+follow-inversion | technique | Stay on the hips through the inversion | if-invert | Keep your chest on their hips and your hands on the waist as they turn, and arrive on top or behind when they stop. | see: vs-inversion
+
+@stage far-hip | Getting to the far hip
+pull-through | technique | Pull your hips through | far-knee-tap, tap-to-headlock, cutback | Once they are tilted onto a hip, bring your trapped leg and hips out from under so you are beside them, not under them. |
+run-far-hip | technique | Run to the far hip | pull-through | Keep the underhook and circle your body towards their far side until your chest covers both hips. | see: pass-consolidate
+back-or-pin | position | Back or pin dilemma | run-far-hip | You are chest-down across their hips. If they turn away you have the back; if they turn in or lie flat you settle a pin. |
+collect-near-leg | technique | Collect the near leg | back-or-pin | Scoop their near leg in with your arm or legs so they cannot build a base to stand. | see: turtle-breakdown
+far-hook | technique | Insert the far hook | back-or-pin, kill-whizzer | Thread your leg over to hook inside their far thigh, which locks your hips to theirs and starts the back take. | see: turtle-to-back-seatbelt
+if-stand-leg-up | decision | If they step a leg up to stand | kill-whizzer, back-or-pin | A foot comes onto the mat to drive back into you or walk away. |
+shelve-leg | technique | Shelve their leg on your hip | if-stand-leg-up | Lift the raised leg onto your inside hip or, if it is further away, the outside hip, so it rests on you and they stand on one foot. | see: single-leg
+shelf-finishes | technique | Run the pipe or circle them down | shelve-leg | From the shelf, step back and turn to sit them down, circle them to the mat with a reverse collar tie, or follow a hopping leg into a single. | see: single-leg-finishes, hg-wrestle-up-single
+if-kani-basami | decision | If they scissor your legs as you stand | shelve-leg | They drop and throw their legs around yours to take you down. |
+kani-defense | technique | Sit your hips back and clear the legs | if-kani-basami | Lower your base, turn your knees out of the scissor and come back down on top of their legs. | back: back-or-pin
+
+@stage legs | When the legs get caught
+if-pin-your-leg | decision | If they pin your trapped leg with theirs | kill-whizzer | They clamp their legs on yours so you cannot pull through. |
+if-stuff-your-leg | decision | If they stuff your leg down and step over it | kill-whizzer | They push your knee to the mat and bring their leg across the top. |
+extract-leg | technique | Extract the leg | if-pin-your-leg, if-stuff-your-leg | Against a pin, lift their hips with the underhook and slide the knee out; against a stuff or step-over, turn the knee down, kick the foot back and free it behind you. | back: pull-through
+covered-hips | concept | Keep your hips covered | if-pin-your-leg, if-stuff-your-leg | Whoever has their hips under their own shoulders and facing the opponent is safe; hips left behind or turned away are what gets hooked, shelved or taken. | see: base, posture
+if-underhook-compromised | decision | If your underhook is being stripped | covered-hips | The whizzer has flattened your shoulder or they are limping the arm out. |
+underhook-to-legs | technique | Drop under into ashi garami or cross ashi | if-underhook-compromised | Rather than fight for a dying underhook, use a V-grip on the leg to pull your own leg clear or slide your hips under theirs and lock an entanglement on the near leg. | see: zg-to-legs, half-butterfly-to-slx
+if-they-shelf-or-hook | decision | If they shelf your leg or start a far hook on you | covered-hips | The same leg attacks come back at you from the whizzer side. |
+counter-shelf-hook | technique | Take the leg back off the shelf and block the hook | if-they-shelf-or-hook | Kick the shelved leg down and back to the mat; stop an early hook with your hand on the knee, a late one by turning your hips to face and sitting on it. | back: kill-whizzer
+
+@stage whizzer | Fighting from the whizzer
+place-whizzer | technique | Set the whizzer high and tight | have-whizzer, battle-of-knees | Wrap above their elbow with your shoulder over theirs and drive down and forward, hips heavy but under you, so you neither fall over them nor get lifted. | see: whizzer-vs-underhook, single-leg-def-whizzer
+separate-hands | technique | Keep their hands apart | place-whizzer | Control the far wrist or block the far hip so the underhook hand never meets the other one around your waist. | see: hand-fighting
+if-they-body-lock | decision | If they lock their hands around you | separate-hands | The body lock closes and they start to walk you over. |
+counter-body-lock | technique | Break the lock or throw with the whizzer | if-they-body-lock | Push the hips away and peel the hands; if they keep driving, step in front and lift with an uchi mata over the overhook. | see: uchi-mata, standing-back-def; back: separate-hands
+if-they-roll | decision | If they roll through under you | place-whizzer | They duck under your chest to roll you over. |
+counter-roll | technique | Post and step over the roll | if-they-roll | Let go enough to post a hand and a leg, float your hips over them and land on top or facing them. |
+if-they-reach-back | decision | If they start to come behind you | place-whizzer | Their chest slides towards your back. |
+counter-back | technique | Turn in and square your hips | if-they-reach-back | Hip in hard with the whizzer, face them and put your far hip out of reach before a hook goes in. | see: back-hooks-def; back: place-whizzer
+if-head-drops | decision | If their head drops below your chest | place-whizzer | Driving the overhook brings their head down in front of you. |
+whizzer-front-headlock | technique | Switch to the front headlock | if-head-drops | Release the overhook, wrap the head and arm and sprawl your hips back. | see: front-headlock, darce-vs-underhook
+whizzer-offense | technique | Use their own attacks: far hook, far hip, shelf | separate-hands | From a balanced whizzer you can insert your far hook, chase their far hip, collect a leg, lock a body lock of your own or shelf their leg on your inside hip. |
+if-they-dive-legs | decision | If they dive under for your legs | place-whizzer | They abandon the underhook and slide beneath your hips. | see: leg-entry-def
+counter-leg-entry | technique | Clear the knee line or enter first | if-they-dive-legs | Back your knee out and turn it away before the legs lock, or drop into your own entanglement on the leg they left behind. | see: counter-leg-lock
+
+@stage ends | Where the lines end
+back-finish | finish | Back take | roll-to-back, take-back-free, far-hook, follow-inversion, collect-near-leg, whizzer-offense | You are behind them with a hook in and the waist or seat belt locked. | see: back-control
+pin-finish | finish | Top pin past the legs | collect-near-leg, shelf-finishes, tap-to-headlock, roll-through, follow-inversion, counter-roll, whizzer-offense, counter-front-headlock | They are flat or on a hip and you are chest to chest beyond their legs. | see: side-control
+front-headlock-finish | finish | Front headlock control | whizzer-front-headlock | You hold head and arm with your hips back, ready to go behind or strangle. | see: fhl-go-behind
+legs-finish | finish | Leg entanglement | underhook-to-legs, counter-leg-entry | The scramble ends with a leg isolated in ashi garami or cross ashi. | see: cross-ashi

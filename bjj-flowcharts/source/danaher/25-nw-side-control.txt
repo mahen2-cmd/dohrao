@@ -1,0 +1,81 @@
+@course New Wave Jiu Jitsu: Side Attacks - Building a Devastating Side Control System
+@teacher danaher
+@series new-wave
+@attire nogi
+@year 2022
+@volumes 8
+@url https://bjjfanatics.com/products/new-wave-jiu-jitsu-side-attacks-building-a-devastating-side-control-system-by-john-danaher
+@basis outline
+@summary Side control run as a four-step attack on the arms: get past an elbow with an underhook or a reverse overhook, lever that elbow away from the body, settle into one of four control positions (seated head and arm, dorsal pin, side crucifix, elbow trap) and finish from there. Mount is always the alternative, and the legs are the fallback when the arms stay shut.
+
+@stage hold | Holding the side pin
+side-control | start | You are holding side control | | Chest across chest, perpendicular to them. Your arms and legs can be arranged several ways: cross-face and underhook, both arms on the far side, knees in tight, or hips switched to face the head or the legs. | see: side-control
+after-a-pass | start | You have just passed their guard | | You are past the legs and landing on the side, and they are already trying to turn in. | see: pass-consolidate
+legs-are-free | concept | Their legs are free, so do not just hold | side-control, after-a-pass | Side control is the easiest pin to reach, but nothing holds their legs, so a knee can always come back in. Treat the pin as a place to work from: move towards an isolated arm or towards mount, where the legs are behind you. | see: pin-concept
+if-elbow-escape | decision | If they frame, shrimp and bring a knee in | legs-are-free | The standard escape: forearms on your neck and hip, hips out, knee to elbow. |
+block-the-hip | technique | Follow the hips and block the knee | if-elbow-escape | Move with their hips and close the gap at the near hip with your knee, hip or hand, while your cross-face turns the head away so they cannot face you. | see: side-control-follow; back: side-control
+if-knee-escape | decision | If they turn in and come up to their knees | legs-are-free | They win an underhook or drop the near elbow to the mat and turn belly down towards you. |
+stop-the-turn | technique | Pin the near shoulder and sprawl your hips back | if-knee-escape | Drive the cross-face or an overhook through the near shoulder so it stays on the mat, and move your hips back out of reach of their arms. | see: crossface; back: side-control
+breathing-pressure | technique | Put your weight on their breathing | legs-are-free | Rest your chest and shoulder on the lower ribs and diaphragm with your hips off the mat, and get heavier each time they breathe out. A person who cannot breathe easily starts pushing, and pushing arms leave the body. |
+
+@stage penetrate | Step 1: get past an elbow
+if-far-arm-frames | decision | If the far arm frames against you | breathing-pressure | The forearm is across your neck or shoulder with the elbow tucked to their ribs. |
+wedge-under | technique | Wedge both hands under the far elbow | if-far-arm-frames | Bring your hands together at the gap between elbow and ribs and work all your fingers through it, then slide the arm in behind. |
+pommel-under | technique | Pommel under when the arm moves | if-far-arm-frames | Wait for them to adjust the frame or push, and swim your arm inside and under at that moment. | see: pummeling
+fake-american | technique | Threaten an American lock to lift the elbow | if-far-arm-frames | Pin the far wrist to the mat as if for the American lock. When they pull the arm in or straighten it to defend, the elbow comes up and you slide under it. | see: americana-side
+far-underhook | position | Far side underhook | wedge-under, pommel-under, fake-american | Your arm is under their far arm with the hand on the mat by their shoulder. The elbow cannot return to the ribs. | see: underhook
+if-far-arm-reaches | decision | If the far arm reaches over or around you | breathing-pressure | They hug your back or head, or reach under your arm, so the elbow has already left the body. |
+underclasp | technique | Clasp your hands under the reaching arm | if-far-arm-reaches | Bring your head-side arm over their arm and join your hands beneath the elbow, hugging the upper arm to your chest. |
+walk-around | technique | Walk around the head to catch the arm | if-far-arm-reaches | Move towards north-south so their arm ends up hooked in the crook of your elbow from the far side. | see: side-to-north-south
+side-to-side | technique | Shift from side to side to thread the arm | if-far-arm-reaches | Rock your chest from their hips to their head and back, and use each shift to feed your arm a little deeper over theirs. |
+reverse-overhook | position | Reverse overhook | underclasp, walk-around, side-to-side | Your arm passes over their far arm from the head side and hooks back under the elbow, as at the start of a kimura. Their shoulder is lifted off the mat. |
+
+@stage separate | Step 2: take the elbow away from the body
+forearm-lever | technique | Lever the elbow up with your forearm | far-underhook | Use the forearm of the underhooking arm as a lever, with your shoulder as the pivot, to slide their elbow up towards the ear. |
+rotate-the-arm | technique | Rotate your body to drag the elbow out | reverse-overhook | Keep the arm hugged and turn your whole body towards their head, so the elbow follows you away from their ribs. |
+if-they-clamp | decision | If they grab themselves to hold the arm in | forearm-lever, rotate-the-arm | They catch their own thigh, shorts or other hand to anchor the elbow. |
+pressure-and-repeat | technique | Add pressure and change option | if-they-clamp | Go back to the weight on the diaphragm, and change between the underhook and the reverse overhook. Each change asks the arm to defend in a different direction. | back: breathing-pressure
+elbow-separated | position | Their far elbow is off the body | forearm-lever, rotate-the-arm | The arm is isolated above the shoulder line or across you. Which control position you take depends on what they do next. |
+
+@stage control | Step 3: the four control positions
+if-stay-flat | decision | If they stay flat with the arm up by the head | elbow-separated | They accept being on their back and try to pull the arm down. |
+seated-head-and-arm | position | Seated head and arm | if-stay-flat | You sit beside the shoulder on your hip, facing the head, with their head and raised arm wrapped together and your legs based wide. | see: kesa-gatame
+if-turn-onto-side | decision | If they turn onto their side towards you | elbow-separated | Following the arm, they come up on the near shoulder. |
+dorsal-pin | position | Dorsal pin | if-turn-onto-side | They are held on their side with the far arm locked in your reverse overhook, and you sit behind their shoulders at the head end so they cannot turn back flat or onto their knees. |
+if-near-arm-pushes | decision | If the near arm pushes into your hips | elbow-separated, legs-are-free | The arm between you straightens to make space. |
+scissor-crucifix | position | Scissor side crucifix | if-near-arm-pushes | You trap the near arm between your legs at the shoulder while your arms hold the far arm. Both arms are spread and neither can help the other. |
+shin-pin-crucifix | position | Shin pin side crucifix | if-near-arm-pushes | You step your shin over the near upper arm and pin it to the mat, sitting upright with good posture over them, hands free for the far arm. |
+if-turn-in-underhook | decision | If they turn in and reach under you | elbow-separated, stop-the-turn | They go for an underhook or the knee escape and put an elbow high on your hip. |
+elbow-trap | position | Elbow trap | if-turn-in-underhook | You slide your hip in under the reaching elbow, or stop the turn with a quarter nelson on the head, so the arm is stuck above your hip and cannot be taken back. |
+
+@stage submit | Step 4: finishing
+head-and-arm-strangle | finish | Head and arm strangle | seated-head-and-arm | Lower your head beside theirs and close the arm triangle around the neck and the trapped arm. | see: arm-triangle-side
+if-pull-arm-free | decision | If they pull the arm free and turn | seated-head-and-arm | They drag the elbow back down and turn towards you or away. |
+arm-bar-from-seated | technique | Step over the head as the arm straightens | if-pull-arm-free, scissor-crucifix, shin-pin-crucifix | Keep the wrist as the arm extends, bring a leg over the face and sit back across the chest. | see: far-side-armbar
+kimura-hands | technique | Turn the kimura with your hands | dorsal-pin, shin-pin-crucifix | Take the figure-four grip on the wrist, keep their elbow tight to your chest and turn the hand behind their back. | see: kimura-side
+if-grip-to-stop-kimura | decision | If they hold on to stop the kimura | kimura-hands | They grab their own hand or shorts and you cannot break the grip with your arms. |
+kimura-legs | technique | Lock the arm with your legs | if-grip-to-stop-kimura | Step over the head and trap the arm with your legs, so the legs do the turning or free your hands for something else. |
+side-triangle | technique | Lock yoko sankaku around head and arm | kimura-legs, scissor-crucifix | With a leg behind the neck and the far arm trapped, close a triangle from the side with their shoulder inside it. | see: reverse-triangle-side
+kimura-finish | finish | Kimura | kimura-hands, kimura-legs, side-triangle | The shoulder is turned with the hands, the legs, or from inside the side triangle. | see: kimura
+reverse-triangle | technique | Throw the leg over for the reverse triangle | scissor-crucifix | From the scissor on the near arm, bring your leg across the neck and lock a triangle facing their legs. You can roll to your back to finish it or change it to the side triangle. |
+triangle-finish | finish | Triangle from the side (sankaku) | reverse-triangle, side-triangle | The strangle itself, on top or from your back. | see: triangle
+american-lock | finish | American lock | reverse-triangle | Held inside the triangle, the far arm is bent upwards and locked. | see: americana-side
+shoulder-drop | technique | Drop the shoulder and bring a leg over the neck | shin-pin-crucifix, elbow-trap | Lower your shoulder to their chest and step or slide a leg over the head and trapped arm. From the elbow trap the same leg goes over by a step over or a knee slide. |
+if-arm-straightens | decision | If the trapped arm straightens to pull out | shoulder-drop | The elbow locks out against your shoulder or hip. |
+ude-gatame | finish | Ude gatame (straight arm lock) | if-arm-straightens | Hold the wrist on your shoulder and press the elbow with both hands. | see: straight-armlock-shoulder
+trimura | finish | Trimura | shoulder-drop | A triangle and a kimura on the same arm, each stopping the escape from the other. | see: triangle-arm-attacks
+juji-gatame | finish | Juji gatame (arm bar) | arm-bar-from-seated, dorsal-pin, elbow-trap | The arm is extended across your hips, either square or at the three-quarter angle the elbow trap gives you. | see: armbar
+mounted-head-and-arm | technique | Step over to a mounted head and arm | shin-pin-crucifix, seated-head-and-arm | Keep the head and arm wrapped and bring your leg across to mount. Finish the strangle on top or from your back, or take an arm lock when they push. | see: arm-triangle-mount
+kata-gatame-mounted | finish | Mounted head and arm triangle | mounted-head-and-arm | The arm triangle closed from mount. | see: arm-triangle
+
+@stage exits | Mount, back and legs
+if-turn-away | decision | If they turn away from the attack | seated-head-and-arm, dorsal-pin | They roll to the far side to free the arm and give you the back. |
+rear-strangle | finish | Back take and rear strangle | if-turn-away | Follow with a seat belt, put the hooks in and strangle. | see: side-control-to-back
+if-block-the-mount | decision | If they guard against the mount | legs-are-free | A knee is raised or a forearm blocks your hip. |
+knee-slide-mount | technique | Cross-face and slide the knee across | if-block-the-mount | Turn the head away, push the blocking knee down and slide your knee across the belt line. Stepping over, going behind double underhooks or stepping your hip through are the other ways past the block. | see: side-to-mount-knee, side-to-mount-step
+if-hide-the-arms | decision | If they hide both arms and wait | pressure-and-repeat, legs-are-free | They give you no elbow, and they are not guarding the mount either. |
+quick-mount | technique | Mount with speed or from a tripod | if-hide-the-arms | Go at once while the hands are busy protecting the arms, or rise onto your feet and head in a tripod and swing the leg over from height. | see: knee-on-belly-to-mount
+mount | finish | Mount | knee-slide-mount, quick-mount, mounted-head-and-arm | A stronger pin with their legs behind you, and the start of the mount system. | see: mount
+if-nothing-opens | decision | If nothing opens and they start to recover | pressure-and-repeat | The arms stay shut and their knees are coming back between you. |
+enter-the-legs | technique | Step to the legs before the guard is back | if-nothing-opens | Give up the pin on your terms: go around the outside of the near leg, or step through between the legs, and sit to an entanglement. |
+leg-lock | finish | Leg entanglement and heel hook | enter-the-legs | You trade a pin that was about to be lost for a controlled attack on the leg. | see: pass-to-leg-lock

@@ -1,0 +1,86 @@
+@course Kimura: Enter The System
+@teacher danaher
+@series enter-the-system
+@attire nogi
+@year 2018
+@volumes 8
+@url https://bjjfanatics.com/products/kimura-enter-the-system-by-john-danaher
+@basis outline
+@summary The kimura treated as a grip that controls the whole body and shows up everywhere: on top, underneath, in turtle and against takedowns. Catch the figure-four, follow the roll-through scrambles until you are behind their shoulder in the T kimura or dorsal kimura, then either break their defensive grip and finish, or use the grip to move to the back, a triangle, an arm bar or the legs.
+
+@stage top | Catching it from top
+grip-controls | concept | The figure-four is a handle on the whole body | | One hand on their wrist, the other arm threaded over their upper arm to your own wrist. Held tight to your chest it steers their shoulder, and through the shoulder their whole upper body, long before it is a lock. | see: kimura-trap
+side-top | start | You pin them from the side | | Side control, scarf hold or north-south. They frame and push against you with the far arm. | see: side-control
+side-grip | technique | Lock the far arm when it frames | grip-controls, side-top | Take the wrist with the hand nearer their hips, palm up or palm down as the arm lies, thread the other arm through and walk toward the head until the elbow lifts off the mat. | see: kimura-side
+if-elbow-home | decision | If they pull the elbow back to the ribs | side-grip | The arm retreats before the figure-four is closed. |
+switch-elbows | technique | Switch to the other elbow | if-elbow-home | Defending one arm exposes the other. Move around the head to the opposite side and take the near arm as it turns into the new far arm. |
+side-kimura | position | Side kimura: shoulder lifted, you over the head | side-grip, switch-elbows | They are on their side with the arm folded against your chest and their shoulder off the mat. Step a leg over the head to stop them sitting up. |
+half-top | start | You are in top half guard | | They hold a leg and come up on an elbow or a hand to win the underhook. | see: hg-top-crossface-underhook
+attack-prop | technique | Lock the arm they prop on | grip-controls, half-top | The posting arm is what holds them up on their side. Figure-four it, lean your weight over the shoulder, then free your leg and step around the head. | see: kimura-from-top-half
+butterfly-top | start | You are on top of a butterfly guard | | They sit up into you with hooks and an underhook. |
+overhook-kimura | technique | Move your head across and lock the underhooking arm | grip-controls, butterfly-top | Take your head to the side of their underhook, overhook the arm and close the figure-four. It works kneeling or standing, on either side, even when your legs are outside their hooks. |
+if-they-elevate | decision | If they lift you with the hooks | overhook-kimura | They sweep while you hold the grip, and you are going over. |
+turtle-top | start | You are beside their turtle | | They are on elbows and knees with the arms tucked. | see: turtle-top
+dig-arm | technique | Pry the near arm out and lock it | grip-controls, turtle-top | Slide a forearm in behind their elbow like a bar and lever the arm away from the ribs, then close the figure-four and sit back to bring them to their side. |
+mat-single | start | They hold your leg from their knees | | A single leg on the mat: both of their arms are wrapped around one of your legs and their head is against your hip. |
+single-grip | technique | Lock the far arm over their back | grip-controls, mat-single | Reach over the back, take the wrist of the arm wrapped around your leg and figure-four it. Their own grip has put the arm where you need it. | see: kimura-vs-single-leg
+if-peek-out | decision | If they let go and peek out behind you | single-grip | They slide the head out past your hip to come up on your back. |
+counter-peek | technique | Fall to your hip and throw a leg across the head | if-peek-out | Keep the figure-four, sit to the hip on the side of the arm and swing your top leg over their head so they stay face down in front of you. |
+
+@stage bottom | Catching it from bottom and standing
+closed-guard | start | You hold closed guard | | They are in your closed guard and post a hand on the mat or on your body. | see: closed-guard
+wrist-and-prop | technique | Pin the posted wrist and sit up over the shoulder | grip-controls, closed-guard | Hold the wrist of the hand they prop on so it cannot leave, open the guard, sit up and reach over the shoulder to close the figure-four. | see: kimura-closed-guard
+if-head-blocks | decision | If their head blocks your sit-up | wrist-and-prop | Their head is on the same side as the arm and jams your shoulder. |
+head-pass | technique | Pass their head to the other side | if-head-blocks | Push or slip the head across your centre line so the shoulder you want stands alone, then sit up again. |
+half-bottom | start | You are in bottom half guard | | They are on top in your half guard and an arm reaches over your back or posts beside you. |
+half-grip | technique | Lock the arm that reaches over you | grip-controls, half-bottom | Come up on your elbow, overhook the arm and close the figure-four with their elbow tight to your chest. | see: hg-kimura-sweep
+guard-kimura | position | Kimura from underneath, hips out to the side | wrist-and-prop, head-pass, half-grip | You are on your back or side with the figure-four closed, your hips turned out toward the arm and a leg across their back so that they cannot roll or posture. |
+if-heavy-on-top | decision | If they stay heavy and hide the hand | guard-kimura | They hold their own thigh or belt and lean their weight on you. |
+to-full-guard | technique | Pull the leg out to a full guard | if-heavy-on-top | From half guard, free your trapped leg and bring it over their back. With both legs holding them you have the angle to lift the hand away. | back: guard-kimura
+sumi-gaeshi | technique | Lift them over with sumi gaeshi | if-heavy-on-top, if-they-elevate | Put a hook under their thigh, fall back under them and use the figure-four to steer them over your shoulder. Keep the grip and follow them up. | see: sumi-gaeshi
+if-straighten-under | decision | If they straighten the arm out of the lock | guard-kimura | The arm goes long and the bent-arm lock is gone. |
+guard-armbar | finish | Arm bar from the kimura grip | if-straighten-under | Keep hold of the arm, swing a leg over the head and extend the elbow across your hips. | see: kimura-to-armbar
+if-rip-arm-back | decision | If they pull the arm back and posture | guard-kimura | The elbow rips free between your arms and their head comes up. |
+front-triangle | finish | Front triangle | if-rip-arm-back | As the arm withdraws, one arm is in and one is out. Shoot the leg over the shoulder and lock the triangle. | see: kimura-to-triangle
+turtle-bottom | start | You are turtled and they are on your back | | They reach under your arm for a seat belt or around your waist. | see: turtle
+turtle-grip | technique | Trap the arm that reaches around you | grip-controls, turtle-bottom | Clamp your elbow on the reaching arm, take the wrist and figure-four it, whether it came inside under your armpit or outside around your waist. |
+turtle-roll | technique | Roll under them and come out above the hips | turtle-grip | Tuck the shoulder on the side of the trapped arm and roll through. Stay near their shoulders as you come up so that you land at the arm, not under their hips. | see: kimura-roll-turtle
+standing-shot | start | They shoot on your legs standing | | A single leg with the head outside or inside, or a double leg. |
+standing-grip | technique | Sprawl a leg back and lock the arm | grip-controls, standing-shot | Against a single with the head outside the arm is there to take. With the head inside, move it across first. Against a double, pick one arm as your hips go back. | see: kimura-vs-single-leg
+if-keep-driving | decision | If they keep driving through the takedown | standing-grip | They finish the shot anyway and you are going down with the grip closed. |
+sit-and-roll | technique | Sit under them and roll them over the grip | if-keep-driving | Go with the takedown: sit, turn toward the locked arm and carry them over your body, finishing above them. |
+
+@stage hubs | Behind the shoulder
+shoulder-line | concept | Get past their shoulder and trap the head | side-kimura, guard-kimura | The lock only works when their shoulder cannot follow the arm. Put your chest behind the shoulder and block the head with a leg, and they can neither sit up nor turn out. |
+t-kimura | position | T kimura | shoulder-line, attack-prop, dig-arm, single-grip, counter-peek, turtle-roll, sit-and-roll, sumi-gaeshi | They are on their side and you sit behind the shoulder, at right angles to them, with the arm held to your chest. Your top knee is by the head and your bottom knee is against their back. | see: t-kimura
+dorsal-kimura | position | Dorsal kimura | shoulder-line, t-kimura | You are behind their back with the grip, chest against the back of their shoulder, as when they sit up or turn away from the T. They cannot face you and the arm is already behind them. |
+if-roll-forward | decision | If they roll forward over the shoulder | t-kimura, dorsal-kimura, side-kimura | The standard escape: they dive over the locked shoulder to unwind the twist. | see: kimura-def-roll
+roll-through | technique | Roll through with them and land on top | if-roll-forward | Keep the elbows tight and the arm on your chest, let them start, then go over with them at the same moment. Too early and you pull them on top of you. | back: t-kimura
+if-come-on-top | decision | If they turn in and climb on top of you | t-kimura, dorsal-kimura | They sit up into you and you end up underneath, still holding the grip. | back: guard-kimura
+
+@stage finish | Breaking the grip and the arm
+twisting-lock | concept | A twist of the shoulder, on a diagonal | t-kimura, dorsal-kimura, side-kimura | The arm is bent, the elbow is held away from their body and the wrist is driven behind the back toward the opposite shoulder. Power comes from turning your whole trunk, not from the arms. |
+if-lock-hands | decision | If they lock their hands or grab a thigh | twisting-lock | The defending hand is reinforced by the other hand, the belt line or the leg. | see: kimura-def-grip
+unlock-hands | technique | Unlock the reinforced hands | if-lock-hands | Do not pull against the grip. Push or pull along the line where the fingers open, wedge your elbow inside theirs, or put a foot on the helping arm and push it away. |
+legs-kimura | finish | Kimura with the legs (reverse omoplata) | if-lock-hands | Thread your leg over the trapped arm and lock it there, so your legs hold the bend. Roll or sit through and the leg turns the shoulder while your hands are free. |
+if-straighten-arm | decision | If they straighten the arm | twisting-lock | A straight arm cannot be twisted behind the back. |
+rebend-arm | technique | Bend the straightened arm again | if-straighten-arm | Move yourself rather than the arm: step toward their head or drive the wrist toward their hip, so the elbow folds and the figure-four bites again. |
+t-armbar | finish | Arm bar from the T | if-straighten-arm | The straight arm is already across your chest. Bring the top leg over the head, the bottom knee stays behind the shoulder, and extend. | see: kimura-to-armbar
+if-clamp-bent | decision | If they clamp the arm bent and tight | twisting-lock | They curl the arm against their own chest so hard that it will not come away. |
+biceps-slicer | finish | Biceps slicer | if-clamp-bent | Leave your forearm or shin deep in the bend of the elbow and close their forearm over it. The harder they bend, the tighter it is. |
+kimura-lock | finish | Kimura | twisting-lock, unlock-hands, rebend-arm | Head trapped, shoulder off the mat, elbow away from the ribs: turn your body and take the wrist up behind their back. | see: kimura
+trimura | finish | Kimura inside a triangle (trimura) | unlock-hands, shoulder-line | When their head and arm are caught between your legs, lock the triangle and keep the figure-four. They must defend a strangle and a shoulder lock at once. |
+
+@stage switch | Using the grip to go elsewhere
+if-turn-belly-down | decision | If they turn belly-down, away from you | t-kimura, dorsal-kimura | They turn the chest to the mat to protect the shoulder, which shows you their back. |
+if-elbow-slips | decision | If the elbow slips but you keep the wrist | t-kimura | The figure-four opens and you are left holding the wrist with two hands. |
+russian-arm | technique | Slide the bottom knee through to a Russian arm | if-elbow-slips | Keep two hands on the arm, hug it above the elbow and push your bottom knee through under the armpit, so you sit beside them with the arm locked to your chest. |
+back-take | finish | Take the back | if-turn-belly-down, russian-arm | Your bottom knee is already against their back. Let it slide across as the first hook, release the grip into a seat belt and bring in the second hook. | see: kimura-to-back
+if-guard-neck | decision | If they hide the neck as you go to the back | if-turn-belly-down | Chin down and the free hand at the collar, with the locked arm still in your grip. |
+rear-triangle | finish | Rear triangle | if-guard-neck | Their arm is already separated from the body. Take your leg over that shoulder and across the neck and lock the triangle from behind. | see: rear-triangle
+if-head-low-in-turtle | decision | If they stay on their knees with the head near your hip | t-kimura, dig-arm | The head and the locked arm are together and close to your top leg. |
+side-triangle | finish | Side triangle | if-head-low-in-turtle | Swing the top leg over the neck and lock it under the far armpit with the other leg, with you at right angles to them. Strangle, or attack the arm inside. |
+if-stand-over | decision | If they stand up to pull the arm away | t-kimura, dorsal-kimura | They get to their feet above you and their legs are within reach. |
+cross-ashi | finish | Drop under into cross ashi garami | if-stand-over | Let the arm go, slide your bottom knee between their legs and lock your legs around the near leg with the knee drawn across you. | see: cross-ashi
+if-arm-escapes | decision | If the arm comes out completely | twisting-lock | They win this exchange and the arm is back at the ribs. |
+second-kimura | technique | Attack the other arm | if-arm-escapes | An arm that has just escaped is being protected, so the other one is working. Circle around the head and take that arm. | back: side-kimura

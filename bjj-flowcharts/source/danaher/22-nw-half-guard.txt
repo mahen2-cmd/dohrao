@@ -1,0 +1,83 @@
+@course New Wave Jiu Jitsu: No Gi Half Guard 3 Directions of Attack
+@teacher danaher
+@series new-wave
+@attire nogi
+@year 2021
+@volumes 8
+@url https://bjjfanatics.com/products/new-wave-jiu-jitsu-no-gi-half-guard-3-directions-of-attack-by-john-danaher
+@basis outline
+@summary Half guard as an attacking position from underneath their centre of gravity. You stay on your side behind a knee shield, off-balance them, and then go one of three ways: around to their back and hips with a tight waist or single leg, over the top with the knee lever, or under them into the legs. Arm locks from the elbow escape fill the gaps.
+
+@stage side | Staying on your side
+hg-bottom | start | You hold half guard from the bottom | | One of their legs is between yours and they are trying to flatten you with chest pressure. | see: half-guard
+hg-flat | start | You are flattened in half guard | | Your back is on the mat with a cross-face and an underhook holding you there. | see: hg-flat-recovery
+outside-shoulder-hip | concept | Keep your outside shoulder and hip off the mat | hg-bottom, hg-flat | Half guard gives the closest connection of any guard, and for the same reason it is the easiest to flatten. The answer is to stay on your side with the top shoulder and hip turned toward them. On your side you attack. Flat, you only defend. | see: hg-crossface-def
+knee-shield | technique | Put the knee shield in | outside-shoulder-hip | Bring your top knee across their chest or hip with the foot hooked on the far hip, so their weight rests on your shin and they cannot reach your head. | see: knee-shield
+arm-frames | technique | Frame with your arms on the neck and biceps | outside-shoulder-hip | A forearm across the neck or collarbone and a hand on the biceps stop the cross-face and the underhook, which are what flatten you. | see: frames
+half-elbow-escape | technique | Half elbow escape back to your side | hg-flat, arm-frames | Frame, shrimp your hips away and bring the bottom elbow and top knee back together until the knee shield is in again. | see: hg-flat-recovery, shrimp
+on-your-side | position | On your side with frames and a knee shield | knee-shield, arm-frames, half-elbow-escape | You are below their centre of gravity, connected to one leg, and they cannot put weight on your chest. Everything else starts here. | see: z-guard
+
+@stage kuzushi | Off-balancing
+if-weight-forward | decision | If their weight comes forward over you | on-your-side | They drive in to crush the knee shield and their hips rise. |
+elevate | technique | Lift with a butterfly hook or the trapped leg | if-weight-forward | Slip your top foot inside their thigh as a half butterfly hook and bump or lift them, or curl your outside leg under their trapped ankle and raise it behind them, scorpion style, so their knee leaves the mat. | see: half-butterfly, half-butterfly-sweep
+if-sit-back | decision | If they sit back on their heels | on-your-side | They pull away from the frames to make room to pass, and their weight is behind their knees. |
+half-scissor | technique | Scissor with the knee shield and sit up | if-sit-back | Push with the shield and chop with the bottom leg as you would for a scissor sweep. They either tip or post, and either way you sit up into them. | see: scissor-sweep
+if-heavy-crossface | decision | If they settle heavy on your upper body | on-your-side | Their chest and head are low and their trapped leg is light. |
+knee-lever-kuzushi | technique | Lever the trapped leg up with your inside knee | if-heavy-crossface | Open your inside knee outward under their shin so that their foot lifts, and they tilt toward the side of your bottom shoulder. | see: hg-knee-lever
+scoop-grip | technique | Scoop under the far leg | if-weight-forward, if-sit-back | Reach your bottom arm under their free leg at the knee or thigh. You are now under both legs and can carry their weight or turn them like a windmill. | see: coyote-guard
+off-balanced | position | Their hands are on the mat or their hips are lifted | elevate, half-scissor, knee-lever-kuzushi, scoop-grip | For a moment they are catching their balance, not passing. Choose a direction now. | see: kuzushi
+
+@stage waist | Tight waist and single leg
+tight-waist | technique | Underhook to a tight waist and come up | off-balanced, on-your-side | Swim the top arm under theirs and reach across the back to the far hip, bring your head to their ribs and rise to your elbow and then your knees. | see: hg-underhook, dogfight
+lower-leg-shift | technique | Shift your legs down to their lower leg | tight-waist | Move your leg lock from the thigh to the shin and ankle. It frees your hips to come up and leaves their foot trapped behind them. |
+if-flatten-back | decision | If they drive you back down | tight-waist | They cross-face and push in to put you on your back again. |
+roll-through | technique | Roll through under them | if-flatten-back | Go with the push, hold the waist and roll them over your body to the far side, coming up on top. | see: hg-roll-under
+if-far-leg-posted | decision | If they post the far leg out | lower-leg-shift | The far foot is planted wide for base. |
+ankle-or-knee-pick | technique | Pick the far ankle or knee | if-far-leg-posted | Reach the far ankle with your free hand, or pass it to the hand that holds the waist, and drive across. If the ankle is too far, block the outside of the knee instead. | see: hg-dogfight-knee-tap, hg-plan-b
+if-hips-back | decision | If they keep their hips back and stay square | lower-leg-shift | You are on your knees beside them but cannot knock them over. |
+body-lock-up | technique | Lock your hands and stand up with them | if-hips-back | Close a body lock around the waist, pull their hips in tight to you and come to your feet, then finish with a trip around the outside of the leg or by circling them down. | see: body-lock, body-lock-takedown, kosoto-gari
+duck-under | technique | Duck under to the back | if-hips-back | Slide your head under their near arm and come out behind them, keeping a leg hooked as a ride across their body until you can put the hooks in. | see: hg-back-take, duck-under
+if-whizzer | decision | If they answer with a whizzer | tight-waist | They wrap an overhook over your underhook and lean their weight on it. | see: whizzer-vs-underhook
+limp-arm | technique | Limp arm out of the whizzer | if-whizzer | Relax the underhooking arm, turn the thumb down and pull the elbow back and out, then go straight back in behind them. |
+whizzer-throw | technique | Circle to a body lock and use the whizzer | if-whizzer | Step your hips around in front of theirs and lock your hands, then turn them over your hip, or walk to the far side so that the whizzer pulls them onto their own shoulder, where a half nelson holds them. | see: hip-throw
+if-waist-out-of-reach | decision | If you cannot reach the waist | off-balanced | They keep their far hip away, but their trapped leg is against your chest. |
+single-leg | technique | Take the single leg and heist forward | if-waist-out-of-reach, limp-arm | Hug the trapped leg at the knee, bring your hips forward and up underneath you and finish behind the leg, or in front of it by standing and running the pipe. | see: hg-wrestle-up-single, single-leg-finishes, hip-heist
+if-arm-left-across | decision | If they leave a straight arm across you | tight-waist, single-leg | An arm is posted on the mat or across your body as they defend. |
+hiza-gatame | finish | Arm lock braced with the knee (hiza gatame) | if-arm-left-across | Trap the wrist at your shoulder or hip and bring your knee over the elbow, rolling through if they try to pull it out. | see: straight-armlock-shoulder
+
+@stage lever | Knee lever series
+knee-lever | technique | Hold the wrist and sweep with the knee lever | off-balanced, knee-lever-kuzushi | Keep your head under their chest, hold the far wrist with one or two hands so they cannot post, lift their foot with your inside knee and turn them over your bottom shoulder. | see: hg-knee-lever
+if-post-far-hand | decision | If they free a hand and post | knee-lever | The sweep stalls halfway with their weight on that hand. |
+elbow-lever | technique | Post on the lat or lift the elbow | if-post-far-hand | Push under the armpit or lift the posting elbow so the post folds, and finish the turn. |
+if-pull-leg-free | decision | If they stand the trapped knee up to resist | knee-lever | They base on the foot to stop the lever, and the knee is off the mat in front of you. |
+heist-to-single | technique | Heist forward onto the single leg | if-pull-leg-free | Come up into the raised leg with both arms, or, if they reach to push you down, drag that arm and go behind. | see: underhook-to-knee-lever; back: single-leg
+if-overhook-you | decision | If they hold an overhook | knee-lever | They wrap your arm, so your wrist grip is gone but their arm is tied to you. | see: overhook
+overhook-lever | technique | Sweep over the overhooked side | if-overhook-you | Clamp their overhooking arm to your side so it cannot post, and run the knee lever toward it. |
+if-step-over-lever | decision | If they step the free leg over to follow | knee-lever | They ride the lever and try to come around on top. |
+lever-to-back | technique | Post on the elbow and take the back | if-step-over-lever | With two hands on the arm, push the elbow across, sit up behind it and move to the tight waist or straight to the back. | see: knee-lever-to-back
+
+@stage elbow | Elbow escape, arm locks and scorpion
+if-arm-on-you | decision | If they post a straight arm on your chest or hip | on-your-side | They push you away to free the knee, and the arm is extended. |
+elbow-escape-guard | technique | Elbow escape with both arms on theirs | if-arm-on-you | Shrimp and bring the knee through as if recovering guard, while wrapping the posted arm above the elbow with both of yours. | see: hg-reguard
+ude-gatame | finish | Straight arm lock on the shoulder (ude gatame) | elbow-escape-guard | Their wrist is on your shoulder, your hands press above the elbow and your knees pinch to stop them turning. It works on either arm. | see: straight-armlock-shoulder, straight-armlock-guard
+if-bend-the-arm | decision | If they bend the arm to save it | elbow-escape-guard | The arm folds and the elbow points up or back. |
+arm-lock-chain | finish | Kimura, triangle or arm bar off the bent arm | if-bend-the-arm | A bent arm behind them is a kimura. An arm pulled back leaves the head and other arm for a triangle. An arm that straightens again can be taken as an arm bar. | see: zg-kimura, zg-triangle, kimura-to-armbar
+if-pull-arm-away | decision | If they pull the shoulder back | elbow-escape-guard | They lean away, and your arms are over their shoulder. |
+shoulder-crunch-sumi | technique | Shoulder crunch and lift | if-pull-arm-away | Lock your hands over the shoulder, put a hook inside their thigh and sweep them over, or shift your hips forward under them and go again. | see: zg-shoulder-crunch
+if-knee-pinned | decision | If they pin your knee shield down | on-your-side, scoop-grip | Your frames are beaten but you still hold the scoop under their far leg. |
+scorpion | technique | Scoop and raise their leg behind them | if-knee-pinned | With the scoop grip, lift their trapped ankle with your outside leg and pass that leg over, walk around behind the hips or heist up, depending on where they post. | see: hg-waiter-sweep
+
+@stage legs | Under them into the legs
+if-far-leg-light | decision | If the scoop lifts their far leg | scoop-grip, elevate | Their far leg is in the air and their hips are over you. |
+scoop-elevator | technique | Elevate and spin around the leg | if-far-leg-light | Lift with the hook and the scoop together, turn your body around the raised leg and bring your legs across their hips, scissoring both legs if they stay tall (kani basami). | see: half-butterfly-to-slx, zg-to-legs
+if-ankle-in-reach | decision | If the far ankle is within reach | on-your-side, lower-leg-shift | You can cup the heel of the far foot from the knee shield or from your elbow. |
+ankle-pick-ashi | technique | Pick the ankle and slide under | if-ankle-in-reach | Pull the far ankle toward you as they tip and put your hips under that leg, with a foot on the hip, for irimi ashi garami. | see: seated-ankle-pick
+deep-half | technique | Go under to deep half | if-weight-forward | Slip your head and bottom arm under their hips so you sit beneath the trapped leg. | see: deep-half, deep-half-entry
+deep-half-legs | technique | Triangle the leg or step to 50/50 | deep-half | From under their hips, throw your legs around the leg you hold for inside sankaku, or thread a leg through to 50/50. |
+lever-spin | technique | Knee lever and spin to the outside | knee-lever-kuzushi | Use the lever only to lift the foot, then turn outward around their leg and fall into an entanglement. It needs little flexibility and works when the sweep itself is blocked. |
+if-sit-out | decision | If they sit out to face your legs | tight-waist | They switch their hips and turn their back toward your head to kill the underhook. | see: hg-pass-hip-switch
+sit-out-counter | technique | Post, lever or hook against the sit-out | if-sit-out | Post a hand on the hip to keep space, lever with both knees, slide a butterfly hook in or re-pummel your arm, so that they cannot settle their weight. | back: on-your-side
+top-finish | finish | Sweep to the top | roll-through, ankle-or-knee-pick, whizzer-throw, single-leg, knee-lever, elbow-lever, overhook-lever, shoulder-crunch-sumi, scorpion | They go over and you come up above their legs. | see: scoring
+back-finish | finish | Back take | duck-under, lever-to-back, scorpion, limp-arm | You arrive behind them with a tight waist or seat belt and put the hooks in. | see: hg-back-take
+standing-finish | finish | Takedown from your feet | body-lock-up, single-leg | You stood up with the body lock or the leg and finished as a takedown. | see: body-lock-takedown
+leg-finish | finish | Leg entanglement | scoop-elevator, ankle-pick-ashi, deep-half-legs, lever-spin | You hold irimi ashi, cross ashi or 50/50 and start the leg lock. | see: ashi-garami, cross-ashi

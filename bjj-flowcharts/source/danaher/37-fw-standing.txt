@@ -1,0 +1,73 @@
+@course The Fastest Way: To Becoming Effective In Standing Position
+@teacher danaher
+@series fastest-way
+@attire nogi
+@year 2024
+@volumes 8
+@url https://bjjfanatics.com/products/the-fastest-way-to-becoming-effective-in-standing-position-by-john-danaher
+@basis outline
+@summary A four-skill plan for the feet. Control the first contact and hand fight until their lead foot is near yours; attack the high single leg as the one foundation takedown, changing to a double leg or to the waist when it stalls; when the feet cannot be brought together, go to the back with snap downs, drags, duck unders and throw bys; and behind all of it, a simple defence of barriers, down block, sprawl and whizzer.
+
+@stage contact | Stance and first contact
+both-standing | start | You are both standing, no grips yet | | Neutral position at the start of a match or after a break. | see: standing-position
+stance | technique | Find a stance you can move and defend in | both-standing | Knees bent, one foot ahead, hips under you, elbows in and hands in front of your legs. Move in short steps without crossing your feet. Notice whether their lead leg mirrors yours or is on the same side. | see: stance
+first-contact | technique | Make the first contact on your terms | stance | Touch forehead to forehead, reach for the head or wrist with the front or rear hand, or post a hand on the head. Your head stays lower than theirs and on the inside. | see: head-position
+two-hands-on | technique | Get two hands on, with better grips than theirs | first-contact | Aim for inside control: a collar tie and the inside of the elbow or biceps are the first two grips to own. Strip their grips as they land so that you hold them and they do not hold you. | see: collar-tie, hand-fighting
+push-pull | technique | Push and pull to make them step | two-hands-on | Use one hand as a connection to move them: push and they push back and step in, pull or circle and a foot follows. You are steering one of their feet to where you want it. | see: kuzushi
+foot-to-foot | concept | Bring their lead foot near your lead foot | push-pull | Hand fighting has one job here: to clear their arms away and put their front foot close to yours, where a leg can be reached without a long shot. If that can be done, attack the leg. If not, the way their feet are set tells you which attack on the back to use. |
+if-foot-comes-close | decision | If their lead foot comes within reach | foot-to-foot | Foot to foot: their front leg is a short step from yours and their hands are busy. |
+if-feet-stay-back | decision | If they keep their feet back and bend over | foot-to-foot | Hips far away and head forward and low to protect the legs. |
+if-feet-forward-upright | decision | If they stand tall with the feet under them | foot-to-foot | Upright posture, hips in, arms tying you up high. |
+
+@stage single | The high single leg
+setup | technique | Clear an arm with a setup | if-foot-comes-close | Lift or move the elbow on the side of the leg you want: from collar and elbow, triceps or wrist and elbow, a cross wrist, an elbow post, an arm drag, a head post, an underhook, a shuck or a two-on-one. A fake high and a change of level low does the same. | see: two-on-one-attacks
+step-and-reach | technique | Change level, step and take the leg with two hands | setup | Bend the knees with the back straight, step outside their foot, or inside then outside, and reach behind the knee with the near or far hand. Join both hands at once. | see: level-change, penetration-step
+high-single | position | Standing with the high single leg | step-and-reach | You are upright with their leg held high between your thighs or at your hip, head on the inside against the chest, back straight. Posture matters as much as the grip. | see: single-leg
+if-you-are-on-knees | decision | If you end up on your knees with the leg | step-and-reach | The shot was low or they sprawled a little, and you are kneeling with the leg hugged. |
+climb-from-knees | technique | Head up, hips under, and climb to your feet | if-you-are-on-knees | Keep your head tight to the ribs and your back upright, bring one foot up outside theirs and stand, or turn the corner on your knees and drive. | see: low-single; back: high-single
+
+@stage finishing | Finishing the leg
+if-foot-low-inside | decision | If the foot is low between your legs | high-single | You hold the leg at knee height and their foot is on or near the mat between your feet. |
+dump | technique | Run the pipe and dump them | if-foot-low-inside | Pull the leg into your hips, step back and circle away while pressing head and shoulder into the thigh so they sit over their own knee. When they are light, scoop a hand through the crotch and tip them over (te guruma). | see: single-leg-finishes
+if-leg-is-high | decision | If you have lifted the leg high | high-single | The leg is at your waist, inside or outside your hip, and they are hopping on one foot. |
+sweep-standing-foot | technique | Sweep the foot they are standing on | if-leg-is-high | Lift the held leg and move them so they have to hop, and as the hopping foot lands or leaves the mat, sweep it away with the sole of your foot. | see: foot-sweep
+if-square-up | decision | If they square the hips and the far leg comes near | high-single | They face you to push the head down or sprawl, and the second leg is in range. |
+switch-to-double | technique | Switch to a double leg | if-square-up | Let one hand go to the far knee and drive across. Head inside to run through them, head outside to turn the corner, a sweeping step to chop the far leg, or wrap both knees and lift. | see: single-to-double, double-leg
+if-limp-leg | decision | If they go limp and kick the leg out | high-single | They point the toes and shake the leg down through your arms. | see: single-leg-def-limp-leg
+keep-the-leg | technique | Pinch the leg high and finish at once | if-limp-leg | Lock your hands above the knee and squeeze it between your thighs so it cannot slide, and finish before they try again. If it does slide out, follow up the body. | back: high-single
+if-guillotine | decision | If they wrap your neck | high-single, step-and-reach | An arm comes round your head as you hold the leg. | see: guillotine-vs-shot
+beat-the-guillotine | technique | Posture, head to the far side, and finish the takedown | if-guillotine | Keep your back straight and your head up into the armpit, move to the side away from the choking arm and put them down there, where the strangle has no finish. | see: guillotine-def
+leg-takedown | finish | Leg takedown, landing past the legs | dump, sweep-standing-foot, switch-to-double, beat-the-guillotine | They go to the mat and you follow straight into a pass or a pin, still holding the leg. | see: takedown-to-pass
+
+@stage waist | When the single fails: waist and underhook
+if-leg-escapes | decision | If the leg gets away as you stand | keep-the-leg, high-single | You lose the leg, but you are chest to chest and under their arms. |
+climb-to-waist | technique | Come up to the waist or an underhook | if-leg-escapes | Do not back out. Rise with your hands sliding up the body to a body lock, a high lock under the shoulders or a deep underhook, with your head tight. | see: body-lock, underhook
+if-hips-stay-close | decision | If their hips stay close to yours | climb-to-waist | You are locked round the body and hip to hip. |
+hip-throw-or-trip | technique | Turn them over the hip or hook the far leg | if-hips-stay-close | Step your hip across in front and turn (uki goshi), or step outside and hook behind their heel as you drive them backwards (kosoto gake). | see: hip-throw, body-lock-takedown
+if-hips-pull-away | decision | If they pull the hips away | climb-to-waist | They sprawl back from the lock or whizzer the underhook. |
+knee-pick | technique | Pick the knee or pinch the head | if-hips-pull-away | With the underhook, reach down for the near knee and drive them over it. Or pinch their head between your head and underhook shoulder and turn them down. | see: knee-tap
+upper-body-takedown | finish | Takedown from the waist or underhook | hip-throw-or-trip, knee-pick | You land on top with the upper body already controlled. | see: takedown-to-pass
+
+@stage positional | Positional attacks to the back
+snap-down | technique | Snap the head down | if-feet-stay-back | Their head is already forward. Pull it down past your hip from ear to ear, from forehead contact or from an overtie, and move your feet back so the hands hit the mat. | see: snap-down
+if-hands-hit-mat | decision | If their hands go to the mat | snap-down | They fall to four points or to their knees. |
+front-headlock-go-behind | technique | Cover the head and circle behind | if-hands-hit-mat | Keep your chest on the back of the head, block an arm and run round to the hips. | see: snap-to-front-headlock, fhl-go-behind
+if-pull-head-back-up | decision | If they pull the head back up | snap-down | They resist the snap by rising, and an arm comes with it. |
+arm-drag | technique | Drag the arm as they rise | if-pull-head-back-up, if-feet-stay-back | Take the wrist to the inside and the upper arm with your other hand, or drag from an overtie, pull the arm across and step behind the shoulder. A snap followed by a drag is one movement. | see: arm-drag-to-back-standing
+duck-under | technique | Duck under the arm | if-feet-forward-upright | Lift the elbow, or drop their wrist to make them lift it, then lower your level and step your head through under the armpit to come up behind. Fake to one side and duck to the other. | see: duck-under
+throw-by | technique | Throw the arm by from an underhook | if-feet-forward-upright | With one or two underhooks, throw their arm forward and past you as you step round. If they whizzer, lower your level and slide past under it. | see: slide-by
+if-they-square-back-up | decision | If they turn to face you before you get behind | arm-drag, duck-under, throw-by | They resist hard and recover their stance, usually with a foot stepping forward. |
+back-to-the-single | technique | Take the leg they stepped with | if-they-square-back-up | A strong reaction to a drag or duck puts a foot near you. Go straight back to the single leg. | back: step-and-reach
+rear-body-lock | position | Behind them with a rear body lock | arm-drag, duck-under, throw-by | Hands locked round the waist from behind, head off to one side, hips close. | see: standing-back-control
+return-to-mat | technique | Take them down from behind | rear-body-lock | Lift and turn, trip a foot from behind, or sag your weight to pull them down to a hip. If they drop to hands and feet, break the four point stance down. | see: mat-return
+score-from-behind | finish | Takedown from the back | return-to-mat, front-headlock-go-behind | You are behind them on the mat with the hips controlled. | see: turtle-top
+
+@stage defence | Defence and defensive scoring
+they-attack | start | They are attacking your legs | | The roles are reversed and a shot is coming. | see: shot-def-hands
+barriers | technique | Keep barriers in front of your legs | they-attack, stance | A low stance, your head in the way, then your hands and forearms. A shot has to get through each of these before it reaches a leg. | see: shot-def-hands
+if-hand-reaches-leg | decision | If a hand reaches for your leg | barriers | They get past your head and hands and touch the knee. |
+down-block | technique | Down block and step the leg back | if-hand-reaches-leg | Drop your forearm or hand onto the reaching arm or shoulder and take the leg away behind you. | back: stance
+if-they-hold-leg | decision | If they get hold of one leg or both | barriers | The single or the double is locked on. |
+sprawl | technique | Sprawl your hips onto them | if-they-hold-leg | Throw the legs back and drop your hips onto their shoulders. On a single, turn the caught knee out and put weight on the head. On a double, both legs go back and your chest covers their back. | see: sprawl, double-leg-def-sprawl
+whizzer | technique | Whizzer to keep them in front of you | if-they-hold-leg | Overhook the arm holding your leg, drive it down and turn your hip in, so they cannot come up beside or behind you. It also stops a go-behind when they have reached your back. | see: single-leg-def-whizzer
+defensive-score | finish | Score off their failed shot | sprawl, whizzer | With them stretched out under you, take the front headlock and go behind. | see: fhl-go-behind

@@ -1,0 +1,61 @@
+@course Systematically Attacking The Half Guard 2.0
+@teacher ryan
+@series sa-passing
+@attire nogi
+@year 2026
+@volumes 4
+@url https://bjjfanatics.com/products/systematically-attacking-the-half-guard-2-0-by-gordon-ryan
+@basis outline
+@summary A revised order for passing half guard from on top. Start with head and arm control and pass to the far side through three-quarter mount; when they stuff the knee, switch to a head block crossface and play a patient game from a high tripod; when they lock their hands, change to a near side underhook or an overhook. Each failure backtracks into the previous option, so the three grips form a circle.
+
+@stage order | Order of operations
+upper-body-first | concept | Win the upper body, then free the leg | | The leg comes out easily once their head and shoulders are pinned and they cannot turn in. Choose the grip first; the pass follows from it. | see: hg-top-crossface-underhook
+backtrack | concept | A failed pass should land you in the next one | upper-body-first | Each option is built so that when it is stopped you step back into another strong grip rather than into their guard. Nothing is lost by trying. |
+top-half | start | You are on top in half guard | | One leg is held between theirs; they are on their side or flat, fighting for an underhook or frames. | see: half-guard-top
+get-head-arm | technique | Take head and arm control | upper-body-first, top-half | Crossface under the head, underhook on the far arm and lock your hands, chest on chest, their face turned away. | see: crossface, underhook
+if-they-frame-first | decision | If they frame before you can lock | top-half | A knee or forearm is between you and the far underhook is not there. | see: hg-crossface-def
+go-head-block | technique | Start from the head block instead | if-they-frame-first | Do not chase the lock. Put your head on the mat beside theirs and post on the hip. |
+
+@stage far | Far side passing
+head-arm | position | Top head and arm control | get-head-arm | Hands locked around head and far arm, weight through the chest. You will pass toward the far side, away from the trapped leg. | see: arm-triangle-from-half
+knee-cut-feint | technique | Misdirectional knee cut | head-arm, backtrack | Show the knee sliding one way so they brace against it, then cut it across to the far side over their thigh. | see: hg-pass-knee-slide
+if-foot-held | decision | If the knee clears but the foot is held | knee-cut-feint | Your shin is across the belly and only the ankle is still caught. |
+three-quarter | position | Three-quarter mount | if-foot-held | Almost mounted with one foot trapped. Their hips are pinned by your knee, so you can afford to unlock the hands and work on the foot. | see: hg-pass-to-mount
+unlock-and-post | technique | Unlock your hands and give up the underhook | three-quarter | Let the underhook go when the hand is needed elsewhere, keeping the crossface and shifting your chest so the freed arm still cannot frame. |
+far-foot-grab | technique | Grab their far foot | unlock-and-post | Reach back and hold the far foot so they cannot bridge or push on your ankle, then kick your foot free. |
+step-over-knee | technique | Step over the knee | three-quarter | Lift the trapped foot over their top knee when the legs are loosely closed. |
+slide-over-hip | technique | Slide over the hip | three-quarter | Turn your knee toward their far hip and drag the foot through behind it. |
+if-extend-foot | decision | If they extend the leg to push you back | head-arm, unlock-and-post | They straighten the bottom leg or kick out to make space. |
+knee-slide-extended | technique | Knee slide over the straight leg | if-extend-foot | A straight leg cannot hold your shin. Slide the knee through at once. | back: three-quarter
+if-strip-grip | decision | If they strip your grip with a hand | far-foot-grab, unlock-and-post | A hand peels yours off the foot or the head. |
+reinsert-underhook | technique | Reinsert the underhook | if-strip-grip | The arm that stripped the grip has left their side: swim back under it and lock again. | see: pummeling; back: head-arm
+if-stuff-knee | decision | If they stuff your knee back | knee-cut-feint | A hand or knee pushes your knee down and holds the leg. |
+switch-head-block | technique | Switch to the head block | if-stuff-knee, if-strip-grip | Let the far side go. Take your head to the mat on the far side of theirs and free a hand for the hip. |
+
+@stage block | Head block crossface
+head-block | position | Head block crossface | switch-head-block, go-head-block | Your head and shoulder block theirs from turning in while your arms are free. It has the control of a crossface with the mobility of free hands, and they cannot dive under for deep half. | see: head-position, deep-half-def
+hip-posts | technique | Post on the near hip or across on the far hip | head-block | A hand on the near hip stops the knee coming in; a cross hip post on the far hip stops them turning away or bridging. |
+patience | concept | Wait for the arm to move | head-block | From here you do not force anything. Hold the hips and head and let them reach; their underhook or overhook attempt gives you the opening. |
+if-arm-opens | decision | If their far arm lifts off their body | patience, hip-posts | They reach to push or to underhook and the far armpit opens. |
+insert-underhook | technique | Insert the underhook and walk the hands up | if-arm-opens | Slide a hand under the far arm and climb toward the shoulder until you are chest to chest again, then knee cut to the far side. | back: head-arm
+tripod | technique | Rise to a high tripod | head-block, hip-posts | Head down, hips high on the toes. Your knee comes free and you can pass either way. | see: hg-pass-tripod
+if-butterfly-hook | decision | If they bring a butterfly hook in | tripod | A shin tries to come under your thigh as you rise. | see: half-butterfly
+knee-first | technique | Lead with the knee past the hook | if-butterfly-hook | Point your knee down through the gap before the shin can cross, so the hook lands on nothing. | see: vs-butterfly
+if-inside-knee | decision | If their knee gets inside | tripod | A knee is between you on the near side or the far side. |
+beat-inside-knee | technique | Beat the inside knee | if-inside-knee | Near side: push it down with the hip post and step over. Far side: drive your hip into it and slide across the top. | see: hg-pass-knee-shield
+
+@stage near | Near side underhook and overhook
+if-lock-hands | decision | If they lock their hands around you | head-block, head-arm | They hug your body or head and hold on. |
+near-underhook | technique | Change to a near side underhook | if-lock-hands | Swim under the near arm instead of crossfacing. It lifts their elbow and breaks the hug where a crossface would not. |
+if-underhook-you | decision | If they have the underhook on the far side | head-block | You cannot win the far underhook back. | see: hg-underhook
+overhook | technique | Grip over the arm | if-underhook-you | Clamp an overhook and keep the head block, hip low. | see: whizzer-vs-underhook
+far-hip-pass | technique | Pass to the far side hip | near-underhook, overhook | Walk your knees up and over to sit by the far hip with their arm trapped. |
+if-cross-hip-post | decision | If you are posted on the far hip | hip-posts, overhook | Your cross hip post is in and they try to bring the knees back. |
+double-under-or-over-under | technique | Drop to double unders or over-under | if-cross-hip-post | From the cross hip post, go under both legs or under one and over the other and pass around the hips. | see: over-under-pass, double-under-pass
+push-pull | technique | Push the knee, pull it, then knee slide | near-underhook, tripod | Push their knee down; if they push back, pull it past you. Either reaction lets the knee slide through. | see: knee-cut
+revert | technique | Revert to far side passing | near-underhook, overhook | When they let go to defend, lock head and arm again. You are back where you began with them more tired. | back: head-arm
+
+@stage finish | Finishing
+mount | finish | Mount | far-foot-grab, step-over-knee, slide-over-hip, knee-cut-feint, far-hip-pass | The foot comes free from three-quarter mount and you sit up over the hips. | see: mount
+side-control | finish | Side control | knee-first, beat-inside-knee, push-pull, double-under-or-over-under, tripod, far-hip-pass | The knee clears to the side and you settle chest to chest. | see: side-control, pass-consolidate
+arm-triangle | finish | Arm triangle | step-over-knee, slide-over-hip | Head and arm are already locked: once the leg is out, step to the far side and squeeze. | see: arm-triangle-from-half

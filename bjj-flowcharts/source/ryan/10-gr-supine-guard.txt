@@ -1,0 +1,81 @@
+@course Systematically Attacking From Open Guard Supine Position
+@teacher ryan
+@series sa-guard
+@attire nogi
+@year 2020
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-from-open-guard-supine-position-by-gordon-ryan
+@basis outline
+@summary Attacking a standing passer from your back: get your feet inside or hooked outside their legs, stop them moving around you, and work through a family of linked positions (irimi ashi, ashi X, X-guard, ushiro X, de la Riva and reverse de la Riva) where every attempt to step out, back-step or turn away hands you a sweep, a back take or a leg entanglement.
+
+@stage connect | Feet on, movement stopped
+supine | start | You are on your back, they are standing | | You lie in open guard under a standing opponent who wants to throw your legs aside or step around them. | see: supine-guard
+inside-or-outside | concept | Know whether your feet are inside or outside | supine | Feet between their legs lead to ashi garami and X-guard; a foot hooked around the outside of a leg leads to de la Riva and reverse de la Riva. Each has its own attacks, and you move between them as they step. | see: inside-position, leg-pummel
+stop-movement | concept | Tie them to you before you attack | inside-or-outside | Keep shoulders rounded off the mat, hands on their ankles or wrists and at least one foot hooked, so they cannot simply walk around. Only an opponent who is held can be off-balanced. | see: open-guard, connection
+if-throw-legs-by | decision | If they throw your legs past and run to the side | stop-movement | They clear both feet in one direction before you are connected. | see: retention-vs-toreando
+invert-to-face | technique | Invert and bring the legs back in front | if-throw-legs-by | Roll onto your shoulders towards them and thread your legs back between you, catching a leg on the way through if it is there. | see: retention-inversion, inversion; back: stop-movement
+if-feet-between | decision | If you can get a foot between their legs | stop-movement | Their stance is open enough for your foot and knee to come inside. |
+if-lead-leg-near | decision | If their lead leg is close and your feet are outside | stop-movement | One leg is forward beside your hip and you cannot pummel inside it yet. |
+if-knee-inside-yours | decision | If their knee comes between your legs | stop-movement | They step a knee through the middle to start a knee cut or to pin a leg. |
+
+@stage ashi | Irimi ashi garami
+enter-ashi | technique | Enter irimi ashi garami | if-feet-between | Hold the ankle, put the outside foot on their hip and the inside leg under their thigh, and pull their knee over your hip line. | see: supine-to-slx, ashi-garami
+irimi-ashi | position | Irimi ashi garami under a standing opponent | enter-ashi | One of their legs is between yours with your foot on the hip. Their knee is trapped but they are still on their feet. | see: ashi-garami, slx
+ashi-sweep | technique | Sweep them to their hip from ashi | irimi-ashi | Extend the foot on the hip while pulling the heel to your chest so they fall backwards onto their seat. | see: slx-to-ashi, slx-sweep
+if-hop-and-turn | decision | If they turn the knee out and step around | irimi-ashi | They rotate the trapped leg and circle towards your back to free the knee. |
+switch-legs | technique | Switch to the other leg | if-hop-and-turn | As one knee turns away the other comes close: let go, pummel your feet and lock the same position on the second leg. | see: leg-pummel; back: irimi-ashi
+if-resist-sweep | decision | If they lean forward to resist the sweep | ashi-sweep | They drive their weight over the trapped leg so you cannot push them back. |
+reap-across | technique | Bring the outside leg across to outside ashi | if-resist-sweep | Their forward lean lets your outside leg cross their hip. Now they must either fall to the sweep or leave the heel exposed in outside ashi. | see: ashi-to-outside-ashi, outside-ashi
+double-trouble | technique | Catch the second leg for double trouble | ashi-sweep, reap-across | Once they are down, trap the free leg with your legs or arm so they cannot push or stand. | see: double-trouble
+if-turn-belly-down | decision | If they turn belly-down to crawl out | double-trouble | They spin to their knees and pull away with the leg straight. |
+belly-down-achilles | finish | Belly-down Achilles lock | if-turn-belly-down | Keep the ankle deep under your armpit, follow them over onto your stomach and arch back with your hips on their calf. | see: ankle-lock-belly-down
+
+@stage x | Ashi X, X-guard and scorpion
+ashi-x | position | Ashi X (single-leg X) | irimi-ashi | From irimi ashi your inside foot comes out to hook across the front of the same hip and your knees pinch the leg, lifting their weight more than plain ashi does. | see: slx
+if-hands-on-floor | decision | If they bend down and post hands on the mat | ashi-x | They lower their base and put hands down to stop the tilt. |
+ashi-x-to-outside | technique | Swing over to outside ashi | if-hands-on-floor | Their weight on the hands frees your top leg to cross to the outside of their hip, turning the knee in. | see: ashi-to-outside-ashi
+full-x | position | X-guard | ashi-x, if-knee-inside-yours | You are under them with one hook behind the far knee and the other across the far hip, the near leg on your shoulder. | see: x-guard, slx-to-x
+scissor-sweep | technique | Scissor their legs apart | full-x | Stretch the far leg away with your hooks while pulling the near leg over you, so their base splits and they fall; come up on the near leg. | see: x-guard-sweep, x-guard-back-sweep
+if-keep-balance | decision | If they stay standing through the scissor | scissor-sweep | They hop and keep their feet, but the stretched far leg has turned and shows the heel. |
+reverse-x-cross-ashi | technique | Enter cross ashi through reverse X | if-keep-balance | Thread your hook from the far hip to the inside of the far leg and pull that leg across your body into inside sankaku. | see: x-guard-to-saddle
+scorpion | position | Scorpion on the far leg | ashi-x, full-x | From underneath, your legs curl around their far leg and a scoop grip under it ties it to you, so they cannot step that leg away. | see: x-guard
+scorpion-options | technique | Sweep, take the back or enter the legs | scorpion | Lift and tip them over the tied leg; if they turn away from the scoop come up behind; if they sit, keep the leg and lock an entanglement. | see: x-guard-to-back
+if-back-step | decision | If they back-step out of ashi X or X-guard | ashi-x, full-x | They turn their back to you and step the free leg over to spin out. |
+follow-back-step | technique | Follow the back-step from behind the leg | if-back-step | Keep hold of the leg as they turn and re-hook it from behind, ending under their hips looking at their back. | see: back-step
+
+@stage ushiro | Ushiro X
+ushiro-x | position | Ushiro X (X-guard from behind) | follow-back-step, full-x | Your hooks are crossed on their legs from behind, so they face away from you and cannot see or grip what you do. |
+ushiro-scissor | technique | Scissor them forward or backward | ushiro-x | Stretch their legs apart with the hooks to drop them forward onto their hands, or reverse the scissor to sit them back into you. | see: x-guard-back-sweep
+if-step-forward | decision | If they step forward to walk away | ushiro-x | They try to pull their legs out in front of them. |
+ushiro-cross-ashi | technique | Pull the leg back into cross ashi | if-step-forward | The stepping leg leaves the other one behind: draw it across your hips and triangle your legs around it. | see: cross-ashi
+if-sit-or-drop-hips | decision | If they drop their hips back towards you | ushiro-x, ushiro-scissor | They sit down or lower their hips onto your hooks. |
+crab-ride | technique | Catch them in a crab ride | if-sit-or-drop-hips | Hook both feet behind their knees as they sit, hold the hips or belt line, and you can climb the back, come up to pass, or fall to a leg. | see: crab-ride, crab-ride-to-back
+if-everything-stalls | decision | If they stay standing and nothing moves | ushiro-x, scorpion | They hold their balance and wait. |
+heist | technique | Heist up to your feet on the leg | if-everything-stalls | Post a hand, bring your hips out from under and stand up holding the leg as a single leg. | see: technical-standup, hip-heist
+
+@stage dlr | De la Riva and the berimbolo
+dlr | position | De la Riva guard | if-lead-leg-near | Your outside leg wraps around their lead leg with the foot hooked inside the thigh, a hand on the ankle and the other foot on the far knee or hip. | see: dlr
+tripod-sweep | technique | Tripod sweep | dlr | Hold the near ankle, hook behind the far ankle and push the hip or knee so they sit down backwards. | see: tripod-sweep, dlr-tripod-sweep
+if-step-out-tripod | decision | If they step back out of the tripod | tripod-sweep | They free the hooked foot and keep standing, half or fully out of your grips. |
+tripod-to-ashi | technique | Follow the retreating leg into ashi | if-step-out-tripod | Their feet are now close together in front of you: pummel a foot inside and wrap whichever leg is nearest. | see: dlr-to-slx; back: irimi-ashi
+knee-bump | technique | Bump the knee and enter ashi | dlr | Kick your de la Riva hook through to knock their knee forward, and slide your hips under into ashi on that leg or, if they base, X-guard on the far leg. | see: dlr-to-slx, dlr-to-x; back: irimi-ashi, full-x
+dlr-5050 | technique | Thread inside to 50/50 | dlr | Bring your free leg between theirs and around the hooked leg so your legs triangle outside their hip in 50/50. | see: dlr-to-5050
+if-turn-knee-out | decision | If they turn the hooked knee out and lean away | dlr | They point the knee away and sit weight on the back leg, showing the hip. |
+berimbolo | technique | Spin under for a no-gi berimbolo | if-turn-knee-out | Hold the hips, invert under them and bring your legs behind their thighs, landing in a cross body ride on one leg with their back half turned to you. | see: berimbolo, baby-bolo
+if-hide-back | decision | If they sit back and hide their upper back | berimbolo | They keep their shoulders away so you cannot climb to the seat belt. |
+bolo-leg-drag | technique | Come up into a leg drag | if-hide-back | Push the top leg across you and come up on top beside their hip; if they pull that leg back, keep it and fall into the legs instead. | see: berimbolo-to-leg-drag
+if-float-over | decision | If they float over your inverted legs | berimbolo | They hop their hips above yours to pass while you are upside down. |
+inverted-leg-entry | technique | Enter the legs while inverted | if-float-over | From your shoulders, thread a leg between theirs and pull the near leg across you as they come over. | see: rdlr-to-saddle
+
+@stage rdlr | Reverse de la Riva
+rdlr | position | Reverse de la Riva guard | if-knee-inside-yours | Your inside leg hooks around their lead leg from the inside with the knee pointing out, blocking the knee cut. | see: rdlr
+reverse-tripod | technique | Reverse tripod sweep | rdlr | Hold the heel of the hooked leg and push the far knee or hip away with your free foot so they fall back over the trapped heel. | see: rdlr-sweep
+if-base-on-reverse-tripod | decision | If they base and stay up | reverse-tripod | They step and keep their balance against the push. |
+rdlr-entries | technique | Enter ashi, invert or come up on a single | if-base-on-reverse-tripod, rdlr | Pummel inside for ashi, spin fully under for the far leg, or sit up and hug the hooked leg as a single; a two-on-one on their arm lets you lever the knee. | see: rdlr-to-slx, rdlr-to-saddle, kiss-of-the-dragon
+if-step-around-hook | decision | If they step the leg around your hook | rdlr, dlr | They circle the trapped leg out to the other side of your hook. |
+switch-dlr-rdlr | technique | Switch between de la Riva and reverse de la Riva | if-step-around-hook | Change which leg hooks as they step so you always have one hook on the lead leg. | see: dlr-rdlr-switch; back: dlr, rdlr
+
+@stage ends | Where the lines end
+sweep-finish | finish | Sweep and come up on top | ashi-sweep, scissor-sweep, scorpion-options, ushiro-scissor, tripod-sweep, reverse-tripod, heist, bolo-leg-drag, rdlr-entries | They are down and you stand or kneel over them holding a leg. | see: leg-lock-to-sweep
+back-finish | finish | Back take | scorpion-options, crab-ride, berimbolo, ushiro-scissor | You are behind them with hooks going in. | see: back-control
+leg-finish | finish | Leg lock position on the mat | double-trouble, reap-across, ashi-x-to-outside, reverse-x-cross-ashi, ushiro-cross-ashi, dlr-5050, inverted-leg-entry, bolo-leg-drag, rdlr-entries, crab-ride | They are on the mat with a leg held in outside ashi, cross ashi or 50/50 and the heel in reach. | see: heel-exposure, cross-ashi

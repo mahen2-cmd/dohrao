@@ -1,0 +1,70 @@
+@course Systematically Attacking the Turtle Position
+@teacher ryan
+@series sa-top
+@attire nogi
+@year 2020
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-the-turtle-position-by-gordon-ryan
+@basis outline
+@summary Attacking turtle by first reading whether it is closed (elbows on knees) or open. A closed turtle is knocked to a hip or elbow with upper-body grips until a hook goes in; an open one is entered directly with a hook, a reverse tight waist or the cross body ride. Diagonal control, the power half nelson and the crucifix turn each defence into a back take, a pin or a submission, and rolls and stand-ups are followed.
+
+@stage read | Reading the turtle
+on-turtle | start | You are behind or beside their turtle | | They are on elbows and knees after a pass, a takedown or an escape, and you are on top with your chest on their back. | see: turtle-top
+opened-up | start | They turtle from a failed escape or shot | | They turn to their knees in front of you mid-scramble, usually with elbows and knees apart. | see: pass-to-turtle-attack
+pin-or-back | concept | Jiu-jitsu wants the back or a pin, not a ride | on-turtle, opened-up | Wrestling rewards holding them down; here the turtle is only worth something if it becomes hooks, a pin past the legs or a submission. Every grip is judged by which of those it leads to. | see: positional-hierarchy
+upper-grips | technique | Take an upper-body grip that fits what they show | pin-or-back | Seat belt or back head and arm when the neck side is open; tight waist or reverse tight waist around the hips; wrist and claw grips on a tucked arm; half nelson under an armpit; a rear body lock when nothing else is there. | see: seatbelt, turtle-top
+if-closed | decision | If elbows and knees are sealed together | upper-grips | There is no space for a hook between elbow and knee on either side. | see: turtle
+if-open | decision | If there is space between elbow and knee | upper-grips | They post on their hands, or a knee is back, and a leg can enter. |
+elbow-dilemma | concept | Open elbow gives the hook, closed elbow gives the tilt | if-closed, if-open | An elbow off the knee lets a hook or arm in. An elbow glued to the knee cannot post, so they can be knocked over that side. They cannot do both at once. | see: dilemma
+
+@stage closed | Breaking down a closed turtle
+break-to-hip | technique | Knock them to a hip with back head and arm | if-closed, elbow-dilemma | Hold the head and far arm from behind and drive across their shoulders so they tip onto the far hip, where the posting arm is tied up. | see: turtle-breakdown
+if-fall-flat-side | decision | If they fall to their side and face you | break-to-hip | They land on a hip with knees no longer under them and try to frame. |
+to-side-control | finish | Settle side control | if-fall-flat-side | Keep the head and arm, cover the hips and walk your chest onto theirs before the knees come back in. | see: side-control, pass-consolidate
+if-sit-through | decision | If they sit to their hip but keep their back to you | break-to-hip | They end up seated or on a hip with you behind and above. |
+seated-head-arm | position | Seated head and arm | if-sit-through | You sit behind them holding head and one arm from the back, chest on their shoulder. From here the strangle, the arm and the back are all near. | see: seatbelt
+if-fall-to-elbow | decision | If they drop to an elbow | break-to-hip, upper-grips | One arm collapses to the forearm as you pull with a wrist and claw grip. |
+wrist-claw | technique | Hold the wrist and claw the shoulder | if-fall-to-elbow | Keep the near wrist pinned under them and your other hand clawing over the far shoulder, so that side cannot post back up. | see: wrist-control
+diagonal-control | concept | Control one shoulder and the opposite hip | wrist-claw, seated-head-arm | A grip on one side of the upper body and a hook on the other side of the lower body stops them turning either way. One hook with the opposite-side grip is already control. | see: back-control
+first-hook | technique | Insert the first hook | diagonal-control | Bring your knee into the gap behind their elbow or hip on the side they have been tilted from, and curl the foot inside the thigh. | see: turtle-to-back-seatbelt
+if-roll-with-hook | decision | If they roll over a shoulder with one hook in | first-hook | They somersault forward to shake you off. | see: turtle-granby
+follow-roll | technique | Follow them through the roll | if-roll-with-hook | Stay chest to back, keep the hook and the upper grip and roll with them, arriving underneath or beside them still attached. | see: back-follow
+second-hook | technique | Break them down again for the second hook | first-hook, follow-roll | Tilt them to the hooked side or stretch them out so the far thigh opens; against a careful opponent, lift the far knee with your hook-side leg or wait for them to open up to move. | see: turtle-flatten
+strangle-breakdown | technique | Threaten the strangle to open them | seated-head-arm, if-closed | Slide a wrist under the chin from the seat belt. Hands that come up to defend the neck leave the elbows, and a hook or a roll-through goes in. | see: rnc
+
+@stage open | Open turtle and the cross body ride
+direct-hook | technique | Put a hook straight in | if-open | When the gap is already there, step your near leg inside before taking any other grip, then add the diagonal upper grip. | see: turtle-to-back-seatbelt
+reverse-tight-waist | technique | Lock a reverse tight waist | if-open | Facing their hips, wrap your arm around the waist from the far side so you control the hips and can lift or turn them. |
+cross-body-ride | position | Cross body ride | reverse-tight-waist, first-hook | You lie across their back facing their legs, with your legs hooked on one of theirs and your arm around the waist or far leg. | see: truck
+ride-to-back | technique | Roll them into the back from the ride | cross-body-ride | Pull the hooked leg out from under them and roll over your shoulder so they land between your legs with their back to you. | see: truck-to-back
+if-hide-back-ride | decision | If they stay flat and hide their back | cross-body-ride | They refuse to roll and keep their shoulders away from you. |
+ride-submissions | technique | Calf slicer, hammer lock or freestyle guillotine | if-hide-back-ride | Fold the hooked leg over your shin for the slicer; take the near arm up the back; or wrap the neck from the front side while your legs still hold theirs. | see: calf-slicer-truck
+if-block-waist | decision | If they block the reverse tight waist | reverse-tight-waist | They pin your arm, sit back on it or turn their hips away. |
+rtw-counter | technique | Switch grip and re-enter | if-block-waist | Change to the near hip, a wrist or the far ankle, and step over the near leg anyway. | back: cross-body-ride
+half-nelson-hook | technique | Half nelson or claw to the near hook | if-open, wrist-claw | Lift the near elbow with a half nelson or a claw on the shoulder so the near hip opens for your hook. |
+double-wrist | technique | Double wrist ride or rear body lock | if-open, if-closed | Reach under both armpits to hold both wrists, or lock your hands around the waist, flatten or lift them and step the hooks in. | see: body-lock
+
+@stage power | Power half nelson and crucifix
+power-half | technique | Lock the power half nelson | half-nelson-hook, second-hook | With one hook in, thread a half nelson and add your other hand on top of it, driving their head down and away. | see: suloev-stretch
+power-half-finishes | technique | Break them down and take juji or triangle | power-half | The power half turns them onto their back under you. Finish the hooks, or step over the head for an arm bar or a triangle on the lifted arm. | see: back-armbar, rear-triangle
+if-near-arm-reaches | decision | If the near arm comes out between your legs | upper-grips, if-open | They post or reach with the arm closest to you. |
+crucifix-entry | technique | Trap the near arm with your legs | if-near-arm-reaches | Hold the wrist from the inside, step over the arm and lock your legs around it while your arms control the far side. | see: crucifix, back-crucifix-switch
+crucifix | position | Crucifix on the turtle | crucifix-entry | One of their arms is held by your legs and the other by your arms, with you across their back. Keep your knees pinched above the elbow. | see: crucifix
+crucifix-roll | technique | Roll them over, by strangle or forward roll | crucifix | Use a one-arm strangle or a forward roll over your shoulder to bring them belly-up on top of you with both arms spread. | see: crucifix-attacks
+if-post-free-hand | decision | If they post the free hand to resist | crucifix | The far arm straightens on the mat to stop the roll. |
+crucifix-juji | technique | Arm bar the posted arm | if-post-free-hand | Take the posted wrist and extend the arm across your hips. | see: armbar
+if-hips-high-low | decision | If they raise or drop their hips to slip out | crucifix | High hips try to back the arm out; low hips try to flatten and pull it through. |
+crackdown | technique | Crack them down and move to the back | if-hips-high-low | Follow high hips by rolling them over; meet low hips by driving them to the mat on that side and trading the trapped arm for hooks. | see: back-crucifix-switch
+
+@stage counters | When they roll or stand
+if-shoulder-roll | decision | If they roll over the near shoulder | on-turtle, upper-grips | They granby towards you to put their legs back in front. | see: turtle-granby
+block-shoulder-roll | technique | Block the hip and step around the roll | if-shoulder-roll | Hold the near hip so the roll stalls on their shoulders, and walk to the side their legs are leaving. | see: vs-inversion
+if-maki-komi | decision | If they clamp your arm and roll you (maki komi) | upper-grips, first-hook | They trap your arm under their armpit and roll to pull you over the top. |
+counter-maki-komi | technique | Post and float over the roll | if-maki-komi | Free the elbow or post the other hand and your leg, ride over them and land on top. If your leg is caught, turn to face their legs and settle chest to chest. |
+if-stand-up | decision | If they post a leg to stand | upper-grips, double-wrist | They bring the outside or the inside foot up and start to rise. | see: turtle-standup
+counter-standup | technique | Return them to the mat | if-stand-up | Outside leg up: pull them back over the kneeling leg. Inside leg up: hook that leg or use a power half to turn the head down. From a rear body lock, lift and put them back down. | see: mat-return, standing-back-control; back: upper-grips
+
+@stage ends | Where the lines end
+back-finish | finish | Back control with both hooks | second-hook, ride-to-back, direct-hook, double-wrist, crackdown, power-half-finishes, strangle-breakdown, follow-roll | Both hooks are in with a seat belt, and they are on a hip or flat. | see: back-control
+pin-finish | finish | Pin past their legs | block-shoulder-roll, counter-maki-komi, seated-head-arm | They end on their back or side with you chest to chest. | see: side-control
+submission-finish | finish | Submission from the turtle | ride-submissions, power-half-finishes, crucifix-roll, crucifix-juji, strangle-breakdown, seated-head-arm | A strangle, arm bar, triangle or leg compression caught without ever settling the back. | see: crucifix-attacks

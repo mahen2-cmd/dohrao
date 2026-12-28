@@ -1,0 +1,88 @@
+@course Systematically Attacking The Guard: Half Guard Passing
+@teacher ryan
+@series sa-passing
+@attire nogi
+@year 2022
+@volumes 10
+@url https://bjjfanatics.com/products/systematically-attacking-the-guard-half-guard-passing-by-gordon-ryan
+@basis outline
+@summary Half guard passing built on getting chest to chest with their head turned away (the cranial shift). Against knee shields and shoulder posts you stuff the leg, rise over it or hip switch around it; once chest to chest you free the leg from a high tripod; and their underhook, lower leg grab, scorpion and deep half each have a set answer, with backtracking and leg rides as the safety net.
+
+@stage goal | The goal and the frames
+chest-to-chest | concept | Chest to chest with their head turned away | | The pass is won when your chest is on theirs and a crossface or head position turns their face away from you, so the spine is twisted and they cannot come up. Everything before that is removing what keeps your chest off. | see: hg-top-crossface-underhook, crossface
+carry-weight | concept | Make them carry your weight while you move | chest-to-chest | Stay on your toes with your weight through your chest and head, not on your knees. When a pass fails, backtrack to the last good position or ride the legs instead of giving space. |
+high-shield | start | They hold a high knee shield | | Knee in your chest or shoulder, you a full shin away. | see: z-guard
+low-shield | start | They hold a low knee shield | | Shin across your hip line, often with the feet locked around your leg. | see: knee-shield
+butterfly-half | start | They hold butterfly half guard | | Your leg is trapped and their top shin hooks under your thigh. | see: half-butterfly
+flat-half-start | start | They are flat with no frame | | A naive or tired opponent lets you settle straight onto their chest. | see: half-guard-top
+if-no-post | decision | If their hands are not posting on your shoulders | high-shield, low-shield | Only the shin holds you off. |
+if-double-post | decision | If they post on both of your shoulders | high-shield, low-shield | Two stiff arms back up the shield. | see: frames
+if-cross-post | decision | If they post across on your far shoulder | high-shield, low-shield | One arm crosses to the far shoulder, turning you away as the knee pushes. |
+
+@stage shields | Beating the knee shield
+stuff | technique | Stuff the shield down | carry-weight, if-no-post, if-double-post | Push the knee toward their bottom leg with your hand or hip and bring your chest over the top, clearing the posting hands as they bend. | see: hg-pass-knee-shield
+rise | technique | Rise over the shield | carry-weight, if-no-post, if-double-post, if-cross-post | Stand on your toes so the knee slides down your body to your hips; a post has nothing to push on once you are above it. | see: hg-pass-tripod
+hip-switch | technique | Hip switch around the shield | carry-weight, if-no-post, if-double-post, if-cross-post | Turn your hips to face their legs and sit beside the shin, taking an overback grip or a reverse underhook on the far side. | see: hg-pass-hip-switch
+climb-tree | technique | Hand fight up the posting arm | if-cross-post | Strip and climb the cross post hand over hand until you own the arm, mixing in a rise or a hip switch each time the grip changes. |
+sprawl-low | technique | Sprawl on a low shield and test the lock | low-shield | Drive your hips back and down on the shin. If their feet are locked the knee folds; if they extend the leg to push, it drops flat and you walk up. |
+if-inside-knee | decision | If the knee stays inside your arm | stuff, rise | The shin gives ground but the knee is still between your chests. |
+ankle-scoop | technique | Scoop the ankle of the shield leg | if-inside-knee | Reach under and lift their foot toward you so the knee turns out. From there backstep, step to mount, or sit on the leg in a leg ride. | see: leg-weave
+back-step-scoop | technique | Backstep holding the scoop | ankle-scoop, hip-switch | Keep the leg, turn your hips through and spin it across, landing behind their knees. | see: hg-pass-back-step
+if-bridge | decision | If they bridge into you as you settle | stuff, rise, hip-switch | They explode onto their side to rebuild the frame. |
+bridge-underhook | technique | Ride the bridge with an underhook | if-bridge | Take the far underhook as they turn; if they have it first, overhook and drop your hip. |
+bridge-kimura | technique | Catch the kimura on the bridge | if-bridge | The top arm reaches: lock the figure-four and use it to pull them flat and walk the leg out. | see: kimura-from-top-half, kimura-trap
+bridge-guillotine | technique | Wrap the neck on the bridge | if-bridge | Their head rises under your chest. Take the guillotine; if it slips, keep the arm and switch to a shoulder crunch. | see: guillotine
+shield-attacks | technique | Attack off the shield: kimura, D'Arce or the legs | hip-switch, sprawl-low | A reaching arm gives the kimura, a low head with an arm under gives the D'Arce, and a shin left across your hips can be sat back on for a leg entanglement. | see: pass-to-leg-lock
+
+@stage hook | Butterfly half guard
+pass-frames | technique | Frame on the hooking knee with a V grip | butterfly-half | Cup the knee of the hooking leg with a V grip and keep your hips back so the hook cannot load. Change to a scoop grip under the leg if they pull the knee in. | see: vs-butterfly
+if-knee-in | decision | If they point the hooking knee inside | pass-frames | The knee comes across the centreline to block your chest. |
+inside-elbow | technique | Put your elbow inside the knee and slide through | if-knee-in | Wedge your elbow between knee and chest and slide to three-quarter mount with one foot still held. |
+if-knee-out | decision | If they flare the hooking knee outside | pass-frames | The knee opens to lift. |
+step-over-hook | technique | Step over the hook toward mount | if-knee-out | Their open knee leaves the middle clear: step over it and sit your hips forward. |
+reverse-underhook-pass | technique | Hip switch with a reverse underhook | pass-frames, hip-switch | Sit to your hip facing their legs with your arm under their far armpit from above, and walk backwards past the hook. |
+
+@stage chest | Chest to chest passing
+flat | position | Chest to chest, crossface and underhook | flat-half-start, stuff, rise, hip-switch, sprawl-low, climb-tree, bridge-underhook, bridge-kimura | The best hand position is head and far underhook, elbows narrow, their head turned away. Your leg is still held. | see: hg-top-crossface-underhook
+tripod | technique | Rise to a high tripod | flat | Keep chest and head pinned, lift your hips high on your toes. The trapped knee slides free and no butterfly hook can come under you. | see: hg-pass-tripod
+if-hook-comes | decision | If they pummel a butterfly hook in | tripod | A shin comes under your thigh as you rise. |
+pommel-dilemma | technique | Top pommel or front pommel the leg | if-hook-comes | Circle your foot over their shin or in front of the knee. Stopping one gives the other; if both fail, drop your hip and dominate the far hip. | see: leg-pummel; back: tripod
+if-hold-foot | decision | If they clamp your foot | tripod | The knee is out but the ankle is still held. |
+far-foot-grab | technique | Grab their far foot | if-hold-foot | Reach back for the far foot to stop the bridge, then kick free, or use the grip to ride the legs. |
+knee-wedge | technique | Wedge your free knee into the far hip | tripod | A knee on the far hip stops them turning in and kills a hook. |
+near-hip-post | technique | Post on the near hip and switch to a head block | tripod | When the underhook is lost, block the near hip with a hand and put your head beside theirs on the mat to stop them turning in. |
+over-under | technique | Drop to over-under or double unders | flat, near-hip-post | Slide down to the hips when the chest is too well defended and pass around the legs. | see: over-under-pass, over-under-to-double-under
+if-explosive-bridge | decision | If they bridge hard as the knee frees | tripod | They try to roll you with a big bridge. |
+float-bridge | technique | Float on the bridge and land | if-explosive-bridge | Post wide, let the bridge lift you and come down in side control or mount as their hips fall. | see: mount-maintain
+
+@stage under | Their underhook and the lower leg shift
+if-underhook | decision | If they win the underhook | flat, high-shield, butterfly-half | Their arm is under your armpit and they turn to their side. | see: hg-underhook
+pommel-back | technique | Pommel back to your underhook | if-underhook | Catch it early: swim the arm back inside and return to chest to chest. | see: pummeling; back: flat
+overback | technique | Overback and whizzer | if-underhook | Reach over their back or clamp a whizzer and sit your hip to the mat. They now choose between being flattened and exposing the neck. | see: whizzer-vs-underhook
+if-head-low | decision | If their head is low under your chest | overback | They drive in with the underhook, head down. |
+darce | finish | D'Arce strangle | if-head-low | Thread under the underhooking arm and across the neck, lock and sprawl. | see: darce-vs-underhook
+guillotine-finish | finish | Guillotine | if-head-low, bridge-guillotine | Their head is on the outside: wrap, connect the hands high and finish from the top. Defending one of the two strangles opens the other. | see: guillotine-high-elbow
+three-quarter-nelson | technique | Three-quarter nelson to a knee slide | overback | Push the head down with a hand through the underhook, fold them and slide the knee out to the front headlock. | see: front-headlock
+if-lower-leg | decision | If they slide down to your lower leg | overback, if-underhook | They hug the calf or scoop under the thigh, looking to come up or go under. |
+peel-scoop | technique | Peel the scoop grip and dominate the far hip | if-lower-leg | Strip the hand from behind your leg, then press the far hip flat so they cannot turn. | back: flat
+back-step | technique | Backstep, or fake it | if-lower-leg | Backstep over their head side to free the leg. If they follow, the fake puts you back on the far hip or into a knee slide. | see: hg-pass-back-step, knee-cut-to-back-step
+kimura-low | technique | Kimura the scooping arm | if-lower-leg | Their arm is wrapped around your leg: figure-four it and use the grip to pass or finish. | see: kimura-from-top-half
+
+@stage deep | Scorpion and deep half
+if-scorpion | decision | If they lock the scorpion | flat | Their legs triangle around your shin, with or without a scoop under your thigh. | see: lockdown
+pommel-legs | technique | Pommel your leg free chest to chest | if-scorpion | Stay heavy on top, peel any deep scoop, then circle your foot out. If they roll through or pass you overhead, post and follow. | see: lockdown-def; back: tripod
+if-deep-half | decision | If they get under you to deep half | if-lower-leg, flat | Their head is by your hip and both arms hold your thigh. | see: deep-half
+deny-ankle | technique | Top knee down, hide the ankle, peel the grip | if-deep-half | Keep your top knee on the mat and your foot tucked so they cannot reach it, strip the scoop and expose their underhook. | see: deep-half-def
+kimura-conversion | technique | Convert to the kimura | deny-ankle | The arm around your leg is open to a figure-four. Lift their elbow to pin the far hip and pass, or attack the lock. | see: kimura-trap
+step-over-head | technique | Step over the head | deny-ankle | Swing your free leg over their head to stuff the sweep, even against a butterfly hook, or keep turning and enter the legs. | see: back-step-to-saddle
+stand-up-pass | technique | Stand and move to a standing pass | deny-ankle | If the grip breaks, stand out of it and pass from the feet. |
+
+@stage finish | Near side underhook, body lock and finishes
+near-underhook | technique | Take a near side underhook | flat, near-hip-post | Trade the crossface for an underhook on the near arm. Pass to mount or the far hip, to the near hip, or convert to double unders. |
+body-lock | technique | Lock the waist from half guard | flat, pommel-back | Control the hips instead of the head: lock under both arms, or arm-in, or hold a tight waist and pass with a hip switch. | see: body-lock-pass
+leg-ride | technique | Knee slide to a leg ride | tripod, ankle-scoop, far-foot-grab, knee-wedge | Slide over the thigh and sit on their legs with both knees pointing away, holding the far foot if you have it. | see: knee-cut
+side-control | finish | Side control | leg-ride, tripod, float-bridge, back-step, back-step-scoop, over-under, body-lock, reverse-underhook-pass, kimura-conversion, three-quarter-nelson, stand-up-pass, peel-scoop | Free the foot, keep the head turned and block the near hip. | see: side-control, pass-consolidate
+mount | finish | Mount through three-quarter mount | tripod, inside-elbow, step-over-hook, float-bridge, near-underhook, ankle-scoop, far-foot-grab, knee-wedge | Slide the knee over the belly; if a foot is still held or two hooks are in, sit in three-quarter mount and kick it free. | see: hg-pass-to-mount
+if-turn-away | decision | If they turn away as you pass | leg-ride, near-underhook | They give their back rather than be pinned. |
+triangles | finish | Rear or reverse triangle | if-turn-away | Step a leg over the shoulder and lock ushiro sankaku from behind or hantai sankaku from the side, trapping head and arm. | see: rear-triangle, reverse-triangle-side
+submissions | finish | Kimura or leg lock | bridge-kimura, kimura-low, kimura-conversion, shield-attacks, step-over-head | The lock you used to pass becomes the finish when they refuse to let go of the leg. | see: kimura

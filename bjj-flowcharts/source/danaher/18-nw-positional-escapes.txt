@@ -1,0 +1,86 @@
+@course New Wave Jiu Jitsu: A New Philosophy Of Positional Escapes
+@teacher danaher
+@series new-wave
+@attire nogi
+@year 2021
+@volumes 8
+@url https://bjjfanatics.com/products/new-wave-jiu-jitsu-a-new-philosophy-of-positional-escapes-by-john-danaher
+@basis outline
+@summary Pin escapes rebuilt around a bigger goal: instead of settling for a return to guard, you unbalance the pinner, build one frame, get a knee inside and come out already attacking, most often on the legs. The same steps are applied under mount, with your back taken, under knee on belly, side and north-south pins, and in turtle.
+
+@stage plan | The escape plan
+maximize | concept | Escape into an attack, not just back to guard | | The course sets a satisficing escape, which only gets you back to guard, against a maximizing one that ends with you in a leg entanglement, on top or behind them. Each escape below is chosen with that end in mind. |
+five-steps | concept | Work the five steps in the same order | | First look after your neck and arms, then disturb their balance, then build a first frame, then get one knee or foot inside as an entry point, then win most of the inside space with your limbs. Only then do you choose how to finish. | see: pin-defensive-posture, kuzushi, frames, inside-position
+
+@stage mount | Under mount
+mounted | start | You are mounted | | They sit on your hips or chest with both knees on the mat. Keep your elbows in and your hands on their hips, not pushing on their chest. | see: mount
+if-mount-upright | decision | If they sit upright with their weight on your hips | mounted, maximize, five-steps | All of their weight rests on your hips, so a sharp lift of your hips moves all of it. |
+kip-lateral | technique | Kip and shift your hips out to the side | if-mount-upright | With your hands on their hips, throw your legs and hips up to make them light, then push them down your body as you drop, sliding your hips sideways and drawing both knees in under them. | see: mount-kipping-escape
+if-follow-kip | decision | If they follow your hips to the same side | kip-lateral | They read the direction and sit back over your centre before your knees come in. |
+kip-misdirect | technique | Kip one way, then escape the other | if-follow-kip | Show the kip to one side so they shift their weight to follow, then send your hips to the opposite side, where their knee is now light. |
+if-mount-forward | decision | If they lean forward and post their hands | mounted | Their weight is ahead of your hips, with their hands or head on the mat above you. |
+kip-overhead | technique | Kip them overhead and slide out below | if-mount-forward | Lift with the kip in the direction they already lean, push their hips over your head and move your own body down between their knees. |
+if-mount-low | decision | If they stay low, chest to chest | mounted | They lie on you, often with a cross-face or their feet hooked on your legs, so there is no room to kip. |
+elbow-escape-inside | technique | Elbow escape with the knee inside | if-mount-low | Turn to one hip, wedge an elbow against their knee, flatten your leg and slide your knee out under theirs to catch the leg, then do the same on the other side. | see: mount-elbow-escape, shrimp
+elbow-escape-outside | technique | Elbow escape with the foot outside | if-mount-low | When your knee cannot get under, lift your foot over their ankle from the outside and drag it in to trap the leg. It needs no space under their hips. |
+legs-back-inside | position | Your legs are back between you and them | kip-lateral, kip-misdirect, kip-overhead, elbow-escape-inside, elbow-escape-outside | Your knees and feet are inside their thighs or around one of their legs. They are no longer pinning you and their legs are within reach. |
+
+@stage back | Rear mount and body triangle
+back-taken | start | They have your back | | They are behind you with a seat belt and either hooks or a body triangle. The strangle is the only urgent danger. | see: back-control
+hand-fight | technique | Win the hand fight first | back-taken, five-steps | Bring both hands to the arm that comes across your neck, keep your chin down and elbows in, and hold or strip that hand so no strangle can be locked while you move. | see: back-defensive-posture, rnc-def
+head-fight | technique | Then win the head fight | hand-fight | Slide down and toward the side of their underhook arm until your head is beside or behind theirs and your shoulders reach the mat. Their chest can no longer follow your turn. | see: back-escape-slide
+if-hooks | decision | If they hold you with hooks | head-fight | Two separate feet inside your thighs, which can be cleared one at a time. |
+clear-hook-turn | technique | Clear the bottom hook and turn in | if-hooks | With your shoulders on the mat, push the lower foot off, step your hips over it and turn to face them before they can climb to mount. | see: back-escape-turn-in
+if-body-triangle | decision | If they lock a body triangle | head-fight | Their legs are figure-foured around your waist. Which side the lock is on, and whether it sits in front of you, on your hip or behind you, decides how you open it. | see: body-triangle
+open-triangle | technique | Turn to the locked side and trap the foot | if-body-triangle | Turn your hips toward the side where their feet are locked, pin the locking foot with your leg and extend your body so the pressure on their ankle opens the triangle. | see: body-triangle-escape
+if-upper-loose | decision | If their upper body connection breaks | hand-fight | The seat belt is stripped or loose, but their legs still hold your waist. |
+spin-escape | technique | Spin inside their legs to face them | if-upper-loose | With nothing holding your shoulders, rotate your whole body inside their legs until you are chest to chest and on top, inside their guard. |
+if-head-held | decision | If they keep a headlock as you turn in | clear-hook-turn, open-triangle | You have turned to face them but an arm is still wrapped around your head. |
+headlock-out | technique | Get your hips back and slip the head out | if-head-held | Put your hands on their hips, drive a shoulder into them and move your hips away until the head slides out backwards, leaving you on top in their guard. |
+
+@stage side | Knee on belly, side and north-south
+kob | start | They hold knee on belly | | A shin is across your stomach and their other leg is posted out wide. | see: knee-on-belly
+kob-turn-in | technique | Turn in and take the posted leg | kob, five-steps | Do not push the knee with a straight arm. Turn to face it, slide your hips back so the shin falls to the mat, and wrap the leg to come up on a single leg or pull it into an entanglement. | see: knee-on-belly-escape, pin-escape-to-single
+side-pinned | start | You are under a side pin | | They lie chest to chest across you. How they hold your head and which way they face changes the escape. | see: side-control
+first-frame | technique | Set your head and the first frame | side-pinned, five-steps | Turn your head and chest toward them, put the inside forearm across their hip line and choose a job for the outside arm: a frame on the neck or shoulder, or an underhook. | see: frames, pin-defensive-posture
+if-crossface | decision | If they cross-face and stay hip to hip | first-frame | The standard side pin. Their control runs between your near hip and far hip, so that is the line your knee has to cross. | see: crossface
+side-elbow-escape | technique | Kip, reverse shrimp and bring the knee in | if-crossface | Kip to make them light, shrimp your hips away, then shrimp back in underneath them so that your near knee slides across their hips to meet your elbow. | see: side-elbow-escape, reverse-shrimp
+clamp | position | The clamp | side-elbow-escape | With the knee inside, your legs close around their near shoulder and arm and hold their posture down. From here they cannot re-pin you and you can attack the arm or move to the legs. |
+if-hip-blocked | decision | If they block your near hip so the knee cannot enter | first-frame | A hand, knee or hip sits against your near hip and closes the gap you need. |
+high-leg-side | technique | Swing the far leg high over their head | if-hip-blocked | Frame, turn your hips up and throw the far leg over their head or shoulder so that the leg becomes the frame and your hips can turn back to face them. | see: side-leg-swing-escape
+if-reverse-crossface | decision | If they turn to face your legs | first-frame | The reverse cross-face pin. Their control now runs between your near shoulder and far shoulder, and your hips are freer than your head. |
+knee-escape | technique | Turn your hips in and insert the knee | if-reverse-crossface | Frame on the hip that faces you, turn onto your side and bring your top knee in between your body and theirs, then use it to push them away until both legs are inside. |
+if-step-to-mount | decision | If they step over toward mount | side-pinned | They give up the side pin to move up, and one of their legs has to cross your body. |
+ankle-trap | technique | Trap the ankle as it crosses | if-step-to-mount | Catch the crossing foot between your legs before the knee lands, which gives you a leg to work on from underneath. |
+if-arm-across | decision | If their arm reaches across to your far side | side-pinned | Their near arm is over your body, so their elbow and triceps are in front of your hands. |
+triceps-post | technique | Post on the triceps and slide out | if-arm-across | Push the back of their upper arm up and past your head with a straight arm, move your hips away under it and turn to your knees beside them. |
+if-high-over | decision | If their weight rides high over your chest | side-pinned | They are far over you toward your far shoulder, which leaves room below their hips. |
+back-door | technique | Slip out the back door | if-high-over | Bridge them further in the direction they lean, duck your head and shoulders under their body and come out behind their hips. | see: side-ghost-escape
+if-sit-out-pin | decision | If they sit out to a scarf-style pin | side-pinned | They turn their hips to face your head and hold your head and arm, with their back partly toward you. | see: kesa-gatame
+sit-out-escape | technique | Free the elbow and go behind them | if-sit-out-pin | Work your trapped elbow to the mat, turn onto your side facing them, and either hook their leg with yours or walk your hips out to come up behind their back. | see: kesa-escape
+north-south | start | You are pinned in north-south | | Their chest is on yours with their head toward your hips, so their legs are out of reach and your frames go on their hips and shoulders. | see: north-south
+ns-high-leg | technique | Swing your legs up and spin to face them | north-south, five-steps | Frame on their hips, swing both legs high to one side and bring a leg across in front of their shoulder so your body turns back in line with theirs. | see: north-south-escape
+if-ns-low | decision | If they sink back onto your hips or hug your arms | north-south | Other forms of north-south take away the high leg, because their weight is lower or your elbows are held. |
+ns-turn-out | technique | Free an elbow and turn to your knees | if-ns-low | Work one elbow back inside, push their hips away as you walk your shoulders out, and turn belly-down to come up on their legs. |
+
+@stage turtle | In turtle
+turtled | start | You are in turtle | | You are on elbows and knees with them on your back or at your side, not yet with hooks. | see: turtle
+turtle-hands | technique | Hand fight to keep hooks and grips out | turtled, five-steps | Keep your elbows on your knees, peel any hand that reaches under your arms or across your neck, and watch which grip they settle on. | see: back-hooks-def, turtle-crucifix-def
+if-tight-waist | decision | If they hold a tight waist | turtle-hands | One arm is wrapped around your waist from the side, so that arm is committed and can be trapped. |
+makikomi | technique | Clamp the arm and roll them over (makikomi) | if-tight-waist | Pin their wrapped arm to your body with your elbow and hand, and roll over the shoulder on that side so that they are pulled across your back and land underneath. |
+shoulder-roll | technique | Shoulder roll back to guard | if-tight-waist | Tuck the far shoulder, roll across your upper back away from them and bring your legs around so you finish facing them with your knees inside. | see: turtle-granby
+if-body-lock | decision | If they lock their hands around your waist | turtle-hands | Both of their arms are tied to your hips and they sit close behind you. |
+reach-back-sumi | technique | Reach back and lift them over (sumi gaeshi) | if-body-lock | Sit your hips back into them, reach back to hold their head or arm, put a foot inside their thigh and roll backwards so the hook carries them over you. |
+if-seat-belt | decision | If they take a seat belt | turtle-hands | One arm is over your shoulder and one under your armpit, with their chest on your back. |
+peek-out | technique | Peek out under their arm | if-seat-belt | Hold the arm that crosses your chest, post a foot, sit your hips through to the side and bring your head out behind their armpit, so you turn to face them or come around behind. | see: turtle-sit-out
+
+@stage outcome | Your choice of finish
+inside-control | position | You hold most of the inside space | legs-back-inside, clamp, high-leg-side, knee-escape, ankle-trap, ns-high-leg, shoulder-roll, maximize | Your knees, feet and hands are between you and them and they hold nothing that pins you. This is the moment the course treats as a choice, not as the end of the escape. |
+if-leg-in-reach | decision | If one of their legs is within reach | inside-control | A leg is close to your hips, as it usually is straight after a kip, an elbow escape or an ankle trap. |
+leg-entanglement | finish | Leg entanglement | if-leg-in-reach, kob-turn-in | Scoop the leg, bring your hips under it and lock an ashi garami, so the escape ends with you attacking a leg lock. | see: mount-escape-to-legs, side-escape-to-legs
+if-pull-away | decision | If they pull back out of reach | inside-control | They stand or back off to avoid the entanglement and give you room. |
+guard-with-grips | finish | Open guard with grips already made | if-pull-away | Sit up or square your hips to them with your feet and hands connected, in a guard you chose and not one you were left with. | see: open-guard
+if-arm-in-clamp | decision | If their arm stays inside the clamp | clamp | They keep driving forward with the shoulder and arm trapped between your legs. |
+clamp-attack | finish | Triangle or arm lock from the clamp | if-arm-in-clamp | Swing a leg across the neck for a triangle, or turn your hips and extend the trapped arm. | see: triangle, armbar
+top-in-guard | finish | On top, facing them | spin-escape, headlock-out, clear-hook-turn, makikomi, reach-back-sumi, kob-turn-in, ns-turn-out | The escape has reversed the position: you are on top inside their guard or coming up on a leg. | see: pin-escape-to-single
+behind-them | finish | Behind them | triceps-post, back-door, sit-out-escape, peek-out | You come out at their side or back with a body lock or seat belt, ready to take the back. | see: turtle-to-back-seatbelt

@@ -1,0 +1,89 @@
+@course Ageless Jiu Jitsu: Winning When You're Older or Less Athletic - Bottom Game
+@teacher danaher
+@series ageless
+@attire nogi
+@year 2023
+@volumes 8
+@url https://bjjfanatics.com/products/ajj
+@basis outline
+@summary A bottom game for players who cannot win scrambles: survive the pin first, escape every bad position into half guard rather than into open space, win distance with the knee shield, then sweep or submit from a few tight connections (tight waist, two-on-one, overhook, deep half) that reward timing and leverage instead of speed.
+
+@stage survive | Surviving bad positions
+funnel | concept | Funnel every exchange into half guard | | Speed and stamina fade with age, but grip, weight and knowledge stay. So instead of many guards, steer every escape and every neutral start into one close-range position where the opponent's mobility counts for little. | see: half-guard
+under-mount | start | You are under mount | | They sit on your chest or hips and hunt for your arms and neck. |
+under-back | start | They are on your back | | They have hooks or a body triangle and are fighting for your neck. |
+under-side | start | You are under side control or knee on belly | | They are past your legs, chest on chest or with a knee on your stomach. |
+in-turtle | start | You are in turtle or a front headlock | | You are on elbows and knees with them on top of you or holding your head. |
+survive-mount | technique | Keep your elbows in and turn to a hip under mount | under-mount | Hands by your collar bones, elbows on your ribs, one hip turned so they cannot climb high. Nothing reaches up and nothing pushes. | see: pin-defensive-posture
+survive-back | technique | Guard the neck and fight the strangle hand | under-back | Chin down, both hands on the strangling arm before anything else, and your shoulders working towards the mat on the side of their lower arm. | see: back-defensive-posture
+survive-side | technique | Frame inside and stay on your side | under-side | Forearm across the neck or hip, near elbow hidden, knees ready to come in. Under knee on belly, turn in and keep elbow and knee together so no arm is left out. | see: frames
+survive-turtle | technique | Close elbows to knees and cover the neck | in-turtle | Knees wide, elbows inside the thighs and hands at your neck, so they find no seat belt, no hook and no strangle. | see: turtle
+safe-first | position | Safe under the pin, nothing exposed | funnel, survive-mount, survive-back, survive-side, survive-turtle | You are still underneath, but they cannot finish and have to work for it. A calm defender spends little energy here while the attacker spends a lot. From this posture you start the escape. |
+
+@stage escape | Escaping into half guard
+if-mount-settled | decision | If they settle their weight in mount | safe-first | They sit on your hips with the knees pinched and wait for an arm. |
+mount-elbow-escape | technique | Elbow escape: knee inside, trap one leg | if-mount-settled | Turn to a hip, push their knee down with elbow and frame, slide your bottom knee under it and close both legs around that one leg. You do not need the whole guard back, only one leg. | see: mount-elbow-escape
+if-side-tight | decision | If they hold side control chest to chest | safe-first | The cross-face and underhook are in and their hips are low. |
+side-elbow-escape | technique | Side elbow escape: shrimp and thread the knee | if-side-tight | Bridge into them to make room, move your hips away and bring the near knee across their hip line, then catch their near leg with both of yours. | see: side-elbow-escape
+if-legs-far | decision | If they keep their legs back out of reach | safe-first | They sprawl the hips away or sit through, so your knee cannot get inside. |
+ankle-catch | technique | Catch the ankle with your foot and drag it in | if-legs-far | Reach with your far foot, hook over their near ankle and pull it towards you until your other leg can close over it. |
+if-head-free | decision | If your head and shoulders are loose | safe-first | No cross-face holds you down, or they rise to change pins. |
+sitting-escape | technique | Sit up to an elbow and take the leg | if-head-free | Post on your elbow and sit up into them with an underhook or a two-on-one on the near arm, then bring your legs around their near leg as you settle on your side. |
+if-knee-on-belly | decision | If they rise to knee on belly | safe-first | The shin is across your stomach and they are upright over you. |
+kob-elbow-escape | technique | Turn in under the knee and capture it | if-knee-on-belly | Face the knee, slide your elbow and hip out from under it and scissor your legs around the shin as it comes down to the mat. | see: knee-on-belly-escape
+if-hold-turtle | decision | If they stay on your turtle or front headlock | safe-first | They ride your hips or hang on your head but have no hooks yet. |
+turtle-to-half | technique | Sit to a hip and pull a leg between yours | if-hold-turtle | Clear the hand at your neck first, then turn in to face them, sit on one hip and bring your knees around the nearest leg. | see: fhl-def
+if-hooks-loosen | decision | If their hooks loosen as you turn on the back | safe-first | Your shoulders reach the mat and one hook slides off your hip. |
+back-to-half | technique | Slide your back to the mat and trap the leg | if-hooks-loosen | Keep hold of the strangle arm, walk your hips over the bottom hook and close your legs on that leg before they can step over to mount. | see: back-escape-slide
+neutral-ground | start | You are in butterfly or closed guard | | Nobody is pinned yet; they kneel in front of you or inside your legs. |
+guard-to-half | technique | Close on one leg from butterfly or closed guard | neutral-ground, funnel | Turn to a hip and let one of their knees come between your legs, keeping the top knee across their body, so the fight starts where you want it. |
+neutral-standing | start | They stand in front of your seated guard | | They are on their feet and free to move around you. |
+pull-half | technique | Sit in on one leg, single-leg style | neutral-standing | Scoot under them, wrap one leg with your arm and both legs, and stay on your side with your head against the thigh. |
+if-stay-out-of-range | decision | If they stay upright and out of range | neutral-standing | They keep their legs back and their hands on your knees or head. |
+knock-down | technique | Knock them to their knees first | if-stay-out-of-range | Grip an ankle or the back of a knee and push or pull them off balance so they drop to the mat, then close on the leg that lands nearest. | see: seated-ankle-pick
+half-bottom | position | Half guard bottom, on your side | mount-elbow-escape, side-elbow-escape, ankle-catch, sitting-escape, kob-elbow-escape, turtle-to-half, back-to-half, guard-to-half, pull-half, knock-down | One of their legs is between yours and you face them on a hip. Every line of the system passes through here. | see: half-guard
+
+@stage connect | Distance, then connection
+knee-shield | technique | Put the knee shield in before anything else | half-bottom | Top knee across their chest or hip, bottom leg holding the trapped leg. The shield sets the distance, so they cannot cross-face and flatten you while you choose a grip. | see: knee-shield
+if-flattened | decision | If they beat the shield and flatten you | knee-shield | Your back is on the mat with their chest on yours. |
+shield-elbow-escape | technique | Elbow escape back to the knee shield | if-flattened | Frame on the neck and hip, turn back onto your side and bring the top knee inside again before you try anything else. | see: hg-flat-recovery; back: knee-shield
+if-lean-in | decision | If they lean their chest onto the shield | knee-shield | Their weight comes forward and the near side of their body is open. |
+tight-waist | position | Tight waist: underhook deep around the hips | if-lean-in | Drop the shield, shoot the top arm around their waist and glue your head and chest to their ribs. You are now too close to be cross-faced. | see: hg-underhook
+if-reach-arm | decision | If they reach or post an arm in front of you | knee-shield | A hand comes to your collar bone, your head or the mat by your chest. |
+two-on-one | position | Two-on-one on the near arm | if-reach-arm | Both of your hands hold that one arm, at the wrist and above the elbow, behind your knee shield. | see: two-on-one
+if-they-underhook | decision | If they win the underhook first | knee-shield | Their arm is under yours and they start to drive you flat. |
+overhook | position | Overhook on the underhooking arm | if-they-underhook | Wrap over their arm above the elbow and clamp it to your side, so the underhook cannot lift you and their shoulder is tied to yours. | see: overhook
+if-heavy-low | decision | If they drive low and heavy over your head | knee-shield | Their hips are high and their weight is past your shoulders. |
+deep-half | position | Deep half, under their hips | if-heavy-low | Duck under and hug the trapped thigh with your head on the outside of their hip, your body under their centre of gravity. | see: deep-half, deep-half-entry
+
+@stage sweep | Sweeps and takedowns
+if-drive-into-you | decision | If they drive forward into the tight waist | tight-waist | They push back into you to flatten you again. |
+roll-through | technique | Roll through under them | if-drive-into-you | Go with their push: turn under their hips, pull the waist over you and come up on the far side. | see: hg-roll-under
+if-whizzer | decision | If they whizzer your underhook | tight-waist | Their arm wraps over yours and cranks down on the shoulder. |
+limp-arm | technique | Limp arm out, or duck under, to the back | if-whizzer | Relax the arm and slide the elbow out of the whizzer, or lower your head under their armpit, and climb behind the hips. | see: hg-back-take
+if-sit-back | decision | If they sit their hips back and post | tight-waist | They base away from you on a hand or foot to stop the roll. |
+pick-ankle-or-knee | technique | Pick the far ankle or the far knee | if-sit-back | Keep the waist, reach across with the free hand to the far ankle or behind the far knee and drive them over the corner where they have no post. |
+if-stand-up | decision | If they stand up to get away | tight-waist | They rise to their feet with you still attached to the waist and leg. |
+come-up-takedown | technique | Come up to a single leg, double leg or outside trip | if-stand-up | Rise with them. Take the trapped leg as a single, put your head inside and switch to a double, or hook behind their heel with your foot and sit them down. | see: hg-wrestle-up-single, kosoto-gari
+knee-lever | technique | Knee lever against the trapped arm | two-on-one, overhook | With their arm held they cannot post on that side. Lift their trapped knee with your bottom leg and turn them over the held arm. | see: hg-knee-lever
+if-pull-arm-back | decision | If they pull the held arm back | two-on-one | They yank the elbow away to free the wrist. |
+half-arm-drag | technique | Arm drag across and go behind | if-pull-arm-back | Send the arm across your chest as they pull and follow it to their back. If the back is covered, scoop under the near leg with your free arm and tip them instead. | see: zg-arm-drag
+if-base-wide | decision | If they sit heavy and wide over the overhook | overhook | The knee lever is blocked because their knees are spread. |
+windmill | technique | Windmill them over the overhooked shoulder | if-base-wide | Turn your hips under, swing your free leg in a wide arc and roll them over the trapped arm, where there is no hand to post. |
+deep-half-sweep | technique | Split their legs and come up over-under | deep-half | Tilt them forward to lift the free leg, pass it over your head or turn out behind them, and come up with one arm under a leg and one over the hip. | see: hg-waiter-sweep, hg-deep-half-back
+on-top | finish | Sweep: you are on top | roll-through, pick-ankle-or-knee, come-up-takedown, knee-lever, windmill, deep-half-sweep, half-arm-drag | You finish above them, usually already in their half guard, which is where the top half of the system begins. |
+back-finish | finish | Back take | limp-arm, half-arm-drag | You are behind their hips with a seat belt before they can turn to face you. | see: back-control
+
+@stage submit | Submissions from the bottom
+if-hand-on-mat | decision | If they post a hand on the mat by your hip | knee-shield, overhook | The wrist is within reach and the elbow is bent. |
+kimura-grip | technique | Lock the kimura grip and sit up | if-hand-on-mat | Take the wrist, sit up over their shoulder and thread your other arm through to a figure-four. | see: zg-kimura, kimura-trap
+kimura-sweep | technique | Kimura sweep, or whip them over | kimura-grip | If they hold their own leg or belt line, use the grip as a handle: fall back and lift with your legs, or whip their shoulder past you so they roll. | see: hg-kimura-sweep; back: on-top
+kimura-finish | finish | Kimura | kimura-grip | Their hand comes free: put their shoulder on the mat and take the wrist up behind their back. | see: kimura
+if-straight-arm | decision | If they leave a straight arm on your shoulder | knee-shield, two-on-one | They stiff-arm your shoulder or neck, or reach past your head for a cross-face. |
+ude-gatame | finish | Ude gatame | if-straight-arm | Trap the wrist between your neck and shoulder, cup both hands just above the elbow and draw it into your chest as you turn. It needs no hip mobility. | see: straight-armlock-shoulder, straight-armlock-guard
+if-arm-across-knee | decision | If their arm ends up across your knee shield | knee-shield, two-on-one | You hold the wrist and their elbow rests on your thigh or shin. |
+hiza-gatame | finish | Hiza gatame: straight arm lock with the knee | if-arm-across-knee | Pin the wrist to your chest or shoulder and press your knee down on the back of the elbow. If the inside knee has no angle, bring the outside leg over and break with that one. |
+if-head-low | decision | If they drop the head to dig for an underhook | knee-shield, overhook | Their head is below yours and beside your chest. |
+front-headlock-seat | technique | Sit up over the head and wrap the neck | if-head-low | Come up on your hip and circle the neck, with or without their arm inside. Which strangle you take depends on where the arm is. | see: front-headlock
+guillotine-finish | finish | Low-elbow or arm-in guillotine | front-headlock-seat | Head on your chest: connect the hands, keep the strangling elbow low and fall to the side of the choke with your leg over their back. | see: guillotine-arm-in
+seated-kata-gatame | finish | Seated kata gatame or anaconda | front-headlock-seat | Head and arm together: lock around both, stay sitting and squeeze your shoulder into the neck, or thread to the anaconda lock and turn them over. | see: anaconda

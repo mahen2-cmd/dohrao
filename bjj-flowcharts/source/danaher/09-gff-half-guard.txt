@@ -1,0 +1,69 @@
+@course Half Guard: BJJ Fundamentals - Go Further Faster
+@teacher danaher
+@series go-further-faster
+@attire gi
+@year 2019
+@volumes 8
+@url https://bjjfanatics.com/products/half-guard-bjj-fundamentals-go-further-faster-by-john-danaher
+@basis outline
+@summary Bottom half guard split by who holds the better grips. From inferior grips (they have cross-face and underhook) you use a series of elbow escapes to put knees back inside and reach butterfly or full guard. Once you win the underhook you lock a tight waist and attack three ways at once: roll-through sweeps, the back, and takedowns, with lapel single legs and the knee lever as back-ups.
+
+@stage position | Alignment and grips
+bottom-half | start | You hold one of their legs from underneath | | Your legs are locked around one of theirs and they are trying to flatten you and free the knee. | see: half-guard
+alignment | concept | Get on your side, never flat | | Flat on your back your hips cannot move and their chest pins both shoulders. On your side, with head, shoulders and hips lined up, you can shrimp, lift with the legs and come up onto an elbow. | see: hg-crossface-def
+grip-dominance | concept | Who has the underhook decides who attacks | | With their cross-face and underhook in, you are defending a pin. With your underhook in and their cross-face off, you are attacking a guard. Read the grips first and pick the series that fits. | see: hg-underhook
+kuzushi-with-the-leg | technique | Tip their weight with the leg you hold | bottom-half, alignment | Lift and pull the trapped leg with your knees and feet so their weight shifts onto their hands. A passer who is busy keeping balance cannot settle grips. | see: kuzushi
+if-they-have-grips | decision | If they hold the cross-face and underhook | kuzushi-with-the-leg, grip-dominance | You are under inferior grips: your head is turned away and your near arm is lifted. | see: hg-top-crossface-underhook
+if-you-can-pummel | decision | If their near arm is loose or posts on the mat | kuzushi-with-the-leg, grip-dominance | There is room to swim your arm under theirs before the cross-face lands. |
+
+@stage elbow-escapes | From inferior grips
+half-elbow-escape | technique | Shrimp a little and wedge a knee into their hip | if-they-have-grips | Frame the cross-face arm, bridge to get on your side and draw the top knee in front of their hip without letting the leg go. It is half of a full elbow escape and already takes their chest off yours. | see: hg-flat-recovery, knee-shield
+single-elbow-escape | technique | Free one leg fully and bring that knee inside | half-elbow-escape | Push their knee back with your frame and bottom leg, slip the top leg out and put its shin or foot in front of them while the other leg still holds theirs. | see: shrimp
+if-they-drive-forward | decision | If they drive back in over your free knee | single-elbow-escape | Their arm reaches past your shoulder to get the cross-face again and their weight comes over your hips. |
+shoulder-crunch-sumi | technique | Clamp the shoulder and hook them over | if-they-drive-forward | Lock both arms around the reaching shoulder and arm, slide your free foot under their thigh as a butterfly hook, fall back and lift them over your shoulder. | see: zg-shoulder-crunch, sumi-gaeshi
+if-they-stay-back | decision | If they keep their weight back and upright | single-elbow-escape | They refuse to lean in, so there is nothing to clamp, but there is space under their trapped leg. |
+scoop-half-butterfly | technique | Scoop under the leg and set a half butterfly hook | if-they-stay-back | Thread your arm under their thigh from the inside as a scoop grip and put your free foot under the same leg. The grip and hook together carry that leg wherever you turn. | see: half-butterfly
+rotate-round-the-leg | technique | Lift and rotate around the scooped leg | scoop-half-butterfly | Elevate the leg, turn your body around it towards their back side and bring them down over the far knee, or slide deeper underneath if they resist. | see: half-butterfly-sweep
+double-elbow-escape | technique | Free the second knee as well | single-elbow-escape | With one knee already inside, shrimp to the other side, release the trapped leg and bring the second knee through so both shins are in front of them. | see: hg-reguard
+if-they-turn-to-your-legs | decision | If they turn their chest towards your legs | if-they-have-grips | They switch to a reverse cross-face or a reverse underhook, facing your hips with their back towards your head. |
+reverse-elbow-escape | technique | Elbow escape in the other direction | if-they-turn-to-your-legs | Frame on their back and far hip, shrimp towards their back side and bring the knee in behind their arm; their turned hips leave that side open. | back: single-elbow-escape
+top-from-inferior-grips | finish | Swept on top from under their grips | shoulder-crunch-sumi, rotate-round-the-leg | They land on their back or side and you follow up over the hook. |
+full-guard-recovered | finish | Both knees inside: full guard | double-elbow-escape | You have closed guard or butterfly guard and the half guard problem is over. | see: closed-guard, butterfly-guard
+
+@stage tight-waist | Underhook and tight waist
+pummel-underhook | technique | Swim in the underhook and get off your back | if-you-can-pummel, half-elbow-escape | Dig your top arm under their armpit to their back while your head goes to their ribs, and come up on your bottom elbow. | see: hg-underhook, pummeling
+tight-waist | position | Tight waist: underhook hand locked on the far hip | pummel-underhook | The underhook arm reaches around and grips the belt or far waist so your shoulder is glued under their armpit. They cannot back away and you can load their weight. | see: dogfight
+body-mechanics | technique | Square up at ninety degrees and lift their knee | tight-waist | Turn until your body is roughly perpendicular to theirs, shift the hold to your lower leg so the top knee can lift their thigh, and shift your hips under them. These small movements are what make every sweep from here work. |
+foot-fight-half | technique | Win the fight of the feet | body-mechanics | Keep their trapped foot from stepping free by hooking over the ankle, and stop their free foot from tripoding up on the toes. Losing this lets them pull the knee out mid-attack. |
+trilemma | concept | Threaten the sweep, the back and the takedown together | foot-fight-half | From tight waist they can lean forward, pull away or stay upright. Each answer stops one attack and opens another, so you keep changing until one lands. | see: dilemma
+if-weight-forward | decision | If they lean forward over you | trilemma | Their head and chest come past your centre line, often with their hands on the mat. |
+roll-through-sweep | technique | Roll through underneath them | if-weight-forward | Pull the waist grip tight, dive your head and free shoulder under their hips and roll in the direction their weight is already going, lifting with the knee. | see: hg-roll-under
+roll-through-top | finish | Roll-through sweep to the top | roll-through-sweep | They are carried over you onto their back and you come up into their half guard or side. |
+if-they-pull-hips-away | decision | If they pull their hips away and base out | trilemma | Their weight goes back and their far side turns from you, which opens the route behind them. |
+duck-under-to-back | technique | Duck under the arm and come out behind | if-they-pull-hips-away | Lower your head under their armpit, follow the waist grip around their hips and get your chest onto their back. | see: hg-back-take, duck-under
+back-from-half | finish | Back taken from half guard | duck-under-to-back | You release the leg as you arrive behind them and put in a hook and a seat belt. | see: back-control
+if-they-post-upright | decision | If they stay upright on their knees or stand | trilemma | Neither forward nor away: they sit tall, so you come up to your knees beside them. |
+outside-hook-finish | technique | Hook the far leg and turn them in a circle | if-they-post-upright | On your knees with the tight waist, hook your outside leg around theirs and turn them down around that point. | see: hg-plan-b
+double-leg-finish | technique | Drive straight through with a double leg | if-they-post-upright | Reach for both legs from your knees, head on their side, and run them over in a straight line. If the near leg slips away, switch to the far one and finish in the opposite direction. | see: hg-dogfight-knee-tap, double-leg
+takedown-top | finish | On top from the takedown | outside-hook-finish, double-leg-finish | They sit to the mat and you come up over their legs. |
+
+@stage whizzer | When they whizzer
+if-whizzer | decision | If they clamp a whizzer over your underhook | tight-waist | Their overhook cranks your shoulder down and stops you reaching the back. | see: whizzer-vs-underhook
+limp-arm | technique | Limp-arm out of the whizzer | if-whizzer | Relax the arm, turn the thumb down and snatch the elbow back and through so the overhook slides off. | back: duck-under-to-back
+step-around-whizzer | technique | Step around to a far-side hook | if-whizzer | Come up, walk your hips around towards their back in spite of the overhook and reach your leg across to hook their far leg. | back: outside-hook-finish
+roll-under-whizzer | technique | Use the whizzer to pull them over you | if-whizzer | A hard overhook loads their weight onto your shoulder, so the roll-through is open. | back: roll-through-sweep
+if-whizzer-flattens-you | decision | If the whizzer puts you back on your hip | if-whizzer | You lose the tight waist and drop to ordinary half guard again. |
+rebuild-tight-waist | technique | Rebuild from half guard to tight waist | if-whizzer-flattens-you | Frame, get back on your side, lift their knee and re-pummel the underhook. | back: pummel-underhook
+
+@stage backups | Lapel single legs and knee lever
+if-underhook-denied | decision | If they deny the underhook but leave the lapel | if-you-can-pummel | Their elbow stays tight, yet the skirt of their jacket hangs within reach. |
+lapel-single-leg | technique | Feed the lapel around their leg and come up | if-underhook-denied | Pull their lapel out and pass it behind their trapped knee to your other hand. The cloth ties the leg to you, so you can rise to your knees on a single leg. | see: gi-lapel-feed, hg-wrestle-up-single
+sweep-posture | technique | Come up with head high and hips under you | lapel-single-leg | A sweep from your knees needs your head above your hips and your back straight. Bent over, you carry their weight; upright, they carry yours. | see: posture
+lapel-single-top | finish | Single leg finished on top | sweep-posture | You drive across or run the pipe and they sit down in front of you. | see: single-leg-finishes
+if-weight-on-your-chest | decision | If they sit heavy and far forward on you | if-underhook-denied, if-they-have-grips | Their weight is on your upper body and their trapped leg is light. |
+knee-lever | technique | Lever their knee up and over | if-weight-on-your-chest | Hook under their ankle with your bottom foot, lift it while you push their knee across with your top leg and pull their upper body the other way. | see: hg-knee-lever
+if-they-post-on-lever | decision | If they post a hand to stop the lever | knee-lever | Their base goes out to the side you are tipping them towards. |
+back-roll-sweep | technique | Roll backwards and take them over the other way | if-they-post-on-lever | Change direction: roll back over your shoulder away from the post, carrying the lifted leg, so they fall to the side with no hand down. |
+knee-lever-top | finish | On top from the knee lever | knee-lever, back-roll-sweep | Their base is gone on one side and you follow them over into a top position. |
+if-reverse-half | decision | If they turn to face your feet in reverse half | bottom-half | They sit through with their back to your head, hiding the underhook side from you. | see: hg-pass-back-step
+answer-reverse-half | technique | Sit up behind them or re-face before they settle | if-reverse-half | Do not stay flat under their back. Frame on the hips and sit up to their back, or shrimp and turn so the knee comes back inside and they are in front of you again. | back: single-elbow-escape, duck-under-to-back

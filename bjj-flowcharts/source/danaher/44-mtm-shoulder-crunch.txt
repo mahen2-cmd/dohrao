@@ -1,0 +1,69 @@
+@course Master The Move: The Shoulder Crunch Series
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2025
+@volumes 8
+@url https://bjjfanatics.com/products/master-the-move-the-shoulder-crunch-series-by-john-danaher
+@basis outline
+@summary From seated guard without the gi, a closed grip around one shoulder ties the opponent to you and takes away a post, so a sumi gaeshi turns them over it. When they slip the elbow, rock back or stand, the same grip leads to the pinch headlock, the high lock, arm locks, a triangle and leg entanglements.
+
+@stage grip | Getting the hand down and the grip on
+closed-grips | concept | Join your hands so the grip cannot be stripped | | Without cloth, a single hand on a sweaty arm slides off. Hands locked around a body part stay on however they pull. The series uses three such grips: around the shoulder, around the head and arm, and high around the back. | see: hand-locks
+seated-facing | start | You are seated and they kneel in front of you | | You sit up in butterfly or seated guard. They are on their knees with the hands back and the elbows in, giving you nothing to hold. | see: butterfly-guard
+if-hands-back | decision | If they keep their hands and elbows back | seated-facing | With the arms retracted there is no space under the armpit to enter. |
+pull-to-post | technique | Stage one: pull them forward until a hand lands | if-hands-back | Take the head or a wrist and snap them towards you and down. To save their balance they put a hand on the mat, and a posted arm is away from the ribs. | see: kuzushi, collar-tie
+underhook-posted | technique | Stage two: underhook above the posted hand | pull-to-post | Before the hand comes back, scoot in and drive your arm under that armpit up to the shoulder. | see: underhook
+lock-crunch | technique | Lock your hands over the top of the shoulder | closed-grips, underhook-posted | Bring the second hand over their shoulder to meet the first, lift your elbow high and press your shoulder against theirs so the joint is clamped between your arms and chest. | see: butterfly-shoulder-crunch
+shoulder-crunch | position | Shoulder crunch grip | lock-crunch | Their shoulder is locked to yours and bent forward and down. That arm can no longer post and their posture is broken on that side. |
+if-pull-out | decision | If they pull back to drag the arm out | shoulder-crunch | They retreat straight backwards to slide the shoulder out of the lock. |
+shift-forward | technique | Shift forward at an angle to follow | if-pull-out | Scoot your hips in and towards the trapped side instead of pulling with your arms. Your chest stays glued to the shoulder and the slack never appears. | back: shoulder-crunch
+
+@stage sweep | Sumi gaeshi from the shoulder crunch
+no-post | concept | They fall where no post is left | shoulder-crunch | The crunch has already removed one hand. The sweep works when the remaining posts, the free hand and the two knees, are either moved or thrown past. | see: butterfly-sumi-gaeshi
+off-centre | technique | Shift them off the centreline | no-post | Pull the trapped shoulder down and across so their weight loads on to that side knee and their head goes outside it. |
+set-feet | technique | Put one foot under the thigh and keep one free | off-centre | The lifting foot hooks under the thigh on the side you will throw from. The other foot stays on the mat or on their leg to push, block or follow. | see: butterfly-sweep
+if-knee-wide | decision | If they widen a knee to base | set-feet | A knee steps out to the side and holds them up when you try to tilt. |
+push-the-leg | technique | Push the posted knee away with your free foot | if-knee-wide | Put the sole of the free foot on the knee or thigh and push it back along the mat so the base under them collapses. |
+if-lean-away | decision | If they lean away to the free side | set-feet | They shift their head and weight towards the unlocked shoulder to resist the tilt. |
+switch-sides | technique | Switch the crunch to the other shoulder | if-lean-away | Let go, pummel under the other arm as their weight arrives there and lock the same grip on that side. | back: shoulder-crunch
+lift-and-turn | technique | Fall to your side and lift them over | set-feet, push-the-leg | Drop on to the hip under the trapped shoulder and kick the hook up, turning them over the locked shoulder on to their back. | see: sumi-gaeshi
+sweep-top | finish | Sweep to a top pin | lift-and-turn | Keep the grip through the roll and follow over, arriving in mount or across the chest with their arm still tied up. |
+
+@stage defences | Elbow slip and rock back
+if-elbow-slip | decision | If they slip the elbow down and inside | shoulder-crunch | They draw the elbow to their own hip so the upper arm slides down through your hands. The main weak point of the grip. |
+if-rock-back | decision | If they rock back on their knees | shoulder-crunch | They sit their hips to their heels and lean away, which stretches the trapped arm out in front of them. |
+rock-back-triangle | technique | Shoot a leg over the stretched shoulder | if-rock-back | With the arm pulled long there is room over the shoulder. Throw that leg around the neck and lock the triangle with the trapped arm inside. | see: triangle
+triangle-finish | finish | Triangle | rock-back-triangle | Turn to the angle and close the legs. | see: triangle-finish
+rock-back-ude | technique | Clamp the straight elbow on your shoulder | if-rock-back | The arm is straight with the wrist behind your neck. Slide your joined hands to just above the elbow and turn your body in. | see: straight-armlock-guard
+ude-gatame-finish | finish | Ude gatame (straight arm lock) | rock-back-ude | Squeeze the elbow towards your chest against the wrist trapped by your head and shoulder. | see: straight-armlock-shoulder
+juji-finish | finish | Juji gatame | rock-back-ude, rock-back-triangle | If they turn the thumb to relieve the elbow or stack into the triangle, swing a leg over the head and extend the arm across your hips. | see: armbar
+hiza-guruma | technique | Block the knee and wheel them (hiza guruma) | if-rock-back | Put the sole of your foot against the knee on the side you are turning them to and steer their upper body over it like a wheel. |
+wheel-top | finish | Knee wheel to the top | hiza-guruma | They roll over the blocked knee to their back and you come up on top. |
+
+@stage legs | When they post a leg or stand
+if-foot-up | decision | If they post a foot or stand up | shoulder-crunch | One knee rises, or they get to both feet, to take their hips out of sweeping range. |
+enter-ashi | technique | Slide under the raised leg into ashi garami | if-foot-up | Release the shoulder, hug the standing leg and bring your hips beneath it with one foot on the hip and your knees closed above their knee. | see: butterfly-to-slx
+ashi | position | Ashi garami on the posted leg | enter-ashi | You hold the leg with them above you, on one knee or standing. | see: ashi-garami
+if-stay-up | decision | If they keep their feet in the entanglement | ashi | They balance on the trapped leg and try to back out. |
+kani-basami | technique | Scissor both legs (kani basami) | if-stay-up | Put one leg across the front of their hips and the other behind their knees and turn, so they sit down beside you with the legs already tangled. |
+sweep-down | technique | Tilt them to the mat over the trapped leg | if-stay-up | Extend your legs and pull the heel so they fall to their hip. Keep the leg and come to a seated position on top of it. | see: slx-to-ashi
+outside-heel-hook | finish | Outside heel hook | ashi, kani-basami, sweep-down | With the knee held and the heel scooped, turn your chest away. | see: outside-heel-hook
+ankle-pick-cross | technique | Pick the far ankle into cross ashi | if-foot-up | When they step up, catch the ankle of the other leg, pull it across your body and triangle your legs around it. | see: butterfly-to-saddle
+inside-heel-hook | finish | Inside heel hook from cross ashi | ankle-pick-cross | Both legs are controlled and the heel is turned outward. | see: inside-heel-hook
+
+@stage other-grips | Pinch headlock and high lock
+pinch-headlock | position | Pinch headlock | if-elbow-slip | Your underhook stays in and the other arm goes around the back of the neck to join it. Their head is pinched between your shoulder and arms. It ties them down hard but keeps your own chest close to their weight. | see: front-headlock
+if-two-knees | decision | If they stay square on two knees | pinch-headlock | Both knees are down and level and neither hand is on the mat. |
+pinch-hiza-guruma | finish | Knee wheel from the pinch headlock | if-two-knees | Block one knee with your foot and turn the head and shoulder over it. |
+if-post-in-pinch | decision | If they put a hand or elbow on the floor | pinch-headlock | They base with the free arm, either on the palm with the arm long or on the elbow with the arm bent. |
+pinch-sumi-gaeshi | finish | Sumi gaeshi from the pinch headlock | if-post-in-pinch | Against a hand post, lift straight over with the hook in the classic way. Against an elbow post they are lower and heavier, so angle out first and lift them over the head side. | see: butterfly-sumi-gaeshi
+if-straight-arm-pinch | decision | If they straighten the underhooked arm to push | pinch-headlock | The arm on your underhook side locks out against your body. |
+pinch-ude-gatame | finish | Ude gatame from the pinch headlock | if-straight-arm-pinch | Trap the wrist with your neck, bring both hands above the elbow and squeeze it in. | see: straight-armlock-shoulder
+if-head-pops | decision | If they pull the head out | pinch-headlock | The head slips free backwards while your underhook is still in. |
+tight-waist | finish | Tight waist and come up behind | if-head-pops | Let the head-side arm fall to the far hip, pull yourself to your knees on the underhook side and take the back or drive them over. | see: wrestle-up
+high-lock | position | High lock | closed-grips, seated-facing | Hands joined high around the upper back, when they stay too tall or too square to isolate one shoulder. Their chest is tied to yours. | see: body-lock
+if-stay-kneeling | decision | If they stay on their knees in the high lock | high-lock | They accept the lock and try to weigh down on you. |
+high-lock-sumi | finish | Sumi gaeshi from the high lock | if-stay-kneeling | Hook under a thigh, fall to the side and take the whole upper body over with the lock. |
+if-stand-in-lock | decision | If they stand to break the lock | high-lock | They rise to their feet with your arms still around them. |
+standing-body-lock | finish | Stand with them into a body lock | if-stand-in-lock | Let them lift you, get your feet under you and slide the lock to the waist for a takedown. | see: body-lock-takedown

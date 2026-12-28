@@ -1,0 +1,73 @@
+@course Systematically Attacking The Back
+@teacher ryan
+@series sa-top
+@attire nogi
+@year 2020
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-the-back-by-gordon-ryan
+@basis outline
+@summary The back treated as two different positions, depending on whether they fall to your overhook side or your underhook side of the seat belt. On each side you know which hook and which head position they will attack and how to recover it, moving through the high ball ride, cross body ride or a head and arm when needed; then you win the hand fight by trapping hands and finish with a strangle under or across the jaw.
+
+@stage control | Holding the back
+on-back | start | You have the back with a seat belt | | You are behind them, chest to back, one arm over the shoulder and one under the armpit, with hooks in or going in. | see: back-control, seatbelt
+asymmetry | concept | The two sides of the seat belt are different | on-back | The overhook side has your strangle arm; the underhook side has your controlling arm. Where they fall decides which hook is under them, which way they escape and what you attack. | see: back-control
+diagonal-control | concept | Keep one upper grip and the opposite hook | asymmetry | A hook on one side and head or arm control on the other is enough to follow any turn. Lose both on the same diagonal and the back is gone. | see: back-follow
+set-goals | technique | Head beside theirs, chest glued, hips under theirs | diagonal-control | Your head stays tight on the strangle side, your chest stays on their shoulder blades, and your hips stay lower than theirs so they cannot slide down. Their goal is the opposite: shoulders to the mat and head past yours. | see: back-defensive-posture
+if-fall-overhook-side | decision | If they fall to your overhook side | set-goals | You both land on the side of your strangle arm, so your bottom hook is on that side. |
+if-fall-underhook-side | decision | If they fall to your underhook side | set-goals | You land on the side of your underhook, with the strangle arm on top. |
+
+@stage overhook-side | Escapes on the overhook side
+if-clear-bottom-hook-oh | decision | If they kick off the bottom hook | if-fall-overhook-side | They push your lower foot off and start to bring their hips over it. | see: back-escape-slide
+recover-bottom-hook | technique | Recover with a long or short hook | if-clear-bottom-hook-oh | Reach the leg back around the thigh (long hook) or, with less room, re-hook shallow behind the knee (short hook), using the top hook to turn their hips back to you. | back: set-goals
+if-hip-escape-complete | decision | If their hips get fully past your leg | if-clear-bottom-hook-oh | The bottom hook is gone and they begin to turn their shoulders to the mat. | see: back-escape-turn-in
+counter-hip-escape | technique | Stay on the shoulders and come up | if-hip-escape-complete | Keep the seat belt and head position, post and come on top over their far shoulder instead of holding hooks that are gone. | see: back-to-mount
+if-clear-top-hook | decision | If they clear the top hook | if-fall-overhook-side, if-fall-underhook-side | They peel the upper foot off their hip and trap it or step over it. |
+butterfly-hook | technique | Switch to a butterfly hook | if-clear-top-hook | Put the cleared foot under their thigh as a butterfly hook to lift the hips and keep them from turning in. |
+high-ball-ride | position | High ball ride | butterfly-hook | You ride high on their back with your chest over their shoulders and knees pinched around their upper body, hooks out, holding the upper grip. From here hooks can go back in. |
+reinsert-hooks | technique | Re-insert the hooks from the ride | high-ball-ride | Lift with the butterfly hook or tilt them to one side and slide the hooks back in one at a time. | back: set-goals
+if-head-first-escape | decision | If they slide head-first under your arm | if-fall-overhook-side | They grip your strangle arm two-on-one and scoot down to bring their head under your armpit. | see: back-arm-trap-escape
+claw-grip | technique | Hold them with a claw or half claw | if-head-first-escape | Hook your fingers over their far shoulder or collarbone with the underhook hand so the shoulders cannot slip down, and walk your head back beside theirs. | back: set-goals
+if-turn-in-oh | decision | If they turn their shoulders in to face you | if-head-first-escape, counter-hip-escape | Their elbow slips past your arm and they start to turn chest to chest. |
+kata-gatame-dilemma | technique | Lock kata gatame as they turn | if-turn-in-oh | Your strangle arm is already around the neck with their arm beside it: close the head and arm. Turning back away gives you the back again; staying gives the strangle. | see: arm-triangle, arm-triangle-mount
+if-elbow-slips-fully | decision | If the elbow slips all the way through | if-turn-in-oh | They free the shoulder completely and come up to face you. |
+drag-back | technique | Arm drag back behind them | if-elbow-slips-fully | Catch the arm that just escaped, drag it across and circle back to the back; a rear chest lock under the arms holds them while you do. | see: arm-drag-standing; back: set-goals
+
+@stage underhook-side | Escapes on the underhook side
+if-clear-bottom-hook-uh | decision | If they clear the bottom hook on this side | if-fall-underhook-side | They free their hips and work their head towards the mat under your underhook arm. |
+head-position | technique | Re-attack with head position | if-clear-bottom-hook-uh | Drive your head back in tight beside theirs and pull with the far wrist so their shoulders cannot reach the mat, then put the hook back. | back: set-goals
+if-elbow-wedge | decision | If they wedge an elbow inside your underhook | if-clear-bottom-hook-uh | The elbow comes between your arm and their ribs to pry the seat belt open. |
+seated-head-arm | technique | Sit up to a seated head and arm | if-elbow-wedge | Come up behind them holding the head and the wedging arm, chest over their shoulder, so the wedge has nothing to push on. |
+if-knee-post | decision | If they post a knee and start to turn | high-ball-ride | From under the ride they get a knee to the mat to build up to turtle or to turn in. |
+post-rear-mount | technique | Rear mount them belly-down | if-knee-post, butterfly-hook | Use the grips to break the posting arm or knee down, flatten them and settle your hips on the small of their back with hooks in. | see: turtle-flatten
+if-turtle | decision | If they get to turtle | if-knee-post | They complete the turn to elbows and knees. | see: turtle
+attack-turtle | technique | Keep the upper grip and re-hook | if-turtle | Stay chest to back with the seat belt, tilt them to a hip and put the hooks back. | see: turtle-to-back-seatbelt; back: set-goals
+if-lose-head-position | decision | If their head gets past yours | if-fall-underhook-side | Their head slides to the mat on the underhook side and your chest comes off their back. |
+far-wrist-recovery | technique | Pull the far wrist to bring the head back | if-lose-head-position | Hold their far wrist across their body so they cannot turn in, and walk your head back into place; a butterfly hook helps lift them. | back: set-goals
+if-lose-far-wrist | decision | If they free the far wrist too | far-wrist-recovery | Both grips are gone and they are turning to face you. |
+kimura-recapture | technique | Take a kimura to recapture the back | if-lose-far-wrist | Figure-four the arm that comes across and use it as a handle to stop the turn and spin back behind. | see: kimura-to-back, kimura-trap
+cross-body-ride | position | Cross body ride | if-lose-far-wrist, if-turtle | You are across their back facing their legs, your legs tied to one of theirs. It is a holding position when the hooks are lost. | see: truck
+ride-options | technique | Reclaim the back or attack from the ride | cross-body-ride | Roll them back between your legs; or take a freestyle guillotine, a hammer lock on the near arm, or the near leg. | see: truck-to-back, calf-slicer-truck; back: set-goals
+
+@stage hands | Winning the hand fight
+hand-fight | position | Controlled, fighting hands | set-goals, reinsert-hooks | Hooks and head are settled. They defend with a primary hand on your strangle wrist and a secondary hand ready to help. | see: back-hand-fight
+trap-or-neck | concept | Trapping hands and attacking the neck feed each other | hand-fight | Attack the neck and their hands rise, where they can be trapped; trap a hand and the neck is left with one defender. One hand held by one of yours is not enough, because the other hand frees it. | see: dilemma
+if-elbow-pummel | decision | If they pummel an elbow inside your arm | hand-fight | They swim an elbow under your strangle arm to push it over the head. |
+extract-reinsert | technique | Pull the arm out and put it back | if-elbow-pummel | Take the arm out before it is trapped and re-insert it over the shoulder, or hold their cross wrist so the elbow cannot rise. | back: hand-fight
+if-two-on-one | decision | If both of their hands hold your strangle arm | hand-fight | They commit two hands to one of yours and pull it down. | see: rnc-def
+break-grips | technique | Break the grip in several directions | if-two-on-one | Snap the arm up, down and across in sequence, or lace all ten fingers and peel; once a hand comes off, do not let it return. |
+trap-hand | technique | Trap a hand: cross wrist, inside wrist or leg | break-grips, trap-or-neck | Hold a wrist across their body with your underhook hand, pin it from the inside, or push it down and step your leg over the arm. On the underhook side a single cross wrist can become a double. | see: straitjacket, back-arm-trap
+if-chin-down | decision | If they tuck the chin and shrug | hand-fight | The chin is buried and the shoulders are high, so the wrist cannot get under. | see: back-defensive-posture
+neck-pummel | technique | Lower your hips and pummel under the chin | if-chin-down | Drop your hips to make length, lift the jaw with the thumb side of the wrist and thread the hand through; top pummels over their defending hand do the same from above. |
+
+@stage strangle | Finishing
+lock-strangle | technique | Lock the strangle with your head tight | trap-hand, neck-pummel | Elbow under the chin, hand to your own shoulder or biceps, head pressed behind theirs to close the gap. | see: rnc-back
+if-second-hand-interferes | decision | If their free hand blocks the lock | lock-strangle | The secondary hand grabs your fingers, the thumb line or your choking hand before it closes. |
+finger-walk | technique | Walk the fingers behind the head | if-second-hand-interferes | Creep the locking hand along the back of their head or shoulder where their hand cannot follow, or trap that hand as it reaches. | see: rnc-one-handed
+rnc | finish | Rear naked strangle | lock-strangle, finger-walk | Both sides of the neck are closed with the figure-four behind the head. | see: rnc, rnc-back
+mandible | finish | Strangle across the jaw | lock-strangle, neck-pummel | When the chin will not lift, the forearm closes across the mandible with the same lock. | see: rnc-over-jaw
+garrote | finish | Garrote | trap-hand, neck-pummel | With a hand trapped, a single arm is pulled tight around the neck and anchored without the second arm behind the head. | see: rnc-one-handed
+
+@stage ends | Other endings
+head-arm-finish | finish | Kata gatame or mount | kata-gatame-dilemma, counter-hip-escape | They turned in and you end on top with the head and arm, or step to mount. | see: back-to-mount
+rear-mount-finish | finish | Flattened rear mount | post-rear-mount, seated-head-arm | They are belly-down under your hips with nowhere to turn. | see: turtle-flatten
+ride-finish | finish | Submission from the cross body ride | ride-options, kimura-recapture | Guillotine, hammer lock, kimura or a leg attack taken while the back was being lost. | see: kimura

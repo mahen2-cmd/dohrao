@@ -1,0 +1,72 @@
+@course Master The Move: The Knee Cut Guard Pass
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2026
+@volumes 6
+@url https://bjjfanatics.com/products/master-the-move-the-knee-cut-guard-pass-by-john-danaher
+@basis outline
+@summary The knee cut as a three-step pass: get to a good starting position such as headquarters or a split squat, take diagonal control with an underhook on one side while the knee drives across the thigh on the other, then recover base and settle the pin. When the cut is blocked it becomes a toreando, a north-south pass, a smash pass, a D'Arce or a T kimura.
+
+@stage start | An advantageous starting position
+diagonal | concept | Underhook one side, knee through the other | | The pass holds them on a diagonal: your arm lifts one shoulder while your knee pins the opposite thigh. They cannot turn in because of the underhook and cannot turn away because of the knee. | see: knee-cut
+standing-front | start | You stand in front of an open guard | | They are on their back or seated with their feet and knees pointed at you. | see: passing-posture
+top-half | start | You are in top half guard | | One of your legs is caught between theirs and you are over them. | see: half-guard-top
+loose-passing | start | You are passing loose around the legs | | You hold the shins or knees and are moving side to side for a toreando. | see: toreando
+if-legs-between | decision | If their feet and knees stay between you | standing-front | Every time you step in, a foot on the hip or a knee in the chest keeps you out. |
+win-inside | technique | Push a knee down and step your foot inside | if-legs-between | Hold one knee or shin, press it to the mat and step over it so that one of your feet stands between their legs. | see: passing-grips
+outside-cut | technique | Cut from outside when the foot cannot get in | if-legs-between | If the inside step is denied, pin their near leg to the mat from outside with your shin and hands and slide the knee over the top of both legs together. |
+toreando-to-cut | technique | Step into the gap when they follow the toreando | loose-passing | As they turn their knees to face you, the legs come apart. Drop one knee between them instead of running around. | see: toreando-to-knee-cut
+headquarters | position | Headquarters | win-inside, toreando-to-cut | One of their legs is trapped between yours, your shin is over its thigh, and your other leg is back for base. You are low, chest over their knee line. | see: headquarters
+if-grip-ankle | decision | If they grab your ankle | headquarters | A hand hooks your rear ankle or heel to stop you moving the leg and to start a sweep. |
+clear-ankle | technique | Clear the hand off your ankle | if-grip-ankle | Kick the foot back and round in a small circle, or peel the wrist and pin it to the mat, before you commit any weight forward. | back: headquarters
+if-top-knee-across | decision | If the top knee comes across as a shield | headquarters | They turn to a hip and put the upper knee in your chest or hip. | see: knee-shield
+control-top-knee | technique | Take hold of the top knee and turn it down | if-top-knee-across | Cup the knee, push it towards the mat and their other leg, and put your chest over it so it cannot rise again. | see: hg-pass-knee-shield; back: headquarters
+split-squat | position | Split squat over the bottom leg | win-inside, control-top-knee | Your lead shin staples their bottom leg, your rear leg is extended behind you and your hips are low and square. | see: split-squat-position
+half-to-cut | technique | Work the knee free from half guard | top-half | Flatten them, lift your hips and bring the trapped knee out until only the shin or foot is still held. You are now in the middle of a knee cut. | see: hg-pass-knee-slide
+
+@stage minimal | Knee cuts with little connection
+if-frames-late | decision | If they are flat and their frames are late | headquarters, split-squat | Their shoulders are on the mat and the hands are not yet on you. Speed matters more than grip. | see: loose-vs-tight
+hip-and-knee | technique | Stay low with hands on the hip and knee | if-frames-late | Pin the far hip with one hand and the near knee with the other and slide through beneath their arms, without going to the upper body at all. |
+hand-to-hand | technique | Tie up their hands with yours | if-frames-late | Catch the wrists so that neither hand can frame, and cut while they are busy freeing them. |
+wrist-pass | technique | Pass the near wrist across and cut behind it | split-squat | Take the wrist that would frame on your hip, feed it across their body to your other hand and drop your chest into the space it leaves. | see: wrist-control
+if-sit-up | decision | If they sit up to meet you | headquarters | They come up on a hand to get their head and chest close. |
+collar-underhook | technique | Collar tie and underhook | if-sit-up | Take the back of the neck with one hand and the underhook with the other, and steer them back down as the knee goes across. | see: collar-tie
+same-side-collar | technique | Collar tie on the cutting side | if-sit-up | Hold the neck on the same side as the knee that is cutting and drive the head away over the trapped leg, so they fall to the hip you are passing to. |
+if-push-head | decision | If they stiff-arm your head or neck | headquarters | A hand or forearm on your throat or jaw stops your chest from coming down. |
+underhook-post | technique | Underhook and post | if-push-head | Keep the underhook, lift your head above the frame and post your free hand on the mat by their far hip. Your weight goes through the knee, not the chest. |
+
+@stage connected | Knee cuts with full connection
+if-seated-butterfly | decision | If they sit up with butterfly hooks | standing-front | They are seated with both feet inside your thighs. | see: vs-butterfly
+body-lock-cut | technique | Lock the body, then cut | if-seated-butterfly | Join your hands around the waist, put their back on the mat and bring one knee over a thigh while the lock keeps the hips from turning. | see: body-lock-pass
+if-fight-underhook | decision | If they fight you for the underhook | diagonal, headquarters, split-squat | Their arm on the passing side pummels inside yours. |
+proactive-underhook | technique | Take the underhook before the knee moves | if-fight-underhook | Win the arm first: pull the elbow out, drive your shoulder under the armpit and only then start to cut. | see: pummeling
+reactive-underhook | technique | Pummel back in when they dig | if-fight-underhook | When their arm arrives first, drop your weight on it, circle your hand back inside and lift, or flatten them with a crossface until the arm gives way. | see: hg-top-crossface-underhook
+underhook-won | position | You hold the underhook on the passing side | proactive-underhook, reactive-underhook, collar-underhook | Their shoulder is lifted and the far side of the body is open. |
+chest-to-chest | technique | Go chest to chest and ear to ear | underhook-won | With no frame in the way, bring your head down beside theirs and your chest on to theirs. The heaviest and slowest form. |
+high-head | technique | Keep the head high and post | underhook-won | If a frame or their head blocks the low position, stay tall on the underhook with a hand posted. Lighter, faster, and it leaves room to change direction. |
+if-lose-underhook | decision | If they win the underhook and come up | if-fight-underhook | Their arm is deep around your back and they are turning to their knees. | see: hg-underhook
+darce | finish | D'Arce strangle | if-lose-underhook | Thread your arm under their underhooking arm and across the neck, lock the figure four and sprawl. | see: knee-cut-to-darce
+t-kimura | finish | T kimura | if-lose-underhook | Overhook the underhooking arm, lock a kimura grip on its wrist and sit perpendicular behind the shoulder. | see: t-kimura
+
+@stage cut | Cutting through and controlling the outcome
+slide-knee | technique | Slide the knee across the thigh to the mat | diagonal, hip-and-knee, hand-to-hand, wrist-pass, same-side-collar, underhook-post, body-lock-cut, chest-to-chest, high-head, half-to-cut, outside-cut | Point the knee at the floor beyond their hip and let your weight take it there. Time it for when they are moving, sitting up or changing grips. | see: knee-cut
+if-hold-foot | decision | If they catch your trailing foot | slide-knee | The knee is through but their legs close on your ankle. |
+free-foot | technique | Kick the foot out with your hips low | if-hold-foot | Keep the underhook and your weight on the chest, push their knee with your free hand or other foot, and pull the heel to your own hip. |
+if-turn-away | decision | If they turn away to their knees | slide-knee | They roll to the far side to avoid being flattened. |
+follow-to-back | finish | Follow to the back | if-turn-away | Stay behind the hips as they turn and take a seat belt before the turtle is set. | see: pass-to-turtle-attack
+recover-base | technique | Recover your base | slide-knee, free-foot | The pass is not over when the knee lands. Bring your hips down, widen your knees and block their near hip before they can re-insert a knee. | see: pass-consolidate
+pin | finish | Side control or mount | recover-base | Settle across the chest, or carry the knee on over the belly to mount if the hips are flat. | see: side-control
+
+@stage blocked | When the cut is blocked
+if-shield-holds | decision | If the knee shield will not go down | headquarters | The top knee stays between you whatever you do. |
+smash | finish | Smash pass | if-shield-holds | Fold the top knee over the bottom one, sit your hips on both legs and walk around behind the knees. | see: smash-pass
+knee-hike | finish | Knee hike pass | if-shield-holds | Lift your own trapped knee high towards their chest so the shield slides off under it, and drop your weight on the far side. |
+skip-step | finish | Skip step pass | if-shield-holds | With a short hop, switch your feet so that your hips are suddenly past their knees on the other side. |
+if-frame-knee | decision | If they push your knee and hips away | slide-knee | Strong frames on the cutting side stop the knee half way. |
+cut-to-toreando | finish | Back out to a toreando | if-frame-knee | Stand up off the frames, keep hold of the legs and throw them past you to the open side. | see: toreando
+misdirect | technique | Show one side and cut to the other | if-frame-knee | Start the cut to bring their frames across, then switch knees and go through the side they have just left. | see: toreando-side-switch; back: slide-knee
+if-turn-in | decision | If they turn in and block your hip | slide-knee | They face you on their side with both hands on your hip. |
+to-north-south | finish | Circle to north-south | if-turn-in | Leave the legs behind, walk around the head and come down chest on chest from above. | see: north-south-pass
+if-knees-return | decision | If they pummel the knees back inside | headquarters, split-squat | They recover both knees in front of you before the cut starts. | see: retention-vs-knee-cut
+two-handed | finish | Two-handed pass | if-knees-return | Put a hand on each leg, push both knees to one side and pin them there while you walk to the other. |

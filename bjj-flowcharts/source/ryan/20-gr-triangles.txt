@@ -1,0 +1,79 @@
+@course Systematically Attacking Triangles
+@teacher ryan
+@series sa-submissions
+@attire nogi
+@year 2023
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-triangles-by-gordon-ryan
+@basis outline
+@summary Six triangles treated as one connected system: the front (omote), ankle, wrong-way (hantai), back (ushiro), side (yoko) and reverse (gyaku) sankaku. You enter from failed attacks in guard, from passing and from pins, lock whichever triangle their posture offers, bring the right part of your leg to the neck, and switch triangles or attack the arm when they defend.
+
+@stage guard-entries | Entries from guard
+one-in-one-out | concept | Get one arm in and one arm out | | Every triangle needs the head and one shoulder inside your legs. Most entries are another attack that fails in a way that separates their arms for you. | see: triangle
+closed-guard-start | start | You have them in closed guard | | Their posture is broken or contested and both of their hands are on you. | see: closed-guard
+seated-guard-start | start | You are seated and they are kneeling or crouched | | You are in seated guard with upper-body ties available: a headlock, a two-on-one, an overhook. | see: seated-guard
+supine-guard-start | start | You are on your back and they are standing | | They are trying to pass around or through your legs. | see: supine-guard
+deep-half-start | start | You are under them in deep half | | You are below their hips with one of their legs on your shoulder. | see: deep-half
+stuff-wrist | technique | Stuff a wrist through your legs | one-in-one-out, closed-guard-start | With an inside wrist grip push one hand back to their hip and shoot your leg over that shoulder before the hand returns. | see: triangle-closed-guard
+if-defend-kimura-juji | decision | If they pull the arm out of a kimura or armbar | closed-guard-start | Ripping the elbow back to save the arm leaves that arm out and the other one in. |
+failed-attack-to-triangle | technique | Follow the retreating arm with your leg | if-defend-kimura-juji | As the arm withdraws, swing the leg on that side over the shoulder and close on the head and the other arm. | see: armbar-to-triangle, kimura-to-triangle
+top-lock-entry | technique | Climb to a top lock | closed-guard-start | Walk your legs high over one shoulder and lock them above it. From the top lock the armbar and the triangle are one leg movement apart. | see: cg-top-lock, top-lock-dilemma
+if-defend-seated-attack | decision | If they defend your guillotine or arm drag | seated-guard-start | They posture out of the guillotine or pull the dragged arm back, which lifts the head and parts the arms. |
+seated-ties-to-triangle | technique | Elevate them and throw the legs up | if-defend-seated-attack, seated-guard-start | From a two-on-one, pinch headlock, shoulder crunch or an overhook sumi gaeshi, use the tie to lift and tilt them so their weight is off your hips and a leg can swing over the shoulder. | see: butterfly-shoulder-crunch
+clamp-entry | technique | Lock the clamp on an arm | supine-guard-start | Trap one arm between your leg over the shoulder and your leg under the armpit. That arm is now isolated and the other leg is free to circle the head. |
+if-pass-around | decision | If they pass around your legs | supine-guard-start | They throw the legs by with a toreando or run to the side, lowering the head as they go. |
+spin-under-triangle | technique | Invert or spin and catch the head on the way by | if-pass-around | Turn underneath them so your legs come back between you, tornado-guard style, and close around head and arm as they reach for the pin. | see: retention-inversion
+deep-half-triangle | technique | Come out the back and triangle from behind | deep-half-start | As you exit deep half behind them, throw a leg over the shoulder to lock a back triangle, or a wrong-way triangle if they turn in to face you. | see: hg-deep-half-back
+
+@stage top-entries | Entries from passing and pins
+passing-start | start | You are passing and they frame on you | | A stiff arm or a reaching hand is separated from their body as you move around the legs. |
+pin-start | start | You hold side control, north-south or mount | | They are flat with their arms defending their neck and hips. | see: side-control
+back-start | start | You are on their back | | They are fighting your hands, which lifts an elbow from their ribs. | see: back-control
+pass-to-triangle | technique | Step over the framing arm as you pass | passing-start | Instead of clearing the frame, step your leg over it and around the head so you land in a mounted or side triangle. |
+isolate-arm | technique | Isolate an arm from the pin | pin-start | Walk an elbow away from their ribs with your knee, hand or hip until it can be stepped over or pinned to the mat. |
+side-step-over | technique | Step over the head from side control | isolate-arm | With the near arm trapped, swing a leg over the head. Depending on which way they turn you lock a front, back or wrong-way triangle. | see: reverse-triangle-side
+mount-to-triangle | technique | Slide a knee over the shoulder in mount | isolate-arm | Climb high, put one arm under your leg and one over, then lock in front, behind or the wrong way as they turn. A figure-four arm wrap carries you to an ankle triangle. | see: triangle-mount
+kimura-grip-entry | technique | Use a kimura grip to lift the shoulder | pin-start | From north-south or a T kimura, raise the elbow with the grip and bring your leg through the gap behind the shoulder. | see: kimura-to-triangle, t-kimura
+seated-head-and-arm | position | Seated head and arm | kimura-grip-entry | You sit behind their shoulder with head and arm held and your legs free. From here you can lock a back, front or side triangle as they move. |
+back-to-triangle | technique | Bring the leg over the shoulder from the back | back-start | When an arm lifts to fight your hands, pass your leg over that shoulder and lock across the chest. | see: straitjacket-to-rear-triangle
+
+@stage front | Front and ankle triangles
+omote-sankaku | position | Front triangle (omote sankaku) | stuff-wrist, failed-attack-to-triangle, top-lock-entry, seated-ties-to-triangle, clamp-entry, spin-under-triangle, pass-to-triangle, side-step-over, mount-to-triangle, seated-head-and-arm | You face them with the head and one arm inside your locked legs. | see: triangle
+knee-and-ear | concept | Knee by the ear, knee line to the neck | omote-sankaku | Keep your top knee tight to their ear so the head cannot slip back, and place the back of your knee, not your calf, on the neck. Space here is the reason most triangles fail. |
+cut-angle | technique | Turn to an angle and bring the elbow across | knee-and-ear | Rotate until you look into their ear, and drag their trapped elbow to your centreline so their own shoulder closes the other side of the neck. | see: triangle-finish
+if-knee-pull | decision | If they posture and pull on your knee | cut-angle | They sit tall and push or pull the top knee to open the lock. |
+climb-arm-to-leg | technique | Change from holding the arm to holding your leg | if-knee-pull | Grab your own shin to hold the lock shut and pull their head down, then turn to the angle again. | back: cut-angle
+armbar-dilemma | technique | Attack the armbar to bring them back down | if-knee-pull, cut-angle | Posturing straightens the trapped arm. Threaten it and they must bend forward into the strangle again. | see: triangle-to-armbar
+if-step-over | decision | If they step over your head to escape | cut-angle | They swing a leg over your face to turn out of the lock. |
+block-step-over | technique | Hook the leg and roll them over | if-step-over | Catch the stepping leg or underhook the near one, and tip them to their back so you finish on top. |
+mounted-triangle | position | Triangle from mount | block-step-over, mount-to-triangle, pass-to-triangle | You sit on top with the lock closed. Their weight can no longer stack you, and their arms are easy to attack. | see: triangle-mount
+if-stand-and-back-out | decision | If they stand and back out of the lock | omote-sankaku | They lift you or peel a leg and their head starts to come free. |
+triangle-to-legs | finish | Enter the legs | if-stand-and-back-out | Let the lock go before it is broken, underhook a leg as they rise and fall into an ashi garami. |
+ankle-sankaku | position | Ankle triangle | omote-sankaku, mount-to-triangle, mounted-triangle | The legs are closed at the ankles around head and arm rather than in a full figure-four. Quick to lock, and it works by pulling your ankle and hips in to the neck. |
+if-hands-locked-ankle | decision | If they lock their hands to protect neck and arm | ankle-sankaku | The clasp keeps the trapped arm from crossing and gives them room to breathe. |
+american-lock-dilemma | technique | Separate the hands and bend the far arm | if-hands-locked-ankle | Break the clasp and fold the far arm into an American lock, or a kimura if it turns down. Fighting the arm lock leaves the neck; guarding the neck leaves the arm. | see: triangle-arm-attacks
+arm-lock-in-triangle | finish | American lock or kimura inside the triangle | american-lock-dilemma, armbar-dilemma | The legs hold the body still so the arm has nowhere to follow. | see: americana
+front-strangle | finish | Triangle strangle | cut-angle, ankle-sankaku, mounted-triangle, american-lock-dilemma, armbar-dilemma | Hips up, knees squeezed, their elbow across the centreline. | see: triangle-finish
+
+@stage wrong-way-back | Wrong-way and back triangles
+hantai-sankaku | position | Wrong-way triangle (hantai sankaku) | deep-half-triangle, side-step-over, mount-to-triangle | The lock is closed on the opposite side from a normal front triangle. It rarely strangles by itself, so you bring your hips to the neck and attack the trapped arm. |
+if-wrist-exposed | decision | If they push on you and show the wrist | hantai-sankaku | The trapped arm reaches out to make space. |
+hantai-kimura | technique | Take the kimura, or straighten the arm | if-wrist-exposed | Figure-four the wrist. If they straighten to resist, lock the elbow across your body as an ude gatame instead. | see: straight-armlock-shoulder
+if-hide-arm-hantai | decision | If they hide the arm and turn in | hantai-sankaku | The arm is tucked and their shoulder rolls towards you. |
+invert-the-knee | technique | Invert your knee to tighten, or go to the back triangle | if-hide-arm-hantai | Turn your top knee inward so the thigh closes on the neck. If they keep turning, let the turn carry you behind them. |
+ushiro-sankaku | position | Back triangle (ushiro sankaku) | deep-half-triangle, side-step-over, seated-head-and-arm, back-to-triangle, invert-the-knee | You are behind them with your legs locked around neck and one arm. Bring your ankle to the neck and squeeze the lock short. | see: rear-triangle
+five-submissions | technique | Attack the arm and neck from the back triangle | ushiro-sankaku | With the legs holding them you have several finishes at once: the strangle, an armbar or kimura on the trapped arm, and a wrist lock or arm lock on the free one. | see: rnc-to-armbar
+if-pass-leg | decision | If they pass your leg over their head | ushiro-sankaku | They push the top leg off and turn to face you. |
+back-to-front | technique | Re-lock as a front triangle | if-pass-leg | Their turn to face you puts head and arm between your legs from the front: close the lock again before they posture. | back: omote-sankaku
+if-turn-belly-down | decision | If they turn belly down | ushiro-sankaku | They roll to their knees to hide the neck. |
+belly-down-strangle | finish | Belly-down strangle in the back triangle | if-turn-belly-down | Follow them over, keep the lock and pull the trapped arm through as you extend your hips into the neck. |
+back-triangle-finish | finish | Strangle or arm lock from behind | five-submissions, hantai-kimura, invert-the-knee | Whichever of the neck or the arm they stop defending. | see: rear-triangle
+
+@stage side-reverse | Side and reverse triangles
+yoko-sankaku | position | Side triangle (yoko sankaku) | kimura-grip-entry, seated-head-and-arm | You lie at their side, perpendicular, with your legs locked around head and far arm and their near arm in front of you. Bring your hips to the neck and shorten the lock. |
+if-lock-hands-yoko | decision | If they lock their hands | yoko-sankaku | They clasp to keep the near arm from being taken. |
+kimura-triangle-dilemma | technique | Attack the wrist and the kimura | if-lock-hands-yoko, yoko-sankaku | Bend the wrist of the clasped hand to open the grip, then take the kimura. Pulling the arm away from it tightens the triangle on the neck. | see: wrist-lock, kimura
+if-sit-up-yoko | decision | If they sit up or turn into you | yoko-sankaku | They come up on an elbow and your hips slide away from the neck. |
+gyaku-sankaku | position | Reverse triangle (gyaku sankaku) | if-sit-up-yoko, side-step-over | You face their legs with the lock around head and arm from the side. The back of your knee goes to the neck and your head stays outside their hips so they cannot roll you. | see: reverse-triangle-side
+side-finish | finish | Strangle or kimura from the side | kimura-triangle-dilemma, gyaku-sankaku | The strangle if they save the arm, the kimura if they save the neck. |
+side-to-legs | finish | Enter the legs from the reverse triangle | gyaku-sankaku | Facing their legs already, release the lock when it loosens and take the nearest leg. |

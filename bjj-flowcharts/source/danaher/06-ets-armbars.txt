@@ -1,0 +1,81 @@
+@course Arm Bars: Enter The System
+@teacher danaher
+@series enter-the-system
+@attire nogi
+@year 2019
+@volumes 8
+@url https://bjjfanatics.com/products/enter-the-system-arm-bar-by-john-danaher
+@basis outline
+@summary Juji gatame taught as a sequence of phases rather than one fast move: enter, control the opponent in the juji position, orient yourself to wherever they turn, configure your legs, separate their locked hands, and only then break. The chart runs those phases from guard, from mount and side pins, and from behind a turtled opponent, with the answers to sitting up, stacking and turning out.
+
+@stage bottom | Entering from guard
+phases-in-order | concept | Control comes before the break | | A fast arm bar thrown at a loose opponent is a gamble. The control-based version takes the phases in order: entry, control, orientation, leg configuration, separation of the hands, break. Each one makes the next possible. |
+head-and-hips | concept | Their head away, your hips to their shoulder | | From underneath, two things decide the arm bar: a leg that keeps their head and posture from coming over you, and your hips staying tight to the shoulder of the arm so that the elbow cannot be pulled back past them. |
+guard-start | start | They are in your closed guard | | They kneel in your guard with a hand on your chest or reaching to your collar line. | see: closed-guard
+seated-start | start | You are seated and they kneel or stand | | You sit up in open or butterfly guard with a grip on one of their arms. | see: seated-guard
+climb-top-lock | technique | Climb your legs into the top lock | phases-in-order, head-and-hips, guard-start | Hold the arm across your centre, open the guard and walk your legs up until they close high over the shoulder of that arm and the back of the neck. The arm and posture are held before you ever turn. | see: cg-top-lock, cg-high-guard
+if-pull-elbow | decision | If they try to pull the elbow back | climb-top-lock | They feel the legs climbing and drag the arm toward their ribs. |
+figure-four-top-lock | technique | Lock the legs in a figure-four over the shoulder | if-pull-elbow | Close one leg over the other ankle around the shoulder, as in a triangle without the head. The elbow can no longer slide back through. |
+if-low-and-hugging | decision | If they stay low and hug your body | guard-start | Their head is on your chest and their arms are around you, so your legs cannot climb. |
+overwrap | technique | Overwrap the arm and pivot on your shoulder | if-low-and-hugging | Wrap your arm over theirs above the elbow to hold it to your chest, put a foot on the hip and spin on your shoulder until you are across them, then bring the leg over the head. | see: cg-overhook
+seated-entry | technique | Drag the arm across and swing a leg over | phases-in-order, head-and-hips, seated-start | With two hands on one arm, pull it past your centre line, post a foot on their hip or thigh and fall to your side, throwing the other leg across the back of the neck. |
+bottom-juji | position | Juji from underneath, leg across the head | climb-top-lock, figure-four-top-lock, overwrap, seated-entry | You are on your back at an angle to them with both legs over their upper body, one across the face or neck, and the arm held to your chest. | see: armbar-closed-guard
+if-stack | decision | If they drive forward and stack you | bottom-juji | Their weight comes over your head to fold you up and free the elbow. | see: armbar-stack-escape
+scoop-leg | technique | Scoop their leg and turn under them | if-stack | Hook an arm inside or around the outside of their near leg and pull yourself round until you are across their line. Their weight now falls past you instead of on you. |
+armbar-sweep | technique | Sweep them over the scooped leg | scoop-leg | Kick your legs down in the direction their base is missing while you lift the scooped leg. They go to their back and you follow up into the top position with the arm. | see: flower-sweep-to-armbar
+if-stand-up | decision | If they stand up with you attached | bottom-juji | They get to their feet and lift you, hoping to shake you off or slam out. |
+standing-juji | technique | Hang on the shoulder and take the leg | if-stand-up | Keep your hips high against the shoulder, underhook the near leg so they cannot step back or lift, and extend there or tip them forward to the mat. |
+if-arm-pulls-free | decision | If the arm slips out to the far side | bottom-juji | They wrench the elbow free across your body and their other shoulder comes forward. |
+shoulder-transfer | technique | Transfer to the other shoulder | if-arm-pulls-free | Follow them across the centre line: let your legs slide from one shoulder to the other and take the arm that is now nearest. | back: bottom-juji
+if-turn-away-bottom | decision | If they turn their back and pull away | bottom-juji | They rotate away from you and try to walk the arm out. |
+
+@stage top | Entering from mount and side pins
+mount-start | start | You are mounted | | You sit on their chest and they protect their arms. | see: mount
+side-start | start | You pin them from the side | | Side control, knee on belly or north-south. | see: side-control
+elbow-line | concept | Lift the elbow away from the ribs first | mount-start, side-start | An elbow tight to their side is strong. Once it is raised past the line of the shoulder it is weak and cannot be drawn back, so every top entry starts by moving the elbow up. |
+if-push-on-you | decision | If they push on your chest or hips | elbow-line | An arm extends toward you. |
+cross-wrist | technique | Take a cross-wrist grip and pull the arm across | if-push-on-you | Grip the wrist with your opposite hand and drag it across their chest. The elbow rises on its own and their shoulders turn onto one side. |
+if-elbows-in | decision | If they hold the elbows tight | elbow-line | Hands at the collar, elbows on the ribs. |
+underhook-ratchet | technique | Underhook the arm and ratchet it up | if-elbows-in | Slide an arm under their elbow, forward or reversed, and gain height a little at a time. Each time they move you take more and give none back. |
+if-wrap-you | decision | If they wrap an arm around your waist or leg | elbow-line | To hold you down they reach around you, and the arm is already extended. |
+arm-wrap | technique | Overwrap the hugging arm | if-wrap-you | Clamp over it above the elbow so that it cannot be withdrawn, and climb your knee up beside the head. |
+shoulder-wedge | position | High mount with a knee wedged behind the shoulder | cross-wrist, underhook-ratchet, arm-wrap | They are turned onto one shoulder. Your knee behind it stops them turning back flat, and your other leg is ready to cross the face. | see: s-mount, mount-high
+spin-from-mount | technique | Step the cross-face leg over the head and sit back | shoulder-wedge | Lean your weight forward on their chest, bring the leg around the head so it presses the face away, and sit down close behind the shoulder with the arm hugged. | see: armbar-mount
+far-arm-spin | technique | Spin around the far arm | elbow-line, side-start | When the far arm frames, hug it, step over the head and turn all the way round the arm to sit on the far side. | see: far-side-armbar
+near-arm-step | technique | Cross-step over the near arm | elbow-line, side-start | Lift the near arm with an overwrap or underhook, step your far leg across their body and over the head, and sit back at the near shoulder. | see: near-side-armbar
+quarter-juji | position | Quarter juji: one leg over, arm hugged | far-arm-spin, near-arm-step | You have the arm and one leg across them but are not yet seated square behind the shoulder. It is a safe stopping point from which to complete the position. |
+
+@stage back | Entering from behind
+turtle-start | start | You are behind a turtled opponent | | They are on elbows and knees and you are chest to back above them. | see: turtle-top
+rear-mount-start | start | You have rear mount | | Hooks and seat belt are in and they fight your strangle hand. | see: back-control
+hook-arm-turtle | technique | Hook the near arm and step over the head | phases-in-order, turtle-start | Thread an arm under their near elbow, put your shin across the back of the neck and the other leg under the body. |
+roll-into-juji | technique | Roll them over into juji | hook-arm-turtle | Drop to your shoulder beside them and pull the far leg or hip through, so that they turn over the top and land on their back with you already sitting at the shoulder. |
+if-refuse-roll | decision | If they base out and refuse to roll | hook-arm-turtle | They flatten or post wide so that you cannot turn them over. |
+back-to-juji | technique | Swing out to the side from rear mount | phases-in-order, rear-mount-start | Keep the arm they use to defend, take your top leg over the head and turn your hips out until you are across them. | see: back-armbar, rnc-to-armbar
+
+@stage control | Control and orientation
+juji-position | position | Juji position: you sit at the shoulder | armbar-sweep, standing-juji, spin-from-mount, quarter-juji, roll-into-juji, back-to-juji | They are on their back with locked hands. You sit tight behind the shoulder with both legs across them and the arm hugged to your chest. | see: armbar
+if-sit-up | decision | If they try to sit up | juji-position | They bridge and rock forward to come up on top of you. |
+heavy-legs | technique | Curl the legs down and catch their near leg | if-sit-up | Pull your heels toward you so the head and chest are pressed down, prop on an elbow and hook their near leg with your free arm. They can neither sit up nor turn. | back: juji-position
+if-turn-in | decision | If they turn in and come to their knees | juji-position | They roll toward you, get on top and begin to stack. |
+follow-under | technique | Turn with them and stay across the arm | if-turn-in, bottom-juji | The position can be finished from any direction. Rotate so that you stay at right angles to the arm, with your hips against the shoulder, wherever they move. |
+if-turn-out | decision | If they turn the thumb down and spin away | juji-position | The hitchhiker escape: they rotate the arm and run their feet around toward your head. | see: armbar-hitchhiker
+follow-belly-down | technique | Follow them face down | if-turn-out, if-turn-away-bottom, if-refuse-roll | Keep your legs closed around the shoulder and turn belly-down with them, your hips above the elbow. |
+choose-legs | technique | Choose the leg configuration | juji-position, follow-under | Crossed ankles squeeze the shoulder hardest. Uncrossed legs press the head and the chest down separately. Pick by the escape they are trying: turning, or sitting up. |
+
+@stage separation | Separating the hands
+if-lock-hands | decision | If they lock their hands together | choose-legs | A palm-to-palm grip, a grip on their own wrist or biceps, or a hand on your leg. | see: armbar-def-grip
+deepen-grip | technique | Move your grip step by step to the strongest hold | if-lock-hands | Progress from holding the wrist to threading your arm through the crook of their elbow and locking it to your own body, so you pull with your back and not with your hands. |
+cross-chest | technique | Turn across their chest to lever the grip open | deepen-grip | Lean toward their far shoulder or their hips, so that you pull at an angle to the grip where it is weakest, and add a foot on the far biceps if needed. | see: armbar-grip-breaks
+if-grip-holds | decision | If the grip still holds | cross-chest | They have a deep lock and you are spending strength on it. |
+switch-triangle | finish | Switch to a triangle | if-grip-holds | Slide the leg that crosses the face under the far arm and lock around the head and the near arm. Their joined hands have put them in the triangle. | see: armbar-to-triangle
+if-legs-near | decision | If they bring their legs up to push you off | if-grip-holds, follow-under | Their knees or feet come over to kick your head or pry your legs away, and a leg is within reach. |
+leg-attack | finish | Attack the near leg | if-legs-near | Hug the leg that came to you and extend the knee across your hips, or drop into an entanglement. Defending the leg usually frees the arm. | see: kneebar
+
+@stage breaking | Breaking
+arm-free | position | The arm is free and straight | cross-chest, choose-legs | Their hands are apart and the wrist is on your chest with the thumb pointing up. |
+if-elbow-slipping | decision | If the elbow starts to slide past your hips | arm-free | They pull down hard and your hips are too far from the shoulder. | see: armbar-elbow-to-mat
+hips-in | technique | Scoot your hips back in under the elbow | if-elbow-slipping | Pinch the knees, pull yourself to them with your heels and slide closer until the elbow is above your hips again. | back: arm-free
+juji-break | finish | Juji gatame | arm-free | Knees pinched, heels pulling down, wrist held to your chest: lift the hips against the elbow. Legs, hips and hands each push a different way. | see: armbar
+belly-down-break | finish | Belly-down juji gatame | follow-belly-down | Face down with their arm under your body, arch your back and drive the hips into the elbow. They have nowhere to turn. | see: armbar-belly-down
+standing-break | finish | Juji against a standing or stacking opponent | standing-juji, scoop-leg | With the leg scooped they cannot pull away. Lift your hips into the elbow while your legs clamp the shoulder, from underneath. |

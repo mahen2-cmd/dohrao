@@ -1,0 +1,91 @@
+@course Systematically Attacking From Closed Guard
+@teacher ryan
+@series sa-guard
+@attire nogi
+@year 2019
+@volumes 8
+@url https://bjjfanatics.com/products/systemizing-closed-guard-by-gordon-ryan
+@basis outline
+@summary A closed guard built on chains instead of single moves: pull the opponent forward with the knees, take whichever control they give (an arm across for the side scissor, a top lock, a pinch headlock or a clamp), and let each defence lead into the next sweep, back take, arm lock, triangle or leg entry, with separate answers for when they stand.
+
+@stage posture | Breaking posture
+kneeling | start | They kneel in your closed guard | | Your legs are locked around a kneeling opponent who wants to posture up and open the guard. | see: closed-guard
+weight-forward | concept | Bring their weight forward before you attack | kneeling | An upright opponent with free hands can defend everything. Each attack here starts by bringing the head and hands in front of the hips, then taking a grip that keeps them there. | see: cg-posture-break
+knee-pull | technique | Pull them forward with your knees | weight-forward | As they settle, draw your knees sharply to your chest so their hips come over their knees and their hands have to catch the mat or your body. | see: cg-posture-break
+if-hands-on-mat | decision | If they catch themselves with a hand on the mat | knee-pull | The pull lands them forward with one or both hands posted beside you. |
+arm-drag | technique | Drag an arm across your centre line | if-hands-on-mat | Hold the wrist and the back of the elbow, pull the arm past your chest and turn onto your hip behind their shoulder. | see: cg-arm-drag-back
+knee-pull-kimura | technique | Sit up into a kimura on the posted arm | if-hands-on-mat | Open the guard, sit up over the posted shoulder and figure-four the wrist. If they pull back upright, follow them with a hip bump. | see: kimura-closed-guard, hip-bump-sweep
+if-head-stays-low | decision | If they keep their head down on your chest | knee-pull | They stay broken down with the head low and try to hold on to your body. |
+if-arm-on-chest | decision | If they push back up with a hand on your body | knee-pull | They brace a hand on your chest or armpit to climb back to posture, which leaves that arm inside your reach. |
+if-stay-upright | decision | If they keep straight arms and stay upright | kneeling, knee-pull | They lock their elbows with hands on your hips or stomach and refuse to come forward. |
+
+@stage side-scissor | Side scissor
+side-scissor | position | Side scissor | arm-drag | You are on your hip beside them with their arm trapped across your body, your legs scissored around their waist and your chest behind their shoulder. They cannot face you without giving something up. | see: cg-angle
+side-scissor-back | technique | Climb from the side scissor to the back | side-scissor | Reach over the back for the far lat, hip out from under and bring your bottom leg through as a hook while your top leg rides over their hips. | see: cg-arm-drag-back
+if-turn-to-face | decision | If they turn back in to face you | side-scissor | They pull the shoulder back and try to square up again, lifting the trapped arm as they come. |
+side-scissor-juji | finish | Juji gatame from the side scissor | if-turn-to-face | As they turn in, swing your top leg over the head with the arm still across you and extend it at the elbow. | see: armbar-closed-guard
+if-hide-arm-low | decision | If they stay low and hide the dragged arm | side-scissor | They keep the head down and elbow tight so you can neither climb to the back nor extend the arm. |
+rear-triangle | finish | Rear triangle from behind the shoulder | if-hide-arm-low | Pass your top leg over their shoulder and under the chin from behind, lock it behind your other knee and strangle with the arm trapped inside. | see: rear-triangle
+if-drive-in | decision | If they drive their weight back into you | side-scissor | They push forward to flatten you onto your back and take away the angle. |
+pendulum | technique | Pendulum sweep | if-drive-in | Underhook their leg, swing your free leg wide like a pendulum and use their forward drive to roll them over the trapped arm side. | see: flower-sweep
+if-post-on-sweep | decision | If they post to stop the pendulum | pendulum | They step a leg out or post a hand so the roll stalls halfway. |
+pendulum-triangle | technique | Bring the swinging leg over into a front triangle | if-post-on-sweep | The post opens space at the neck: bring the swinging leg across the back of the neck and lock your legs with one arm in. | see: triangle-closed-guard
+wrong-way-triangle | technique | Lock a wrong-way triangle on the far side | if-post-on-sweep | If the near arm is hidden, lock the triangle on the opposite side to usual, with the choking leg coming from the far shoulder, and finish from that angle. |
+flower-switch | technique | Switch to the flower sweep on the other leg | if-post-on-sweep | Change your underhook to the posted leg and kick through the other way so the post itself becomes the lever. | see: flower-sweep
+triangle | position | Triangle locked from guard | pendulum-triangle, wrong-way-triangle | Your legs are locked around the head and one arm. Cut the angle and control the head before squeezing. | see: triangle
+if-pull-out | decision | If they posture and pull the head out | triangle | They stand tall or yank backwards so your legs slide off the neck. |
+triangle-to-legs | technique | Drop under them into the legs | if-pull-out | As they pull away, keep a leg between theirs, underhook a leg and slide your hips under into an ashi garami. If they drop back down to defend, throw the triangle again. | see: closed-guard-to-ashi; back: triangle
+if-pull-arm-back | decision | If they rip the dragged arm back out | arm-drag | Before you settle the side scissor they pull the elbow back to their ribs. |
+opposite-pendulum | technique | Misdirect to a pendulum on the other side | if-pull-arm-back | Their pull back loads the opposite side: underhook that leg and pendulum them the way they are already moving. | see: flower-sweep
+lat-juji | technique | Throw a leg over the back for a lat juji | if-pull-arm-back, side-scissor | Keep the wrist, bring your leg over their upper back rather than the face and extend the arm from beside and behind them. |
+drag-knee-lever | technique | Knee lever from the arm drag | if-pull-arm-back | Open your legs, block their near knee with your foot or shin and tip them over it with the drag grip so they fall to the side they cannot post on. |
+
+@stage top-lock | Top lock and arm bar
+wrist-control | technique | Take two-on-one wrist control | if-stay-upright | Hold one wrist with both hands or a cross grip and move it off your body so that arm can no longer hold their posture. | see: cg-two-on-one, wrist-control
+top-lock | position | Top lock | wrist-control | Your legs are locked high over one shoulder and under the other armpit with their arm trapped across your chest, so the shoulder cannot be pulled back. | see: cg-top-lock, cg-high-guard
+top-lock-armbar | finish | Arm bar from the top lock | top-lock | Turn perpendicular, bring the leg over the face, pinch the knees and lift the hips with the thumb pointing up. | see: armbar-closed-guard, top-lock-dilemma
+if-stack | decision | If they stack you | top-lock | They drive forward and stand over you to fold your hips over your head. |
+answer-stack | technique | Turn out from under the stack | if-stack | Underhook their near leg and spin your head towards it so their weight falls beside you, not on you, and the arm stays extended. | back: top-lock
+stack-to-legs | technique | Let the stack pass over and take a leg | if-stack | If the stack is too far gone, release the arm, slide your hips under their standing legs and lock an entanglement. | see: closed-guard-to-ashi
+if-pull-elbow-out | decision | If they pull the elbow back out | top-lock | They drop the elbow and drag the arm towards their hip before you can turn. |
+figure-four-top-lock | technique | Lock a figure-four top lock | if-pull-elbow-out | Lock your legs in a figure four over the shoulder so the lock tightens as they pull, then walk the arm back across. | back: top-lock
+if-step-leg-up | decision | If they step a leg up to resist | top-lock, wrist-control | They post a foot on the mat beside your hip to build base against the arm bar. |
+step-up-flower | technique | Underhook the raised leg and flower sweep | if-step-leg-up | Scoop the raised leg, kick your far leg through and roll them, keeping the arm so you land with the arm bar or mount. | see: flower-sweep, flower-sweep-to-armbar
+if-defend-flower | decision | If they drop their chest on you to stop the sweep | step-up-flower, flower-switch | They sprawl their weight back down with the head beside yours. |
+kata-gatame-counter | technique | Catch head and arm in a kata gatame grip | if-defend-flower | Their head and trapped arm are now together: lock your arms around both and use that hold to turn them or to climb out towards the back. | see: arm-triangle
+
+@stage headlock-clamp | Pinch headlock and clamp
+pinch-headlock | position | Pinch headlock | if-head-stays-low | One arm is wrapped over the back of their head, pinching it against your shoulder, while the other controls an arm or underhook. Their posture is gone. |
+if-turn-away-headlock | decision | If they turn their shoulder away to free the head | pinch-headlock | They pull the head out sideways, showing you the back of one shoulder. |
+headlock-back | technique | Follow the turn to the back | if-turn-away-headlock, kata-gatame-counter | Let the head go, keep the shoulder and climb behind as in the arm drag. | see: cg-arm-drag-back
+if-base-wide-headlock | decision | If they widen their base and stay heavy | pinch-headlock | They spread the knees or step a foot up and sit their weight on you. |
+headlock-sweeps | technique | Sweep with the headlock: flower, sumi gaeshi, knee lever | if-base-wide-headlock | Flower sweep the stepped leg; if they block it, put a hook in and lift them overhead (sumi gaeshi); if they stay on the knees, lever the near knee. | see: flower-sweep, elevator-sweep-cg
+clamp | position | Clamp | pinch-headlock, if-arm-on-chest | Your leg is high across their back and their arm is trapped between your chest and thigh with an overhook, so the elbow and shoulder are isolated. | see: cg-overhook
+ude-gatame | technique | Straight arm lock on the shoulder (ude gatame) | clamp | With the wrist on your shoulder, cup above the elbow with both hands and rotate it down while your knees pinch. | see: straight-armlock-guard, straight-armlock-shoulder
+if-turn-elbow-out | decision | If they rotate or bend the arm out | ude-gatame | They turn the thumb down or bend the elbow so the straight lock slips. |
+ude-follow-ups | technique | Follow the arm to an arm bar or the back | if-turn-elbow-out | A bent arm pulled back gives the leg over the head for an arm bar; an arm that slips through across you gives the back. | see: armbar-closed-guard
+clamp-attacks | technique | Attack kimura, omoplata, triangle and te gatame | clamp | Elbow bent and wrist low gives the kimura; hips turned gives the omoplata; free arm pulled back gives the triangle; hand stuck on your chest gives the wrist lock. | see: kimura-closed-guard, omoplata-closed-guard, wrist-lock-guard
+if-roll-omoplata | decision | If they roll or posture out of the omoplata | clamp-attacks | They somersault forward or stand tall to free the shoulder. |
+omoplata-to-legs | technique | Keep the near leg and enter the legs | if-roll-omoplata | As they come out, their near leg is next to your hips: hug it and lock an ashi garami. | see: omoplata-def-roll
+reverse-figure-four | technique | Reverse figure-four grip on the arm | if-arm-on-chest | Thread your arm over theirs and grip your own wrist so the elbow is locked to your chest, then either raise your leg into the clamp or push the elbow across. | back: clamp, side-scissor
+
+@stage standing | When they stand
+standing | start | They stand up in your closed guard | | They get both feet under them to break the guard open from standing. |
+if-arm-left-behind | decision | If they stand with an arm still controlled | standing, top-lock | You already hold a wrist or top lock when they rise. |
+standing-armbar | technique | Hang the top lock and arm bar them standing | if-arm-left-behind | Keep your hips high on their shoulder, figure-four the legs if the arm starts to slip and turn for the arm bar as they carry your weight. | back: top-lock-armbar
+if-vertical-posture | decision | If they stand tall with hips forward | standing | They stand fully upright so your hips hang off them. |
+handstand-sweep | technique | Handstand sweep | if-vertical-posture | Hug one ankle, post your other hand on the mat by your head and drive your hips into their knee to topple them backwards. | see: muscle-sweep
+if-catch-balance | decision | If they catch their balance on the handstand sweep | handstand-sweep | They bend forward and post hands or step back to stay up. |
+handstand-follow | technique | Throw the triangle or arm bar on the posting arms | if-catch-balance | Bending forward to save the sweep brings head and arms back down to you. | back: triangle, top-lock
+if-step-back-low | decision | If they lean back with feet square | standing | Both feet are level and their weight is on the heels as they pull at your legs. |
+double-ankle | technique | Double ankle sweep | if-step-back-low | Open the guard, grab both ankles and push your hips or knees into theirs so they sit down, then come up after them. | see: double-ankle-sweep
+if-opening-wins | decision | If they are about to break the guard open | standing | Their hands or knee are prying your ankles apart and the lock will not hold. |
+knee-insertion | technique | Insert a knee before they pass | if-opening-wins | Open on your own terms and bring a knee across their hip as a shield, so you arrive in an open guard with a frame instead of being passed. | see: open-guard
+standing-to-legs | technique | Slide under into the legs when a sweep stalls | if-catch-balance, double-ankle, knee-insertion | A standing opponent who keeps balance has both legs over your hips: pummel a leg inside and lock single-leg X or ashi garami. | see: closed-guard-to-ashi, supine-to-slx
+
+@stage ends | Where the lines end
+back-control | finish | Back control | side-scissor-back, headlock-back, ude-follow-ups, lat-juji | You are behind them with hooks or a body triangle and a seat belt. | see: back-control
+swept-on-top | finish | Sweep to mount or top position | pendulum, opposite-pendulum, flower-switch, drag-knee-lever, step-up-flower, headlock-sweeps, handstand-sweep, double-ankle, knee-pull-kimura, answer-stack | They are on their back and you come up on top, often still holding the arm. | see: mount
+triangle-finish | finish | Triangle strangle | triangle, clamp-attacks | The legs are locked with the angle cut and the head pulled down. | see: triangle-finish
+arm-lock-finish | finish | Arm lock from the clamp | ude-gatame, ude-follow-ups, clamp-attacks, lat-juji | The isolated arm is broken straight (ude gatame, juji) or bent (kimura, omoplata, wrist lock). | see: kimura
+leg-entanglement | finish | Leg entanglement under a standing opponent | triangle-to-legs, stack-to-legs, omoplata-to-legs, standing-to-legs | You are under their hips in ashi garami with a leg isolated, ready to sweep or attack the leg. | see: ashi-garami

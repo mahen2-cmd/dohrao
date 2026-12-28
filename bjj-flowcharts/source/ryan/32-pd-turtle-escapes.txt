@@ -1,0 +1,89 @@
+@course The Pillars of Defense: Turtle & Front Headlock Escapes
+@teacher ryan
+@series defense
+@attire nogi
+@year 2021
+@volumes 8
+@url https://bjjfanatics.com/products/the-foundation-of-defense-turtle-front-headlock-escapes-by-gordon-ryan
+@basis outline
+@summary Getting out from under a front headlock and out of turtle, treated as jiu-jitsu problems and not wrestling ones. You first make the neck and arms safe, then answer what the top player does: face them when they circle, clear the head, shoulder roll back to guard, stand up head first or build to a four point, and deal with a hook or a crucifix before it becomes back control.
+
+@stage headlock | Front headlock: staying safe
+know-when | concept | Know the move, then know when to use it | | Each escape has a technical side, how it is done, and a tactical side, when the top player's weight, grips and position allow it. The same roll or stand-up that frees you in one case gives up your back in another. |
+front-headlock | start | They hold a front headlock over you | | You are on your knees and they are in front with an arm around your head, with or without one of your arms inside, and their hands locked or unlocked. | see: fhl-def
+chest-lock | start | They hold a front chest lock | | From in front they reach over your back and lock around your chest under the arms, or hold both triceps, so your head is free but your shoulders are tied to them. |
+safe-hands | technique | Put your hands where they stop the strangle | front-headlock | Take the wrist of the arm around your neck, keep your elbows tight to your knees and your head up into their chest. With locked hands the strangles are one step away, so your hands go to the lock before anything else. | see: fhl-def
+if-guillotine | decision | If they sit back for a guillotine or seated arm triangle | safe-hands | They drop to a hip or to guard to finish around the neck alone, or around the neck and one arm. |
+defend-guillotine | technique | Control the strangle hand and come up on the far side | if-guillotine | Keep two hands on the choking wrist, do not let them close their legs around you, and walk your body to the side away from the strangle arm with your shoulder driving into their neck. | see: guillotine-def
+if-anaconda | decision | If they thread the arm for an anaconda | safe-hands | The strangle arm goes under your neck and out through your armpit and they start to roll you. |
+defend-anaconda | technique | Stop the lock and keep your base | if-anaconda | Pull the trapped elbow back to your ribs, hold the wrist that is threading and widen your base, so the hands cannot join and the roll does not start. | see: anaconda-def
+if-darce | decision | If they thread the arm for a D'Arce | safe-hands | The arm goes under your armpit and across your neck from the side. |
+defend-darce | technique | Block the hand at your neck and turn in | if-darce | Take your trapped arm back down to your hip, grab your own thigh or their threading hand, and turn your chest towards them so the lock stays shallow. | see: darce-def
+headlock-safe | position | Neck safe under the front headlock | safe-hands, defend-guillotine, defend-anaconda, defend-darce | They still hold your head, but no strangle is close. Now you wait for their next move or clear the head yourself. |
+
+@stage behind | When they go behind
+if-circle-free | decision | If they circle behind without blocking you | headlock-safe | They run around towards your back with nothing wedged against your knees or arms. |
+follow-the-circle | technique | Turn with them and stay face to face | if-circle-free | Pivot on your knees in the same direction and at the same speed, so they never reach an angle on your back. | back: headlock-safe
+reach-the-legs | technique | Take a leg as they circle | if-circle-free | Their legs come within reach as they move. Hook an arm around the near knee and come up with your head on the inside. | see: fhl-def-single
+sit-to-guard | technique | Sit through to guard | if-circle-free, chest-lock | Throw a leg through and sit to your hip facing them, with your knees between you before they arrive. | see: failed-shot-to-guard
+roll-under-circle | technique | Shoulder roll under them | if-circle-free | Roll over the shoulder nearest to them and bring your legs around in front as they pass. | see: turtle-granby
+if-knee-block | decision | If they block your knee before they circle | headlock-safe | A hand or a shin is wedged against your near knee (a straight block) or your far knee (a cross block), so you cannot turn with them. |
+beat-knee-block | technique | Free the blocked knee or go the open way | if-knee-block | Step the blocked knee back out of reach and turn, or use the direction the block leaves open: sit through or roll to that side. | back: headlock-safe
+if-arm-drag | decision | If they drag your arm or throw you by | headlock-safe | They pull an arm across, or fake one direction and throw your head and arm past them the other way, to get behind in one step. |
+square-up | technique | Pull the elbow back and square your hips | if-arm-drag | Bring the dragged elbow back to your ribs, keep your hips under you instead of chasing the fake, and turn your chest to them. If you are late, sit to guard. | back: headlock-safe
+single-leg-up | finish | Up on a single leg | reach-the-legs | You are out from under the headlock, on your knees or feet with one of their legs in your arms. | see: single-leg
+
+@stage clear | Clearing the head
+clear-two-on-one | technique | Peel the neck hand two-on-one | headlock-safe | Take the hand under your chin with both of yours, push it down and away and slide your head out on that side. |
+clear-elbow-post | technique | Post on their elbow and pull your head out | headlock-safe | Push the elbow of the arm around your head up and across, and back your head out underneath it. |
+sit-to-half | technique | Sit to half guard under the headlock | headlock-safe | Sit to a hip and catch one of their legs between yours, with your shoulder against their chest so the neck stays safe. |
+if-anaconda-arm-across | decision | If their anaconda arm is left across your chest | defend-anaconda | The strangle is stopped but their arm is still threaded through. |
+drag-the-anaconda-arm | technique | Arm drag out of the anaconda attempt | if-anaconda-arm-across | Hold the threaded arm above the elbow, pull it across you and move your hips out to the side behind it. | see: arm-drag-standing
+if-they-overcommit | decision | If they lean their weight over one arm | headlock-safe | They drive in with an overhook or a tight grip on one side and their weight follows it. |
+ude-gaeshi | technique | Roll them with ude gaeshi | if-they-overcommit | Clamp the arm that is over yours, tuck that shoulder and roll under them towards the trapped side, so they are carried over and you follow. |
+peek-out | technique | Peek out of the chest lock | chest-lock | Lift one of their elbows, turn your head out to that side and look up, then swing your hips around behind them. | see: fhl-def-peek-out
+if-block-peek | decision | If they stop the peek out on that side | peek-out | They lower the elbow or step to that side to shut the door. |
+fake-and-peek | technique | Fake one side and peek out the other | if-block-peek | Start the peek out again so they shift to stop it, then go out the opposite side, or sit through to half guard on that side if they follow. From a four point the same exit works with your knees off the mat. |
+behind-them | finish | Out the side and behind them | peek-out, fake-and-peek, drag-the-anaconda-arm | Your head is out and you are at their side or back with your chest on them. |
+head-free | finish | Head free, facing them | clear-two-on-one, clear-elbow-post | The front headlock is gone and you are on your knees or seated in front of them, ready to hand fight. |
+on-top-after-roll | finish | On top after the roll | ude-gaeshi | They land on their back and you come up over them. |
+half-under-headlock | finish | Half guard with the neck safe | sit-to-half, fake-and-peek | You hold a leg between yours and you are on your side, a guard and no longer a turtle. | see: half-guard
+
+@stage turtle | Turtle: shoulder rolls
+turtle-start | start | You are in turtle with them at your side or back | | You are on elbows and knees and they are behind or beside you, looking for hooks, a grip around your body or your arms. | see: turtle
+closed-turtle | position | A closed turtle | turtle-start, know-when | Elbows inside your knees, hands by your neck and jaw, feet and knees placed so no hook fits. An open turtle leaves gaps between elbow and knee, which is where hooks and arms come in. | see: turtle-crucifix-def
+move-their-weight | technique | Shift their weight before you move | closed-turtle | Bump or lean one way, or start a move you do not mean, so their weight goes there and the direction you want is lighter. | see: kuzushi
+if-locked-around-body | decision | If their hands are locked around your body | closed-turtle | A closed grip around your waist or chest means they travel with you wherever you roll, so rolling comes second. |
+two-on-one-face | technique | Break the lock two-on-one and face them | if-locked-around-body | Take the top hand of the lock with both of yours, strip it, and turn in to sit facing them before they lock again. | see: turtle-sit-out
+if-claw | decision | If they hold you with a claw over the shoulder | closed-turtle | One hooked hand reaches over your shoulder or under your arm without locking to the other. |
+use-the-claw | technique | Trap the clawing arm and go on the attack | if-claw | Clamp your arm over theirs so it cannot be taken back, then roll to that side so they are pulled under or past you. |
+if-loose-near-side | decision | If they sit loosely at your side | move-their-weight | They are beside you without a locked grip and their weight is back, away from your shoulders. |
+near-shoulder-roll | technique | Shoulder roll to the near side | if-loose-near-side | Roll over the shoulder nearest to them, across the upper back, and bring your legs between you. Unlike a granby you roll from your knees and do not need to invert high. | see: turtle-granby
+if-they-step-into-roll | decision | If they step in as you roll | near-shoulder-roll | A careless opponent leaves a leg or their head and arm inside your legs as you come around. |
+roll-to-triangle | finish | Roll into a triangle | if-they-step-into-roll | Your legs come around their head and one arm as you finish the roll. Lock the triangle from your back. | see: triangle
+roll-to-legs | finish | Roll into the legs | if-they-step-into-roll | You finish the roll with their leg between yours. Close an ashi garami before they pull it out. | see: leg-entry-from-turtle
+if-they-follow-roll | decision | If they follow the roll | near-shoulder-roll | They move with you and arrive on top of your legs as you land. |
+frames-after-roll | technique | Land with frames and knees in front | if-they-follow-roll | Finish the roll on your side with a knee and a forearm already between you, and recover guard from there or sit to half guard. |
+if-weight-over-far-side | decision | If they lean across to your far side | move-their-weight | Their chest is over your back and their weight is past your centre line. |
+far-shoulder-roll | technique | Shoulder roll to the far side | if-weight-over-far-side | Roll away from them over the far shoulder so their own weight carries them over the top with you, and keep turning as you land. |
+guard-from-turtle | finish | Guard recovered from turtle | frames-after-roll, far-shoulder-roll, two-on-one-face, use-the-claw, sit-to-guard, roll-under-circle | You are facing them with your legs between you. | see: open-guard
+
+@stage standups | Standing up and the four point
+if-head-free-weight-back | decision | If your head is free and their weight is behind you | closed-turtle | They hold your hips from behind with no hook and no control of your head. If they do hold the head or have a hook in, this is the wrong time to stand. |
+head-first-standup | technique | Stand up head first | if-head-free-weight-back | Lift the head and chest first. From a tripod your feet are already under you; from a referee position you step up a leg, the inside one next to them or the outside one, chosen by where their weight is. | see: turtle-standup
+if-they-hang-on | decision | If they hang on to your back as you rise | head-first-standup | You are half up and they still hold your waist. |
+four-point | technique | Build to a four point | if-they-hang-on, headlock-safe, closed-turtle | Hands and feet on the mat, knees off and hips high. Their weight slides towards your head and no hook can stay in. Do not use it while your neck is exposed to a strangle. |
+if-back-head-and-arm | decision | If they hold your head and arm from behind | four-point | They keep an arm over your shoulder and one under the other arm while you are on four points. |
+tip-them-forward | technique | Raise the hips and tip them over your shoulder | if-back-head-and-arm | Keep the hips high and lower the shoulder on the overhook side, so they slide forward and off. |
+on-your-feet | finish | On your feet and facing them | head-first-standup, four-point, tip-them-forward | Stand, strip the hands from your waist and turn to face them. | see: standing-back-def
+
+@stage hooks | One hook in, and the crucifix
+if-one-hook | decision | If they get one hook in | closed-turtle | One foot is inside your thigh and they reach for a grip on the opposite shoulder. |
+diagonal-control | concept | A hook only counts with the opposite shoulder | if-one-hook | A hook on one side and an upper body grip on the other side form a diagonal across your back, and that is what turns turtle into back control. Break either end of it. |
+fall-to-hip | technique | Fall to a hip so the diagonal cannot form | diagonal-control | Drop onto one hip before the upper grip arrives, so the hook and their chest end up on the same side, then turn in over the hooked leg. |
+four-point-out | technique | Four point out when they ride high | diagonal-control | If they are high on your back with a shallow hook, go to hands and feet and let them slide over. If they are low with a deep hook and a grip, do not, because the lift gives them the second hook. |
+hook-beaten | finish | Hook cleared, facing them | fall-to-hip, four-point-out | You have turned in on top of the hooked leg or shaken them off over your head. |
+if-front-leg-traps-arm | decision | If they trap your arm with their front leg | closed-turtle | From the side they step a leg over your near arm to start a crucifix. |
+pull-arm-back | technique | Pull the elbow back to your hip | if-front-leg-traps-arm | Before their legs cross around the arm, drive the elbow back and down to your own hip and close the turtle again. | back: closed-turtle
+if-crucifix-locked | decision | If the crucifix is locked | if-front-leg-traps-arm | Their legs hold one arm, their arms hold the other, and they pull you onto your back. |
+escape-crucifix | technique | Far shoulder roll or walk the arm out | if-crucifix-locked | Roll over the far shoulder before they settle, or keep your chin down, turn the trapped arm thumb down and walk your hips towards their legs until the elbow slides out. | see: forward-roll; back: closed-turtle

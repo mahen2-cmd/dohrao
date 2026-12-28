@@ -1,0 +1,99 @@
+@course Systematically Attacking the Scrimmage: Securing The Score
+@teacher ryan
+@series sa-scrimmage
+@attire nogi
+@year 2025
+@volumes 10
+@url https://bjjfanatics.com/products/systematically-attacking-the-scrimmage-securing-the-score-by-gordon-ryan
+@basis outline
+@summary What to do in the seconds after a takedown so that it counts: read how they fall and whether you land inside or outside the legs, control the leg they would heist on and the far side of the body, answer a turn toward you with wrist, claw, cross-face or a single, a turn away with a tight waist, and settle in half guard, a pin or on the back instead of letting them stand up.
+
+@stage theory | What a score needs
+control-makes-the-score | concept | The takedown counts once you control them | | Under submission grappling rules, putting someone on the mat is not enough: they may stand, scramble or pull you into a guard. Points come from holding them down in a position that stops them getting up. | see: scoring
+down-first-or-follow | concept | Put them down first or follow them down | | Either they hit the mat while you are still up, and you choose where to arrive, or you fall attached to them and must sort out the legs as you land. Big lifting throws and low drags differ in how much time that gives you. |
+read-the-fall | concept | Read how they land: seat, knee or hip | | On the seat they face you with both hands free. On a knee they are halfway to standing. On a hip they are side-on and can only come up one way. Each landing has known reactions, so decide your answer before they move. |
+block-the-heist | technique | Find the heisting leg and the support leg | read-the-fall | To come up they post on one hand and swing the top leg back under them. Pin or hold that leg, or take the far hip, and the heist has nothing to turn on. | see: hip-heist
+
+@stage loose | Takedowns with little connection
+loose-takedown | start | They fall from a sweep, snap or pick | | A foot sweep, ankle pick or snap put them down, but you are hardly holding them and they are already moving. |
+if-you-face-their-feet | decision | If you end up in front of their legs | loose-takedown, down-first-or-follow | Their feet are between you and their hips and coming to your hips. |
+ankles-off-hips | technique | Hold the ankles and keep the feet off your hips | if-you-face-their-feet | Grip both ankles, point the feet away from you and step round to one side before they can build a guard. | see: passing-grips
+beside-the-hips | position | You are beside their hips, outside the legs | loose-takedown, ankles-off-hips, block-the-heist, control-makes-the-score | You are past the feet but nothing is pinned yet. Hold both sides of the body: something on the near side and something on the far side. |
+far-wrist-and-near-leg | technique | Take the far wrist and pin the heisting leg | beside-the-hips | Reach across for the far wrist so they cannot post or turn in, and use your knee or hand on the leg they would heist with or on the far hip. | see: wrist-control
+if-loose-turn-toward | decision | If they turn toward you to come up | far-wrist-and-near-leg | They post and try to face you or reach your legs. |
+wrist-and-claw | technique | Keep the far wrist and claw the far shoulder | if-loose-turn-toward | Pull the far wrist across their body and hook your other hand over the far shoulder from behind, so that turning in only tightens your hold. |
+single-on-the-heist | technique | Take the leg they heist with as a single | if-loose-turn-toward | When they do get to a knee, pick up the leg that swings under and finish the single from there. | see: single-leg
+if-loose-sit-and-shoot | decision | If they sit up and reach for your legs | beside-the-hips | They come forward at your knees before you have a grip. |
+sprawl-to-front-headlock | technique | Sprawl and take the front headlock | if-loose-sit-and-shoot | Hips back, chest on the shoulders, chin strap the head. | see: sprawl, snap-to-front-headlock
+if-loose-turn-away | decision | If they turn away to their knees | far-wrist-and-near-leg, beside-the-hips | They roll to their stomach or knees to stand up facing away. |
+tight-waist-follow | technique | Tight waist and control the near hip | if-loose-turn-away | Wrap the waist deep, block the near hip with your thigh and stay chest to back as they come to hands and knees. Add the far wrist or a leg ride when it is there. | see: turtle-top
+ride-far-hip-to-half | technique | Ride the far hip and give them half guard | far-wrist-and-near-leg, wrist-and-claw | Sit your weight over the far hip and let them catch one leg. Top half guard with their shoulders down is a controlled position they cannot stand from. | see: half-guard-top
+if-half-turn-in | decision | If they turn in from half guard for an underhook | ride-far-hip-to-half | They get to their side and start to come up under you. |
+knee-slide-to-back | technique | Slide the knee through and follow to the back | if-half-turn-in | Free the knee across their hip and, as they turn to their knees, stay on the back. | see: hg-pass-knee-slide
+
+@stage legs | Landing from singles and doubles
+single-finish | start | You are finishing a single leg | | Head inside or outside, high or low, you have the leg and they are about to go down. | see: single-leg-finishes
+put-them-down-first | technique | Run the pipe or take the leg to a hip | single-finish, down-first-or-follow | Run the pipe so they land while you are still on your feet, or carry the leg to your inside or outside hip and put them down where you can step straight in. | see: single-leg-finishes
+if-land-on-seat | decision | If they land on their seat | put-them-down-first, read-the-fall | They sit facing you and you still hold the leg. |
+lift-leg-and-walk-in | technique | Lift the leg and walk into them | if-land-on-seat | Keep the ankle high so the shoulders go back, step over or past the held leg and bring your chest down before letting go. |
+if-land-on-knee | decision | If they land on a knee | put-them-down-first, read-the-fall | The held leg is down on the knee and the other foot is posted. |
+drive-across-or-behind | technique | Drive the hip down or go behind | if-land-on-knee | Drive across their knee line to tip them onto the hip, or let the leg go and circle behind. |
+if-land-on-hip | decision | If they land on a hip | put-them-down-first, read-the-fall | They are side-on with one hand posted. | back: beside-the-hips
+if-heist-at-once | decision | If they heist or switch at once | put-them-down-first | They hit the mat already turning, or reach back over your arm for a switch. |
+stay-on-leg | technique | Stay on the leg and circle away from the switch | if-heist-at-once | Keep your head up and tight to the hip, step away from the reaching arm so it cannot lever you, and finish the single a second time. | back: put-them-down-first
+crackdown | position | You are down on a head outside single | single-finish | You are on your knees with your head outside the hip and they sit over you with a whizzer. Here wrestling and jiu-jitsu want different things: they may attack your neck or legs instead of standing. |
+crackdown-to-double | technique | Switch to a double or come up to the inside hip | crackdown | Reach the far leg and drive across, or build to your feet with the leg carried on the inside hip and put them down from there. | see: single-to-double
+roll-to-cross-body | technique | Roll under to a cross body ride | crackdown | If the whizzer is heavy, roll under them and come up riding across the legs, or roll all the way through to the other side. |
+double-finish | start | You are finishing a double leg | | Head outside, inside or on the chest, driving straight or cutting a circle. | see: double-leg
+if-fall-between-legs | decision | If you follow them down between the legs | double-finish, crackdown-to-double | You land on top with one or both of their legs around you. |
+body-lock-build-height | technique | Body lock, claw, then build height knee to hip | if-fall-between-legs | Lock the waist or claw the far shoulder so they cannot sit up, shift your upper body to one side and bring a knee up to the hip to start clearing a leg. | see: body-lock-pass
+force-half-guard | technique | Force half guard | body-lock-build-height | Step one leg over so a single leg holds you. From the top this is the place where the takedown is safely banked. | see: half-guard-top
+if-fall-outside-legs | decision | If you land outside the legs | double-finish, crackdown-to-double | You cut the corner and arrive beside the hips. |
+hip-then-crossface | technique | Control the hip, then cross-face | if-fall-outside-legs | Block the near hip first so they cannot turn in, then bring the cross-face over to turn the head away. | see: crossface
+if-block-crossface | decision | If they stop the cross-face or push your head down | hip-then-crossface | They frame on your head or arm and start to turn in. |
+backtrack-or-switch-sides | technique | Backtrack to half guard or switch sides | if-block-crossface | Give the leg back and settle in half guard, or let the push move you over the body to the other side. | back: force-half-guard
+if-grab-ankle-and-roll | decision | If they hold your ankle and try to roll you | hip-then-crossface | They hook an ankle to pull you over the top. |
+base-and-free-ankle | technique | Widen your base and free the ankle | if-grab-ankle-and-roll | Post a hand, sprawl the hips back and kick the ankle free. | back: hip-then-crossface
+figure-four-legs | technique | Figure-four the legs and cover the far shoulder | if-fall-outside-legs | After a circling double, keep the legs gathered in a figure-four, cover the far shoulder and take the far wrist. If the legs slip out, follow to the back. |
+if-legs-turn-away | decision | If they turn away after a single or double | lift-leg-and-walk-in, hip-then-crossface, figure-four-legs | They give up the front and go to their knees. | back: tight-waist-follow
+
+@stage chest | Chest-to-chest landings
+chest-to-chest-takedown | start | You take them down chest to chest | | A body lock, trip or throw puts you both down together with your arms around them. | see: body-lock-takedown
+land-inside-legs | technique | Aim to land between the legs | chest-to-chest-takedown, down-first-or-follow | Falling inside the legs keeps your hips over theirs. Most of the time they catch a leg and you are in half guard, which is what you want. |
+if-close-guard | decision | If they close the guard as you land | land-inside-legs | Both legs lock round you. |
+control-shoulders | technique | Stay low and control the shoulders | if-close-guard | With double underhooks, hold the shoulders to the mat and settle. If they turn, take a wrist. | see: cg-top-posture
+if-dig-underhook | decision | If they dig an underhook as you land | land-inside-legs | The underhook is their main way to come up or take your back. | see: hg-underhook
+v-grip-biceps | technique | Stop the arm with a V grip on the biceps | if-dig-underhook | Catch the upper arm in the V of thumb and fingers and pin it to the mat before it gets under you. |
+if-underhook-gets-in | decision | If the underhook gets in | v-grip-biceps | The arm is already under your armpit. |
+elbow-knee-backstep | technique | Lift the elbow, then the knee, then backstep | if-underhook-gets-in | Lift their elbow over your head. If that fails, lift the knee of the leg holding you to turn them flat. If that fails, backstep over to the other side. | see: hg-pass-back-step
+if-scoop-your-leg | decision | If they scoop under your leg | land-inside-legs | An arm goes under your thigh to lift you or reach your back. |
+kill-the-scoop | technique | Sprawl the leg back and strip the arm | if-scoop-your-leg | Kick the scooped leg back, drop the hip on the arm and push it out at the wrist or elbow. | back: land-inside-legs
+if-heist-with-whizzer | decision | If they heist up with a whizzer | land-inside-legs | They overhook your underhook and come to a hip. | see: whizzer-vs-underhook
+circle-to-hips | technique | Circle to the hips and take waist or leg | if-heist-with-whizzer | Run behind the whizzer toward the hips and change to a tight waist or pick up the single. | back: tight-waist-follow
+if-land-with-underhook | decision | If you land outside the legs with an underhook | chest-to-chest-takedown | You are beside them, underhooking the far arm. |
+pin-or-follow | technique | Pin them if they turn in, follow if they turn away | if-land-with-underhook | Turning in meets your cross-face and underhook. Turning away gives you the back. If they go flat on the stomach take the far wrist, and if they scissor the legs to turn, chase the back. | see: hg-top-crossface-underhook
+
+@stage fourpoint | Hands and knees
+front-of-four-point | position | They are on hands and knees with you in front | sprawl-to-front-headlock | Your chest is over their head and shoulders. If they stay here they can get back to their feet. | see: front-headlock
+knees-and-elbows-down | technique | Put their knees and elbows on the floor | front-of-four-point | Weight their head and shoulders so the hands must stay on the mat holding them up, then break them down to knees and elbows, where standing is far harder. |
+if-peek-out | decision | If they peek out to the side | front-of-four-point | The head slides out under your arm and they turn toward your hip. |
+follow-the-peek | technique | Pressure the far shoulder and re-face them | if-peek-out | Drop your hip on the side they are leaving from and circle with them. | back: front-of-four-point
+throw-by-or-cradle | technique | Throw the head by or lock a cradle | knees-and-elbows-down | Pass the head to one side and run behind, or join the head and the near knee and tip them over. | see: fhl-go-behind
+if-cradle-fails | decision | If they keep the knee away from the cradle | throw-by-or-cradle | The leg is out of reach. |
+drag-or-pick | technique | Arm drag, ankle pick or double | if-cradle-fails | Drag the near arm and go behind, drop their knees back to the floor, pick the straight or the cross ankle, or change to a double. | see: ankle-pick
+back-of-four-point | position | You are behind them on hands and knees | tight-waist-follow, throw-by-or-cradle, drag-or-pick, knee-slide-to-back, drive-across-or-behind | Four point, with the knees off the mat or barely on it, is closer to standing than turtle is. Chest on the back, tight waist, hips low. | see: turtle-top
+run-the-circle | technique | Run the circle to break them to a hip | back-of-four-point | Drive in a circle toward the near side while pulling the waist, so the supporting arm and knee fold. | see: turtle-breakdown
+if-base-holds | decision | If the breakdown does not work | run-the-circle | They stay up on a strong base. |
+hooks-or-knee-down | technique | Put a knee on the floor or both hooks in | if-base-holds | Chop the near knee back down to the mat to take away the stand-up, or climb on with both hooks. | see: turtle-to-back-seatbelt
+if-reach-back | decision | If they reach back to fight your grip | back-of-four-point | An arm leaves the mat and comes to your hands. |
+back-crucifix | technique | Trap the arm for a back crucifix | if-reach-back | Catch the reaching arm with your legs and roll them over it. | see: crucifix
+if-get-to-feet | decision | If they get to their feet | back-of-four-point | They stand with you still on the waist. |
+take-them-backwards | technique | Take them backwards or switch to a double | if-get-to-feet | Sit them back over your leg, or drop to both legs from behind. | see: mat-return; back: back-of-four-point
+if-granby-out | decision | If they granby roll | back-of-four-point | They tuck a shoulder and roll to face you. |
+follow-granby | technique | Follow the granby | if-granby-out | Run round the roll with your chest on the hips and meet them as they finish. | back: beside-the-hips
+
+@stage endings | The score is secured
+top-half-secured | finish | Top half guard with their shoulders down | ride-far-hip-to-half, force-half-guard, elbow-knee-backstep, v-grip-biceps, lift-leg-and-walk-in | They hold one leg, you hold head and shoulders, and they cannot stand. | see: half-guard-top
+pinned-chest-to-chest | finish | Pinned past the legs | wrist-and-claw, hip-then-crossface, figure-four-legs, pin-or-follow, single-on-the-heist, crackdown-to-double | You are clear of the legs with the head or far side controlled. | see: side-control, pass-consolidate
+top-in-closed-guard | finish | On top in closed guard, score kept | control-shoulders | They accept bottom position inside a closed guard. |
+on-the-back | finish | On the back with hooks or a ride | hooks-or-knee-down, run-the-circle, back-crucifix, pin-or-follow, roll-to-cross-body | They are broken down under you with your chest on their back. | see: back-control

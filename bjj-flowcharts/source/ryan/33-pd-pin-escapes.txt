@@ -1,0 +1,97 @@
+@course The Pillars of Defense: Pin Escapes - Defensive to Offensive Cycles
+@teacher ryan
+@series defense
+@attire nogi
+@year 2022
+@volumes 9
+@url https://bjjfanatics.com/products/the-pillars-of-defense-pin-escapes-defensive-to-offensive-cycles-by-gordon-ryan
+@basis outline
+@summary Pin escapes built as cycles from defense to offense. Under side control, north-south or mount you take their weight on frames, get an elbow, an arm or a knee back inside, and reach side guard or free your hips with a knee-elbow escape or a kip. Each escape is aimed at a guard, a leg entanglement or a wrestle-up you can attack from, and the best time to go is while the pin is changing.
+
+@stage theory | How a pin holds you
+frames-carry | concept | Carry their weight on frames, not on your chest | | A pin works when their weight rests on your torso and your arms are out of the way. Bone frames between you and them carry that weight and leave your hips free to move. | see: frames, pin-defensive-posture
+contract-first | concept | Contract with round shoulders before you extend | | Curl up first, shoulders rounded forward, elbows and knees drawn in, so there is something inside to push from. Extending from a flat, open posture only hands them your arms and your back. | see: elbow-knee
+moving-pins | concept | Escape while the pin is changing | | A settled pin is the hardest thing to leave. When they change grips or move from one pin to another, a hand or a knee has to come off you for a moment, and that is the time to insert a frame. |
+knee-on-belly-pin | start | They hold knee on belly | | A shin is across your stomach with their other leg posted out, or the shin is slid halfway to mount. | see: knee-on-belly
+escape-knee-on-belly | technique | Turn in and take the knee off your centre | knee-on-belly-pin, frames-carry | Turn onto your side towards them, wedge the near elbow under the knee and push it down towards your hip with the far hand, never with a straight arm they can attack. If the shin has slid towards mount, trap it between your legs first. | see: knee-on-belly-escape
+legs-from-knee-on-belly | finish | Guard or a leg entanglement on the posted leg | escape-knee-on-belly | As the knee comes off, your knees come between you, or your legs wrap the leg they were standing on. |
+
+@stage side | Side control: getting to side guard
+side-control-pin | start | They hold side control | | They are chest to chest across you, usually with a cross-face under your head and an underhook on your far arm. | see: side-control
+if-careless-side | decision | If they leave your near hip free | side-control-pin | A naive opponent settles without blocking the hip or turning your head, so nothing stops your knee. |
+simple-reguard | technique | Bridge, shrimp and put the knee in | if-careless-side | Bridge into them to make a gap, move your hips away and slide the near knee across their hip line. | see: side-elbow-escape
+if-tight-side | decision | If the cross-face and underhook are tight | side-control-pin | Your head is turned away and your far shoulder is lifted. You need an insertion point before the hips can move. |
+insert-far-arm | technique | Fight the far elbow back inside | if-tight-side, contract-first | Work the far forearm in front of their neck or shoulder, with the elbow back inside their underhook. It takes the weight off your chest and lets you turn to face them. |
+insert-near-elbow | technique | Insert the near elbow at the hip | if-tight-side, frames-carry | Slide the near elbow down between their hip and yours and keep it tight to your side, so their hips cannot follow yours. |
+knee-to-hip | technique | Connect your knee to their hip | insert-far-arm, insert-near-elbow | Bring the near knee up until it touches their hip behind the elbow frame. Knee and elbow together close the door on mount and on their return to chest-to-chest. | see: elbow-knee
+side-guard | position | Side guard | knee-to-hip, simple-reguard | You are on your side facing them, with a frame at the neck or shoulder and a knee at the hip. Once you are here the pin is over and you choose how to come out. |
+if-they-back-off | decision | If they back away from the frames | side-guard | They take their weight off to circle or to start passing again. |
+reguard | finish | Recover full guard | if-they-back-off | Square your hips and bring the second leg in front of them. | see: side-leg-swing-escape
+if-arm-stays-in | decision | If they leave an arm between you | side-guard | They keep reaching for your head or far side, so one arm is in front of your chest and knees. |
+clamp-or-te-gatame | technique | Clamp the shoulder or lock the arm with your hands | if-arm-stays-in | Throw the top leg over their shoulder to clamp the arm against you, or hold the straightened arm at wrist and elbow in te gatame so they must deal with an arm lock. |
+attack-from-clamp | finish | Attack from the clamp | clamp-or-te-gatame | You hold an arm and a shoulder between your legs from the bottom, with arm locks and triangles to follow. | see: cg-top-lock
+te-gatame-to-legs | finish | Go from te gatame into the legs | clamp-or-te-gatame | When they pull the arm out and posture, their hips rise and a leg comes within reach. Swing under and take an ashi garami. | see: side-escape-to-legs
+
+@stage underhooks | Underhooks, the tricep post and the side kip
+if-far-armpit-open | decision | If there is room under their far arm | side-control-pin, moving-pins | The underhook on your far arm is loose or they have moved it. |
+far-underhook | technique | Insert a far side underhook | if-far-armpit-open | Swim your far arm under theirs to their back and turn onto your side towards them. | see: side-underhook-escape
+if-drive-back-in | decision | If they drive back into the underhook | far-underhook | They push their weight into you to flatten you again. |
+shoulder-crunch | technique | Lock a pinch headlock or shoulder crunch | if-drive-back-in | Close your hands around their head and arm, or over the shoulder of the arm you have underhooked, and use their forward pressure to tip them. |
+if-hips-back | decision | If they pull their hips away | far-underhook | They keep their legs out of reach to stop you coming up on them. |
+conservative-recovery | technique | Take the space and put a knee in | if-hips-back | The safest use of the underhook: their hips are far away, so slide a knee inside for half guard or side guard. This and the leg grab are a dilemma, because guarding one gives the other. | back: side-guard
+if-legs-in-reach | decision | If their legs stay within reach | far-underhook | They keep their hips close to hold the pin. |
+grab-the-leg | technique | Come up on the underhook and take a leg | if-legs-in-reach | Rise to your elbow and knees with the underhook and reach for the near leg, or drop under it for an ashi garami. | see: pin-escape-to-single
+wrestle-up | finish | Up to a wrestling position | grab-the-leg, shoulder-crunch | You are on your knees with a leg, the body or a front headlock style grip, in an even scramble or coming on top. |
+ashi-from-side | finish | Ashi garami from the underhook | grab-the-leg | You have gone under their hips and wrapped a leg. | see: side-escape-to-legs
+if-crowd-hips | decision | If they crowd your hips | side-control-pin | They sit their weight low by your hips, sometimes leaving room for an underhook on the near side. |
+near-underhook-escape | technique | Use a near side underhook to come out the back | if-crowd-hips | With their weight low, your near arm can swim under their body. Turn onto that side and slide your head and shoulders out behind them. | see: side-ghost-escape
+tricep-post | technique | Post on their tricep and move the arm | if-tight-side | Push on the tricep of the cross-face arm so the arm goes over your head and your face turns back towards them. |
+if-reach-back-crossface | decision | If they reach back to cross-face again | tricep-post | The arm you moved comes back, or they reach behind your head from the other side. |
+overback | technique | Go over their back | if-reach-back-crossface, tricep-post | With the arm posted away, reach over their back to the far lat or hip and pull yourself onto your side and up, or return to the frame. | back: side-guard
+side-kip | technique | Side kip to free your hips | if-tight-side | Swing both legs and snap the hips sideways to throw their weight towards your head for an instant, and put a knee in as they land. |
+if-they-post-on-kip | decision | If they post a hand to ride out the kip | side-kip | The cross-face hand or the underhook hand comes off you to post on the mat. |
+take-the-freed-side | technique | Use the side the posting hand left | if-they-post-on-kip | A posted cross-face hand frees your head, so turn in and frame. A posted underhook hand frees your far arm, so take the underhook. | back: side-guard
+
+@stage grips | When they change the grip or the angle
+if-double-unders-side | decision | If they hold double underhooks | side-control-pin | Both of their arms are under yours and your shoulders are lifted off the mat. |
+pommel-inside | technique | Pummel an arm back inside | if-double-unders-side, moving-pins | Escape as their second arm swims in if you can. If both are in, swim one of yours back under theirs, elbow first, and frame. | see: pummeling; back: side-guard
+if-hip-switch | decision | If they switch their hips | side-control-pin | They sit through to face your head or your legs, which takes their chest off yours and changes where the weight is. |
+frames-or-high-leg | technique | Put frames in, or swing a high leg over | if-hip-switch | As the hips turn, a gap opens for an elbow and knee. If they guard that, swing your far leg high over their head like a pendulum to sit up. Each answer opens the other. | see: side-leg-swing-escape; back: side-guard
+if-kesa | decision | If they wrap your head for kesa gatame | side-control-pin | They sit on a hip beside you with an arm around your head and your near arm pulled across them. |
+escape-kesa | technique | Get the elbow back and turn onto your side | if-kesa, moving-pins | The easy moment is while their arm is still swimming around your head: pull the near elbow to the mat and face them. Once it is locked, free the elbow first, then bridge them over or come up behind them. | see: kesa-escape
+behind-kesa | finish | Out the back, behind their shoulder | escape-kesa, near-underhook-escape | You have slid out behind them and come up at their back, or rolled them over you. |
+if-waist-grip | decision | If they hold a body lock or tight waist | side-control-pin | An arm is tight around your waist, alone or with a cross-face or a near side underhook. It holds your hips, not your shoulders. |
+free-hips-from-waist | technique | Turn in and frame on the arm that holds your hips | if-waist-grip | Your upper body is freer than usual. Turn onto your side, push the waist arm down towards your legs and use the knee and elbow to replace it. | back: side-guard
+
+@stage north-south | North-south and the transitions
+if-move-to-north-south | decision | If they start to move to north-south | side-control-pin | They walk around your head. Either the cross-face hand or the underhook hand has to move first. |
+escape-on-the-walk | technique | Follow the hand that moves and get inside | if-move-to-north-south, moving-pins | When the cross-face hand leaves, turn in to face them. When the underhook hand leaves, take the underhook. In both cases bring your elbows inside their shoulders before they settle. |
+north-south-pin | start | They hold north-south | | Their chest is on yours from above your head, on their knees or up in a high tripod, with their hands by your hips. | see: north-south
+hands-inside-ns | technique | Pummel your hands inside and connect knee to elbow | north-south-pin, contract-first | Bring your hands and elbows inside their arms, then roll your knees up to your elbows so you are a ball under them. Against a high tripod there is more room, and less time. | see: north-south-escape
+if-force-side | decision | If they circle back to force side control | hands-inside-ns | With knees down or knees up, they give up north-south and come around one side. |
+catch-them-turning | technique | Turn with them and meet them with frames | if-force-side | Spin on your upper back as they circle so your knees and elbows arrive before their chest does. | back: side-guard
+guard-under-ns | finish | Spin under and recover guard | hands-inside-ns, escape-on-the-walk | Your knees come through between you and you turn to face them. | see: guard-rotation
+if-step-to-mount | decision | If they start to move from side control to mount | side-control-pin | A knee slides across your belly or a leg steps over, from a head and arm grip, double underhooks or a cross-face. |
+block-the-mount | technique | Catch the leg as it crosses | if-step-to-mount, moving-pins | Their hips have to lift to mount. Turn towards them, put the knee and elbow in, or trap the crossing leg in half guard, by whichever side their grip leaves free. | see: half-guard
+half-on-the-way | finish | Half guard caught on the way to mount | block-the-mount | Their leg is between yours and you are on your side with a frame. |
+
+@stage mount | Mount: knee-elbow escapes and kipping
+mount-pin | start | They hold mount | | They sit on your hips or chest with their legs hooked under you as grapevines, with crossed feet, with a knee up or with a long hook. | see: mount
+safe-arms-mount | technique | Keep your elbows in and deny the underhook | mount-pin, contract-first | Elbows stay below their knees and tight to your ribs. If an arm is lifted or an underhook goes in, clear it by turning onto that side and sliding the elbow back down before anything else. |
+if-legs-hooked | decision | If they hook your legs with grapevines or cross their feet | safe-arms-mount | Their legs control yours, so you cannot bridge or shrimp. |
+free-your-legs | technique | Clear the grapevines and separate their feet | if-legs-hooked | Straighten one leg and circle it out of the hook, then the other. Against crossed feet, pin one of their feet with yours and pry the ankles apart. | see: mount-low-escape; back: safe-arms-mount
+knee-elbow-escape | technique | Bridge, shrimp and bring knee to elbow | safe-arms-mount | Bridge to make them light, turn onto a side, push their knee down with your elbow and draw your knee through to trap their leg. The inside version brings your knee up inside their thigh instead. | see: mount-elbow-escape, bridge, shrimp
+if-crossface-mount | decision | If they cross-face you | knee-elbow-escape | Your head is turned, so you can only escape towards one side. |
+escape-away-from-crossface | technique | Escape on the side the cross-face allows | if-crossface-mount | Work the knee and elbow on the side your face is turned to, where you can still get on your hip, and use the inside knee-elbow escape if the outside is blocked. |
+if-they-sit-heavy | decision | If they sit heavy and follow your hips | knee-elbow-escape | They ride every shrimp, or post a knee up or a long hook to stop your knee coming in. |
+kip | technique | Kip them forward | if-they-sit-heavy | Swing your legs up and snap them down so your hips throw their weight over your head or over one shoulder, and your knees come in underneath. A knee up or a long hook makes them lighter on one side, so kip to that side. | see: mount-kipping-escape
+if-they-ride-the-kip | decision | If they post and ride out the first kip | kip | Their hands go to the mat and they settle back before you get under them. |
+side-to-side-kip | technique | Kip from side to side | if-they-ride-the-kip | Chain kips to alternate sides so they keep reposting, and go back to the knee-elbow escape the moment their hips are light. The kip and the knee-elbow escape form a dilemma. | back: knee-elbow-escape
+if-arm-trapped-mount | decision | If they trap an arm or take underhooks | safe-arms-mount | An arm is pinned across your face, one or two underhooks lift your elbows, or they lock a figure-four around your head and arm. |
+kip-arm-free | technique | Kip to free the arm, then strip the grip | if-arm-trapped-mount | A kip lifts their chest for an instant. Use it to pull the elbow back down to your ribs. Peel a figure-four around your head at the top hand before you move your hips. | see: gift-wrap-escape; back: safe-arms-mount
+if-high-mount | decision | If they climb to a high mount | safe-arms-mount | Their knees are in your armpits and your elbows are forced up. |
+push-them-down | technique | Bridge and push them back to your hips | if-high-mount | Frame on their hips with your elbows on the mat, bridge and scoot your shoulders up the mat until they sit on your hips again. | see: high-mount-escape; back: safe-arms-mount
+if-they-dismount | decision | If they dismount towards side control | knee-elbow-escape, kip | Feeling the escape, they step off to pin you from the side. |
+follow-the-dismount | technique | Turn with them and keep your knee in | if-they-dismount | Their leg has to pass your knees to dismount. Keep turning to face them with knee and elbow together. | back: side-guard
+half-from-mount | finish | Half guard or butterfly guard from mount | knee-elbow-escape, escape-away-from-crossface | One of their legs is trapped between yours, or both of your knees are inside. | see: half-guard
+legs-from-mount | finish | Kip into a leg entanglement | kip | Their hips land past your knees. Wrap a leg and sit up into ashi garami. | see: mount-escape-to-legs

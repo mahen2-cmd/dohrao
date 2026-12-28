@@ -1,0 +1,73 @@
+@course New Wave Jiu Jitsu: Open Guard The two Foundations Of Guard Play
+@teacher danaher
+@series new-wave
+@attire nogi
+@year 2021
+@volumes 8
+@url https://bjjfanatics.com/products/new-wave-jiu-jitsu-open-guard-the-two-foundations-of-guard-play-by-john-danaher
+@basis outline
+@summary Open guard built on two skills. The first is retention: connect with all four limbs, keep them moving with push and pull, and deny at least one of the things every pass needs. The second is constant threat: from every guard there is a direct entry to the legs, so the passer must defend an ashi garami while trying to pass.
+
+@stage connect | Grip and connection
+two-skills | concept | Retain the guard and threaten all the time | | The course rests on two skills: keeping your legs between you and them, and making them defend something at every moment. A guard that only retains is passed in the end, and one that only attacks is passed quickly. | see: guard-concept
+seated-start | start | You are seated, they are standing | | You sit up in front of a standing passer with your feet and hands free. | see: seated-guard
+supine-start | start | You are on your back, they are standing | | They have put you on your back or you have lain down, with your feet toward them. | see: supine-guard
+kneeling-start | start | They are on their knees in front of you | | A kneeling opponent is lower and closer, so your upper body grips matter more than your feet. |
+four-limb-grip | technique | Connect with hands and feet together | seated-start, supine-start, kneeling-start, two-skills | The first act from guard is a grip. Aim to touch them with all four limbs, feet on hips, knees, shins or biceps and hands on wrists, elbows, head or ankles, so no part of them moves without you feeling it. | see: connection, open-guard
+inside-or-outside | technique | Take inside position or control from outside | four-limb-grip | Feet and hands between their limbs let you lift and push them away. Hooks and grips around the outside let you pull and turn them. Know which one you hold and use it for what it does. | see: inside-position, leg-pummel
+two-on-one-handle | technique | Put two hands on one handle | four-limb-grip | Wrists, elbows, the head, knees and ankles are the handles of the body. Two of your hands on one of them beats the single hand they can bring to free it. | see: two-on-one
+grip-with-direction | technique | Grip first and move them at once | inside-or-outside, two-on-one-handle | A grip that does nothing is soon stripped. Take it before they take theirs, and push or pull the moment you have it so they are reacting from the start. | see: kuzushi
+
+@stage energy | Push and pull
+if-kneeling-leans | decision | If a kneeling opponent leans their shoulders over you | grip-with-direction | Their shoulders are ahead of their hips, so their weight is already falling forward. |
+pull-forward-kneeling | technique | Pull them forward onto their hands | if-kneeling-leans | Add to the lean with your grips and feet until their hands go to the mat. When they sit back to recover, their shoulders move behind their hips and you push or come up into them. | see: butterfly-guard
+if-standing-heels | decision | If a standing opponent sits back on their heels | grip-with-direction | They pull their hips away from your feet and their toes are light. |
+push-back-standing | technique | Push them backwards over their heels | if-standing-heels | Extend your legs into their hips or pull their ankles toward you so they step or fall back. If they come forward onto their toes to resist, pull them over you instead. | see: tripod-sweep
+if-head-low | decision | If they bring their head down low | grip-with-direction | They bend at the waist to reach your legs, so their head is below yours when you sit up. |
+go-over-head | technique | Go over the head when it is low, under when it is high | if-head-low | A low head can be snapped down and held from above. When they stand tall again, the space is underneath, at their legs. Changing between the two keeps them fixing their posture instead of passing. | see: butterfly-snap-down
+off-balance | position | They are busy with their own balance | pull-forward-kneeling, push-back-standing, go-over-head | Their hands are on the mat, they are stepping to recover, or they are fixing their posture. For that moment they are not passing and a leg is within reach. |
+
+@stage retention | Guard retention
+six-elements | concept | A pass needs six things, so take one away | two-skills | To pass they must close the distance, get a grip, make an angle, change level, get through your legs and then pin you. Know which of these they are working on and deny it. The earlier in the list, the easier it is. | see: retention-layers, passing-lines
+if-grip-legs | decision | If they close the distance and grip your legs | six-elements, four-limb-grip | Hands on your ankles, knees or shins are the start of almost every pass. |
+foot-pummel | technique | Pummel your feet back inside and break the grip | if-grip-legs | Circle each foot around their hand or arm to the inside, kick through the grip, and put your feet back on their hips or biceps. Scoot your hips back if you need the distance again. | see: retention-leg-pummel
+if-angle | decision | If they run around your legs | six-elements | Mobility passes such as the toreando put them beside your hips before they come forward. | see: retention-vs-toreando
+scissor-and-sit | technique | Scissor your legs and sit up to face them | if-angle | Bring the far leg across in front and the near leg back underneath as you sit up, so your hips turn square to them, and frame on the shoulder that leads. | see: retention-stiff-arm
+pendulum | technique | Swing your legs like a pendulum to turn | if-angle | On your back, swing both legs away and then back toward them so the momentum spins your hips to face them again. | see: guard-rotation
+if-past-knees | decision | If they get past your knees | if-angle | They are beyond the line of your knees and heading for your hips, where frames alone will not hold. |
+high-leg | technique | Bring the far leg high across their shoulder | if-past-knees | Turn onto your shoulder and carry the far leg over their head or arm, so a shin is in front of them again. A crossover of the legs does the same job at shorter range. | see: retention-high-leg
+inverted-spin | technique | Invert and spin back underneath | if-past-knees | Roll onto your shoulders, turn under and bring both legs back between you. Scissoring the legs as you roll makes the spin tighter. | see: retention-inversion, inversion
+if-pressure | decision | If they drop their level and bring pressure | six-elements | Stack, body lock and knee cut passes come in low and close and try to take the space your movement needs. | see: retention-vs-knee-cut, retention-vs-body-lock, retention-vs-stack
+frame-high-low | technique | Frame high and low, feet against hips | if-pressure | One frame goes on the head or shoulder and one on the hip or knee, and where your hands cannot reach your feet work on their hips. The frames are there to make room for your hips to move. | see: frames
+shrimp-and-return | technique | Shrimp out, then reverse shrimp back under | frame-high-low | Move your hips away to free the bottom knee, then move them back in under the knee so it wedges between you. | see: retention-hip-escape, reverse-shrimp
+guard-recovered | position | Your legs are between you and them again | foot-pummel, scissor-and-sit, pendulum, high-leg, inverted-spin, shrimp-and-return | You are square to them with your knees and feet in front. Stopping here only puts you back where the pass began. |
+counter-at-once | technique | Attack as you recover | guard-recovered | The moment the legs are back, they are close, off their base and holding nothing. Take a leg or a grip then, and do not reset to neutral. | back: four-limb-grip
+
+@stage threat | Entries to the legs from distance
+legs-cannot-hide | concept | A standing passer cannot hide their legs | two-skills | They can keep their head and arms away from you, but they stand on their legs and must bring them close to pass. That is the target that is always there. |
+if-stands-square | decision | If they stand square, just out of reach | off-balance, counter-at-once, legs-cannot-hide, grip-with-direction | Both of their feet are level and neither is forward. |
+two-on-one-ankle | technique | Take one ankle with two hands | if-stands-square | Scoot in, hold one ankle with both hands and bring your feet to that leg, one on the hip and one behind the knee. |
+if-leg-forward | decision | If they step one leg forward | off-balance, counter-at-once, legs-cannot-hide | A lead leg is near your hips. |
+shin-to-shin-entry | technique | Shin to shin, then lift the leg | if-leg-forward | Put your shin across theirs, hug the leg and fall back to bring it over you, with your outside foot going to their hip. | see: shin-to-shin, shin-to-shin-to-slx
+single-leg-entry | technique | Wrap the lead leg as a single | if-leg-forward | Sit up into the leg with your arm around it and your head on the hip, then slide your hips under instead of standing up. | see: sit-up-guard
+if-feet-together | decision | If their feet are close together | off-balance, legs-cannot-hide | Both legs can be held at once. |
+double-leg-entry | technique | Hug both legs and slide under | if-feet-together | Wrap both legs at the knees, from the front or facing away from them in the reverse version, pull them over you and place a leg between theirs as they tip. |
+if-stays-far | decision | If they stay far and move from side to side | counter-at-once, legs-cannot-hide | You cannot reach a leg with your hands before they move again. |
+partial-inversion | technique | Half invert and reach the far leg | if-stays-far | Turn onto one shoulder, short of a full roll, shoot your legs between theirs and catch the far leg behind the knee. | see: inversion
+irimi-ashi | position | Irimi ashi garami under a standing opponent | two-on-one-ankle, shin-to-shin-entry, single-leg-entry, double-leg-entry | One of their legs is between yours, with your foot on the hip and your knee behind theirs. They are carrying your weight on one leg. | see: slx
+cross-catch | technique | Catch the second leg across and pin the hip | irimi-ashi | Reach across for the far ankle or knee as you tip them. With both legs held they sit down, and you put the hip of the trapped leg on the mat. | see: double-trouble, slx-to-ashi
+
+@stage guards | Entries from each guard
+if-x-guard | decision | If they step the far leg close over you | irimi-ashi | Both of your legs can get under their hips. |
+x-guard-triple | technique | Go to X-guard and attack three ways | if-x-guard | From X-guard you can stand up into a sweep, fall back on the near leg, or turn to the far leg. Enter as they step so their momentum loads them onto your hooks. | see: x-guard, slx-to-x, x-guard-to-saddle
+if-knee-inside | decision | If their knee comes in beside your hip | legs-cannot-hide, guard-recovered | They start a knee cut or step in close, and your near leg hooks behind their knee from the inside. | see: rdlr
+rdlr-entry | technique | Invert from reverse de la Riva to the far leg | if-knee-inside | Pull the knee over you with the hook, spin under their hips and come out with the far leg drawn across your body. | see: rdlr-to-saddle, rdlr-to-slx
+if-split-squat | decision | If they settle in a split squat over one leg | legs-cannot-hide, guard-recovered | In headquarters, one of their shins pins your leg while the other leg stands outside. | see: headquarters
+split-squat-entry | technique | Free the knee and go under the standing leg | if-split-squat | Frame, bring the pinned knee back to your chest and scoop under the posted leg with a hook or an underhook, lifting them over you into an entanglement. | see: half-butterfly-to-slx
+if-outside-leg-up | decision | If they stand side on with one leg forward | legs-cannot-hide, guard-recovered | The lead leg can be hooked from the outside. | see: dlr
+dlr-entry | technique | Enter from de la Riva | if-outside-leg-up | Hook the lead leg from outside, hold the ankle, kick them off balance and bring your other leg through to single-leg X or across to 50/50. | see: dlr-to-slx, dlr-to-5050
+closed-start | start | You hold closed guard | | Your legs are locked around their waist. | see: closed-guard
+closed-entry | technique | Open the guard and underhook a leg | closed-start, legs-cannot-hide | When they stand or post a foot, open your legs, underhook the leg, turn your hips out and bring your knee between their legs. | see: closed-guard-to-ashi
+straight-ashi-finish | finish | Ashi garami with their hips on the mat | cross-catch, x-guard-triple, closed-entry, split-squat-entry, dlr-entry | They are seated or on a hip with one leg trapped, and you start the leg lock. | see: ashi-garami
+cross-ashi-finish | finish | Cross ashi garami | partial-inversion, rdlr-entry, x-guard-triple, split-squat-entry | Their leg is across your body inside your triangled legs. | see: cross-ashi
+on-top-finish | finish | On top after they fall | cross-catch, x-guard-triple, dlr-entry | They post to save the leg and you come up over them into a pass. | see: leg-lock-to-sweep

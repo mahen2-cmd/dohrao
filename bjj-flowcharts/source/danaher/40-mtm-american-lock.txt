@@ -1,0 +1,73 @@
+@course Master The Move: The American Lock
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2024
+@volumes 8
+@url https://bjjfanatics.com/products/master-the-move-the-american-lock-by-john-danaher
+@basis outline
+@summary A programme for the American lock (the bent arm lock with the hand up by the head) in three steps: build a strong classic lock from side pins by solving its three standing problems (getting the wrist down in line, the arm that straightens, the elbow that slips), carry it to mount and top half guard, then combine it with the armbar, kimura, triangles and locks done with the legs.
+
+@stage classic | The classic lock from side pins
+arm-wrestling | concept | Win the wrist the way an arm wrestler does | | The lock is a contest over one bent arm. Whoever has their weight above the wrist and the elbow joint close to their own body wins, so you bring your chest over their hand before you grip. | see: joint-lock-mechanics
+side-pin | start | You hold a side pin | | Side control, a scarf hold or north-south, with their far arm bent and defending. | see: side-control
+if-forearm-points-up | decision | If the far forearm points up the mat | side-pin | Hand near their head, elbow bent: they frame on your neck or guard their collar. |
+pin-the-wrist | technique | Pin the wrist to the mat, palm up | if-forearm-points-up, arm-wrestling | Hold the wrist with the hand nearest their head, your elbow tight against the side of their neck, and lean your weight through it. | see: wrist-control
+figure-four | technique | Thread the figure-four under the upper arm | pin-the-wrist | Slide your other hand under their arm above the elbow and take your own wrist, both grips thumbless on top. | see: americana-side
+lock-set | position | American lock set: wrist down, elbow bent | figure-four | Their arm makes a right angle on the mat inside your figure-four. From here three things can go wrong. | see: americana
+american-finish | finish | American lock | lock-set | Drag the elbow down towards their hip, then lift it while the back of the hand stays on the floor. | see: americana
+
+@stage problems | The three central problems
+if-wrist-wont-go-down | decision | If the wrist will not go to the mat in line | pin-the-wrist | First problem: the hand stays off the floor, or wrist and elbow are not lined up so the figure-four has no lever. |
+chest-push | technique | Push the wrist down with your chest or both hands | if-wrist-wont-go-down | Lay your chest on their forearm and lower it with body weight, or put all ten fingers on the wrist and drive it down before you thread the second arm. | back: figure-four
+two-arms-over | technique | Bring both arms over, or sit out to change the angle | if-wrist-wont-go-down | Reach over the arm with both of yours and gather it in, or turn your hips towards their head so your body lines up with the forearm. | back: figure-four
+if-straighten-arm | decision | If they straighten the arm | lock-set | Second problem: they push the hand away and the bend disappears. | see: americana-def
+hand-over-hand | technique | Walk the grip hand over hand to bend it again | if-straighten-arm | Do not fight the whole arm at once. Move one hand at a time down towards the wrist and fold the forearm back to a right angle. | back: lock-set
+if-elbow-slips | decision | If the elbow slips towards their ribs | lock-set | Third problem: they pull the elbow down and in, under your chest, where it cannot be lifted. |
+elbow-pinch | technique | Pinch the elbow and put your head down | if-elbow-slips | Close your own elbows around theirs and lower your head to the mat beside it, so the joint is boxed in and has nowhere to slide. | back: lock-set
+
+@stage mount | Mount and top half guard
+mount | start | You are in mount | | They keep the elbows in and hands by the neck. | see: mount
+if-hands-guard-neck | decision | If their hands cross to guard the neck | mount | A wrist is near the far side of their head. |
+cross-wrist-push | technique | Push the wrist across to the mat with both hands | if-hands-guard-neck | Stack your hands on the wrist and lean it down beside their head, so wrist and shoulder line up, before the figure-four goes in. | see: americana-mount
+mount-lock | position | American lock set from mount | cross-wrist-push | Chest low, figure-four in, your head beside the trapped arm. | see: americana-mount
+if-extend-in-mount | decision | If they extend the arm from mount | mount-lock | The arm straightens up the mat above their head. |
+arm-wrap-or-roll | technique | Wrap the arm, or underhook the elbow and roll it | if-extend-in-mount | Catch the straightening arm with your lower arm so it cannot go further, or underhook the elbow and roll it back over into the bend. | back: mount-lock
+if-bridge-or-slip | decision | If they bridge or slip the elbow down in mount | mount-lock | They buck to move you off the arm, or drag the elbow to their side. |
+grapevine-backtrack | technique | Grapevine the legs, or back-track down the body | if-bridge-or-slip | Hook their legs with yours to take away the bridge. If the elbow has gone low, slide your hips back down their body so you are level with it again. | see: mount-low; back: mount-lock
+mount-finish | finish | American lock from mount | mount-lock | Elbow drawn down and lifted with your whole upper body behind it. | see: americana-mount
+top-half | start | You are in top half guard | | Chest to chest with one leg held, their far arm framing. | see: half-guard-top
+if-frame-from-half | decision | If they frame with a bent far arm from half guard | top-half | The forearm comes up by their head to push your face or block the cross-face. |
+half-american | technique | Take the lock from half guard and back-track | if-frame-from-half | Pin the wrist and lock the figure-four where you are. Being lower on their body, you slide back towards their hips to get the elbow in front of your chest. |
+half-finish | finish | American lock from top half guard | half-american | They tap, or they let the leg go to save the arm and you pass. |
+
+@stage combine | Combining and opening the arms
+if-arm-goes-straight | decision | If they keep the arm straight and will not bend | hand-over-hand, arm-wrap-or-roll | Straightening is their best answer to a bent arm lock, and it gives you the elbow. |
+to-juji | finish | Switch to juji gatame | if-arm-goes-straight | Keep the wrist, bring a leg over the head and sit back on the straight arm. | see: armbar-mount, far-side-armbar
+if-arm-turns-down | decision | If they turn the hand down towards their hip | lock-set, elbow-pinch | To hide the wrist they rotate the forearm the other way. |
+to-kimura | finish | Switch to the kimura | if-arm-turns-down | Same figure-four, opposite rotation: follow the hand down and turn it behind their back. Each lock defends into the other. | see: kimura-side
+if-arms-stay-closed | decision | If they keep both arms tight to the chest | side-pin | Nothing is offered: elbows in, hands locked or tucked. |
+front-sit-out | technique | Sit out in front of the head to pull an arm free | if-arms-stay-closed | Turn your hips to face the same way as their head, sitting beside it, and use both hands on one wrist to draw the arm out and up. | see: reverse-kesa
+side-crucifix | technique | Trap the near arm with your legs | if-arms-stay-closed | Step over the near arm and hold it between your thighs. With one arm taken away, both of your hands can work on the far one. | see: crucifix
+arm-opened | position | Arm pried open with the other arm out of play | front-sit-out, side-crucifix | The far wrist is isolated and they have no second hand to defend it. | back: pin-the-wrist
+
+@stage legs | Triangles and the legs
+in-triangle | start | You hold a triangle of any kind | | A front triangle, a reverse triangle from the side, or a rear triangle from the back, with one of their arms inside. | see: triangle, reverse-triangle-side, rear-triangle
+if-trapped-arm-bends | decision | If the arm inside the triangle bends | in-triangle | They fold the arm to protect the elbow from a straight lock. |
+triangle-american | finish | American lock inside the triangle | if-trapped-arm-bends | Your legs hold head and shoulder while your hands fold the forearm back and lift the elbow. They cannot turn to relieve it. | see: triangle-arm-attacks
+on-top-leg-near-arm | start | Your leg is next to their bent arm | | High mount, a scarf hold, or a pass where they hook an arm around your leg. | see: mount-high, kesa-gatame
+if-arm-by-your-knee | decision | If their bent arm lies against your thigh or shin | on-top-leg-near-arm | In mount it is beside your knee; in the scarf hold it is the near arm; against a scoop pass it is the arm under your leg. |
+legs-american | technique | Step the leg over the wrist and bend the arm with it | if-arm-by-your-knee | Trap the wrist under your calf or behind your knee and curl the leg, so the leg does what the figure-four did and your hands stay free to hold the head. | see: kesa-armlock
+legs-finish | finish | Legs American lock | legs-american | Hips forward, heel pulled back, the shoulder turning under your leg. |
+
+@stage special | Specialised uses
+bottom-or-standing | start | You are underneath or standing | | They are in your guard, pinning you from the side, or tied up with you on the feet. |
+if-overhook-from-guard | decision | If you overhook an arm that posts by your hip | bottom-or-standing | From guard their hand is on the mat or your ribs and your arm wraps over it. | see: cg-overhook
+mir-lock | finish | Mir lock from the bottom | if-overhook-from-guard | Clamp the wrist in your armpit, lock your hands under their elbow and turn your body away, bending the arm outward at the shoulder. |
+if-arm-wraps-your-head | decision | If their arm is bent around your head or neck | bottom-or-standing | A cross-face from a side pin, or a collar tie held too long standing. |
+american-from-below | technique | Figure-four the arm from underneath or standing | if-arm-wraps-your-head | Trap the hand against your head or shoulder, lock the figure-four on the upper arm and lift the elbow. Under a pin, the threat makes them let go of the head so you can turn in. |
+escape-or-lock | finish | They release the pin, or the lock finishes | american-from-below | Either you recover guard as the cross-face goes, or the shoulder lock ends it. |
+other-attack | start | You are in another submission | | You hold kata gatame, a juji gatame they are defending, or rear mount. | see: arm-triangle, back-control
+if-they-lock-hands | decision | If they clasp their hands or push on your head | other-attack | In juji they join the hands; in kata gatame the trapped arm pushes; from the back an arm reaches behind for your head. | see: armbar-def-grip
+american-as-lever | technique | Bend the defending arm into a figure-four | if-they-lock-hands | Their defence leaves a bent arm with the hand high. Lock it. In juji this breaks the grip; from kata gatame or the back it is a lock in its own right. | see: armbar-grip-breaks
+lever-finish | finish | Grip broken or shoulder locked | american-as-lever | The hands come apart for the armbar, or they tap to the American lock. |

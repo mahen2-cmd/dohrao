@@ -1,0 +1,65 @@
+@course Feet To Floor Volume 2
+@teacher danaher
+@series feet-to-floor
+@attire gi
+@year 2020
+@volumes 8
+@url https://bjjfanatics.com/products/feet-to-floor-volume-2-by-john-danaher
+@basis outline
+@summary The throwing half of the gi standing game: small foot attacks (kouchi, kosoto, sasae, de ashi) that cost little and make the opponent step, the big reaps (ouchi, osoto) that those steps open, and the sacrifice throws best suited to jiu-jitsu (tomoe nage, sumi gaeshi, uki waza), which leave you in guard with grips when they miss.
+
+@stage grips | Grips and movement
+simple-grips | concept | Keep the gripping simple | | You need one hand that steers their upper body and one that ties up an arm. The grips change from throw to throw (sleeve and lapel, cross grip, cuff, triceps, scapula, over the back) but the mechanics of each throw stay the same. |
+start-ai | start | Same stances, sleeve and lapel each | | Both of you have the same foot forward (ai-yotsu) and a standard sleeve and lapel grip is available to each side. | see: gi-collar-sleeve-grips
+start-kenka | start | Opposite stances, lead legs close together | | You have opposite feet forward (kenka-yotsu). The lead legs are near each other and the lead arms contest the inside. | see: gi-standing-grips
+gripped | position | You have two grips and they are moving | simple-grips, start-ai, start-kenka | You hold them and walk them: forward, back, sideways or in a circle. Throws are found in their steps, so do not stand still. | see: kuzushi
+small-open-big | concept | Small foot attacks open the big throws | gripped | A foot attack risks almost nothing and scores by itself when the timing is right. When it fails it still makes them step, lift a foot or lean, and that reaction is the opening for a bigger throw. |
+
+@stage small | Small foot attacks
+if-lead-heel | decision | If they leave the lead foot forward with weight on it | small-open-big | The lead foot is planted near you, often wide of the other, and their weight sits toward its heel. |
+kouchi-gari | technique | Kouchi gari: reap the heel from the inside | if-lead-heel | Pull so the legs split wide, then sweep the back of the lead heel in the direction of its toes with the sole of your foot while the lapel hand drives them back and down over that corner. Put your weight into it and follow them down. | see: kouchi-gari
+if-lift-foot | decision | If they lift the foot out of the reap | kouchi-gari | The reaped foot comes off the mat and steps back, so all of the weight goes to the other leg. |
+kouchi-hand-assist | technique | Catch the lifted leg with a hand | if-lift-foot | Drop the sleeve hand to the ankle or the knee of the leg you just attacked and keep driving, so the foot attack becomes a pick. | see: ankle-pick
+if-side-on | decision | If they stand side-on with the lead leg outside yours | small-open-big, start-kenka | Common in opposite stances: their lead foot is beside or just outside your lead foot and the heel can be reached from behind. |
+kosoto-gari | technique | Kosoto gari: take the heel from the outside | if-side-on | Step to the side and sweep or hook behind the heel as weight comes onto it. If the foot is light, hook it and hop after them until it loads. If it is heavy, plant your foot behind it, stick to it and drive them backward over it. A hand on the leg helps. | see: kosoto-gari
+if-they-push | decision | If they push forward into you | small-open-big | They lean in and drive with the arms, so their weight is over the front of their feet. |
+sasae | technique | Sasae: prop the ankle and turn them over it | if-they-push | Step to the centre, the side or across, place the sole of your foot on the front of their ankle and turn your arms like a wheel with your hips forward and your head back. Look at the spot where you want them to land and hop to follow if they stagger. |
+if-they-walk | decision | If they step forward or sideways with you | small-open-big | They follow your pull or travel sideways, so a foot is about to land or about to lift. |
+de-ashi | technique | De ashi harai: sweep the foot as it lands | if-they-walk | Sweep the travelling foot in the direction it is already going, just as it touches down or leaves the mat. Create the step by pulling straight back, bursting sideways or pulling them around in a circle. | see: foot-sweep
+foot-sweep-score | finish | They fall and you stay on your feet over them | kouchi-gari, kouchi-hand-assist, kosoto-gari, sasae, de-ashi | A clean foot attack drops them to the back or hip while you keep your grips and your balance, free to pass or to pin. | see: takedown-to-pass
+
+@stage big | Big reaps
+if-weight-other-leg | decision | If their weight shifts onto the far leg | if-lift-foot, kosoto-gari, de-ashi | They avoid a small attack by taking a foot away, which loads the other leg. |
+ouchi-gari | technique | Ouchi gari: reap the loaded leg from inside | if-weight-other-leg | Step your hips in close, thread your leg between theirs and circle it back around the inside of the weighted leg while your chest drives them over it. Works in same and opposite stances and from a cross cuff grip. | see: ouchi-gari
+if-step-out-ouchi | decision | If they step the reaped leg back and free | ouchi-gari | The leg escapes backward and they square up again, weight now forward on the other foot. |
+ouchi-follow | technique | Chase with a hand on the leg or the other reap | if-step-out-ouchi | Keep going forward: pick the ankle or knee of the retreating leg with a hand, or switch your reap to the other leg and attack both in turn. | back: kouchi-gari
+if-lean-back | decision | If they pull away and lean back | sasae, small-open-big | They answer a forward pull or a prop by straightening and putting weight on their heels. |
+weaken-defence | technique | Bend them over the heel before the osoto | if-lean-back | Use the lapel hand to turn their head and shoulder back over one heel so the leg cannot step away. Sleeve and lapel, cross grip, scapula or a shoulder-throw grip on the arm all do this. |
+osoto-gari | technique | Osoto gari: reap the outside of the loaded leg | weaken-defence | Enter with a back step or a side step so your head and chest pass their shoulder, then reap the back of the leg. If the leg is light, hook it and hop until it is not. Against a low stance, drop to a knee as you reap. | see: osoto-gari
+if-lean-in-osoto | decision | If they lean forward into you to block the reap | osoto-gari | They brace chest to chest, so the throw backward is gone but their weight is now forward. |
+osoto-to-forward | technique | Turn their push into a forward throw | if-lean-in-osoto | Take the reaping foot down as a prop on their ankle and wheel them forward, or drop underneath them. | back: sasae
+reap-score | finish | The reap lands and you fall on top | ouchi-gari, ouchi-follow, osoto-gari | They go to their back and you land chest on chest. Clear the legs at once so the throw does not end in their guard. |
+
+@stage tomoe | Tomoe nage
+sacrifice-safe | concept | A missed sacrifice throw is a guard pull | gripped | Dropping under the opponent is risky in judo but not in jiu-jitsu: if the throw fails you are on your back with grips and a foot on them, which is guard. That is why these throws suit the sport. |
+if-bent-pushing | decision | If they bend at the waist and hold you off | sacrifice-safe | The usual jiu-jitsu stance: hips back, head low, arms extended. Their legs are far away but their weight hangs forward. |
+tomoe-footwork | technique | Get your hips under theirs | if-bent-pushing | The whole problem of tomoe nage is distance: you have to arrive below their centre. Use a falling step, a short burst step forward or a cross step so you land close, not at arm's length. |
+yoko-tomoe | technique | Side (yoko) tomoe nage | tomoe-footwork | Drop to your side at a right angle to them, foot on the hip or the lower belly, body curled into a hollow shape with your head toward their feet, and steer them over with the hands. In opposite stances, or with an overwrap, double triceps or triceps and cuff grip, the drop is the same. | see: tomoe-nage
+front-tomoe | technique | Front tomoe nage | tomoe-footwork | Against someone square to you, shuffle backward to draw them on, sit straight under them and throw them directly overhead. Open your elbows to let them load onto the foot and close them to pull them over. A hook in place of the foot makes it a hybrid with sumi gaeshi. |
+if-hips-back-tomoe | decision | If they sit the hips back and stop above you | yoko-tomoe, front-tomoe | They block the throw by dropping their weight, and hang over you with the foot still on them. |
+two-stage-tomoe | technique | Throw in two stages or across the body | if-hips-back-tomoe | Let the first effort pull them forward and bend them, re-centre your hips under them and throw again, or change the line and take them across your body to the other side. | back: yoko-tomoe
+if-tomoe-stalls | decision | If the throw stalls completely | if-hips-back-tomoe | They are stable above you and there is no second throw. |
+tomoe-to-guard | finish | Keep grips and foot and play open guard | if-tomoe-stalls | Failure becomes a start: you have sleeve and collar and a foot on the hip against a bent opponent, ready to sweep. | see: guard-pull-to-sweep
+tomoe-top | finish | Follow them over and land on top | yoko-tomoe, front-tomoe, two-stage-tomoe | Hold the grips through the throw and roll backward after them to mount or to a pin, so the throw is not just a toss. |
+
+@stage sumi | Sumi gaeshi and uki waza
+if-head-low | decision | If they are bent so low you can reach their back | sacrifice-safe, small-open-big | The head is below yours and the belt or the back of the jacket is within reach. |
+sumi-grip | technique | Take an over-back grip or trap an arm | if-head-low | Reach over the back, or wrap one of their arms fully (arm trap) or partly (half trap) against your chest. Triceps and cuff also works. Whichever you take must glue their chest to yours. |
+sumi-gaeshi | technique | Sumi gaeshi: hook inside the thigh and rotate | sumi-grip | Step your drive leg deep between their feet and keep it pushing on the floor, put the instep of the other leg inside their thigh with the knee out, and fall to the side or straight back. The throw is a rotation over your shoulder, not a lift. | see: sumi-gaeshi
+if-follow-to-seat | decision | If you end up seated with them still over you | sumi-gaeshi, if-tomoe-stalls | The first throw did not turn them, but you kept the upper-body grip and a hook. |
+butterfly-sumi | technique | Butterfly sumi gaeshi from the seat | if-follow-to-seat | Sit up into them with the hook in, pull their weight over your hips and throw again from the mat. | see: butterfly-sumi-gaeshi
+if-wide-base | decision | If they spread the legs and sit back from the hook | sumi-gaeshi | Sumi gaeshi is easy to see coming. They widen the base and pull the hips away so the hook has nothing to lift. |
+uchi-mata | finish | Uchi mata between the open legs | if-wide-base | The wide, bent stance that stops sumi gaeshi is the one uchi mata wants. Turn in and sweep up between the legs. Threatening each makes the other work. | see: uchi-mata
+if-step-around-hook | decision | If they step around or over your hook | sumi-gaeshi | They move a leg past the hooking foot so it slides off the thigh. |
+uki-waza | technique | Uki waza: throw with no hook at all | if-step-around-hook, sumi-grip | Stretch a leg out beside their foot to block it and drop to your side, pulling them in a diagonal arc over the blocked leg. The same grips serve: cross cuff and scapula, arm trap, half trap, overhook and trousers, triceps and cuff, overwrap. |
+sacrifice-top | finish | Roll up on top after the throw | sumi-gaeshi, butterfly-sumi, uki-waza | Keep the grip, follow the rotation and come up in mount, side control or knee on belly. |

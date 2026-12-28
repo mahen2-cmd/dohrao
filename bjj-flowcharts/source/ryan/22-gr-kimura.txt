@@ -1,0 +1,75 @@
+@course Systematically Attacking The Kimura
+@teacher ryan
+@series sa-submissions
+@attire nogi
+@year 2024
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-the-kimura-by-gordon-ryan
+@basis outline
+@summary The kimura as both a lock and a handle, followed position by position: closed guard, open guard, half guard, on top against open and half guard, side control and north-south, mount and the back. Wherever the figure-four is locked it either finishes with the hand behind the back or moves the opponent into a sweep, a triangle (the trimura), an armbar, a pass or a leg entry.
+
+@stage guard | From closed guard
+two-functions | concept | Use the kimura to break or to move | | The figure-four can finish the shoulder, or it can steer the whole upper body. Pulling their wrist towards you and pushing it away from you are different tools, and a defended lock is still a strong control. | see: kimura-trap
+closed-guard-start | start | You have them in closed guard | | They are kneeling in your guard with their hands on your body or the mat. | see: closed-guard
+grip-the-wrist | technique | Win the wrist one-on-one or two-on-one | closed-guard-start, two-functions | Catch a wrist with one hand, or with both to drag it away from their body, and place it on the mat or off their centre. | see: cg-two-on-one
+sit-up-kimura | technique | Sit up over the shoulder and lock the figure-four | grip-the-wrist | Rise onto an elbow, reach over their upper arm and grab your own wrist, then fall back to an angle with your leg high across their back. | see: kimura-closed-guard
+if-pull-arm-back | decision | If they pull the arm back as you sit up | grip-the-wrist | They withdraw the hand and lean back, away from the lock. |
+hip-bump | finish | Hip bump sweep to mount | if-pull-arm-back | Their lean back is the direction of the sweep: drive your hips into them and go over the arm you were attacking. | see: kimura-to-hip-bump
+if-base-against-bump | decision | If they drive forward to stop the hip bump | grip-the-wrist | They post a hand and push their weight back into you. |
+bump-to-kimura | technique | Take the posted arm | if-base-against-bump | The hand that stops the sweep is on the mat and straight: lock the figure-four on it. If it is pulled out, your leg follows it over the shoulder for a trimura. | see: hip-bump-to-kimura; back: sit-up-kimura
+if-lock-hands-guard | decision | If they lock their hands or grab their thigh | sit-up-kimura | The arm is caught but they hold on so it cannot be turned. | see: kimura-def-grip
+switch-to-butterfly | technique | Open the guard and go to butterfly hooks | if-lock-hands-guard | Keep the figure-four, put hooks in and use the grip to tip them. They must let go to post, or be swept. |
+
+@stage open-half | From open guard and half guard
+open-guard-start | start | You are seated and they reach or lean in | | From seated or butterfly guard they post on you or reach for a leg. | see: seated-guard
+half-guard-start | start | You are on the bottom in half guard | | You hold one of their legs and they are working for the cross-face and underhook. | see: half-guard
+power-kimura | position | Power kimura from guard | open-guard-start, switch-to-butterfly | You are sitting up with the figure-four locked tight to your chest and at least one hook in. Here the grip is mainly for moving them. |
+proactive-or-reactive | technique | Lock it yourself or wait for the arm | half-guard-start | Proactively, strip a hand off and lock it. Reactively, take the arm when they post on the mat, reach across for an underhook or cross-face lazily. | see: zg-kimura
+half-guard-kimura | position | Kimura from bottom half guard | proactive-or-reactive | The figure-four is locked while you still hold their leg. Free your leg to a hook to open the sweeps, or drop back to open guard with the grip. |
+if-resist-sweep | decision | If they base hard against being lifted | power-kimura, half-guard-kimura | You try a sumi gaeshi with the hook and the kimura grip and they sprawl their weight back. |
+sumi-gaeshi | finish | Sumi gaeshi to the top | power-kimura, half-guard-kimura | Fall back and lift with the hook, steering their shoulder over with the figure-four, and come up on top still holding the arm. | see: butterfly-sumi-gaeshi
+yoko-sumi-gaeshi | technique | Change the angle and throw them sideways | if-resist-sweep | Their weight is back, not to the side. Turn your hips and take them over the corner instead. |
+if-roll-through | decision | If they roll forward to save the shoulder | power-kimura, yoko-sumi-gaeshi | They dive over the trapped shoulder to relieve the lock. | see: kimura-def-roll
+follow-roll | technique | Roll through with them | if-roll-through | Keep the grip and your chest on the arm and roll over the top, landing in side control or north-south with the kimura still locked. |
+if-lock-hands-open | decision | If they lock their hands and keep their base | power-kimura, half-guard-kimura | The arm will not turn and they have their base. |
+triangle-vs-locked-hands | technique | Throw a leg over for the trimura | if-lock-hands-open, bump-to-kimura | With both of their hands tied together, bring your leg over the shoulder and lock a triangle while keeping the figure-four. | see: kimura-to-triangle
+if-posture-out | decision | If they posture up and rip the arm out | power-kimura, half-guard-kimura, yoko-sumi-gaeshi | They stand or sit tall and the grip breaks. |
+kimura-to-legs | finish | Enter the legs | if-posture-out | Their hips are high and above you: slide under into an ashi garami. |
+if-pass-your-guard | decision | If they pass while you hold the grip | half-guard-kimura | They free the leg and step to the side, thinking the grip is harmless underneath. |
+bait-pass-roll | technique | Let them pass and roll them over the grip | if-pass-your-guard | As their weight comes over you, bridge and roll through under the arm so they are carried over their own shoulder. | see: hg-kimura-sweep
+failed-kimura-half | technique | Use the lost grip to win the underhook | half-guard-kimura | When they yank the arm back it comes away from your body: take the underhook or come to your knees and continue with your half guard attacks. | see: hg-underhook; back: half-guard-start
+
+@stage top-guard | On top, against open and half guard
+top-open-start | start | You are standing over their open guard | | They are seated or supine, reaching for your legs or your head. |
+top-half-start | start | You are on top in half guard | | They hold one leg and are fighting for an underhook or framing on your shoulder. | see: half-guard-top
+if-reach-for-you | decision | If they reach for a collar tie, knee or ankle | top-open-start | A collar tie, a post on your knee, an ankle grab or a shin-to-shin hug all put a hand far from their ribs. |
+kimura-from-standing | technique | Lock the reaching arm from on top | if-reach-for-you | Trap the wrist where it is gripping, reach over the triceps and lock, then use the grip to turn their shoulders to the mat. | see: kimura-vs-single-leg
+if-underhook-from-half | decision | If they dig an underhook in half guard | top-half-start | Their arm comes up under your armpit as they try to rise. | see: hg-underhook
+whizzer-to-kimura | technique | Overhook the arm and lock it, or step over for a trimura | if-underhook-from-half | The underhooking arm is already high: wrap over it and take the wrist. If they keep driving, step a leg over the head. | see: kimura-from-top-half
+if-post-on-shoulder | decision | If they post on your far shoulder | top-half-start | A stiff arm across to your far shoulder keeps your chest away. |
+kimura-vs-post | technique | Trap the posting arm | if-post-on-shoulder | Pin the posting hand to you, turn so the elbow bends and lock. A reverse cross-face turns their head away so they cannot follow the arm. |
+kimura-passing | technique | Pass with the grip | kimura-from-standing, whizzer-to-kimura, kimura-vs-post | Hold the figure-four, or just the wrist with a single hand when you need the other to post, and free your leg while they cannot turn in. Arrive in side control or north-south. | see: kimura-trap
+
+@stage side | Side control and north-south
+side-start | start | You hold side control | | They are pinned and framing, with the far arm the usual target. | see: side-control
+if-poor-elbow | decision | If their far elbow drifts from their ribs | side-start | They push on your neck or hip, or reach for an underhook, and the elbow opens. |
+side-kimura-lock | technique | Lock the far arm | if-poor-elbow | Pin the wrist, thread under the upper arm and connect. Against an arm that has inside position on you, clasp from underneath instead. Pinning the near hand first stops it from helping. | see: kimura-side
+north-south-kimura | position | Kimura at north-south | side-kimura-lock, kimura-passing, follow-roll, bait-pass-roll | Rotate around the head with the grip so their elbow is lifted off the mat and their shoulder is on its side. The strongest place to finish from on top. | see: side-to-north-south
+powerline | concept | Hand behind the back, along the line of power | north-south-kimura | The lock breaks when their hand passes behind their back with the elbow bent and lifted. Pull along the line where your whole body, not your arms, moves the wrist. | see: kimura
+if-lock-hands-side | decision | If they lock their hands to stop the turn | powerline | They clasp or grab their shorts to stop the hand going behind the back. |
+trimura-dilemma | technique | Step over the head for the trimura | if-lock-hands-side | Bring your leg across the neck or over the face. To defend the triangle or armbar they must unlock, which frees the kimura. | see: kimura-to-triangle, kimura-to-armbar
+legs-kimura | technique | Bend the arm with your legs | if-lock-hands-side | Hook their forearm with your leg and use it to carry the hand behind the back, then return to the hand grip once the clasp is gone. | back: powerline
+if-sit-up-turn-in | decision | If they sit up and turn in to you | powerline | They follow the arm, come up to a hip and reach for your legs. |
+dorsal-kimura | technique | Stay behind the shoulder with the grip | if-sit-up-turn-in | Keep the figure-four from behind their back as they rise. From there you can pull them back down, go to the back, or drop to the leg they bring close. | see: t-kimura
+
+@stage mount-back | Mount and back
+mount-start | start | You are in mount | | You are working an underhook to lift an elbow. | see: mount
+back-start | start | You are on their back | | They are hand fighting to protect the neck. | see: back-control
+if-defend-underhook | decision | If they clamp down on your underhook | mount-start | They pin the elbow to their ribs or turn to a side to kill it. |
+mount-kimura | technique | Take the kimura on the clamped arm | if-defend-underhook | A clamped, bent arm is already in kimura shape: pin the wrist and lock. If they turn away, your leg goes over for a back triangle or trimura. |
+back-kimura | technique | Lock the arm that fights your hands | back-start | When a hand reaches high to peel your grip, figure-four it. They must open the neck or give the arm. |
+back-to-armbar | finish | Armbar from the back | back-kimura | Swing your leg over the head with the grip held and extend. | see: back-armbar
+trimura-finish | finish | Trimura: triangle with the kimura | triangle-vs-locked-hands, trimura-dilemma, whizzer-to-kimura, mount-kimura, back-kimura | Legs locked around head and arm, figure-four still on. Strangle, or finish the shoulder. | see: kimura-to-triangle
+dorsal-to-legs | finish | Drop from the dorsal kimura to a leg lock | dorsal-kimura | Their near leg is beside your hips as they come up: keep the arm as long as you can and fall into the entanglement. |
+kimura-to-back | finish | Take the back with the grip | dorsal-kimura, kimura-passing | Use the figure-four to pull their shoulder off the mat and slide in behind. | see: kimura-to-back
+kimura-finish | finish | Kimura | powerline, sit-up-kimura, trimura-dilemma, mount-kimura, side-kimura-lock | Elbow lifted and pinned to your chest, their hand taken behind the back. | see: kimura

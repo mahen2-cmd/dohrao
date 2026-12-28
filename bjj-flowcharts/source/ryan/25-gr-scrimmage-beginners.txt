@@ -1,0 +1,68 @@
+@course Systematically Attacking The Scrimmage: Beginners Guide To Success
+@teacher ryan
+@series sa-scrimmage
+@attire nogi
+@year 2024
+@volumes 6
+@url https://bjjfanatics.com/products/systematically-attacking-the-scrimmage-beginners-guide-to-success-by-gordon-ryan
+@basis outline
+@summary A first course in standing grappling for jiu-jitsu: know what scores and what a takedown must do, hold a stance you can move in, manage distance and reset when it goes wrong, win inside position with your hands to open either the middle or the back, and stop shots early before they become a fight for your leg.
+
+@stage goals | Goals and scoring
+on-top-not-pinned | concept | Wrestle to end on top, not to pin | | On the feet in jiu-jitsu the aim is to finish on top in a place you can pass or attack from. Shoulders on the mat count for nothing, and a takedown that lands you in a strangle or a leg lock is a loss. |
+match-start | start | You are both standing with no contact | | The match begins on the feet and nobody has a grip yet. | see: standing-position
+know-the-score | technique | Know what a takedown must do to score | match-start, on-top-not-pinned | A takedown is only worth something if they go down and you stay on top in control for long enough. Wrestle for that result, not just for the moment they hit the mat. | see: scoring
+weigh-submissions | technique | Weigh a standing submission against what it costs | know-the-score | Jumping on a neck or dropping to a leg can end the match, but a miss usually puts you underneath. Decide before the match how much of that risk you will take. |
+set-the-pace | technique | Set a pace you can keep for the whole match | weigh-submissions | Standing work is tiring and matches are long. Work in short bursts when you have an advantage and stay calm and safe in stance between them. |
+
+@stage stance | Stance and motion
+head-hands-hips | technique | Line up head, hands and hips | set-the-pace | Bend the knees, keep the hips back under you, the hands in front between you and them and the head up over your lead knee. Those three layers are what a shot has to get past. | see: stance, posture
+keep-in-sight | technique | Keep them in front of you as you move | head-hands-hips | Take small steps and turn to face them whenever they circle, so every grip and shot comes from in front of you where your hands and head already are. |
+if-opposite-stance | decision | If they stand with the opposite foot forward | head-hands-hips | Your lead legs mirror each other and are close together. Their lead leg is the nearest target and yours is the nearest for them. |
+if-same-stance | decision | If they stand with the same foot forward | head-hands-hips | Your lead leg points at their rear leg, so the legs are further apart and the path through the middle to both legs is more open. |
+one-leg-or-two | technique | Choose one leg or two | if-opposite-stance, if-same-stance | Taking one leg needs less depth and is safer for the head; taking two needs you square and deep but leaves them nothing to stand on. Let the stance in front of you decide. | see: single-leg, double-leg
+hands-locked-or-not | technique | Lock your hands only to finish | one-leg-or-two | Open hands let you move, post and defend. Locked hands round a leg or a body are strong but commit you, so lock them when you are in position, and treat their locked hands as the thing to break first. |
+basic-setups | technique | Make them step before you attack | hands-locked-or-not | Fake low, pull or push on a tie, or circle so they have to step. Attack the leg as it comes toward you with their weight on it, not a leg that is braced and waiting. | see: level-change
+
+@stage distance | Distance and resets
+three-zones | position | You are in one of three distances | keep-in-sight, basic-setups | Far, where neither of you can touch; middle, where hands reach and grips are fought; and close, where bodies touch and shots and throws land. What is safe to do changes with each. |
+if-stay-far | decision | If they stay out of reach | three-zones | They circle at long range and give you nothing to hold. |
+walk-in-behind-hands | technique | Walk in behind your hands | if-stay-far | Close the gap with short steps in stance, hands leading, so that you arrive in the middle distance ready to grip and not reaching with your head out in front. |
+if-rush-in | decision | If they rush straight in | three-zones | They cross the middle distance fast to grab or shoot. |
+meet-and-circle | technique | Meet them with hands and head, then circle | if-rush-in | Put your hands on their shoulders or head and your forehead in the way, give a little ground and step off to the side so their push goes past you. | see: shot-def-hands
+if-pull-you-over | decision | If they pull you forward over your feet | three-zones | You have reached too far or they have snapped you, and your head is now ahead of your knees. |
+reset-stance | technique | Let go, step back and rebuild your stance | if-pull-you-over | Do not fight from a broken posture. Break contact, get your hips back under you and start again from a distance where you are safe. | back: three-zones
+
+@stage grips | Grips and inside position
+inside-wins | concept | Inside position wins the grip fight | | With your hands and elbows inside theirs you control the space between you: you can push, pull and reach their body while their arms are held on the outside. | see: inside-position
+tied-up | position | You are hand fighting in the middle distance | walk-in-behind-hands, meet-and-circle, inside-wins | Both of you are in reach and looking for a hold. Nothing is settled until one of you has a better grip than the other. | see: hand-fighting
+they-grip-first | start | They already have a grip on you | | They got to your head, wrist or elbow before you got to theirs. |
+take-basic-grip | technique | Take a wrist, an elbow, a collar tie or an underhook | tied-up | Pick a simple grip from the inside: a wrist, the back of the elbow, a hand behind the neck or an arm under theirs. Keep your elbows in while you do it. | see: wrist-control, collar-tie, underhook
+if-match-your-grip | decision | If they answer with the same grip | take-basic-grip | You hold each other the same way, so neither has an advantage and whoever moves first does so on even terms. |
+make-hands-uneven | technique | Make your hand position different from theirs | if-match-your-grip | Take one of their grips off while keeping yours, put two hands on one arm, or change one hand to the inside. You want a hold that they do not also have on you. | see: two-on-one
+if-collar-tie-you | decision | If they hang on your neck with a collar tie | tied-up, they-grip-first | Their hand is behind your head pulling it down and their forearm is across your chest. |
+clear-collar-tie | technique | Clear the collar tie | if-collar-tie-you | Keep your posture, then lift their elbow and slip your head under it, push the elbow across, or peel the wrist off the neck. A cleared tie often leaves their arm across their own body. |
+centerline-or-back | concept | Attack the centerline or the back | | A grip fight is won to open one of two things: the straight line through the middle to their hips and legs, or the angle round the side to their back. Guarding one tends to show the other. |
+if-square-and-upright | decision | If they stay square with their arms lifted or wide | take-basic-grip, make-hands-uneven | They face you chest to chest and your grips have moved their hands off the line between your shoulder and their hips. |
+expose-centerline | technique | Clear the middle and change level | if-square-and-upright, centerline-or-back, basic-setups | With nothing between your chest and their hips, drop your level with your back straight and step in between their feet. | see: level-change
+clean-shot | finish | Clean entry to the legs | expose-centerline | You arrive on one or both legs with your head up and their hands out of the way, which is the start of a single or a double. | see: double-leg
+if-turn-a-shoulder | decision | If they turn a shoulder to you | make-hands-uneven, clear-collar-tie | They stand side-on to protect the middle, or their arm has been pushed across their body. |
+expose-back | technique | Drag or duck to the angle behind them | if-turn-a-shoulder, centerline-or-back | Pull the near arm past you, or slip your head under it, and step to the side so that your chest is behind their shoulder. | see: arm-drag-standing, duck-under
+behind-them | finish | Behind them with your arms round the waist | expose-back | You have the angle and lock a rear body lock, from where returning them to the mat scores. | see: standing-back-control
+
+@stage defence | Defending shots
+early-beats-late | concept | Stop a shot early, before they connect | | Before they reach your legs, head, hands and hips stop a shot at little cost. Once their hands are locked on a leg you are in a late defence, which takes far more work and carries more risk. |
+they-shoot | start | They shoot for your legs | | They change level and come in for one or both legs. |
+if-not-connected-yet | decision | If they have not reached your legs yet | they-shoot, early-beats-late, three-zones | You see the level change in time and their hands are still short of your legs. |
+block-and-hips-back | technique | Block with head and hands and take your hips back | if-not-connected-yet | Lower your level with theirs, put your hands on their shoulders or head and move the hips and feet away, so the shot arrives at your first layers and not at your legs. | see: shot-def-hands, sprawl
+shot-stuffed | finish | Shot stopped short and you are over their head | block-and-hips-back | They end extended under you with no leg, and you can snap them down or simply return to stance. | see: snap-to-front-headlock
+if-single-head-outside | decision | If they catch a single with the head outside | they-shoot, early-beats-late | They hold one leg with their head on the outside of your hip. |
+defend-head-outside | technique | Sprawl on the shoulder and push the head down | if-single-head-outside | Drop your hip onto their shoulder and kick the caught leg back, overhook the near arm and push their head down and away so they cannot drive across you. | see: single-leg-def-whizzer
+if-single-head-inside | decision | If they catch a single with the head inside | they-shoot, early-beats-late | They stand up with one leg and their head against your chest or ribs. |
+defend-head-inside | technique | Whizzer, turn the hips away and plant the foot | if-single-head-inside | Overhook hard and face your hips away, push their head off your chest and work the foot to the outside and down to the mat. | see: single-leg-def-whizzer, single-leg-def-limp-leg
+if-double-leg | decision | If they get in on both legs | they-shoot, early-beats-late | Their shoulder is in your hips and their hands are behind both knees. |
+sprawl-and-crossface | technique | Sprawl both legs back and cross-face | if-double-leg | Throw both legs back and drive your hips to the mat on top of their shoulders, turning their head away with a cross-face so they cannot keep driving. | see: double-leg-def-sprawl, sprawl
+if-keep-the-leg | decision | If they hold on and keep driving | defend-head-outside, defend-head-inside, sprawl-and-crossface | Your first defence slowed them but their hands are still locked. |
+break-their-lock | technique | Separate their hands and take the leg back | if-keep-the-leg | Control one wrist and push it down while you pull the knee away, keeping your weight on them the whole time. Their locked hands are the whole takedown. | see: hand-fighting
+leg-free | finish | Leg free and back in stance | break-their-lock, defend-head-inside | You are facing them again on two feet with your hands in front. |
+on-top-of-shot | finish | On top behind their arms | sprawl-and-crossface, defend-head-outside, break-their-lock | They are flattened under your sprawl and you take a front headlock or spin behind. | see: front-headlock, fhl-go-behind

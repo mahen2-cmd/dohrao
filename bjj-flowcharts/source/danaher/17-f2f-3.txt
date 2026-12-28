@@ -1,0 +1,90 @@
+@course Feet To Floor: Volume 3
+@teacher danaher
+@series feet-to-floor
+@attire gi
+@year 2021
+@volumes 8
+@url https://bjjfanatics.com/products/feet-to-floor-volume-3-by-john-danaher
+@basis outline
+@summary The rest of the gi standing game: pulling guard with a purpose (straight into a sweep, an advantage, a set position or a submission), punishing the opponent's guard pull with a pass, a submission or a quick takedown, countering their throws and leg attacks, and a few higher-risk throws with the mat returns and recoveries that go with them.
+
+@stage choose | Reading the exchange
+pull-with-purpose | concept | A guard pull must arrive somewhere | | Sitting down only gives away top position. Pull so that you land already sweeping, already holding an advantage, already in your best guard or already on a submission. |
+gripped-standing | start | You are both standing with gi grips | | Neither of you has attacked yet and you each hold cloth. | see: gi-standing-grips
+if-upright-square | decision | If they stand upright in front of you | pull-with-purpose, gripped-standing | Their posture is tall and their feet are under them, so their legs are close to you. |
+if-bent-reaching | decision | If they bend forward and reach for you | pull-with-purpose, gripped-standing | Head low, arms long, hips back. Their upper body and their arms are yours to take. |
+if-back-away | decision | If they back off whenever you start to sit | gripped-standing | They have learned to step away from your pull so it lands with no connection. |
+fake-pull-pick | technique | Fake the pull and pick the ankle | if-back-away | Drop your level as if sitting. Their reaction leaves a foot forward and light: reach for it and drive. | see: ankle-pick
+fake-pull-score | finish | Takedown from the fake pull | fake-pull-pick | They sit and you come up on top, having scored instead of conceding the top. |
+
+@stage sweep | Pulling to a sweep
+pull-ashi | technique | Pull straight into ashi garami | if-upright-square | Keep a sleeve or lapel, put your foot on the hip of their lead leg and sit under it with your other leg behind the knee, so they carry your weight on one leg from the first moment. In opposite stances the near leg is the target. Catching both legs is stronger still. | see: guard-pull-to-slx
+if-tip-back | decision | If they fall back or sit under your lift | pull-ashi | The leg buckles and they go to their hip. |
+come-up-ashi | finish | Come up on top from the entanglement | if-tip-back | Follow them up with the leg still controlled and settle past it. | see: slx-sweep
+if-base-wide | decision | If they keep their feet and base wide over you | pull-ashi | They stay standing by spreading the feet and pushing down on your knees. |
+pull-x | technique | Slide to X-guard under the wide base | if-base-wide, if-upright-square | Bring the second leg across so one foot hooks the far thigh and the other the near hip, and stretch them. Tip them forward, back or to the side, or hook behind both heels and drive them backward. | see: x-guard-sweep
+if-step-back-pull | decision | If they step one leg back as you sit | if-upright-square | A foot goes back out of reach and the front leg stays, so they stand in a long split. |
+pull-tripod | technique | Tripod sweep off the pull | if-step-back-pull | Foot on the hip, the other foot hooking behind the far heel and a hand on the near ankle. Push and pull together before they find their balance. | see: tripod-sweep
+if-kneel-into-you | decision | If they drop to a knee and come forward | if-upright-square, if-bent-reaching | They follow you down and put a knee between your legs. |
+pull-half | technique | Pull to half guard and sweep at once | if-kneel-into-you | Catch the leg as you land on your side. Lift their foot with your knee to tip them over it (knee lever) or reach around the waist and come up behind the hip. | see: hg-knee-lever
+if-fall-on-you | decision | If they come forward on top of you | if-bent-reaching | Their weight follows your pull and their chest comes over your hips. |
+pull-butterfly-sumi | technique | Pull to a butterfly hook and throw them over | if-fall-on-you | Sit with a hook inside the thigh and a grip over the back or on the arm, and use their forward travel to elevate them over your shoulder. | see: butterfly-sumi-gaeshi
+sweep-top | finish | The pull ends with you on top | pull-x, pull-tripod, pull-half, pull-butterfly-sumi | They never get to settle in your guard: the sweep is finished within a few seconds of sitting. | see: guard-pull-to-sweep
+
+@stage advantage | Pulling to advantage or submission
+pull-to-advantage | technique | Pull so they land already broken down | if-bent-reaching | As you sit, pull their head and one arm past your centre line so they arrive in your guard with posture gone and an arm across. A single butterfly hook under one leg keeps them tilted. |
+if-arm-stays-straight | decision | If they post a straight arm on you | pull-to-advantage | The arm is extended on your chest or beside your head as they try to push back up. |
+ude-gatame | finish | Straight arm lock (ude gatame) | if-arm-stays-straight | Trap the wrist against your neck and shoulder, cup above the elbow with both hands and turn your hips to press the joint straight. |
+if-head-and-arm-down | decision | If their head and arm are pulled down together | pull-to-advantage | You have an arm across your body and their head beside it. |
+shoulder-crunch-sumi | technique | Shoulder crunch into sumi gaeshi | if-head-and-arm-down | Lock both arms over the trapped shoulder so it cannot move, put the hook in and roll them over that shoulder. | see: butterfly-shoulder-crunch
+pinch-headlock | position | Pinch headlock from the seat | if-head-and-arm-down | One arm is around the head and the other under the far arm with the hands joined, squeezing the head and shoulder together. |
+slide-by-kata | finish | Slide by to kata gatame | if-head-and-arm-down, pinch-headlock | Pass their arm across their own neck, slip your head out to that side and come up around them with the arm triangle locked. | see: arm-triangle
+if-pull-back-pinch | decision | If they stand and pull back from the headlock | pinch-headlock | They post their feet and haul away, lifting you. |
+hiza-guruma | technique | Hiza guruma: block the knee and wheel them | if-pull-back-pinch | Put the sole of your foot on the front of their knee and turn them sideways over it. When they step in again the hook for sumi gaeshi is back, so each throw sets up the other. | back: shoulder-crunch-sumi
+advantage-top | finish | Roll up on top from the sacrifice throw | shoulder-crunch-sumi, hiza-guruma | Keep the upper-body lock through the roll and arrive in mount or side control. |
+pull-to-position | finish | Pull into your best guard with grips set | if-upright-square | When no sweep or submission is there, at least land in a guard of your choice with your grips on and theirs off. | see: guard-pull-open-gi
+sitting-juji | technique | Sit into an armbar (juji gatame) | if-bent-reaching | With a strong grip on one sleeve or triceps, foot on the hip, sit and swing the other leg over their head. It works in same and opposite stances, and off a scapula grip or a trapped arm as a jump. | see: flying-armbar
+if-stay-standing-juji | decision | If they stay on their feet and pull the arm | sitting-juji | They do not fall and try to drag the elbow out. |
+prone-juji | finish | Turn belly-down and finish the armbar | if-stay-standing-juji, sitting-juji | Rotate under the arm until you face the mat, which takes their base away and straightens the arm. |
+flying-triangle | finish | Triangle off the pull | sitting-juji | If the arm bends and comes inside, throw the leg over the shoulder instead and lock a triangle as you land. |
+rolling-knee-bar | finish | Rolling knee bar | if-bent-reaching | Take a grip over the bent opponent (front of the belt, lapel, scapula or a trapped arm), step a leg between theirs and roll over your shoulder holding their leg, finishing with it straight across your hips. |
+achilles-pull | finish | Sit to an Achilles lock | pull-ashi | From the ashi garami pull, wrap the ankle high under the armpit and extend before they clear the foot. | see: straight-ankle-lock
+
+@stage vspull | When they pull guard
+they-pull | start | They start to pull guard | | The opponent takes a grip and begins to sit or jump. |
+win-the-pull | concept | Take something for the top they give you | they-pull | For a moment the puller has one foot off the mat, no hooks and no balance. Use it: pass, submit, score or cancel the pull. |
+if-sit-foot-on-hip | decision | If they sit with a foot on your hip | win-the-pull | A seated pull: one foot reaches for you while they are still dropping. |
+pass-off-pull | technique | Pass off the pull | if-sit-foot-on-hip | Post a hand on them as they sit so they cannot follow, then clear the reaching leg: kick it away with a reaping step, post and jump over it, or long step around it before the second leg arrives. | see: guard-pull-def
+pull-passed | finish | You land past the guard as they hit the mat | pass-off-pull | Their pull turns directly into your side control or knee on belly. |
+sub-off-pull | finish | Attack the leg they hand you | if-sit-foot-on-hip | Wrap the foot on your hip for an Achilles lock or step over and sit back for a knee bar. If they hang on a sleeve grip, a triangle or armbar from standing is also there. |
+if-jump-guard | decision | If they jump to closed guard | win-the-pull | They leap with both legs around your waist. |
+jump-counter | technique | Stop the jump with posture and frames | if-jump-guard | Hips forward, hands on the hips or biceps, one knee up between you before the feet cross, and put them down under control. | back: pass-off-pull
+if-slow-pull | decision | If the pull is slow or telegraphed | win-the-pull | You can see them lift a foot or lower the hips before they commit. |
+cheap-shot | finish | Take them down as they sit | if-slow-pull | Sweep or pick the foot that is in the air, or drive in as the hips drop, so a takedown is scored before guard exists. |
+knee-drop-negate | finish | Drop to your knees and cancel the pull | if-slow-pull | Go down with them, knees close and posture upright, so they have pulled nothing and you start in a neutral kneeling position. |
+
+@stage vstakedown | When they attack a takedown
+they-attack | start | They attack with a throw or a shot | | The opponent turns in for a throw, attacks a foot or drops for your legs. |
+counter-on-top | concept | A counter only counts if you end ahead | they-attack | Stopping the attack is not enough. Under jiu-jitsu rules the aim is to finish on top, on the back or on a submission, and to stay inside what the rules allow against leg grabs. |
+if-turn-in | decision | If they turn their back in for a throw | counter-on-top | A hip or shoulder throw: their hips swing in front of yours. |
+hip-check | technique | Hip check and step around | if-turn-in | Sink your hips and drive them into the side of theirs so they cannot load you, or step around the outside of their leg to their front. You are left behind a turned opponent. | see: throw-def-hips
+hip-check-back | finish | Attack the exposed back | hip-check | From behind: a collar strangle, a rear Ezekiel with your sleeve, an armbar on the arm that held you, or trap that arm and pull them down onto you in guard. |
+if-attack-foot | decision | If they attack one of your feet | counter-on-top | A sweep or reap comes at your lead leg. |
+step-out | technique | Step the foot out and attack as they recover | if-attack-foot | Lift the foot over or around the attack. They are on one leg for a moment, which is the time for your own foot sweep. | see: trip-def; back: hip-check
+if-double | decision | If they shoot a double leg | counter-on-top | Both hands reach for your legs with the head outside or in the centre. |
+sprawl-or-reverse | technique | Sprawl, or reverse them by the trousers | if-double | Throw the hips back and down onto their shoulders. If they keep driving, grip the trousers over their back and use their push to turn them over. | see: double-leg-def-sprawl
+if-single | decision | If they pick up a single leg | counter-on-top | One of your legs is held and you are hopping. |
+single-counters | technique | Whizzer and throw, or roll them with a hook | if-single | Overhook hard and turn your hip in, sweeping with the captured leg (harai goshi), or hook inside their thigh and sit back to roll them over you (sumi gaeshi). | see: single-leg-def-whizzer, sumi-gaeshi
+yoko-sankaku | finish | Side triangle (yoko sankaku) on the single leg | if-single | With their head inside, throw the free leg over the shoulder and lock a triangle around head and arm from the side as you sit. |
+counter-top | finish | You finish the counter on top | sprawl-or-reverse, single-counters | Their attack ends with them underneath, on all fours in front of you or on their back. |
+
+@stage risk | Bigger throws and recoveries
+if-push-upright | decision | If they push into you with stiff arms | gripped-standing | They are upright and leaning on you, a posture the low-risk attacks do not punish. |
+drop-throws | technique | Drop under for a seoi nage or tai otoshi | if-push-upright | Turn in and drop below their hands: a modified drop shoulder throw, a seoi otoshi or a drop body drop. High reward, but your back is turned, so only attack when they are really coming forward. | see: drop-seoi
+if-close-waist | decision | If they stand close and you can reach the waist | gripped-standing | Chest to chest with an arm around the back or belt. |
+ogoshi | technique | O goshi | if-close-waist | Step your hips across in front of theirs, load them on your hip and turn. | see: hip-throw
+throw-lands | finish | The throw lands and you follow to a pin | drop-throws, ogoshi | Hold the sleeve through the fall and settle in side control or scarf hold. |
+if-throw-fails | decision | If the throw fails and they are behind you | drop-throws, ogoshi | You are on your knees or bent over with your back turned and they are loading onto it. |
+recover-failed | finish | Recover to guard before they take the back | if-throw-fails | Keep your grip on their sleeve, keep your elbows tight and turn to face them at once, sitting into guard instead of staying on all fours. | see: failed-shot-to-guard
+if-they-stand-up | decision | If they get back up with you behind them | hip-check, sprawl-or-reverse | After a counter or a scramble they stand with you holding the waist from behind. |
+mat-return-gi | finish | Return them to the mat | if-they-stand-up | Lift or trip from the rear body lock and put them back down on their hands or hip so the standing escape does not count. | see: mat-return

@@ -1,0 +1,76 @@
+@course Open Guard: BJJ Fundamentals - Go Further Faster
+@teacher danaher
+@series go-further-faster
+@attire gi
+@year 2020
+@volumes 8
+@url https://bjjfanatics.com/products/open-guard-bjj-fundamentals-go-further-faster-by-john-danaher
+@basis outline
+@summary Open guard in the gi built on kuzushi and six sweeping principles rather than on named guards. Against a kneeling opponent you work hook sweeps (sumi gaeshi) and knee wheels; against a standing one you use tomoe nage, collar-cuff-and-biceps attacks and de la Riva, then move from outside control to inside control in ashi garami and X-guard, with answers for the split squat.
+
+@stage contact | First contact, grips and kuzushi
+both-seated-open | start | You are both seated | | Neither of you is on top yet. Whoever wins grips and comes forward first becomes the passer or the sweeper. | see: double-guard-pull
+kneeling-in-front | start | They kneel in front of your open guard | | Their base is low and wide with knees on the mat, close enough for hooks and upper-body grips. | see: seated-guard
+standing-in-front | start | They stand in front of your open guard | | Their hips are high and mobile and their feet can be attacked, but your hooks cannot reach their thighs yet. | see: open-guard
+first-grips | technique | Get your grips before theirs | both-seated-open, kneeling-in-front, standing-in-front | Take the collar and a cuff, or both cuffs, with the fingers hooked deep in the cloth, and put a foot or shin on them. A guard with no connection is only a target. | see: gi-collar-sleeve-grips, connection
+kuzushi-first | concept | Off-balance before every sweep | first-grips | An opponent in balance can defend anything. Pull or push until a hand touches the mat or a foot has to step, and attack during that step. | see: kuzushi
+six-sweep-principles | concept | Six ideas explain every sweep | kuzushi-first | Get their feet off the floor, attack in two directions, trap the arm that would post, use action and reaction, come up and wrestle when they retreat, and tie up both legs. Any working sweep uses at least one of these. |
+if-they-sit-back-seated | decision | If they sit back and wait when both are seated | both-seated-open | They do not come forward, so there is no weight to sweep. |
+come-up-on-them | technique | Come up and wrestle | if-they-sit-back-seated, six-sweep-principles | Hip heist to your knees or feet with your grips and take the top yourself, or snatch an ankle as they try to stand. | see: wrestle-up
+on-top-from-seated | finish | You come up on top | come-up-on-them | They are left on the bottom and you begin to pass. |
+
+@stage kneeling | Hook sweeps on a kneeling opponent
+butterfly-hooks-in | position | Seated close with a hook under their thigh | first-grips, six-sweep-principles | You sit up with one or both insteps inside their thighs, head under theirs, holding an underhook, the belt, the collar or a sleeve. | see: butterfly-guard
+hook-sweep | technique | Hook sweep (sumi gaeshi) to your shoulder | butterfly-hooks-in | Fall to the side, not straight back, lifting with the hook while your other leg chops low and your eyes go to the spot where you want them to land. One leg lifts and the other takes away their base. | see: butterfly-sweep
+if-they-post-a-hand | decision | If they post a hand on the side you sweep to | hook-sweep | The arm stops the fall and their weight is now on that hand. |
+arm-trap-hook-sweep | technique | Trap the posting arm and sweep again | if-they-post-a-hand | Overhook or drag the arm to your chest and sweep to the same side; with the arm gone there is nothing to post. An arm drag gives the same result and often the back. | see: butterfly-arm-drag, overhook
+if-they-lean-away | decision | If they lean away from the sweep | hook-sweep | They throw their weight back to the other side to resist. |
+change-direction | technique | Change direction to the other corner | if-they-lean-away | Follow their lean: switch the lifting hook and take them over the opposite shoulder, or block that knee with the sole of your foot and turn them over it. | see: butterfly-sumi-gaeshi
+if-they-hop-on-one-leg | decision | If they stand up on one leg to ride the hook | hook-sweep | The lifted leg is in the air and they hop on the other to stay up. |
+keep-them-hopping | technique | Keep lifting and steer the hop | if-they-hop-on-one-leg | Hold the leg high with the hook and pull them in a circle so the standing foot has to keep hopping, then block or kick that foot away. |
+if-they-flatten-you-back | decision | If they push you onto your back | butterfly-hooks-in | You lose the seated posture and they try to pin your hooks under their weight. |
+supine-hook-sweep | technique | Frame with the shins and sweep from supine | if-they-flatten-you-back | Put both shins across their thighs as frames so they cannot settle, trap an arm and lift to the side from your back. | see: frames; back: hook-sweep
+if-they-rise-to-one-knee | decision | If they come up onto one knee | butterfly-hooks-in | One foot is planted in front of you and the hook on that side has nothing to lift. |
+knee-wheel | technique | Block the knee and turn them (hiza guruma) | if-they-rise-to-one-knee | Put the sole of your foot on the outside of the planted knee, pull the sleeve on that side down and across, and wheel them over the blocked leg. An underhook grip makes the turn even stronger. |
+ankle-pick-kneeling | technique | Pick the ankle of the raised leg | if-they-rise-to-one-knee | Pull their head or collar down over the forward foot and scoop that heel towards you as you come up. | see: seated-ankle-pick, ankle-pick
+kneeling-to-ashi | technique | Slide under into ashi garami | if-they-rise-to-one-knee | The raised knee leaves room beneath it: scoot your hips under, put a foot on the hip and wrap the leg. | see: butterfly-to-slx
+spider-on-kneeling | technique | Use a foot on the biceps to lift | butterfly-hooks-in | Against someone who stays low and holds your legs, a cuff grip with the foot on the biceps of the same arm lets you stretch them and lift them for a sweep overhead. | see: spider-guard
+top-from-hook-sweep | finish | They roll and you come up on top | hook-sweep, arm-trap-hook-sweep, change-direction, keep-them-hopping, knee-wheel, ankle-pick-kneeling, spider-on-kneeling | You follow the sweep over the hook and land in mount or side control. | see: pass-consolidate
+
+@stage standing | Throws on a standing opponent
+feet-on-hips-grips | position | Collar and cuff with a foot on the biceps or hip | first-grips, six-sweep-principles | You hold a cross collar and a cuff, with one foot on the biceps of the held arm and the other on the hip. The legs manage distance and the hands break posture. | see: collar-sleeve-guard
+if-they-drive-forward | decision | If they drive their weight forward over you | feet-on-hips-grips | They lean in to push your knees down or to reach past your feet. |
+tomoe-nage | technique | Put a foot on the hip and throw them over (tomoe nage) | if-they-drive-forward | Pull them onto your foot, swing your hips under theirs and extend. Sent over your shoulder to the corner it is a sumi tomoe nage; sent sideways it is a yoko tomoe nage that leaves you on top. | see: tomoe-nage
+tomoe-with-other-grips | technique | Throw from de la Riva, spider, lapel or lasso | if-they-drive-forward | The same lift works with a de la Riva hook, a foot on the biceps, a lapel grip, a lasso, or both feet on the hips. The grip only decides which arm cannot post. | see: lasso-sweep, spider-sweep
+if-they-kneel-to-escape | decision | If they drop a knee or bend to break the grips | feet-on-hips-grips | Their head comes low and one arm is stretched by your foot on the biceps. |
+triangle-armbar-omoplata | technique | Shoot the leg over for a triangle, armbar or omoplata | if-they-kneel-to-escape | Kick the biceps foot over the shoulder for the triangle; if they posture, keep the arm for the armbar; if they pull the elbow back, turn outside it for the omoplata. | see: collar-sleeve-triangle, collar-sleeve-omoplata
+upper-body-finish | finish | Triangle, armbar or omoplata from open guard | triangle-armbar-omoplata | The submission is locked with their posture broken by the collar grip. | see: triangle
+if-they-stand-tall | decision | If they stand tall and lean back | feet-on-hips-grips | They pull away from your grips with straight legs and their weight on the heels. |
+tripod-sweep | technique | Tripod sweep | if-they-stand-tall | Hold one heel, push the same-side hip with your foot and hook behind the other knee or ankle with the second foot, so three points fold them backwards. | see: tripod-sweep, collar-sleeve-sweep
+ankle-pick-standing | technique | Sit up into an ankle pick | if-they-stand-tall | Use the collar to pull yourself up and their head down, catch the near heel and drive them back over it. | see: seated-ankle-pick
+if-they-lean-on-the-grip | decision | If they lean their weight onto your collar grip | feet-on-hips-grips | They hang forward on stiff arms without stepping in. |
+lapel-drag | technique | Drag the lapel past you and come up | if-they-lean-on-the-grip | Move your hips out of the way and pull the lapel down and across so they fall onto their hands beside you, then come up on their back or on top. | see: seated-collar-drag
+double-kouchi | technique | Hook both heels and take the feet away | if-they-stand-tall, if-they-lean-on-the-grip | From seated, hook your feet behind both of their heels, pull the sleeves or lapels and extend your legs so both feet are reaped at once and they sit down. | see: kouchi-gari, dummy-sweep
+top-from-standing-attack | finish | They hit the mat and you come up | tomoe-nage, tomoe-with-other-grips, tripod-sweep, ankle-pick-standing, lapel-drag, double-kouchi | You rise with your grips before they can recover and start to pass. | see: technical-standup
+
+@stage inside-control | From outside control to ashi garami and X-guard
+if-they-stand-side-on | decision | If they stand with one leg forward | feet-on-hips-grips, standing-in-front | A lead leg is within reach of your hook, and they stay too upright to throw. |
+de-la-riva | position | De la Riva: outside control of the lead leg | if-they-stand-side-on | Your outside leg wraps their lead leg from outside with the foot on the far hip, one hand on the heel and one on a cuff or collar. It holds and off-balances well but is still outside their legs. | see: dlr, dlr-off-balance
+outside-to-inside | technique | Bring your legs inside into ashi garami | de-la-riva, kneeling-to-ashi | Off-balance them forward, release the hook and bring that foot to the hip from the inside while your other knee comes up between their legs. Inside control lets you lift, which outside control cannot. | see: dlr-to-slx, inside-position
+ashi-garami-guard | position | Ashi garami under one leg | outside-to-inside | Their leg is trapped between yours, your foot on the hip and your knees pinched, their weight loaded over you. | see: slx
+standard-ashi-sweep | technique | Extend and tip them backwards | ashi-garami-guard | Hold the ankle, drive the foot on the hip away and turn your knees outward so they fall to their seat, then stand up with the leg. | see: slx-sweep
+if-they-step-second-leg-in | decision | If the second leg comes within reach | ashi-garami-guard | They step the far foot close to balance or to free the first leg. |
+double-leg-ashi | technique | Tie up both legs and topple them | if-they-step-second-leg-in | Catch the second ankle with an arm or a foot so both legs are held, and push: with neither foot free to step they go straight down. | see: double-trouble
+if-they-post-and-push-knee | decision | If they base hard and push your knee down | ashi-garami-guard | The ashi garami is being flattened and the foot on the hip is losing its push. |
+switch-to-x-guard | technique | Switch to X-guard | if-they-post-and-push-knee | Underhook the far leg onto your shoulder and cross your feet in front of the near thigh. X-guard and ashi garami are neighbours, and you move between them as they shift weight. | see: slx-to-x, x-guard
+x-guard-sweeps | technique | Sweep from X by the grip you hold | switch-to-x-guard | Scoop the shouldered leg and stretch them to stand up underneath; or take the near or far cuff so that hand cannot post and tip them to that side; or hold both legs and extend. A lean forward gives the overhead throw. | see: x-guard-sweep, x-guard-back-sweep
+if-they-free-the-far-leg | decision | If they pull the far leg off your shoulder | switch-to-x-guard | The X opens and only the near leg is left. |
+x-back-to-ashi | technique | Return to ashi garami | if-they-free-the-far-leg | Put the foot back on the hip and re-wrap the near leg. | back: ashi-garami-guard
+top-from-inside-control | finish | Swept from ashi garami or X-guard | standard-ashi-sweep, double-leg-ashi, x-guard-sweeps | They fall and you stand up over their legs still holding one. | see: leg-lock-to-sweep
+
+@stage split-squat | Against the split squat
+if-split-squat | decision | If they step into a split squat over your leg | first-grips | One shin pins your leg while the other foot is posted wide: headquarters, the platform for most passes. | see: headquarters
+free-the-pinned-leg | technique | Take away the knee that pins you | if-split-squat | Frame on the pinning knee and the collar, shrimp your hips back and pummel the trapped foot to their hip or to a hook behind their knee. | see: leg-pummel, retention-leg-pummel
+turn-squat-into-guard | technique | Enter a hook or ashi garami under the squat | free-the-pinned-leg | With your foot free, the leg between yours is exactly placed for a butterfly hook, a de la Riva hook or an ashi garami. | back: butterfly-hooks-in, de-la-riva, ashi-garami-guard
+if-they-settle-the-squat | decision | If they sink their weight before you can move | if-split-squat | Hip and head control are arriving and the pass is about to start. |
+knee-shield-and-reset | technique | Wedge a knee shield in and reset | if-they-settle-the-squat | Turn to your side, put the top shin across their chest with a collar frame and scoot back until your feet can come between you again. | see: knee-shield; back: first-grips

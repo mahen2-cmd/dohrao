@@ -1,0 +1,72 @@
+@course Systematically Attacking The Front Headlock
+@teacher ryan
+@series sa-submissions
+@attire nogi
+@year 2024
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-the-front-headlock-by-gordon-ryan
+@basis outline
+@summary The front headlock as a jiu-jitsu position rather than a wrestling one: hold the head with a chin strap or a chest lock, shut down the guard pull, peek out and hand fighting, then read their elbow and their defensive hands to choose between the guillotine, the anaconda, the D'Arce and the go-behind, each of which sets up the others.
+
+@stage getting | Getting to the front headlock
+sprawl-start | start | They shoot and you sprawl on the head | | Their head is under your chest and their hands are reaching for your legs. | see: double-leg-def-sprawl
+snap-start | start | You snap them down from standing | | A collar tie or head pull brings their hands to the mat in front of you. | see: snap-to-front-headlock
+four-point-start | start | They are on all fours and you are in front | | They have turtled or are getting up from the bottom, on hands and knees or toes, facing you. | see: turtle-front-headlock
+jiu-jitsu-not-wrestling | concept | Expect them to go to guard, not just stand up | | In wrestling the bottom player must get out from under. In jiu-jitsu they can also sit to guard or attack your legs, so your holds and scores are judged by whether they stop that too. |
+stance-and-hands | technique | Set your stance and win the hand position | sprawl-start, snap-start, four-point-start, jiu-jitsu-not-wrestling | Hips back and low, chest heavy on their shoulders, legs out of reach. One hand goes to the chin; the other controls an arm or the far side of the body. | see: front-headlock
+snap-from-four-point | technique | Snap them from four points to their elbows | four-point-start, stance-and-hands | Pull the head down and towards you as you step back so their hands slide forward and their weight lands on their elbows, under your chest. | see: snap-down
+elbow-dilemma | concept | Read the elbow | stance-and-hands, snap-from-four-point | An elbow kept tight to the knee protects against the arm-in strangles and the go-behind but leaves the neck. An elbow that opens to post or grab gives you the arm. They cannot do both. | see: dilemma
+
+@stage holding | Holding: chin strap and chest lock
+chin-strap | position | Front head and arm with a chin strap | elbow-dilemma | One hand cups the chin with your chest on the back of the head; the other holds the triceps or laces the arm. Hands unlocked is more mobile, locked is harder to shake. | see: front-headlock
+front-chest-lock | position | Front chest lock | elbow-dilemma | Your arms go around head and arm and lock under the chest, or you hold both triceps. Less threat to the neck, more control of the upper body and an easier go-behind. |
+if-pull-guard | decision | If they sit back to pull guard | chin-strap, front-chest-lock | They drop to a hip and try to bring a knee or their legs in front of you. |
+knee-slide-counter | technique | Slide a knee through as they sit | if-pull-guard | Keep the head and follow them down with your knee cutting across their thigh, so you arrive past the legs instead of inside them. | see: knee-cut
+force-half-guard | technique | Force chest-to-chest half guard | if-pull-guard | If a leg does catch you, flatten them with the head still controlled so they have half guard at best, with no underhook and no knee shield. | see: hg-top-crossface-underhook
+passed-on-top | finish | Settle on top past the guard | knee-slide-counter, force-half-guard | You have turned their guard pull into a pass or a flattened half guard, still holding the head. | see: pass-consolidate
+if-two-on-one-circle | decision | If they grab your chin hand two-on-one and circle | chin-strap | They peel the choking hand with both of theirs and run around towards your side. |
+follow-the-circle | technique | Circle with them and take the freed arm | if-two-on-one-circle | Keep your chest on the head and move your feet with theirs. Both of their hands are on one of yours, so the other side is open for a go-behind or an arm-in lock. | back: elbow-dilemma
+if-peek-out | decision | If they peek out the side | chin-strap, front-chest-lock | They throw an arm over your back and try to pop the head out under your armpit. |
+counter-peek-out | technique | Drop the hip and close the armpit | if-peek-out | Lower your hip on that side and squeeze the elbow in so the head has no door, or let the reaching arm go by and lock around it. | back: elbow-dilemma
+if-elbow-pass | decision | If they push your elbow over their head | chin-strap | They shove the elbow of your chin arm up and across to duck out the far side. |
+counter-elbow-pass | technique | Give the elbow and catch the far side | if-elbow-pass | Do not fight the push. Let that arm go over and meet them on the other side with a re-grip of the head or the go-behind they have just opened. | back: elbow-dilemma
+
+@stage guillotine | Guillotines
+guillotine-rules | concept | Chin to chest, elbow in position, shifted off centre | chin-strap | Their chin must be turned down into your chest, your choking elbow in the right place for the grip you chose, and your body moved off their centreline so the strangle bites one side. | see: strangle-mechanics
+if-no-defensive-hands | decision | If they have no hand defending the neck | guillotine-rules | Both hands are on the mat or on your legs. |
+direct-guillotine | technique | Shoot the wrist through and lock | if-no-defensive-hands | Slide the choking wrist under the chin to the far side of the neck and connect your hands before they react. | see: fhl-guillotine
+if-one-defensive-hand | decision | If they have one hand on your wrist | guillotine-rules | A single hand fights your choking arm. |
+beat-one-hand | technique | Pin or clear the defending hand and re-enter | if-one-defensive-hand | Strip the hand with your free hand, or trap it and lock around it as an arm-in guillotine. | see: fhl-arm-in-guillotine
+if-two-defensive-hands | decision | If they have both hands on your wrist | guillotine-rules | Two hands on one of yours: the neck is well guarded but nothing protects the rest. |
+misdirection | technique | Threaten something else, then come back | if-two-defensive-hands | Fake the go-behind or reach for the arm so their hands leave the neck, and re-enter the guillotine as they do. |
+lower-body-control | technique | Control their lower body | direct-guillotine, beat-one-hand, misdirection | A strangle with free hips gets rolled out of. Sprawl on them, or sit to guard, half guard or a butterfly hook, choosing the leg position that keeps their hips in line with yours. |
+if-drive-you-over | decision | If they drive forward and put you on your back | lower-body-control | They run into you to relieve the neck. |
+guillotine-to-mount | technique | Hook, elevate and follow to mount | if-drive-you-over | Use their drive and a hook to roll them over the trapped head, and finish from mount. | see: guillotine-to-mount
+guillotine-finish | finish | Guillotine | lower-body-control, guillotine-to-mount | Close the elbow, bring the wrist up into the neck and extend the hips. | see: guillotine-high-elbow
+
+@stage arm-in | Anaconda and D'Arce
+if-elbow-opens | decision | If their elbow opens away from the knee | chin-strap, front-chest-lock | They post, reach for a leg or fight your grip with a wide elbow. |
+anaconda-set-up | technique | Thread under the neck and out the armpit | if-elbow-opens | The arm goes in on the neck side and out under the armpit, locking on your own biceps. A drag of their arm across, or a snap to four points, makes the gap. | see: fhl-anaconda
+if-defensive-roll | decision | If they roll through to escape the anaconda | anaconda-set-up | They tuck and roll over the trapped shoulder hoping to land on top. |
+follow-the-roll | technique | Roll with them and land on your side | if-defensive-roll | Go with the roll, or roll them yourself over your shoulder, and arrive on your side with the lock still closed. | see: fhl-roll
+anaconda-finish | finish | Anaconda strangle | anaconda-set-up, follow-the-roll | On your side, walk your hips in towards theirs and squeeze. | see: anaconda
+if-defend-anaconda | decision | If they pull the elbow back or lift the head | anaconda-set-up | The arm escapes or the chin comes up as they fight the lock. |
+arm-in-to-guillotine | technique | Switch back to the guillotine | if-defend-anaconda | When the arm leaves, the neck is alone again; when the chin lifts, the wrist goes under it. | back: guillotine-rules
+knee-block-feed | technique | Block the knee and feed the D'Arce | if-elbow-opens | Stop their near knee with your hand or shin so they cannot square up, and thread your arm in under the armpit and out past the neck. | see: fhl-darce
+belly-up-or-down | concept | Finish belly down or turn them belly up | knee-block-feed | The D'Arce works with them on their knees under your sprawl or put onto their side. Choose by where their hips are, and lock before you move them. |
+lock-darce | technique | Lock the D'Arce | belly-up-or-down | Reach the choking hand to your own biceps, drop your shoulder onto the back of their head and close the elbows. | see: darce
+if-defend-darce | decision | If they straighten out or sit up before you lock | lock-darce | The arm is too deep to feed, or they come up towards you. |
+seated-kata-gatame | technique | Go to the guillotine or a seated arm triangle | if-defend-darce | If the head lifts, take the guillotine. If they sit up into you with the arm still across, lock head and arm from the front as a seated kata gatame. | see: arm-triangle
+darce-finish | finish | D'Arce or arm triangle | lock-darce, seated-kata-gatame | Head and arm are sealed between your arm and their own shoulder. | see: darce
+
+@stage go-behinds | Go-behinds
+quadrilemma | concept | Four threats from one hold | elbow-dilemma, front-chest-lock | Guillotine, anaconda, D'Arce and go-behind each punish the defence to another. Keep moving between them rather than forcing one. | see: guillotine-to-go-behind
+if-guard-neck-elbows-in | decision | If they guard the neck with elbows tight | quadrilemma | Nothing is open to strangle, but they are still and low. |
+knee-block-go-behind | technique | Block the near knee and run behind | if-guard-neck-elbows-in, misdirection | Hold the head, post a hand on the near knee so they cannot turn with you, and circle to the back. | see: fhl-go-behind
+if-follow-your-circle | decision | If they turn to face you as you circle | knee-block-go-behind | They square up each time you move to one side. |
+misdirectional-throw-by | technique | Fake one way and throw them by the other | if-follow-your-circle | Start the circle, then throw the head and arm past you in the direction they are already turning and go behind on the opposite side, with a cross knee block if needed. | see: slide-by
+arm-drag-go-behind | technique | Drag the arm across | if-follow-your-circle, front-chest-lock | From the chest lock or double triceps, pull one arm across your body and step behind the shoulder. | see: arm-drag-standing
+behind-them | position | You are behind them | knee-block-go-behind, misdirectional-throw-by, arm-drag-go-behind | In jiu-jitsu getting behind is only the start: they can still roll to guard or stand. Secure the hips or a seat belt at once. | see: turtle-top
+if-defend-the-back | decision | If they turn back in to stop the hooks | behind-them | They face you again and the head returns under your chest. |
+back-to-headlock | technique | Catch the head again | if-defend-the-back | Their turn in gives you the front headlock back, usually with an elbow out of place. | back: elbow-dilemma
+back-take | finish | Back control | behind-them | Seat belt on, hooks or a body triangle in. | see: fhl-to-back

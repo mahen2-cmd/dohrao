@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jiu-jitsu instructional flowcharts</title>
+<style>
+:root {
+  --ground: #f6f2e8; --surface: #fffdf7; --sunk: #ebe5d6; --wash: #f0ebde;
+  --hair: #e2dbc9; --hair-strong: #c8bfa9; --ink: #111a33; --muted: #586078;
+  --brass: #e0b765; --brass-edge: #b98f38; --brass-wash: #f6e9c8; --link: #7a5708; --on-accent: #1b1403;
+  --s-0: #2f63d1; --s-1: #c4502a; --s-2: #1d7b4d; --s-3: #7a4cc2; --s-4: #a8780c; --s-5: #0b8a8a; --s-6: #b23a48; --s-7: #5b6478;
+  --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 6px 24px rgba(17, 26, 51, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0f1838; --surface: #17224a; --sunk: #0b1230; --wash: #1d2a57;
+    --hair: #2a3868; --hair-strong: #46578f; --ink: #f1ecdf; --muted: #a5adc4;
+    --brass: #e0b765; --brass-edge: #ebc983; --brass-wash: #3b3423; --link: #ebc983;
+    --s-0: #7fb0ff; --s-1: #ff906b; --s-2: #5fd19a; --s-3: #b99cff; --s-4: #e0b765; --s-5: #4fd0cf; --s-6: #ff8a94; --s-7: #a5adc4;
+    --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--ground); color: var(--ink); font: 14px/1.45 var(--sans); display: flex; flex-direction: column; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brass-edge); outline-offset: 2px; }
+
+/* ---------- top bar ---------- */
+.bar { display: flex; align-items: center; gap: 18px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--hair); flex: none; position: relative; z-index: 5; }
+.brand h1 { font: 400 21px/1.1 var(--serif); letter-spacing: -.01em; margin: 0; white-space: nowrap; }
+.brand .sub { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.search { position: relative; flex: 0 1 340px; min-width: 180px; }
+.search input { width: 100%; height: 38px; padding: 0 12px 0 34px; border: 1px solid var(--hair-strong); border-radius: 10px; background: var(--ground); color: var(--ink); font: inherit; font-size: 15px; }
+.search input::placeholder { color: var(--muted); }
+.search svg { position: absolute; left: 11px; top: 11px; width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 2; pointer-events: none; }
+#results { position: absolute; left: 0; right: 0; top: 44px; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--hair-strong); border-radius: 12px; box-shadow: var(--shadow); max-height: min(60vh, 440px); overflow: auto; display: none; }
+#results.open { display: block; }
+#results li { padding: 8px 10px; border-radius: 8px; cursor: pointer; display: grid; grid-template-columns: 10px 1fr; gap: 2px 10px; align-items: center; }
+#results li.active, #results li:hover { background: var(--wash); }
+#results .where { grid-column: 2; color: var(--muted); font-size: 12px; }
+#results .none { color: var(--muted); cursor: default; display: block; }
+.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; background: var(--c, var(--muted)); }
+#legend { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+#legend::-webkit-scrollbar { display: none; }
+#legend button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid var(--hair); border-radius: 999px; background: transparent; white-space: nowrap; font-size: 12.5px; }
+#legend button:hover { background: var(--wash); border-color: var(--hair-strong); }
+
+/* ---------- main area ---------- */
+main { flex: 1; display: flex; min-height: 0; position: relative; }
+#stage { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+#c.dragging { cursor: grabbing; }
+#c.over { cursor: pointer; }
+.zoom { position: absolute; right: 14px; top: 14px; display: flex; flex-direction: column; border: 1px solid var(--hair-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.zoom button { width: 40px; height: 38px; border: 0; background: transparent; font-size: 18px; line-height: 1; }
+.zoom button + button { border-top: 1px solid var(--hair); }
+.zoom button:hover { background: var(--wash); }
+.zoom button.txt { font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+#mini { position: absolute; left: 14px; bottom: 14px; width: 260px; height: 70px; border: 1px solid var(--hair-strong); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); cursor: crosshair; touch-action: none; }
+#tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--ground); padding: 6px 9px; border-radius: 8px; font-size: 12.5px; max-width: 260px; display: none; z-index: 3; box-shadow: var(--shadow); }
+#tip small { display: block; opacity: .7; }
+#banner { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: none; align-items: center; gap: 10px; padding: 7px 8px 7px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--brass-edge); box-shadow: var(--shadow); font-size: 13px; max-width: calc(100% - 130px); }
+#banner.on { display: flex; }
+#banner span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#banner button { border: 0; border-radius: 999px; padding: 5px 11px; background: var(--brass); color: var(--on-accent); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+
+/* ---------- side panel ---------- */
+#panel { flex: none; width: 400px; background: var(--surface); border-left: 1px solid var(--hair); display: flex; flex-direction: column; min-height: 0; }
+#handle { display: none; }
+#body { overflow: auto; padding: 20px 20px 28px; flex: 1; overscroll-behavior: contain; }
+.crumb { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; }
+#body h2 { font: 400 25px/1.18 var(--serif); letter-spacing: -.012em; margin: 8px 0 8px; }
+.desc { margin: 0 0 14px; color: var(--ink); font-size: 14.5px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.stats div { background: var(--ground); border: 1px solid var(--hair); border-radius: 10px; padding: 9px 10px; font-size: 12px; color: var(--muted); line-height: 1.3; }
+.stats b { display: block; font: 400 22px/1.1 var(--serif); color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.btn { border: 1px solid var(--hair-strong); background: transparent; border-radius: 9px; padding: 8px 12px; font-size: 13px; font-weight: 500; }
+.btn:hover { background: var(--wash); }
+.btn.primary { background: var(--brass); border-color: var(--brass-edge); color: var(--on-accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.04); background: var(--brass); }
+#body h3 { font: 600 11.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 24px 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+#body h3 em { font-style: normal; letter-spacing: 0; text-transform: none; font-weight: 400; }
+.hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; padding: 0; list-style: none; }
+.facts li { border: 1px solid var(--hair-strong); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; color: var(--muted); }
+.facts li b { color: var(--ink); font-weight: 600; }
+ol.path, ul.list { list-style: none; margin: 0; padding: 0; }
+.skill { display: grid; grid-template-columns: 26px 1fr; gap: 0 8px; align-items: start; width: 100%; text-align: left; border: 0; background: transparent; padding: 7px 8px; border-radius: 8px; font-size: 13.5px; line-height: 1.3; }
+.skill:hover { background: var(--wash); }
+.skill .n { font: 600 11px/18px var(--sans); text-align: center; height: 18px; min-width: 22px; border-radius: 6px; color: var(--c); border: 1px solid var(--c); font-variant-numeric: tabular-nums; }
+.skill .n.blank { border: 0; padding-top: 4px; }
+.skill small { display: block; color: var(--muted); font-size: 11.5px; }
+.skill.target { background: var(--brass-wash); }
+.skill.target .n { background: var(--brass); border-color: var(--brass-edge); color: var(--on-accent); }
+.xlink { display: inline-flex; align-items: center; gap: 5px; margin: 0 6px 5px 0; padding: 3px 9px; border: 1px solid var(--hair-strong); border-radius: 999px; font-size: 12px; color: var(--link); text-decoration: none; }
+.xrow { display: block; margin-left: 42px; }
+.xlink:hover { background: var(--wash); }
+.xlinks { list-style: none; margin: 0; padding: 0; }
+.xlinks a { display: grid; grid-template-columns: 26px 1fr; gap: 0 8px; padding: 7px 8px; border-radius: 8px; font-size: 13.5px; line-height: 1.3; color: var(--ink); text-decoration: none; }
+.xlinks a:hover { background: var(--wash); }
+.xlinks .arrow { text-align: center; color: var(--link); font-weight: 600; }
+.xlinks small { display: block; color: var(--link); font-size: 11.5px; }
+.chap { font-size: 11.5px; color: var(--muted); padding: 10px 8px 3px; display: flex; gap: 7px; align-items: center; }
+.chap::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+.intro h2 { margin-top: 0; }
+.steps { margin: 0 0 6px; padding-left: 18px; }
+.steps li { margin: 4px 0; }
+details { border-top: 1px solid var(--hair); }
+details:last-of-type { border-bottom: 1px solid var(--hair); }
+summary { cursor: pointer; padding: 9px 4px; display: flex; align-items: center; gap: 9px; list-style: none; font-size: 14px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 16px; }
+details[open] > summary::after { content: "\2212"; }
+summary .count { color: var(--muted); font-size: 12px; }
+details details { margin-left: 19px; }
+details details summary { font-size: 13.5px; padding: 7px 4px; }
+
+@media (max-width: 1180px) { #panel { width: 340px; } .brand .sub { display: none; } }
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; width: 100%; }
+  .brand h1 { font-size: 18px; }
+  .search { flex: 1 1 100%; }
+  #legend { margin-left: 0; width: 100%; }
+  #mini { display: none; }
+  .zoom { top: 10px; right: 10px; }
+  #banner { top: 10px; left: 10px; transform: none; max-width: calc(100% - 74px); }
+  #panel { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 58%; border-left: 0; border-top: 1px solid var(--hair-strong); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 28px rgba(17, 26, 51, .16); transition: transform .28s ease; z-index: 4; }
+  #panel.closed { transform: translateY(calc(100% - 54px)); }
+  #handle { display: flex; align-items: center; gap: 10px; width: 100%; height: 54px; flex: none; border: 0; background: transparent; padding: 0 16px; text-align: left; font-size: 14px; font-weight: 600; position: relative; }
+  #handle::before { content: ""; position: absolute; left: 50%; top: 7px; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: var(--hair-strong); }
+  #handle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; padding-top: 6px; }
+  #handle i { font-style: normal; color: var(--muted); font-weight: 400; font-size: 12.5px; padding-top: 6px; }
+  #body { padding: 4px 16px 28px; }
+  #body h2 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { #panel { transition: none; } }
+/* ---------- course picker, and what the flowchart page adds ---------- */
+#course { flex: 0 1 300px; min-width: 150px; height: 38px; padding: 0 10px; border: 1px solid var(--brass-edge); border-radius: 10px; background: var(--ground); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; text-overflow: ellipsis; }
+.note { margin: 0 0 4px; padding: 10px 12px; border: 1px solid var(--hair); border-radius: 10px; background: var(--ground); color: var(--muted); font-size: 12.5px; }
+.note a { color: var(--link); white-space: nowrap; }
+.key { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 7px; font-size: 13px; }
+.key li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; }
+.key .k { height: 18px; border: 1.5px solid var(--hair-strong); border-radius: 5px; background: var(--surface); }
+.key .k.start { border-radius: 999px; border-color: var(--s-0); background: color-mix(in srgb, var(--s-0) 20%, var(--surface)); }
+.key .k.decision { border: 0; background: var(--muted); clip-path: polygon(16% 0, 84% 0, 100% 50%, 84% 100%, 16% 100%, 0 50%); opacity: .55; }
+.key .k.step { border-left: 5px solid var(--s-0); }
+.key .k.finish { border-color: var(--s-0); background: color-mix(in srgb, var(--s-0) 26%, var(--surface)); }
+.skill[data-course] .n { color: var(--link); }
+@media (max-width: 1180px) { #course { flex-basis: 220px; } }
+@media (max-width: 760px) { #course { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><h1>Jiu-jitsu flowcharts</h1><span class="sub" id="counts"></span></div>
+  <select id="course" aria-label="Choose a course"></select>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search every chart, e.g. heel hook, body lock" autocomplete="off" spellcheck="false" aria-label="Search the steps of every chart">
+    <ul id="results" role="listbox"></ul>
+  </div>
+  <nav id="legend" aria-label="Jump to a stage"></nav>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="c" aria-label="Flowchart of the course"></canvas>
+    <div id="banner"><span id="bannerText"></span><button id="bannerBtn">Show whole chart</button></div>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zfit" class="txt" aria-label="Fit everything on screen">FIT</button></div>
+    <canvas id="mini" aria-label="Overview"></canvas>
+    <div id="tip"></div>
+  </div>
+  <aside id="panel" class="closed">
+    <button id="handle" aria-label="Open or close the details panel"><span id="handleText">About this chart</span><i id="handleHint">tap to open</i></button>
+    <div id="body"></div>
+  </aside>
+</main>
+
+<script src="graph-data.js"></script>
+<script>
+(function () {
+'use strict';
+const G = window.KNOWLEDGE_GRAPH;
+if (!G) { document.getElementById('body').textContent = 'graph-data.js is missing. Run: node build.cjs'; return; }
+
+// ---------------------------------------------------------------- data
+const W = 226, H = 44, ACROSS = 246, DOWN = 92, COLORS = 8;
+const nodes = G.nodes, byId = new Map();
+const courses = G.courses, courseById = new Map(courses.map(c => [c.id, c]));
+const unitById = new Map(G.units.map(u => [u.id, u]));
+courses.forEach(c => { c.nodes = []; c.stageIndex = new Map(c.stages.map((s, i) => [s.id, i])); });
+nodes.forEach((n, i) => { n.i = i; n.children = []; n.backFrom = []; n.course = courseById.get(n.chapter); n.s = n.course.stageIndex.get(n.stage); n.course.nodes.push(n); byId.set(n.id, n); });
+nodes.forEach(n => { n.parents = n.prerequisites.map(id => byId.get(id)); n.parents.forEach(p => p.children.push(n)); n.backTo = (n.back || []).map(id => byId.get(id)); n.backTo.forEach(b => b.backFrom.push(n)); });
+function depthOf(n) { if (n.depth != null) return n.depth; let d = 0; for (const p of n.parents) d = Math.max(d, depthOf(p) + 1); return n.depth = d; }
+nodes.forEach(depthOf);
+
+function closure(n, key) { const s = new Set(), st = n[key].slice(); while (st.length) { const p = st.pop(); if (!s.has(p)) { s.add(p); st.push(...p[key]); } } return s; }
+const KIND = { start: 'Starting point', position: 'Position', decision: 'What the opponent does', technique: 'What you do', finish: 'End of a line', concept: 'Principle' };
+const KIND_SHORT = { start: 'Start', position: 'Position', decision: 'If they\u2026', technique: 'Technique', finish: 'Finish', concept: 'Principle' };
+const stageName = n => n.course.stages[n.s].name;
+const whereShort = n => KIND_SHORT[n.kind] + ' \u00b7 ' + stageName(n);
+const where = n => n.course.title + ' \u00b7 ' + stageName(n);
+const colorVar = n => 'var(--s-' + (n.s % COLORS) + ')';
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+// ---------------------------------------------------------------- layout
+// Rows = how many steps into the flow a box is, running down the page. In a row the boxes are put in the order
+// that keeps the arrows from crossing: each near the average place of the boxes it is joined to,
+// worked out forwards and backwards a few times. The colour of a box is its stage.
+function computeLayout(list) {
+  let minDepth = Infinity; for (const n of list) minDepth = Math.min(minDepth, n.depth);
+  const cols = [];
+  for (const n of list.slice().sort((x, y) => x.i - y.i)) { const d = n.depth - minDepth; (cols[d] || (cols[d] = [])).push(n); }
+  for (let d = 0; d < cols.length; d++) if (!cols[d]) cols[d] = [];
+  const at = new Map();
+  const place = col => col.forEach((n, i) => at.set(n, (i + 0.5) / col.length));
+  cols.forEach(place);
+  for (let pass = 0; pass < 8; pass++) {
+    const forward = pass % 2 === 0, key = forward ? 'parents' : 'children';
+    for (let j = forward ? 1 : cols.length - 2; j >= 0 && j < cols.length; j += forward ? 1 : -1) {
+      const keyed = cols[j].map(n => { let s = 0, c = 0; for (const p of n[key]) if (at.has(p)) { s += at.get(p); c++; } return { n, b: c ? s / c : at.get(n) }; });
+      keyed.sort((x, y) => (x.b - y.b) || (x.n.i - y.n.i));
+      cols[j] = keyed.map(o => o.n); place(cols[j]);
+    }
+  }
+  const widest = Math.max(1, ...cols.map(c => c.length)), width = widest * ACROSS - (ACROSS - W);
+  const pos = new Map();
+  cols.forEach((col, d) => { const x0 = (width - (col.length * ACROSS - (ACROSS - W))) / 2; col.forEach((n, i) => pos.set(n, { x: x0 + i * ACROSS, y: d * DOWN })); });
+  return { pos, list, width, height: (cols.length - 1) * DOWN + H };
+}
+
+// ---------------------------------------------------------------- state
+const stage = document.getElementById('stage'), canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+const mini = document.getElementById('mini'), mctx = mini.getContext('2d');
+const panel = document.getElementById('panel'), body = document.getElementById('body');
+const tip = document.getElementById('tip'), banner = document.getElementById('banner');
+const picker = document.getElementById('course'), legend = document.getElementById('legend');
+const phone = window.matchMedia('(max-width: 760px)');
+let course = null, fullLayout = null, layout = null;
+let view = { k: 0.62, x: 40, y: 30 };
+let sel = null, anc = new Set(), kids = new Set(), desc = new Set();
+let isolate = false, hover = null, anim = null, dirty = true, vw = 0, vh = 0, dpr = 1;
+let theme = {};
+
+function readTheme() {
+  const cs = getComputedStyle(document.documentElement), v = name => cs.getPropertyValue(name).trim();
+  theme = { ground: v('--ground'), surface: v('--surface'), hair: v('--hair'), hairStrong: v('--hair-strong'), ink: v('--ink'), muted: v('--muted'),
+    brass: v('--brass'), brassEdge: v('--brass-edge'), onAccent: v('--on-accent'), stages: Array.from({ length: COLORS }, (_, i) => v('--s-' + i)) };
+  dirty = true;
+}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
+const colorOf = n => theme.stages[n.s % COLORS];
+
+// ---------------------------------------------------------------- text wrapping (once)
+const FONT = '500 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+(function wrapAll() {
+  ctx.font = FONT;
+  for (const n of nodes) {
+    const max = W - (n.kind === 'decision' || n.kind === 'start' ? 40 : 30);
+    const words = n.name.split(' '), lines = ['']; let truncated = false;
+    for (const w of words) {
+      const cur = lines[lines.length - 1], trial = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(trial).width <= max || !cur) lines[lines.length - 1] = trial;
+      else if (lines.length < 2) lines.push(w);
+      else { truncated = true; break; }
+    }
+    if (truncated) { let t = lines[1]; while (t && ctx.measureText(t + '\u2026').width > max) t = t.slice(0, -1); lines[1] = t + '\u2026'; }
+    n.lines = lines;
+  }
+})();
+
+// ---------------------------------------------------------------- view helpers
+function insets() {
+  if (!phone.matches) return { b: 0 };
+  const open = !panel.classList.contains('closed');
+  return { b: open ? Math.round(vh * 0.58) : 54 };
+}
+function clampK(k) { return Math.max(0.05, Math.min(2.2, k)); }
+function animateTo(t, ms) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || ms === 0) { view = t; anim = null; dirty = true; return; }
+  anim = { from: { ...view }, to: t, t0: performance.now(), ms: ms || 420 }; dirty = true;
+}
+function fitBox(x0, y0, x1, y1, maxK, ms) {
+  const pad = phone.matches ? 26 : 60, ins = insets();
+  const aw = Math.max(80, vw - pad * 2), ah = Math.max(80, vh - ins.b - pad * 2);
+  const k = clampK(Math.min(aw / Math.max(1, x1 - x0), ah / Math.max(1, y1 - y0), maxK || 1));
+  animateTo({ k, x: pad + (aw - (x1 - x0) * k) / 2 - x0 * k, y: pad + (ah - (y1 - y0) * k) / 2 - y0 * k }, ms);
+}
+function fitAll(ms) { fitBox(0, 0, layout.width, layout.height, 1, ms); }
+// Fit the chart if it stays readable, otherwise show its beginning at a readable size.
+function fitReadable(ms) {
+  const pad = phone.matches ? 20 : 50, ins = insets(), minK = phone.matches ? 0.78 : 0.56;
+  const k = Math.min((vw - pad * 2) / layout.width, (vh - ins.b - pad * 2) / layout.height, 1);
+  if (k >= minK) return fitAll(ms);
+  // Begin where the flow begins: the top row, as much of its width as fits, from the middle out.
+  animateTo({ k: minK, x: (vw - layout.width * minK) / 2, y: layout.height * minK <= vh - ins.b - pad * 2 ? (vh - ins.b - layout.height * minK) / 2 : pad }, ms);
+}
+function centerOn(n, k, ms) {
+  const p = layout.pos.get(n); if (!p) return;
+  const ins = insets(); k = clampK(k);
+  animateTo({ k, x: vw / 2 - (p.x + W / 2) * k, y: (vh - ins.b) / 2 - (p.y + H / 2) * k }, ms);
+}
+function zoomAt(sx, sy, factor) {
+  const k = clampK(view.k * factor), f = k / view.k;
+  view = { k, x: sx - (sx - view.x) * f, y: sy - (sy - view.y) * f }; anim = null; dirty = true;
+}
+function boxOf(list) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const n of list) { const p = layout.pos.get(n); if (!p) continue; x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + W); y1 = Math.max(y1, p.y + H); }
+  return [x0, y0, x1, y1];
+}
+
+// ---------------------------------------------------------------- drawing
+function rr(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+// A box in the shape of its kind: a start is a pill, what the opponent does has pointed ends.
+function shape(c, n, x, y) {
+  if (n.kind === 'decision') {
+    const t = 13; c.beginPath(); c.moveTo(x + t, y); c.lineTo(x + W - t, y); c.lineTo(x + W, y + H / 2); c.lineTo(x + W - t, y + H); c.lineTo(x + t, y + H); c.lineTo(x, y + H / 2); c.closePath();
+  } else rr(c, x, y, W, H, n.kind === 'start' ? H / 2 : 9);
+}
+function statusOf(n) { if (!sel) return 'normal'; if (n === sel) return 'sel'; if (anc.has(n)) return 'anc'; if (kids.has(n)) return 'kid'; if (desc.has(n)) return 'after'; return 'dim'; }
+function edgePath(c, a, b) { const x1 = a.x + W / 2, y1 = a.y + H, x2 = b.x + W / 2, y2 = b.y - 7, dy = Math.max(16, (y2 - y1) * 0.5); c.moveTo(x1, y1); c.bezierCurveTo(x1, y1 + dy, x2, y2 - dy, x2, y2); }
+
+function draw() {
+  const k = view.k, pos = layout.pos;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = theme.ground; ctx.fillRect(0, 0, vw, vh);
+  const wx0 = -view.x / k, wy0 = -view.y / k, wx1 = (vw - view.x) / k, wy1 = (vh - view.y) / k;
+
+  ctx.save(); ctx.translate(view.x, view.y); ctx.scale(k, k);
+  const px = 1 / k; // one screen pixel in chart units
+
+  // arrows
+  const groups = sel ? theme.stages.map(() => []) : null, faint = [], plain = [], next = [];
+  for (const n of layout.list) {
+    const b = pos.get(n);
+    for (const p of n.parents) {
+      const a = pos.get(p); if (!a) continue;
+      if (Math.min(a.x, b.x) > wx1 || Math.max(a.x, b.x) + W < wx0 || a.y > wy1 || b.y + H < wy0) continue;
+      if (!sel) plain.push(a, b);
+      else if ((n === sel || anc.has(n)) && anc.has(p)) groups[p.s % COLORS].push(a, b);
+      else if (p === sel) next.push(a, b);
+      else if (desc.has(p)) plain.push(a, b);
+      else faint.push(a, b);
+    }
+  }
+  const stroke = (arr, color, alpha, width, dash) => {
+    if (!arr.length) return;
+    ctx.beginPath(); for (let i = 0; i < arr.length; i += 2) edgePath(ctx, arr[i], arr[i + 1]);
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width * px; ctx.setLineDash(dash ? [6 * px, 5 * px] : []); ctx.stroke();
+    if (k < 0.3) return;
+    ctx.setLineDash([]); ctx.fillStyle = color; ctx.globalAlpha = Math.min(1, alpha * 1.8); ctx.beginPath();
+    for (let i = 1; i < arr.length; i += 2) { const x = arr[i].x + W / 2, y = arr[i].y - 1; ctx.moveTo(x, y); ctx.lineTo(x - 4.5, y - 8); ctx.lineTo(x + 4.5, y - 8); ctx.closePath(); }
+    ctx.fill();
+  };
+  stroke(faint, theme.ink, 0.06, 1);
+  stroke(plain, theme.ink, sel ? 0.34 : (k < 0.2 ? 0.2 : 0.3), 1.1);
+  if (sel) { groups.forEach((arr, i) => stroke(arr, theme.stages[i], 0.95, 1.8)); stroke(next, theme.brassEdge, 0.95, 1.7, true); }
+  // where the flow returns to from the chosen step: round the side, dotted
+  if (sel && pos.get(sel)) {
+    const a = pos.get(sel);
+    ctx.globalAlpha = 0.9; ctx.strokeStyle = theme.muted; ctx.lineWidth = 1.5 * px; ctx.setLineDash([3 * px, 4 * px]); ctx.beginPath();
+    for (const t of sel.backTo.concat(sel.backFrom)) {
+      const b = pos.get(t); if (!b) continue;
+      const out = 70 + Math.abs(a.y - b.y) * 0.12;
+      ctx.moveTo(a.x + W, a.y + H / 2); ctx.bezierCurveTo(a.x + W + out, a.y + H / 2, b.x + W + out, b.y + H / 2, b.x + W, b.y + H / 2);
+    }
+    ctx.stroke();
+  }
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+  // steps
+  const full = k >= 0.5;
+  ctx.font = FONT; ctx.textBaseline = 'middle';
+  for (const n of layout.list) {
+    const p = pos.get(n);
+    if (p.x > wx1 || p.x + W < wx0 || p.y > wy1 || p.y + H < wy0) continue;
+    const st = statusOf(n), color = colorOf(n);
+    const base = st === 'dim' ? (full ? 0.3 : 0.16) : 1;
+    ctx.globalAlpha = base;
+    shape(ctx, n, p.x, p.y);
+    if (!full) {
+      if (st === 'sel') { ctx.fillStyle = theme.brass; ctx.fill(); ctx.lineWidth = Math.max(3, 2.5 * px); ctx.strokeStyle = theme.ink; ctx.stroke(); }
+      else if (st === 'kid') { ctx.fillStyle = theme.surface; ctx.fill(); ctx.lineWidth = Math.max(3, 2 * px); ctx.strokeStyle = theme.brassEdge; ctx.stroke(); }
+      else { ctx.fillStyle = color; ctx.globalAlpha = base * (n.kind === 'decision' ? 0.45 : st === 'normal' || st === 'after' ? 0.8 : 1); ctx.fill(); }
+      continue;
+    }
+    ctx.fillStyle = st === 'sel' ? theme.brass : theme.surface; ctx.fill();
+    if (st !== 'sel') {
+      // a start and a finish are filled in, a route that leads to the chosen step is tinted
+      const tint = n.kind === 'finish' ? 0.26 : n.kind === 'start' ? 0.2 : st === 'anc' ? 0.14 : 0;
+      if (tint) { ctx.globalAlpha = base * tint; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = base; }
+    }
+    const strong = n.kind === 'start' || n.kind === 'finish';
+    ctx.lineWidth = st === 'sel' ? 2.4 : st === 'anc' || st === 'kid' || strong ? 1.7 : 1;
+    ctx.strokeStyle = st === 'sel' ? theme.ink : st === 'kid' ? theme.brassEdge : st === 'anc' || strong ? color : n.kind === 'decision' ? theme.muted : theme.hairStrong;
+    if (st === 'kid') ctx.setLineDash([5, 4]); else if (n.kind === 'concept') ctx.setLineDash([2, 3]);
+    ctx.stroke(); ctx.setLineDash([]);
+    if (n === hover && st !== 'sel') { ctx.lineWidth = 2; ctx.strokeStyle = theme.ink; ctx.stroke(); }
+    const pointed = n.kind === 'decision' || n.kind === 'start', tx = p.x + (pointed ? 20 : 16);
+    if (!pointed) { ctx.fillStyle = color; rr(ctx, p.x + 5, p.y + 8, 4, H - 16, 2); ctx.fill(); }
+    ctx.fillStyle = st === 'sel' ? theme.onAccent : theme.ink;
+    if (n.kind === 'decision') ctx.font = 'italic ' + FONT;
+    if (n.lines.length === 1) ctx.fillText(n.lines[0], tx, p.y + H / 2 + 0.5);
+    else { ctx.fillText(n.lines[0], tx, p.y + H / 2 - 7); ctx.fillText(n.lines[1], tx, p.y + H / 2 + 8); }
+    ctx.font = FONT;
+    if (n.backTo.length) { // the flow loops back from here
+      ctx.fillStyle = st === 'sel' ? theme.onAccent : theme.muted; ctx.textAlign = 'right';
+      ctx.fillText('\u21ba', p.x + W - (pointed ? 14 : 8), p.y + H / 2 + 0.5); ctx.textAlign = 'left';
+    }
+  }
+  ctx.globalAlpha = 1; ctx.restore();
+
+  drawMini();
+}
+
+const MW = 260, MH = 70;
+function drawMini() {
+  if (phone.matches) return;
+  const sx = (MW - 12) / layout.width, sy = (MH - 12) / layout.height;
+  mctx.setTransform(dpr, 0, 0, dpr, 0, 0); mctx.clearRect(0, 0, MW, MH);
+  for (const n of layout.list) {
+    const p = layout.pos.get(n), st = statusOf(n);
+    mctx.globalAlpha = st === 'dim' ? 0.18 : st === 'normal' ? 0.75 : 1;
+    mctx.fillStyle = st === 'sel' ? theme.ink : colorOf(n);
+    const s = st === 'sel' ? 5 : 0;
+    mctx.fillRect(6 + p.x * sx - s / 2, 6 + p.y * sy - s / 2, Math.max(2.5, W * sx) + s, Math.max(1.5, H * sy) + s);
+  }
+  mctx.globalAlpha = 1;
+  const x = 6 + (-view.x / view.k) * sx, y = 6 + (-view.y / view.k) * sy, w = vw / view.k * sx, h = vh / view.k * sy;
+  mctx.strokeStyle = theme.ink; mctx.lineWidth = 1.5;
+  mctx.strokeRect(Math.max(1, x), Math.max(1, y), Math.min(MW - 2, x + w) - Math.max(1, x), Math.min(MH - 2, y + h) - Math.max(1, y));
+}
+function miniGo(e) {
+  const r = mini.getBoundingClientRect(), sx = (MW - 12) / layout.width, sy = (MH - 12) / layout.height;
+  const wx = (e.clientX - r.left - 6) / sx, wy = (e.clientY - r.top - 6) / sy;
+  view = { k: view.k, x: vw / 2 - wx * view.k, y: vh / 2 - wy * view.k }; anim = null; dirty = true;
+}
+mini.addEventListener('pointerdown', e => { mini.setPointerCapture(e.pointerId); miniGo(e); });
+mini.addEventListener('pointermove', e => { if (e.buttons) miniGo(e); });
+
+function frame(now) {
+  if (anim) {
+    const t = Math.min(1, (now - anim.t0) / anim.ms), e = 1 - Math.pow(1 - t, 3), a = anim.from, b = anim.to;
+    const k = a.k * Math.pow(b.k / a.k, e);
+    // keep the motion straight in chart space: interpolate the chart point at the screen centre
+    const ca = { x: (vw / 2 - a.x) / a.k, y: (vh / 2 - a.y) / a.k }, cb = { x: (vw / 2 - b.x) / b.k, y: (vh / 2 - b.y) / b.k };
+    const cx = ca.x + (cb.x - ca.x) * e, cy = ca.y + (cb.y - ca.y) * e;
+    view = { k, x: vw / 2 - cx * k, y: vh / 2 - cy * k };
+    if (t >= 1) { view = b; anim = null; }
+    dirty = true;
+  }
+  if (dirty) { dirty = false; draw(); }
+  requestAnimationFrame(frame);
+}
+function resize() {
+  const r = stage.getBoundingClientRect(); vw = r.width; vh = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
+  mini.width = MW * dpr; mini.height = MH * dpr; dirty = true;
+}
+new ResizeObserver(resize).observe(stage);
+
+// ---------------------------------------------------------------- pointer input
+function hit(sx, sy) {
+  const wx = (sx - view.x) / view.k, wy = (sy - view.y) / view.k, slop = view.k < 0.25 ? 4 / view.k : 0;
+  for (const n of layout.list) { const p = layout.pos.get(n); if (wx >= p.x - slop && wx <= p.x + W + slop && wy >= p.y - slop && wy <= p.y + H + slop) return n; }
+  return null;
+}
+const pts = new Map(); let moved = 0, pinch = null;
+const local = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, local(e)); anim = null;
+  if (pts.size === 1) moved = 0;
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; moved = 99; }
+  hideTip();
+});
+canvas.addEventListener('pointermove', e => {
+  const p = local(e), prev = pts.get(e.pointerId);
+  if (!prev) { // plain mouse hover
+    const n = hit(p.x, p.y);
+    if (n !== hover) { hover = n; dirty = true; canvas.classList.toggle('over', !!n); }
+    if (n) showTip(n, p); else hideTip();
+    return;
+  }
+  pts.set(e.pointerId, p);
+  if (pts.size === 1) {
+    moved += Math.abs(p.x - prev.x) + Math.abs(p.y - prev.y);
+    if (moved > 5) { view = { k: view.k, x: view.x + p.x - prev.x, y: view.y + p.y - prev.y }; canvas.classList.add('dragging'); dirty = true; }
+  } else if (pts.size === 2 && pinch) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    if (pinch.mx != null) { view = { k: view.k, x: view.x + mx - pinch.mx, y: view.y + my - pinch.my }; }
+    if (pinch.d > 0) zoomAt(mx, my, d / pinch.d);
+    pinch = { d, mx, my };
+  }
+});
+function up(e) {
+  const p = pts.get(e.pointerId); pts.delete(e.pointerId); canvas.classList.remove('dragging');
+  if (pts.size < 2) pinch = null;
+  if (p && pts.size === 0 && moved <= 5 && e.type === 'pointerup') { const n = hit(p.x, p.y); if (n) select(n, { pan: 'gentle' }); }
+}
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; dirty = true; } hideTip(); });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault(); const p = local(e);
+  const unit = e.deltaMode === 1 ? 32 : 1;
+  zoomAt(p.x, p.y, Math.exp(-e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.0016)));
+}, { passive: false });
+function showTip(n, p) {
+  tip.innerHTML = esc(n.name) + '<small>' + esc(whereShort(n)) + '</small>';
+  tip.style.display = 'block';
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  tip.style.left = Math.max(6, Math.min(vw - tw - 6, p.x + 14)) + 'px';
+  tip.style.top = (p.y + 18 + th > vh ? p.y - th - 10 : p.y + 18) + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+document.getElementById('zin').onclick = () => { const i = insets(); zoomAt(vw / 2, (vh - i.b) / 2, 1.4); };
+document.getElementById('zout').onclick = () => { const i = insets(); zoomAt(vw / 2, (vh - i.b) / 2, 1 / 1.4); };
+document.getElementById('zfit').onclick = () => fitAll();
+
+// ---------------------------------------------------------------- course and selection
+function setLayout(l) { layout = l; hover = null; dirty = true; }
+const route = () => [...anc, sel, ...desc];
+function forget() { sel = null; anc = new Set(); kids = new Set(); desc = new Set(); isolate = false; }
+function setCourse(c, opts) {
+  opts = opts || {};
+  course = c; forget();
+  fullLayout = c.layout || (c.layout = computeLayout(c.nodes));
+  setLayout(fullLayout);
+  picker.value = c.id;
+  document.title = c.title + ' \u00b7 Jiu-jitsu flowcharts';
+  legend.innerHTML = c.stages.map((s, i) => '<button data-u="' + i + '" style="--c:var(--s-' + (i % COLORS) + ')" title="Jump to ' + esc(s.name) + '"><span class="dot"></span>' + esc(s.name) + '</button>').join('');
+  legend.scrollLeft = 0;
+  if (opts.keep) return;
+  history.replaceState(null, '', '#' + c.id);
+  renderPanel(); updateBanner(); fitReadable(0);
+}
+function select(n, opts) {
+  opts = opts || {};
+  if (n.course !== course) { setCourse(n.course, { keep: true }); opts = {}; }
+  sel = n; anc = closure(n, 'parents'); desc = closure(n, 'children'); kids = new Set(n.children);
+  if (isolate) setLayout(computeLayout(route()));
+  renderPanel(); openSheet(true); updateBanner();
+  history.replaceState(null, '', '#' + n.id);
+  if (isolate) fitReadable();
+  else if (opts.pan === 'gentle') { // only move if the step is off screen or hidden behind the sheet
+    const p = layout.pos.get(n), ins = insets(), sx = p.x * view.k + view.x, sy = p.y * view.k + view.y;
+    if (sx < 20 || sx + W * view.k > vw - 20 || sy < 20 || sy + H * view.k > vh - ins.b - 20) centerOn(n, view.k);
+  } else centerOn(n, Math.max(view.k, phone.matches ? 0.85 : 0.8));
+  dirty = true;
+}
+function clearSel() {
+  const was = sel, alone = isolate; forget();
+  if (alone) { setLayout(fullLayout); if (was) centerOn(was, 0.62, 0); }
+  history.replaceState(null, '', '#' + course.id);
+  renderPanel(); updateBanner(); dirty = true;
+}
+function setIsolate(on) {
+  if (!sel || on === isolate) return;
+  isolate = on;
+  if (on) { setLayout(computeLayout(route())); fitReadable(0); }
+  else { setLayout(fullLayout); centerOn(sel, phone.matches ? 0.85 : 0.8, 0); }
+  renderPanel(); updateBanner();
+}
+function updateBanner() {
+  banner.classList.toggle('on', isolate && !!sel);
+  if (sel) document.getElementById('bannerText').textContent = 'Only the routes through: ' + sel.name;
+}
+document.getElementById('bannerBtn').onclick = () => setIsolate(false);
+picker.addEventListener('change', () => { setCourse(courseById.get(picker.value)); if (!phone.matches) openSheet(true); picker.blur(); });
+
+// ---------------------------------------------------------------- panel
+// Where a step is taught as a skill of the jiu-jitsu knowledge graph: its address there.
+const relatedHref = r => G.related[r.graph].page + '#' + encodeURIComponent(r.id);
+function stepRow(n, cls) {
+  return '<li><button class="skill ' + (cls || '') + '" data-id="' + esc(n.id) + '" style="--c:' + colorVar(n) + '">' +
+    '<span class="n blank"><span class="dot"></span></span>' +
+    '<span>' + esc(n.name) + '<small>' + esc(whereShort(n)) + '</small></span></button></li>';
+}
+const rows = (title, list, note) => list.length ? '<h3>' + title + ' <em>' + (note || list.length) + '</em></h3><ul class="list">' + list.slice().sort((a, b) => a.i - b.i).map(n => stepRow(n)).join('') + '</ul>' : '';
+const BASIS = {
+  outline: 'Written from the course\u2019s published chapter list and general knowledge of jiu-jitsu, not from watching it. The course may arrange or teach things differently.',
+  general: 'No chapter list was published for this course, so this chart is inferred from its title and general knowledge of the subject. Treat it as a guide to the topic, not to the course.',
+};
+function renderPanel() {
+  const handleText = document.getElementById('handleText');
+  if (!sel) { handleText.textContent = 'About this chart'; body.innerHTML = introHtml(); body.scrollTop = 0; return; }
+  const n = sel;
+  handleText.textContent = n.name;
+  let h = '<div class="crumb" style="--c:' + colorVar(n) + '"><span class="dot"></span>' + esc(where(n)) + '</div>';
+  h += '<h2>' + esc(n.name) + '</h2><p class="desc">' + esc(n.description) + '</p>';
+  h += '<ul class="facts"><li><b>' + esc(KIND[n.kind]) + '</b></li><li>' + esc(n.course.teacher) + '</li></ul>';
+  const ends = [...desc].filter(d => d.kind === 'finish');
+  h += '<div class="stats"><div><b>' + anc.size + '</b>steps can lead here</div><div><b>' + n.children.length + '</b>' + (n.children.length === 1 ? 'thing' : 'things') + ' can follow</div><div><b>' + ends.length + '</b>ways it can end</div></div>';
+  h += '<div class="actions">' + (anc.size + desc.size ? '<button class="btn primary" id="aIso">' + (isolate ? 'Show whole chart' : 'Show only these routes') + '</button>' : '') +
+    (anc.size + desc.size && !isolate ? '<button class="btn" id="aFit">Zoom to routes</button>' : '') + '<button class="btn" id="aClose">Close</button></div>';
+  if (n.related) h += '<h3>Learn it in the jiu-jitsu map <em>' + n.related.length + '</em></h3><ul class="xlinks">' + n.related.map(r =>
+    '<li><a href="' + relatedHref(r) + '"><span class="arrow">\u2197</span><span>' + esc(r.name) + '<small>Opens the jiu-jitsu knowledge graph</small></span></a></li>').join('') + '</ul>';
+  if (!n.parents.length) h += '<p class="hint">' + (n.kind === 'concept' ? 'A principle the steps after it rest on.' : 'The flow begins here.') + '</p>';
+  h += rows('Comes from', n.parents);
+  const theirs = n.children.length && n.children.every(c => c.kind === 'decision');
+  h += rows(n.kind === 'decision' ? 'Your answer' : theirs ? 'What the opponent may do' : 'What can follow', n.children);
+  if (!n.children.length && !n.backTo.length) h += '<h3>What can follow</h3><p class="hint">This line of the chart ends here.</p>';
+  h += rows('Then back to', n.backTo) + rows('Returned to from', n.backFrom);
+  if (ends.length && n.children.length) h += rows('Where it can end', ends);
+  body.innerHTML = h; body.scrollTop = 0;
+}
+function introHtml() {
+  const c = course, unit = unitById.get(c.unit);
+  const links = c.nodes.reduce((s, n) => s + n.parents.length, 0);
+  let h = '<div class="intro"><div class="crumb">' + esc(c.teacher) + ' \u00b7 ' + esc(unit.name) + '</div><h2>' + esc(c.title) + '</h2><p class="desc">' + esc(c.summary) + '</p>';
+  h += '<ul class="facts"><li><b>' + esc(c.attire) + '</b></li><li>' + c.year + '</li>' + (c.volumes ? '<li>' + c.volumes + ' volumes</li>' : '') + '<li>' + c.nodes.length + ' steps, ' + links + ' arrows</li></ul>';
+  h += '<p class="note">' + BASIS[c.basis] + ' <a href="' + esc(c.url) + '" target="_blank" rel="noopener">The course at BJJ Fanatics \u2197</a></p></div>';
+  h += '<h3>How to read it</h3><ul class="key">' +
+    '<li><span class="k start"></span><span><b>Start</b>: a position or situation the flow begins from.</span></li>' +
+    '<li><span class="k decision"></span><span><b>If they\u2026</b>: what the opponent does. Follow the one you meet.</span></li>' +
+    '<li><span class="k step"></span><span><b>Technique or position</b>: what you do, or where you get to.</span></li>' +
+    '<li><span class="k finish"></span><span><b>Finish</b>: a submission, a score, an escape, or a better position.</span></li></ul>' +
+    '<p class="hint">Arrows run downwards. Click a box to light up every route to it and from it. \u21ba marks a step that sends you back to an earlier one.</p>';
+  h += '<h3>The steps, by stage</h3>';
+  c.stages.forEach((s, i) => {
+    const list = c.nodes.filter(n => n.s === i);
+    h += '<details><summary style="--c:var(--s-' + (i % COLORS) + ')"><span class="dot"></span>' + esc(s.name) + ' <span class="count">' + list.length + '</span></summary><ul class="list">' + list.map(n => stepRow(n)).join('') + '</ul></details>';
+  });
+  h += '<h3>All courses <em>' + courses.length + '</em></h3>';
+  for (const u of G.units) {
+    const list = courses.filter(x => x.unit === u.id);
+    h += '<details' + (u.id === c.unit ? ' open' : '') + '><summary>' + esc(u.teacher) + ': ' + esc(u.name) + ' <span class="count">' + list.length + '</span></summary><ul class="list">' +
+      list.map(x => '<li><button class="skill' + (x === c ? ' target' : '') + '" data-course="' + esc(x.id) + '"><span class="n blank">' + (x === c ? '\u25b8' : '') + '</span><span>' + esc(x.title) + '<small>' + x.year + ' \u00b7 ' + esc(x.attire) + ' \u00b7 ' + x.nodes.length + ' steps</small></span></button></li>').join('') + '</ul></details>';
+  }
+  h += '<p class="hint" style="margin-top:16px">' + esc(G.source) + '</p>';
+  return h;
+}
+body.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.id) { select(byId.get(b.dataset.id)); return; }
+  if (b.dataset.course) { setCourse(courseById.get(b.dataset.course)); if (phone.matches) openSheet(false); return; }
+  if (b.id === 'aIso') setIsolate(!isolate);
+  else if (b.id === 'aFit') { const [x0, y0, x1, y1] = boxOf(route()); fitBox(x0, y0, x1, y1, 0.9); if (phone.matches) openSheet(false); }
+  else if (b.id === 'aClose') { clearSel(); if (phone.matches) openSheet(false); }
+});
+function openSheet(open) { panel.classList.toggle('closed', !open); document.getElementById('handleHint').textContent = open ? 'tap to close' : 'tap to open'; }
+document.getElementById('handle').onclick = () => openSheet(panel.classList.contains('closed'));
+
+// ---------------------------------------------------------------- search
+const q = document.getElementById('q'), results = document.getElementById('results');
+let found = [], active = 0;
+const haystack = nodes.map(n => (n.name + ' ' + n.course.title + ' ' + stageName(n) + ' ' + n.course.teacher + ' ' + KIND_SHORT[n.kind]).toLowerCase());
+function runSearch() {
+  const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!terms.length) { results.classList.remove('open'); return; }
+  found = [];
+  nodes.forEach((n, i) => {
+    if (!terms.every(t => haystack[i].includes(t))) return;
+    const name = n.name.toLowerCase();
+    const padded = ' ' + name + ' ';
+    // the chart on screen first, then the others in their order
+    found.push({ n, score: (terms.every(t => name.includes(t)) ? 0 : 10) + (name.includes(terms.join(' ')) ? 0 : 3) + 2 * terms.filter(t => !padded.includes(' ' + t + ' ')).length + (n.course === course ? 0 : 1) + i / 100000 });
+  });
+  found.sort((a, b) => a.score - b.score); const total = found.length; found = found.slice(0, 30).map(f => f.n); active = 0;
+  results.innerHTML = found.length ? found.map((n, i) => '<li role="option" data-i="' + i + '" class="' + (i ? '' : 'active') + '" style="--c:' + colorVar(n) + '"><span class="dot"></span><span>' + esc(n.name) + '</span><span class="where">' + esc(where(n)) + '</span></li>').join('') +
+    (total > 30 ? '<li class="none">' + (total - 30) + ' more: keep typing to narrow it down</li>' : '') : '<li class="none">No step matches that.</li>';
+  results.classList.add('open');
+}
+function pick(i) { const n = found[i]; if (!n) return; results.classList.remove('open'); q.value = ''; q.blur(); select(n); }
+q.addEventListener('input', runSearch);
+q.addEventListener('focus', runSearch);
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (!found.length) return;
+    active = (active + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length;
+    [...results.querySelectorAll('li[data-i]')].forEach((li, i) => { li.classList.toggle('active', i === active); if (i === active) li.scrollIntoView({ block: 'nearest' }); });
+  } else if (e.key === 'Enter') pick(active);
+  else if (e.key === 'Escape') { results.classList.remove('open'); q.blur(); }
+});
+results.addEventListener('pointerdown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(+li.dataset.i); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.search')) results.classList.remove('open'); });
+document.addEventListener('keydown', e => {
+  if (e.target === q || e.target === picker) return;
+  if (e.key === '/') { e.preventDefault(); q.focus(); }
+  else if (e.key === 'Escape' && sel) clearSel();
+});
+
+// ---------------------------------------------------------------- picker, legend + start
+document.getElementById('counts').textContent = courses.length + ' courses \u00b7 ' + nodes.length + ' steps';
+picker.innerHTML = G.units.map(u => '<optgroup label="' + esc(u.teacher + ': ' + u.name) + '">' + courses.filter(c => c.unit === u.id).map(c => '<option value="' + esc(c.id) + '">' + esc(c.title) + '</option>').join('') + '</optgroup>').join('');
+legend.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const list = layout.list.filter(n => n.s === +b.dataset.u); if (!list.length) return;
+  const [x0, y0, x1, y1] = boxOf(list); fitBox(x0, y0, x1, y1, phone.matches ? 0.85 : 0.8);
+});
+
+// The address names a course, or one step of one.
+function openAddress() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (byId.has(id)) { if (byId.get(id) !== sel) select(byId.get(id)); }
+  else if (courseById.has(id)) { if (courseById.get(id) !== course || sel) setCourse(courseById.get(id)); }
+  else if (!course) setCourse(courses[0]);
+}
+readTheme(); resize();
+if (!phone.matches) panel.classList.remove('closed');
+openAddress();
+window.addEventListener('hashchange', openAddress);
+requestAnimationFrame(frame);
+window.__graph = { select: id => select(byId.get(id)), open: id => setCourse(courseById.get(id)), state: () => ({ course: course.id, sel: sel && sel.id, anc: anc.size, isolate, view, shown: layout.list.length }) };
+})();
+</script>
+</body>
+</html>

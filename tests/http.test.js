@@ -417,6 +417,38 @@ test('the jiu-jitsu knowledge graph is served, each defense and transition resti
   }
 });
 
+test('the jiu-jitsu flowcharts are served, one chart for each course', async (t) => {
+  const { port } = await start(t);
+  const page = await call(port, 'GET', 'bjj-flowcharts/');
+  assert.equal(page.status, 200);
+  assert.match(page.text, /<title>Jiu-jitsu instructional flowcharts<\/title>/);
+  assert.equal((await call(port, 'GET', 'bjj-flowcharts')).status, 301);
+  assert.equal((await call(port, 'GET', 'bjj-flowcharts/source/danaher/01-ets-leglocks.txt')).status, 404);
+  assert.equal((await call(port, 'GET', 'bjj-flowcharts/graph-data.js')).status, 200);
+  const graph = JSON.parse((await call(port, 'GET', 'bjj-flowcharts/graph.json')).text);
+  assert.equal(graph.courses.length, 89);
+  assert.deepEqual([...new Set(graph.courses.map((c) => c.teacher))], ['John Danaher', 'Gordon Ryan']);
+  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+  const skills = new Set(JSON.parse((await call(port, 'GET', 'bjj-graph/graph.json')).text).nodes.map((n) => n.id));
+  for (const n of graph.nodes) {
+    // A step is joined only to steps of its own course, and points only to skills the jiu-jitsu graph has.
+    for (const id of [...n.prerequisites, ...(n.back ?? [])]) assert.equal(byId.get(id)?.chapter, n.chapter, `${n.id} -> ${id}`);
+    for (const r of n.related ?? []) assert.ok(skills.has(r.id), `${n.id} -> ${r.id}`);
+  }
+  for (const course of graph.courses) {
+    const steps = graph.nodes.filter((n) => n.chapter === course.id);
+    const after = new Set(steps.flatMap((n) => n.prerequisites));
+    assert.ok(steps.length >= 28, course.id);
+    assert.ok(steps.some((n) => n.kind === 'start') && steps.filter((n) => n.kind === 'decision').length >= 5, course.id);
+    // Every line ends in a finish or goes back to an earlier step, and a start comes from nothing.
+    for (const n of steps) {
+      assert.ok(n.kind === 'finish' ? !after.has(n.id) : after.has(n.id) || n.back?.length, n.id);
+      if (n.kind === 'start') assert.deepEqual(n.prerequisites, [], n.id);
+    }
+    assert.match(course.url, /^https:\/\/bjjfanatics\.com\/products\//);
+  }
+});
+
 test('the admin deletes an account, and its owner is logged out for good', async (t) => {
   const { port, invite, admin: { id: adminId } } = await start(t);
   const admin = (await logIn(port, 'admin', 'admin-password')).cookie;
@@ -441,6 +473,7 @@ test('the admin shares a graph, and it joins that person\'s list', async (t) => 
   const all = (await call(port, 'GET', 'api/graphs', { cookie: admin })).json;
   assert.ok(all.length >= 8 && all.every((g) => g.skills > 100 && g.people.length === 0));
   assert.ok(all.some((g) => g.id === 'bjj-graph' && g.name === 'Brazilian jiu-jitsu' && g.lanes.length === 10));
+  assert.ok(all.some((g) => g.id === 'bjj-flowcharts' && g.name === 'Jiu-jitsu instructional flowcharts' && g.lanes.length === 14));
   // Each one listed opens.
   for (const g of all) assert.equal((await call(port, 'GET', `${g.id}/`)).status, 200);
   assert.deepEqual((await call(port, 'GET', 'api/graphs', { cookie: ben.cookie })).json, []);
@@ -453,6 +486,7 @@ test('the admin shares a graph, and it joins that person\'s list', async (t) => 
   assert.ok(found.total > 0 && found.results.every((s) => s.graph === 'physics-graph'));
   // The admin's search reaches every graph, the jiu-jitsu one by technique and by teacher.
   for (const q of ['triangle to omoplata', 'danaher']) assert.ok((await search(q, admin)).json.results.some((s) => s.graph === 'bjj-graph'), q);
+  assert.ok((await search('enter the system heel hook', admin)).json.results.some((s) => s.graph === 'bjj-flowcharts'));
   assert.equal((await search('friction')).status, 401);
   assert.equal((await search('x'.repeat(201), admin)).status, 400);
   assert.deepEqual((await call(port, 'GET', 'api/graphs/search', { cookie: admin })).json, { total: 0, results: [] });

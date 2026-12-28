@@ -595,7 +595,8 @@ function renderPanel() {
 }
 function introHtml() {
   let h = '<div class="intro"><h2>What do I need to learn first?</h2><p class="desc">Every box is one skill. A line means \u201clearn the left one before the right one\u201d. Skills further right rest on more groundwork.</p>' +
-    '<ol class="steps"><li>Pick a skill: click it on the map, search above, or browse below.</li><li>Its whole chain of prerequisites lights up, numbered in the order to learn them.</li><li>Use <b>Show only this path</b> to hide everything else.</li></ol></div>';
+    '<ol class="steps"><li>Pick a skill: click it on the map, search above, or browse below.</li><li>Its whole chain of prerequisites lights up, numbered in the order to learn them.</li><li>Use <b>Show only this path</b> to hide everything else.</li></ol>' +
+    '<p><a class="xlink" href="../bjj-flowcharts/">Flowcharts of John Danaher\u2019s and Gordon Ryan\u2019s courses \u2197</a></p></div>';
   h += '<h3>Browse by area</h3>';
   for (const u of G.units) {
     const chs = G.chapters.filter(c => c.unit === u.id);

@@ -1,0 +1,85 @@
+@course Triangles Enter The System
+@teacher danaher
+@series enter-the-system
+@attire nogi
+@year 2019
+@volumes 8
+@url https://bjjfanatics.com/products/triangles-enter-the-system-by-john-danaher
+@basis outline
+@summary Five triangles (front, opposite, rear, side and reverse) built on one story: get the head and one arm between your legs, hold them there with a quick trap triangle, then turn it into a locked figure-four at the right angle and strangle. The chart follows the entries to each triangle from guard, from top, from the back and against turtle, and the arm locks and other attacks each one feeds.
+
+@stage guard | Front triangle from guard
+same-story | concept | Every triangle is head and one arm between your legs | | Front, opposite, rear, side or reverse, the shape is the same: one of their arms inside your legs with the head, the other arm outside. Their own shoulder closes one side of the neck and your thigh closes the other. | see: triangle
+two-stage | concept | Trap first, lock second | same-story | Do not hunt for the finished lock in one move. First catch head and arm with the legs any way you can, then improve that trap into a figure-four. | 
+guard-start | start | They are on their knees in your guard | | Closed guard or an open guard with your feet on their hips, and you are fighting for their hands. | see: closed-guard
+seated-start | start | You are seated and they are in front of you | | You sit up in guard against an opponent who kneels or stands and reaches in. | see: seated-guard
+single-start | start | They hold a single leg on you | | They have shot in and wrapped one of your legs, with the head on the inside. |
+two-on-one | technique | Control one arm with two hands | two-stage, guard-start, seated-start | Two hands on one wrist and elbow beat their one arm. Push that arm back between your legs or drag it across you: either way one arm is now in and one is out. | see: cg-two-on-one
+upper-body-ties | technique | Tie up high: collar tie, overhook or underhook | two-stage, guard-start, seated-start | A collar tie with a wrist, an overhook, or an underhook each holds one shoulder close while the opposite arm is pushed away, which opens the lane for your leg on that side. | see: cg-overhook
+if-post-hands | decision | If you pull them forward and they post | two-on-one, upper-body-ties | You break their balance forward and both hands go to the mat to catch it. | see: cg-posture-break
+pin-wrist | technique | Pin one wrist and bring the leg over | if-post-hands | Hold a posted wrist to the mat or push it to their hip from the inside. That arm cannot follow as your leg comes around the shoulder. |
+if-elbows-tight | decision | If they keep the elbows tight to their ribs | two-on-one, upper-body-ties | There is no gap between arm and body for a whole leg to pass. |
+penetrate | technique | Enter with the knee, or with the foot | if-elbows-tight | Slide the knee inside their biceps and then straighten the leg over the shoulder, or kick the foot through inside the elbow first. Use whichever the space allows. |
+clamp | position | The clamp | upper-body-ties, penetrate | One leg lies high across their back over the shoulder, the other is under the far armpit, and your arms hold the trapped arm. Their shoulder is isolated and they cannot posture. |
+if-posture-back | decision | If they posture up and lean away | two-on-one | They sit tall with the arms back, out of reach of your legs. |
+fake-hip-sweep | technique | Fake the hip sweep | if-posture-back | Sit up and bump as if to sweep. They push you back down with a straight arm, and your leg rides up over that shoulder as you fall back. | see: hip-bump-sweep
+if-arm-wraps-leg | decision | If they keep the head low beside a trapped arm | clamp | From the clamp or a shoulder lock with the legs you hold one arm, and the head stays down beside it. |
+monoplata-switch | technique | Switch from the monoplata to the triangle | if-arm-wraps-leg | When the shoulder lock with your leg over the arm stalls, bring the other leg around the neck. The arm you held is the arm inside. |
+head-down-single | technique | Push the head down and swing the free leg over | two-stage, single-start | With a single leg their head and one arm are already between your legs. Overhook the arm, push the head below your hip and bring the free leg across the back of the neck. |
+
+@stage top | Front triangle from top
+passing-start | start | You are passing and they frame | | You are on top, part way through a pass, and they push on you with one arm or reach an underhook. |
+side-start | start | You hold a pin from the side | | Side control or knee on belly, with their near arm between you. | see: side-control
+mount-start | start | You are mounted | | You sit high in mount and they push on your hips or chest. | see: mount-high
+step-over-arm | technique | Step a leg over the framing arm | two-stage, passing-start, side-start | Bring your knee over their shoulder so the pushing arm is outside your leg and the other arm stays inside with the head. From the side, kneel over the near arm and step the other leg around the head. |
+mount-entry | technique | Slide a knee over one shoulder from mount | two-stage, mount-start | Push one arm down or across and climb the knee over that shoulder, then lift the head and cross your feet behind it. | see: triangle-mount
+if-whizzer | decision | If they whizzer your tight waist | passing-start | You come up beside them holding the waist and they overhook your arm hard to stop you taking the back. |
+over-the-whizzer | technique | Step over the whizzer arm | if-whizzer | Their overhooking arm is fixed in place. Bring your far leg over that shoulder and across the neck and roll to your back with the head and arm between your legs. |
+
+@stage lock | From trap to figure-four
+trap-triangle | position | Trap triangle: ankles crossed, one arm in | pin-wrist, penetrate, clamp, fake-hip-sweep, monoplata-switch, head-down-single, step-over-arm, mount-entry, over-the-whizzer | Your feet are crossed behind their back with the head and one arm inside. It will not strangle yet, but it holds them while you fix the angle. |
+if-posture-in-trap | decision | If they posture up inside the trap | trap-triangle | They look at the ceiling and straighten the back to drag the head out. | see: triangle-def-posture
+break-posture | technique | Bring the head down with your legs and hands | if-posture-in-trap | Curl the legs down first. Hands behind the head help, but they stop you turning, so hold your own shin or their arm as soon as the head is low. | back: trap-triangle
+if-stack | decision | If they drive forward and stack you | trap-triangle | Their weight comes over your shoulders and folds your hips over your head. | see: triangle-def-stack
+rotate-around | technique | Rotate around their head and shoulders | trap-triangle, if-stack | Underhook their leg or push off their hip and spin until you look at their ear. Lift your lower back so you turn on the points of your shoulders. | see: triangle-finish, cg-angle
+figure-four | position | Figure-four triangle at an angle | rotate-around | The leg across the back of the neck is locked under your other knee, with that ankle hidden. You are perpendicular to them and both legs squeeze as one unit. |
+if-arm-not-across | decision | If the trapped elbow stays on your hip | figure-four | They keep the inside arm from crossing your body, hoping to hold a gap at the neck. |
+finish-by-angle | technique | Finish by angle, not by dragging the arm | if-arm-not-across | Pulling the elbow across helps but is not required. Turn further, bring your knees together and pull the head down, and their shoulder closes the neck where it is. |
+front-triangle | finish | Front triangle strangle | figure-four, finish-by-angle | Hips up, knees pinched, heel pulled down and the head drawn toward your chest. | see: triangle-finish
+if-defend-neck | decision | If they hold out against the strangle | figure-four | Chin tucked, shoulder shrugged or a hand wedged in: the neck is closed for now, but both arms are busy. |
+arm-attacks | finish | Arm bar, kimura or wrist lock inside the triangle | if-defend-neck | The inside arm is trapped along your body and the outside arm is reaching in. Extend the one or bend the other while the legs stay locked. | see: triangle-arm-attacks, triangle-to-armbar
+if-stand-and-pull | decision | If they stand and pull the head out | figure-four, trap-triangle | They get to their feet and back the head out of your legs, leaving their legs over you. |
+heel-hook-switch | finish | Drop to an inside heel hook | if-stand-and-pull | As the head leaves, wrap the near leg with yours, pull the knee across your body and take the heel. | see: inside-heel-hook
+
+@stage opposite | Opposite triangle
+if-elbow-moves | decision | If they move the trapped elbow to the other side | trap-triangle, figure-four | They swim or drag the inside arm across, so the front triangle no longer lines up with the side you locked. |
+opposite-triangle | position | Opposite triangle | if-elbow-moves | Lock the figure-four with the other leg on top, the side that now matches the elbow. It strangles less well than the front triangle but holds the shoulder and the posture strongly. |
+opposite-sweep | finish | Sweep with the opposite triangle | opposite-triangle | They are tied to you by the head and shoulder and their base on one side is gone. Tip them over that side and come up on top, still locked. |
+opposite-locks | finish | Joint lock from the opposite triangle | opposite-triangle | With the head held, the arm inside is easy to straighten or bend, and the arm outside can be taken with a figure-four. |
+
+@stage rear | Rear triangle
+back-start | start | You are on their back | | Hooks or body triangle in, and they defend the neck with their hands. | see: back-control
+turn-away-start | start | They turn away from your pin, pass or arm lock | | From side control, mount, a pass or a failing arm bar they roll away or sit up with their back toward you and one arm still in your hands. |
+referee-start | start | They are in turtle (referee's position) | | Elbows and knees on the mat and you are beside or above them. | see: turtle-top
+trap-arm-back | technique | Push an arm down and trap it with your leg | two-stage, back-start | Win a wrist, push it below your knee and step the leg over the arm. Head and one arm are now on one side of that leg. | see: back-arm-trap
+leg-over-shoulder | technique | Bring a leg over the far shoulder from behind | two-stage, turn-away-start, referee-start | Holding the arm, swing the leg over their shoulder and across the front of the neck from behind, and sit back so they come onto you. |
+rear-triangle | position | Rear triangle | trap-arm-back, leg-over-shoulder | You are behind them. One leg crosses the front of the neck and locks under your other knee, with one of their arms inside. | see: rear-triangle, straitjacket-to-rear-triangle
+rear-strangle | finish | Rear triangle strangle | rear-triangle | Hold the trapped arm, turn your hips toward it and squeeze. They cannot stack you from here. |
+if-hide-in-rear | decision | If they shrug and guard the neck | rear-triangle | The strangle is not tight, but the arm inside your legs has no room to move. |
+rear-arm-lock | finish | Arm lock from the rear triangle | if-hide-in-rear | Straighten the trapped arm across your hip, or bend it into a figure-four behind them. | see: back-armbar
+if-turn-in | decision | If they turn in to face you | rear-triangle | They rotate inside your legs until they face your chest. |
+rear-to-front | technique | Change to a front or opposite triangle | if-turn-in | The same legs still hold the head and arm. Re-lock on whichever side fits their elbow as they come around. | back: figure-four
+
+@stage side | Side and reverse triangles
+turtle-side-start | start | You are in front or beside a tight turtle | | Their arms are tucked and they will not give you hooks. | see: turtle-top
+side-entry | technique | Catch the near arm and step over the neck | two-stage, turtle-side-start, passing-start | Take the near arm with a figure-four or an overhook, step your leg over the back of the neck and fall to your hip at right angles to them. |
+side-triangle | position | Side triangle | side-entry | You lie across them like the bar of a T, with your legs locked around the neck and near arm from the side. |
+side-strangle | finish | Side triangle strangle | side-triangle | Pull the trapped arm across, turn your hips into the neck and squeeze. |
+if-posture-side | decision | If they lift the head and pull away | side-triangle | They try to back out, which straightens the trapped arm. |
+side-arm-lock | finish | Arm bar or shoulder lock from the side triangle | if-posture-side | The arm is already across your hips. Extend it, or bend it back into a kimura. |
+pinned-start | start | You are head to hip with them | | From side control or north-south on top, or from underneath as they pass around your legs toward your head. |
+reverse-entry | technique | Throw a leg over the head from the hip side | two-stage, pinned-start | Facing their hips, bring your near leg over the far side of the head and lock it under the other knee, with their near arm caught inside. | see: reverse-triangle-side
+reverse-triangle | position | Reverse triangle (gyaku sankaku) | reverse-entry | Your legs lock around the head and arm while you face their legs. It holds them as a pin as well as a strangle. |
+reverse-strangle | finish | Reverse triangle strangle | reverse-triangle | Turn onto your side, pull the trapped arm through and extend your hips into the neck. |
+if-defend-reverse | decision | If they defend the reverse triangle | reverse-triangle | They hide the chin. Their far arm is in front of your chest and the near one is between your legs. |
+reverse-arm-lock | finish | Arm lock from the reverse triangle | if-defend-reverse | Take the far arm in a kimura or straighten it over your body while the legs keep the head still. | see: kimura

@@ -1,0 +1,67 @@
+@course Master The Move: The Back Crucifix
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2025
+@volumes 7
+@url https://bjjfanatics.com/products/master-the-move-the-back-crucifix-by-john-danaher
+@basis outline
+@summary A form of back control that holds the arms instead of the hips: one arm is trapped by your legs, the other by your arms, and the opponent lies face up across you with no hands to defend. Entries come from turtle, the front headlock and both sides of the guard; strangles and arm locks are threatened together.
+
+@stage behind | Entering from behind the elbows
+arms-not-hips | concept | Control the arms instead of the hips | | Ordinary back control ties you to the torso with hooks and a seat belt and then has to beat two defending hands. The crucifix goes after the hands first: with both arms spread, the neck has no guard at all. | see: back-control
+beside-turtle | start | You are beside a turtled opponent | | You are on top of turtle at their side, behind the line of their elbow, with your chest on their back. | see: turtle-top
+referee-position | start | They are on hands and knees | | They hold a tall wrestling base with the hands posted, so the arm is already away from the knee. | see: turtle
+if-elbow-on-knee | decision | If they keep the elbow tight to the knee | arms-not-hips, beside-turtle | There is no gap between the near elbow and the thigh for your leg to enter. | see: turtle-crucifix-def
+breakdown-first | technique | Break them to a hip, then hook the arm | if-elbow-on-knee | Pull them over the near hip with a tight waist or a far-side grip. As they fall, the elbow leaves the knee; put your knee in the gap and scoop the arm back with your leg. | see: turtle-breakdown
+if-arm-posted | decision | If they post the hand or open the elbow | beside-turtle, referee-position | The near arm reaches out to base or to grab your leg, leaving daylight under the armpit. |
+crucifix-first | technique | Hook the arm first, then break them down | if-arm-posted | Step your near leg in front of the arm, hook it back between your legs and cross your feet. Only then take them off their base. |
+
+@stage front | Entering from the front and from guard
+front-of-turtle | start | You are in front of their elbows | | You hold a front headlock or a chest position over a turtled opponent, facing their hips. | see: front-headlock
+seated-bottom | start | You are in seated guard | | You sit in front of a kneeling or crouching opponent whose head is low. | see: seated-guard
+supine-bottom | start | You are in supine guard | | You are on your back with your shins and feet between you and a passer who is reaching in. | see: supine-guard
+top-of-guard | start | You are on top against half guard or a seated guard | | You are passing, and the bottom player is working to come up on an underhook or to reach your leg. | see: half-guard-top
+heist-to-headlock | technique | Heist up to a front headlock | seated-bottom | Snap their head down past your hip, post a hand and hip heist to your knees so that you finish above them with the head and an arm wrapped. | see: hip-heist, butterfly-snap-down
+knee-block-go-behind | technique | Block the elbow with your knee and go behind | front-of-turtle, heist-to-headlock | As you circle to the side, drive your knee into the space behind their elbow so the arm cannot return to the thigh, then finish the circle with the arm caught by your leg. | see: fhl-go-behind
+heel-and-spin | technique | Hook the arm with your heel and spin | front-of-turtle, heist-to-headlock | Step one foot deep beside their shoulder, catch the upper arm with your heel and spin around it to the side, dragging the arm out with the leg. |
+headlock-inversion | technique | Invert under from the front headlock | front-of-turtle | Keep the head, roll under onto your shoulders towards their near arm and let your legs come over and close around it as you turn. | see: inversion
+chest-lock-entry | technique | Lock the chest and rotate behind the arm | front-of-turtle | Join your hands around the chest, one arm over the shoulder and one under the armpit, and use that lock to turn them while your legs step in over the freed arm. |
+shin-guard-entry | technique | Catch the arm on your shin from supine guard | supine-bottom | When they reach in, lay your shin across the upper arm and hold the wrist, bring the second leg over the shoulder and turn them down to their knees with the arm already between your legs. |
+if-reach-for-leg | decision | If they reach under for your leg or an underhook | top-of-guard | From half guard or seated guard they dive an arm around your leg or body to come up. The arm is now far from their ribs. |
+step-over-arm | technique | Whizzer the arm and step over it | if-reach-for-leg | Overhook the reaching arm, sprawl your weight on the shoulder so they drop to their knees, then step your leg over the arm and sit to their side. | see: overhook
+
+@stage settle | Settling the position
+kneeling-crucifix | position | Arm trapped in your legs, both on your knees | breakdown-first, crucifix-first, knee-block-go-behind, heel-and-spin, headlock-inversion, chest-lock-entry, shin-guard-entry, step-over-arm | You are perpendicular to them with one arm held between your thighs and your chest across their back. Your hands reach for the far arm or the collar line. |
+if-maki-komi | decision | If they clamp your arm and roll (maki komi) | kneeling-crucifix | They trap the arm you have over their back under their armpit and roll over that shoulder to throw you underneath. |
+stop-the-roll | technique | Keep the hand shallow, post and ride over | if-maki-komi | Do not reach deep across the back. Post your free hand or head on the far side, keep your legs locked on the arm and let the roll finish with you still across them. | back: kneeling-crucifix
+fall-back | technique | Fall back and pull them face up on top of you | kneeling-crucifix | With the second arm held, sit back over your own shoulder so they are dragged across your chest, belly to the ceiling. |
+if-sit-heavy | decision | If they sit back heavy and will not be pulled over | kneeling-crucifix | Their weight is on their heels and falling backwards does not move them. |
+fall-forward | technique | Roll forward over their shoulders instead | if-sit-heavy | Tuck your head and roll forward across their upper back, taking the trapped arm with your legs. They are turned over the other way and land in the same place. | see: forward-roll
+back-crucifix | position | Back crucifix | fall-back, fall-forward | They lie face up across you, one arm stretched out by your legs and the other held by your arms. Your chest is under their shoulders. | see: crucifix
+wedge-hook-prop | concept | Wedge, hook and prop | back-crucifix | An arm is held by three jobs, not by squeezing: one part of you blocks behind it so it cannot pull back, one hooks it so it cannot slide out, and one props it where you want it. | see: wedges
+focal-arm | technique | First focal point: stretch the arm away | wedge-hook-prop | Keep the arm in your legs long and pulled away from their body, with the legs closed above the elbow. A bent arm that reaches their own chest is half way out. |
+focal-shoulder | technique | Second focal point: pin the shoulder to you | wedge-hook-prop | Hold the shoulder nearest your chest tight against you with your arm and head. If that shoulder slides down or turns in, the whole position turns with it. |
+
+@stage trouble | When they move
+if-lock-hands | decision | If they join their hands | focal-arm | They reach across and clasp the trapped hand, so the arms support each other. |
+break-hands | technique | Break the hands with your legs and hips | if-lock-hands | Hold their upper arm to your chest and extend your legs and hips away from it. The whole lower body pulls against one grip. | back: back-crucifix
+if-sit-up | decision | If they sit up and slide their hips down | focal-shoulder | They walk their feet away and sit up towards the mat, so that their back comes off your chest and they end up sitting over your arm. |
+pull-back-down | technique | Follow with your hips and pull them back | if-sit-up | Scoot under them as they slide, keep your arm high across the chest instead of the waist, and haul the shoulders back onto you before they can turn. | back: back-crucifix
+if-turn-in | decision | If they turn in and the arm slips from your legs | focal-shoulder | They rotate towards you and drag the leg-held arm free. |
+to-rear-mount | finish | Rear mount with hooks | if-turn-in | Let the legs go to the hips, lock a seat belt and take ordinary back control. The two positions feed each other. | see: back-control, back-crucifix-switch
+if-arm-slips-low | decision | If the arm slides down but you still hold it | focal-arm | The arm gets below your knees yet stays within reach of your hands. |
+t-kimura-catch | technique | Lock a figure four on it (T kimura) | if-arm-slips-low | Take the wrist with a kimura grip while you stay perpendicular behind them. From there you can feed the arm back to your legs or attack it directly. | see: t-kimura; back: back-crucifix
+if-stand-up | decision | If they rise and stand | kneeling-crucifix | Before you can fall back they get a foot under them and stand with you hanging from the arm. |
+hang-and-return | technique | Hang your weight and take them back down | if-stand-up | Keep your legs locked on the arm, hug the hips or hook a leg and sit your weight to the mat so that they fold back to their knees or straight onto their back. | back: kneeling-crucifix
+
+@stage finishing | Finishing
+totality | concept | Attack the neck and both arms at once | back-crucifix | Because nothing is free to defend, every threat is live together. Pressure on the neck makes them fight with an arm, and that arm is then the one that breaks. | see: dilemma
+one-arm-strangle | technique | Slide one arm across the neck | totality | Reach under the chin with the arm nearest the head until your hand reaches their far shoulder, with your elbow under the chin. | see: crucifix-attacks
+rear-strangle | finish | One-armed rear strangle | one-arm-strangle | Pull the elbow back and stretch their trapped arm away with your legs. The neck is closed between your forearm, bicep and their own shoulder. | see: rnc-one-handed
+if-tuck-chin | decision | If they tuck the chin and turn the head | one-arm-strangle | The jaw gets in the way and the arm cannot settle under it. |
+garrote | finish | The garrote | if-tuck-chin | Draw the forearm tight across the neck like a cord and pull along its length while your body extends the other way, so the pressure comes from the stretch and not from a squeeze. |
+attack-leg-arm | technique | Turn to the arm held by your legs | totality | Take the wrist with your hands while your legs keep the upper arm, and look at whether the elbow is straight or bent. | see: joint-lock-mechanics
+straight-arm-lock | finish | Straight arm lock across your hips | attack-leg-arm | With the arm long, hold the wrist and lift your hips into the back of the elbow. |
+bent-arm-lock | finish | Kimura on the trapped arm | attack-leg-arm | If they bend the arm to save the elbow, fold the wrist behind their back with a figure four. | see: kimura
+reverse-omoplata | finish | Reverse omoplata | attack-leg-arm, t-kimura-catch | Thread your leg deep around the bent arm and roll over your shoulder across them, so that your legs wind the arm up behind their back and turn the shoulder. |

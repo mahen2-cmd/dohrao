@@ -1,0 +1,86 @@
+@course Pillars of Defense: Upper Body Joint Lock Escapes
+@teacher ryan
+@series defense
+@attire nogi
+@year 2022
+@volumes 9
+@url https://bjjfanatics.com/products/pillars-of-defense-upper-body-joint-lock-escapes-by-gordon-ryan
+@basis outline
+@summary Escapes from arm and shoulder locks, organised by how far the lock has gone. Early, you win the hand fight and deny the position the lock needs; next you hide the hand, strip the grip or change the angle by stacking or rolling through; late, only end-game escapes remain. Covers straight arm locks from guard, the omoplata, Kimuras, the American lock and juji gatame, each escape ending on the attack.
+
+@stage theory | Stages of an escape
+stages-of-escape | concept | Know which stage of the lock you are in | | Every joint lock passes through stages: the attacker gets a grip, isolates the arm, sets the lever and breaks. Early escapes cost little and keep position, late ones are narrow and risky, so act at the earliest stage you recognise. | see: submission-defense-stages
+escape-to-offense | concept | Escape towards a position you can attack from | | Pulling the arm out is only half of it. Choose the direction of the escape so that you finish on top, past their legs or with a grip of your own, and they have to defend next. |
+
+@stage straight | Straight arm locks from guard and the omoplata
+clamp-from-guard | start | They clamp your arm from their guard | | From the bottom they trap one arm between their legs and shoulder, or hold it straight with their hands, while you are on your knees in front of them. |
+pull-elbow-from-clamp | technique | Get your elbow back below their hips | clamp-from-guard, stages-of-escape | Before the arm is straightened, posture up, turn the thumb up and drag the elbow down and back to your own ribs, with your other hand pinning their hip. |
+if-ude-gatame | decision | If they straighten the arm on their shoulder | clamp-from-guard | Your wrist is caught by their neck and their hands or knees press down above the elbow (ude gatame). |
+stack-out | technique | Stack forward and turn the elbow down | if-ude-gatame | Drive your weight forward over them so their hips fold, bend the arm and turn the point of the elbow towards the mat so the lever has nothing to press on. | see: straight-armlock-def
+if-te-gatame | decision | If they lock the straight arm with their hands | clamp-from-guard | They hold your wrist and elbow in a two-handed arm lock (te gatame) without the legs fully in place. |
+early-te-gatame-escape | technique | Rotate the arm and drive the elbow through | if-te-gatame | Turn the thumb so the elbow points away from their pressure, step in and push the elbow past their hands until it bends behind their grip. |
+arm-back-in-guard | finish | Arm free, on top in their guard | pull-elbow-from-clamp, stack-out, early-te-gatame-escape | Your elbow is back at your ribs and you are still on top with posture, ready to pass. | see: cg-top-posture
+if-convert-omoplata | decision | If they swing the leg over for an omoplata | stack-out, early-te-gatame-escape | Your stack or your bent arm gives them the shoulder, and their leg comes over it. Stacking and rolling become a dilemma for you. |
+omoplata-caught | position | Caught in an omoplata, not yet flat | if-convert-omoplata | Their leg is over your shoulder and they are sitting up beside you. As long as your hips are up and they have no arm over your back, you can still move. | see: omoplata
+if-they-are-slow | decision | If they have not sat up yet | omoplata-caught | Their hips are still under you and nothing holds your waist. |
+reverse-knee-on-belly | technique | Posture and step over to reverse knee on belly | if-they-are-slow | Stand the outside leg up, lift your head and step across them, landing with a shin on their stomach facing their legs so the trapped arm slides free. | see: omoplata-def-posture
+if-they-sit-up | decision | If they sit up but do not hold your hips | omoplata-caught | They are up on a hand beside you and reaching for your far hip. |
+roll-through | technique | Roll through at once | if-they-sit-up | Tuck the trapped shoulder and roll forward over it before the hip grip lands, then turn to face them as you come out. | see: omoplata-def-roll
+if-they-hold-hip | decision | If they reach over your back to flatten you | omoplata-caught | An arm comes around your waist and they scoot their hips out to drive your chest to the mat. |
+stay-off-your-belly | technique | Keep your knees under you and your hips high | if-they-hold-hip | Sprawling flat is what finishes the lock. Keep your knees under your hips, post the free hand and turn your head and hips towards them. | back: omoplata-caught
+if-flattened | decision | If you are flattened out | if-they-hold-hip | You are face down and they are leaning forward over the shoulder. |
+late-omoplata-escape | technique | Lock your hands and walk around their legs | if-flattened | Grab your own hand or thigh to stop the bend, then walk your legs around towards their head, or hop over them, to take the angle off the shoulder. | back: omoplata-caught
+out-of-omoplata | finish | Out of the omoplata and on top | reverse-knee-on-belly, roll-through | Your arm is free and you are above them or facing them, with their legs already passed or open. |
+
+@stage kimura | Kimuras and the American lock
+kimura-grip-on | start | They lock a Kimura grip on your arm | | A figure-four on your wrist, with their elbow over your upper arm. It can come from guard, from half guard top or bottom, from a pin, as a T Kimura or behind your back. | see: kimura
+head-and-hands | technique | Place your head and hide the hand | kimura-grip-on, stages-of-escape | Keep your head tight to their chest or shoulder on the side that stops them turning, and anchor the hand: lock a body lock around them, or grab your own wrist, thigh or their far wrist. | see: kimura-def-grip
+if-top-half-kimura | decision | If they attack from under your half guard | head-and-hands | You are on top and they lock the Kimura from the bottom, hoping to sweep or take your back. |
+flatten-them | technique | Flatten them out and keep your weight on the shoulder | if-top-half-kimura | Drive them flat on their back with your chest over the locking shoulder. A flat bottom player cannot turn enough to lift your elbow. |
+if-t-kimura | decision | If they turn perpendicular behind your arm | head-and-hands | A T Kimura: their chest is behind your shoulder and their body at right angles to yours. |
+t-kimura-escape | technique | Pick a direction and pummel your legs free | if-t-kimura | There are two ways out: turn in to face them or run around away from them. Choose by where their legs are, and pummel your legs clear of theirs so they cannot follow to the back. |
+if-bottom-half-kimura | decision | If they attack from top half guard | head-and-hands | You are underneath in half guard and they post across your shoulder to lift the arm. |
+hold-the-leg-and-post | technique | Keep their leg and post on the tricep | if-bottom-half-kimura | Win the lower body first: keep their leg trapped so they cannot step over your head. Then post on their tricep to hold the elbow down, or lift with a butterfly hook to tip them off the lock. | see: half-butterfly
+if-kimura-under-pin | decision | If they attack from side control or north-south | head-and-hands | You are pinned and they isolate the far arm. |
+pommel-early | technique | Pummel the arm back inside early | if-kimura-under-pin | The moment the wrist is taken, swim the elbow back to your ribs and turn towards them, before they step over your head. |
+if-dorsal-kimura | decision | If the grip is behind your back or held with the legs | head-and-hands | A dorsal Kimura from behind you, or your arm caught in their legs with their hands free. |
+legs-kimura-escape | technique | Pummel your legs or stack to unload the shoulder | if-dorsal-kimura | Free your legs from theirs so you can turn towards the trapped arm, or drive forward and stack so the shoulder is no longer behind you. |
+strip-kimura | technique | Strip the grip | flatten-them, t-kimura-escape, hold-the-leg-and-post, pommel-early, legs-kimura-escape | With the hand anchored, straighten the arm down towards your hip and pull the elbow in, so their figure-four slides off the wrist. |
+if-hand-torn-free | decision | If they tear your hand loose | head-and-hands | The anchor is gone and the arm starts to go behind your back. |
+roll-through-kimura | technique | Roll through in the direction of the lock | if-hand-torn-free | Follow the rotation of the shoulder with your whole body, rolling over it so the joint never reaches its limit. The last resort is to straighten the arm and turn the thumb down. | see: kimura-def-roll
+kimura-beaten | finish | Arm free with a position kept or gained | strip-kimura, roll-through-kimura | The grip is gone. On top you still hold top half or have passed; underneath you finish facing them, on top after the roll or back to your escape from the pin. |
+americana-threat | start | They push your wrist to the mat for an American lock | | Under side control or mount they pin your wrist beside your head with the elbow bent upward. | see: americana
+americana-hand-fight | technique | Hand fight early and keep the elbow down | americana-threat, stages-of-escape | Do not let the wrist be pinned alone. Keep the elbow tight to your ribs, hold your own hand or their wrist, and from side control post on their tricep to take the arm away. | see: americana-def
+if-figure-four-on | decision | If the figure-four is locked | americana-hand-fight | The wrist is on the mat and their second hand has come under your elbow. |
+late-americana-escape | technique | Straighten the arm and turn towards it | if-figure-four-on | Grab your own hand with the free one, slide the pinned hand away from your head to open the elbow and bridge towards the trapped side, so the elbow cannot be lifted. |
+americana-beaten | finish | Arm safe, back to the pin escape | americana-hand-fight, late-americana-escape | The elbow is back at your side and their hands are busy, which is a good time to begin an escape from the pin itself. | see: pin-defensive-posture
+
+@stage early | Armbars: before they fall back
+armbar-from-guard | start | They attack an armbar from closed guard | | They break your posture, hold an arm across their body and climb their legs, often through a top lock. | see: armbar-closed-guard
+guard-hand-fight | technique | Keep your elbows in and posture | armbar-from-guard, stages-of-escape | The early defense is position: hands on their body, elbows inside their knees, back straight. A hand that crosses their centre line is the one that gets attacked. | see: cg-top-posture
+if-top-lock | decision | If they lock a leg high over your shoulder | guard-hand-fight | A top lock: one leg is across your back and shoulder and your arm is isolated between their legs. |
+stack-from-top-lock | technique | Stack and pull the elbow out the back | if-top-lock | Drive forward so their knees go to their chest, keep the elbow bent and deep, and drag it out behind their hips as you circle away from the leg over your head. | see: armbar-stack-escape
+armbar-from-mount | start | They set up an armbar from mount or the back | | They sit high in mount and turn for the arm, or go from a dorsal Kimura on your back straight into juji gatame. | see: armbar-mount
+walk-arms-down | technique | Walk your arms down and bring a knee inside | armbar-from-mount, stages-of-escape | Work your elbows back below their knees one at a time. As they turn for the arm, bring your near knee inside against their hip so they cannot sit back cleanly. |
+if-they-fall-back | decision | If they fall back for the arm anyway | walk-arms-down | They commit to the armbar before the knee is fully in. |
+roll-with-them | technique | Roll with them, belly down or belly up | if-they-fall-back | Turn the way they fall. Rolling to your knees puts you on top of the armbar where you can stack; staying on your back, lock your hands at once. |
+early-armbar-out | finish | Elbow out, on top and stacking | stack-from-top-lock, roll-with-them | Your elbow has slipped past their hips and you are above them, with their guard open in front of you. |
+
+@stage juji | Juji gatame: grips, angles and end game
+juji-gatame | position | Caught in juji gatame with your hands locked | roll-with-them, guard-hand-fight | They sit beside you with your arm between their legs. The course sorts the position into quarter, three-quarter and full juji by how completely their legs and hips are in place, and the fuller it is, the later the escape. | see: armbar
+lock-your-hands | technique | Lock a figure-four or a ten-finger grip | juji-gatame | Hold your own biceps and their leg or arm in a figure-four, or clasp both hands with all ten fingers. Either grip is a platform to come up from, not a place to stay. | see: armbar-def-grip
+if-top-hand-post | decision | If they brace with the hand nearest your head | lock-your-hands | Their upper hand posts or threads in to break the grip, which leaves the side by your legs less guarded. |
+come-up-to-top | technique | Turn in and come up on top | if-top-hand-post | Keep the grip, walk your feet towards them, turn your chest into their legs and come up onto your knees, stacking them. |
+if-bottom-hand-post | decision | If they brace with the hand nearest your legs | lock-your-hands | Their lower hand blocks your leg or hip, so you cannot simply walk up. |
+free-the-head-side | technique | Push the leg off your head and turn out | if-bottom-hand-post | With the hip blocked, work at the other end: move the leg that crosses your face, get your head out from under it and turn to your knees. |
+if-kimura-grip-break | decision | If they switch to a Kimura grip to break your hands | lock-your-hands | They figure-four your wrist to pry the grip open with their whole body. |
+follow-the-kimura-grip | technique | Turn into the pull and re-lock | if-kimura-grip-break | Move your body in the direction they pull so the grip is not peeled apart, and change from one hand position to the other as the angle changes. | back: lock-your-hands
+if-far-ankle-cross | decision | If they cross their ankles on the far side | juji-gatame | Their feet are locked beyond your far shoulder, which pins your shoulders flat and stops you turning in. |
+separate-ankles | technique | Separate the crossed ankles | if-far-ankle-cross | Push the top foot off with your free hand or by bridging, or reach under and pull on the hamstring of the near leg to make room for your head and shoulder. | back: lock-your-hands
+if-near-leg-scooped | decision | If they scoop your near leg | juji-gatame | An arm hooks under your near knee so that you cannot sit up or step over. |
+free-scooped-leg | technique | Kick the leg straight and free it | if-near-leg-scooped | Straighten and lower the scooped leg to slide it out of their arm, then begin coming up again. | back: lock-your-hands
+if-arm-extends | decision | If your grip breaks and the arm goes straight | lock-your-hands | You are in the end game. |
+end-game-juji | technique | Turn the thumb and slip the elbow past their hips | if-arm-extends | Rotate the arm so the elbow points to the side, bridge and turn towards them to pull the elbow below their hips, or turn away and run your legs around their head. | see: armbar-hitchhiker, armbar-elbow-to-mat
+shoulder-sankaku | start | They hold a shoulder sankaku or a scissor juji | | Their legs are triangled around your shoulder and arm from the top side or the bottom side, or scissored across your arm without a full leg over the head. |
+escape-shoulder-sankaku | technique | Hide the hand and turn towards the lock | shoulder-sankaku, stages-of-escape | Anchor the hand as against any arm lock. Against a top side lock, drive in and stack; against a bottom side lock or scissored legs, turn your elbow down and pull it out between their knees. |
+juji-beaten | finish | Arm out and on top in their guard | come-up-to-top, free-the-head-side, end-game-juji, escape-shoulder-sankaku, escape-to-offense | You finish on your knees above them with your arm back, already in a passing position. |

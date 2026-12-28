@@ -1,0 +1,97 @@
+@course Pillars of Defense: Strangle Escapes
+@teacher ryan
+@series defense
+@attire nogi
+@year 2022
+@volumes 8
+@url https://bjjfanatics.com/products/pillars-of-defense-strangle-escapes-by-gordon-ryan
+@basis outline
+@summary A catalogue of answers to every common strangle, sorted by how far the attack has got: spot the danger and deny the lock early, and when it is already locked, change the angle of your head, beat their legs and come out on top or back to guard. Leg triangles come first, then guillotines, head-and-arm strangles, north-south and the crucifix.
+
+@stage front | Front triangle
+escape-stages | concept | Escape at the earliest stage you can | | Every strangle is first set up, then locked, then tightened. The earlier you act the simpler and safer the answer, so each hold has an early escape and a late one, and you should know which stage you are in. | see: submission-defense-stages
+front-triangle | start | Their legs wrap your head and one arm from guard | | You are on top in their guard with one arm in and one arm out, and a leg is coming over the back of your neck. | see: triangle
+front-posture | technique | Posture up and pull the trapped elbow back | escape-stages, front-triangle | Before the legs lock, look up, bring your hips forward and draw the trapped elbow back to your own hip so the arm no longer lies across their body. | see: triangle-def-posture
+if-figure-four | decision | If they lock the legs and cut an angle | front-triangle | The figure four is closed behind your neck and they turn side-on to tighten it. |
+step-over-head | technique | Step your leg over their head | if-figure-four | Turn side-on with them and swing your near leg across their face. Your hips now sit on their head, their body is bent, and their legs are pushed down off your neck. | see: triangle-def-step-over
+knee-pull | technique | Pull their top knee down off your neck | if-figure-four | Hold the knee of the leg that crosses your neck and drag it down towards your chest while you keep your trapped shoulder high, so the lock sits on your shoulders and loses its bite. |
+if-armbar-switch | decision | If they switch to the armbar as you defend | step-over-head, knee-pull | Your escape straightens the trapped arm and they turn their hips to break it. | see: triangle-to-armbar
+bend-and-stack | technique | Bend the arm, stack and turn the elbow out | if-armbar-switch | Join your hands, drive your weight over their hips and rotate the elbow past their hip line. Defend the arm without lifting your head back into the legs. | see: armbar-stack-escape
+front-endgame | technique | Clear your head and keep hold of a leg | front-posture, step-over-head, knee-pull, bend-and-stack | If they roll you with the lock, roll on through to the top again. As your head slips out, stay attached to the leg that was over your neck and pin it to the mat, so the escape turns straight into a pass instead of a second triangle. |
+front-pass | finish | Out of the triangle and past their legs | front-endgame | Your head is free, their legs are pinned to one side and you settle in side control. |
+
+@stage angles | Triangles from other angles
+wrong-way | start | They lock a wrong-way triangle (hantai sankaku) | | Their legs close around your head and arm with the lock on the opposite side to a normal triangle, so their hips point away from you and your arm is exposed. |
+if-ww-kimura | decision | If they attack a kimura on the trapped arm | wrong-way | Both of their hands go to your wrist and elbow while the legs hold you still. |
+ww-roll-through | technique | Lock your hands and roll through | if-ww-kimura | Hold your own hand or thigh so the arm cannot be folded behind you, then roll over your shoulder in the direction they pull, which takes the lever out of the lock. | see: kimura-def-grip, kimura-def-roll
+if-ww-squeeze | decision | If they squeeze for the strangle | wrong-way | They leave the arm alone, pull your head down and close their knees. |
+ww-hip-pull | technique | Pull on their hip to change your angle | if-ww-squeeze | Reach to their far hip and pull yourself around towards their legs. Your neck turns inside the lock, the pressure drops and you gain room to rotate. |
+ww-convert | technique | Turn in until it is a front triangle | ww-roll-through, ww-hip-pull | Keep turning to face them. A wrong-way triangle you have turned into is a front triangle, whether you end above them or roll to the bottom of it, and you already have answers for that. | back: if-figure-four
+back-triangle | start | They lock a triangle from your back (ushiro sankaku) | | From back control one of their legs comes over your shoulder and locks around your head and arm from behind. | see: rear-triangle
+bt-hide-arm | technique | Hide the trapped hand and keep the elbow bent | escape-stages, back-triangle | From here the strangle is slow and the arm is the quick danger. Anchor the trapped hand on your own body and keep the elbow tight before you think about your head. | see: rear-triangle-escape
+if-bt-arm-lock | decision | If they attack the trapped arm | bt-hide-arm | With the legs holding you they pick a kimura, an armbar, an americana or a wrist lock on the arm inside the triangle. |
+bt-arm-answers | technique | Answer the lock they chose | if-bt-arm-lock | Against bent locks glue the hand to your body and follow the pull with your elbow. Against the armbar bend the arm and turn the elbow down. Against the wrist make a fist and bring the hand back in line with the forearm. | see: kimura-def-grip, americana-def, wrist-lock-def; back: bt-hide-arm
+if-bt-locked | decision | If the legs are locked and they start to squeeze | bt-hide-arm | The early chance is gone and you must get your head out from behind. |
+bt-late | technique | Get your back to the mat and turn to face them | if-bt-locked | Walk your hips away from their locking leg until your shoulders reach the mat, push the top leg up over your head and turn in towards them. |
+side-triangle | start | They lock a side triangle (yoko sankaku) | | Their body is at a right angle to yours, typically beside your turtle or as you lie on a hip, with the legs around your head and near arm while their hands hunt the far arm. |
+st-early | technique | Keep both elbows in and turn towards their hips | escape-stages, side-triangle | The hold needs your arms separated from your body. Keep the near elbow on your ribs, deny the far arm and rotate to face their hips before the legs close. |
+if-st-kimura | decision | If they reach for a kimura on the near arm | side-triangle | They want the near arm bent behind you to open the strangle. |
+st-bait-kimura | technique | Offer the kimura and come up as they take it | if-st-kimura | With your hand already anchored, let them commit both hands to the arm. Their attention and their leg pressure move, and you drive up to your knees and around their hips. | see: kimura-def-grip
+if-st-far-arm | decision | If they drag out the far arm | side-triangle | They pull the far arm across to flatten and stretch you. |
+st-give-far-arm | technique | Give the far arm and turn your whole body with it | if-st-far-arm | Losing a tug of war leaves you stretched flat. Feed the arm the way it is being pulled and let your shoulders and hips follow it, so you rotate out towards their legs. |
+reverse-triangle | start | They lock a reverse triangle (gyaku sankaku) | | From top side control or north-south they step a leg over your head and close a triangle on your head and arm with their hips pointing at your legs. | see: reverse-triangle-side
+rt-early | technique | Pull the elbow home and turn in under the leg | escape-stages, reverse-triangle | Bring the trapped elbow to your ribs, face their hips and slide your head out under the stepping leg before it can close. |
+if-rt-locked | decision | If the lock is closed and they attack your free arm | reverse-triangle | They squeeze and reach back for a kimura or an armbar on the other arm. |
+rt-late | technique | Hide the free arm, bridge and walk around | if-rt-locked | Keep the free hand hidden, bridge into them to lift their weight and walk your legs in a circle towards their head until the pressure comes off the neck and your knees can come inside. |
+lower-body-out | finish | Head out of the legs, facing them or in guard | bt-late, st-early, st-bait-kimura, st-give-far-arm, rt-early, rt-late | The legs slide over your head and you end square to them on your knees, on top, or with your own knees back between you. |
+
+@stage guillotines | Guillotines
+head-and-legs | concept | Recentre the head and beat their legs | | Arm strangles from the front need your head pulled off line and their legs holding your body. Bringing the head back to centre and getting your hips past or free of their legs is the frame every escape here hangs on. |
+guillotine-caught | start | They wrap your neck in a guillotine | | Your head is under their armpit with a forearm under your chin, and they are sitting back or jumping to guard. | see: guillotine
+recentre | technique | Tuck the chin, fight the wrist, recentre the head | head-and-legs, escape-stages, guillotine-caught | Two hands on the choking wrist, chin down, and move your head back under the middle of their chest so the forearm slides from your throat to your jaw or collarbone. | see: guillotine-def
+if-high-elbow | decision | If it is a high-elbow guillotine | recentre | Their choking elbow points up over your back and no arm of yours is inside. | see: guillotine-high-elbow
+if-low-elbow | decision | If it is a low-elbow guillotine | recentre | Their elbow stays by their ribs and they pull the wrist up into your throat. |
+if-arm-in | decision | If your arm is inside the guillotine | recentre | They hold head and arm together, which strangles more slowly but controls you better. | see: guillotine-arm-in
+roll-through | technique | Roll through before their legs lock | if-high-elbow, if-low-elbow, if-arm-in | Tuck your head and roll forward over the shoulder across their body. The roll unwinds the wrist from your neck and you land beside them with their grip twisted open. |
+run-to-side | technique | Run around to the side away from the choking arm | if-low-elbow, if-arm-in | Walk your hips round to the side opposite their choking arm, clear their legs and drop your shoulder into their neck. Each step takes the angle out of the strangle. |
+von-flue-finish | finish | Von Flue choke | if-high-elbow | Pass to the side away from their arm. If they still hold the neck once you are past the legs, drive your shoulder into the side of their throat so their own arm strangles them. | see: von-flue
+if-cross-shin | decision | If they block with a shin or lock half guard | recentre | A shin across your hips, or a leg trapped in half guard, keeps you from running around or stacking. |
+beat-cross-shin | technique | Clear the shin or free the knee, then circle | if-cross-shin | Do not push straight into a shin: pummel past it. Against half guard keep your weight forward so they cannot extend and work the knee out. Either way keep the head recentred until your hips are clear. | back: recentre
+if-locked-closed | decision | If they lock closed guard around you | recentre | Both legs are closed and they stretch you out to finish. | see: guillotine-closed-guard
+wrist-and-knee-post | technique | Strip the wrist or post a knee in the middle | if-locked-closed | Either peel the choking wrist down with both hands and posture, or post a knee between their legs so their hips cannot lift into you. Both stop the stretch that finishes the hold. |
+four-point | technique | Stand on hands and feet and stack them | if-locked-closed | Come up on all fours with your hips high so their weight hangs on their own shoulders and neck. The elbow can no longer drop and their guard opens. | back: run-to-side
+if-mounted-guillotine | decision | If they sweep to mount with the guillotine | recentre | They roll you with the grip and finish on top with the neck still wrapped. | see: mounted-guillotine, guillotine-to-mount
+bridge-to-choking-side | technique | Bridge and trap a leg from under the mount | if-mounted-guillotine | Keep both hands on the wrist, bridge to take their weight off your throat, and bring a knee in to catch a leg in half guard, which takes away the height they need. | see: mount-elbow-escape
+guillotine-out | finish | Head out of the guillotine | roll-through, run-to-side, wrist-and-knee-post, bridge-to-choking-side | Your head pops free with their arm still extended: on top you settle in side control, and from under mount you have a leg trapped and a normal escape to start. |
+
+@stage head-arm | Head and arm strangles
+seated-kata | start | They lock a seated arm triangle (kata gatame) | | From the front headlock or a scramble they sit with your head and one arm locked together, their shoulder in your neck. | see: arm-triangle
+kata-like-guillotine | technique | Roll through or run to the side | head-and-legs, seated-kata | The same map as the guillotines applies: recentre, then roll over the shoulder across them or circle to side control, and deal with a shin, half guard or closed guard the same way. | see: arm-triangle-def; back: if-cross-shin
+darce-anaconda | start | They thread an arm for an anaconda or a D'Arce | | You are under a front headlock on your knees or hip, and an arm slides under your neck and armpit looking for the other hand. | see: front-headlock
+early-arm-drag | technique | Arm drag the threading arm | escape-stages, darce-anaconda | Before their hands meet, catch the arm that is sliding through at the wrist and elbow and drag it past your head while you step around behind it. | see: fhl-def
+drag-to-back | finish | Behind them after the arm drag | early-arm-drag | Their arm has gone past you and you are on their side or back. |
+if-hands-locked | decision | If they lock their hands | darce-anaconda | The figure four is closed around neck and arm and they start to walk in. |
+lift-the-elbow | technique | Open the lock at the elbow | if-hands-locked | Keep your trapped elbow pointing down and wide, and work on their locking elbow until it shows above your shoulder and can be pushed over your head. | see: anaconda-def, darce-def
+if-gator-roll | decision | If they roll you onto your back or side | if-hands-locked | They turn you over to finish lying beside you. | see: anaconda
+belly-up | technique | Land belly up with your shoulders square | if-gator-roll | Finish the roll flat on your back facing up instead of on your side. With both shoulders down the loop cannot close and you can turn towards them. |
+if-darce-on-side | decision | If the D'Arce is on and you are on your side | if-hands-locked | The threading arm has come out by your neck and they are driving your shoulder in. | see: darce
+inside-thumb | technique | Wedge your thumb inside the loop at the neck | if-darce-on-side | Put the hand of the trapped arm by your ear with the thumb inside their arm, so your forearm fills the space on that side of the neck while you move. |
+deny-legs | technique | Keep your legs away from theirs | if-darce-on-side, belly-up | They finish by trapping your legs or stepping over. Keep your knees pulled in or your hips walking away so they cannot lock half guard or mount. If they do trap you, free the knee first. |
+forward-roll | technique | Forward roll out of the D'Arce | inside-thumb, deny-legs | Roll over the trapped-side shoulder away from their chest. The loop turns with you and opens, and you come up to guard or to your knees. | see: forward-roll
+fhl-out | finish | Facing them with head and arm free | lift-the-elbow, belly-up, forward-roll | The lock is over your head and you are back to a neutral front headlock fight or in guard. |
+mounted-kata | start | They set an arm triangle from mount | | Under mount your arm is pushed across your face and their head drops beside yours. | see: arm-triangle-mount
+mk-early | technique | Bring the elbow back down before the head drops | escape-stages, mounted-kata | Hold the hand of the crossed arm to your own head or hand and push the elbow back to your chest so their shoulder cannot seal the neck. | see: arm-triangle-def
+mk-late | technique | Turn in and catch a leg if they lock and dismount | mounted-kata | Brace the trapped hand on your own thigh or other hand to keep a gap, turn your hips towards them and trap their trailing leg, or keep turning to your knees. |
+mk-out | finish | Half guard with the arm back inside | mk-early, mk-late | The arm is back across the centre line and you have a leg to work from. |
+
+@stage last | North-south and the crucifix
+north-south-start | start | They move to north-south and wrap your neck | | They circle over your head from side control and thread an arm around your neck with their chest on your face. | see: north-south-choke
+ns-early | technique | Keep the elbows in and your chin towards their arm | escape-stages, north-south-start | Frame on their hips, keep the near arm inside so nothing crosses your face, and turn your chin towards the wrapping arm so it cannot settle under the jaw. | see: north-south-escape
+if-ns-sinks | decision | If they connect the hands and sink the hips | north-south-start | The arm is around the neck and their weight starts to drop past your shoulder. |
+ns-late | technique | Bridge, turn into the arm and bring the knees in | if-ns-sinks | Bridge to make them carry their weight, rotate towards the choking arm and swing your legs through so your knees come between you. |
+ns-out | finish | Guard recovered from north-south | ns-early, ns-late | Your legs are back in front of them and the neck is clear. |
+crucifix-start | start | They trap an arm with their legs behind you | | From the side of your turtle one of your arms is caught between their legs and the other is controlled with their arms. | see: crucifix
+cx-early | technique | Pull the elbow back to your knee | escape-stages, crucifix-start | Before they roll you, sit your hips towards the trapped arm and drag the elbow back inside your knee so the legs hold nothing. | see: turtle-crucifix-def
+if-cx-rolled | decision | If they roll you onto your back in the crucifix | crucifix-start | You are face up on top of them with both arms spread and the neck open. | see: crucifix-attacks
+cx-late | technique | Protect the neck and slide towards the trapped arm | if-cx-rolled | Tuck the chin to the free-arm side, walk your feet and slide your back down to the mat on the side of the leg-trapped arm, then turn in to them as the arm comes out. |
+cx-out | finish | Arm free and turned in on top | cx-early, cx-late | You face them in their guard or on top of a scramble with both arms back. |

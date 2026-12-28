@@ -1,0 +1,75 @@
+@course Pillars of Defense: Guillotines
+@teacher ryan
+@series defense
+@attire nogi
+@year 2025
+@volumes 8
+@url https://bjjfanatics.com/products/pillars-of-defense-guillotines-by-gordon-ryan
+@basis outline
+@summary Guillotine defence organised by where you are when the neck is wrapped: on top in closed, open or half guard, underneath in guard, side control or mount, and in the front headlock. The same few rules run through all of it: chin down, hands on the choking wrist, head back to the centre line, hips connected to theirs or stacked above them, and legs avoided.
+
+@stage rules | Rules that apply everywhere
+chin-and-hands | concept | Chin to chest and both hands on the choking arm | | A tucked chin puts the forearm on the jaw instead of the throat. Your hands then go to the choking wrist and elbow, not to the mat, and they stay there until the head is out. | see: guillotine-def
+centre-line | concept | Bring your head back to their centre line | | Every guillotine pulls your head to one side of their body and finishes by bending the neck sideways. With your head under the middle of their chest the arm has no angle, so you keep chasing the centre as they move away from it. |
+hip-connection | concept | Take away the space between your hips and theirs | | They finish by stretching you: hips away, neck pulled up. Hips glued to theirs, or stacked directly above them, removes the stretch. |
+neck-wrapped | start | An arm closes around your neck | | Wherever it happens, first work out which guillotine it is before choosing the escape. | see: guillotine
+read-the-type | technique | Read the type: high elbow, low elbow or arm in | chin-and-hands, neck-wrapped | A high elbow or high wrist comes over your shoulder and finishes fast. A low elbow pulls up from their ribs. An arm-in holds your head and arm together and is slower but harder to shake. The side you move to depends on which it is. | see: guillotine-high-elbow, guillotine-arm-in
+
+@stage top-closed | On top in closed guard
+in-closed-guard | start | They lock closed guard with the guillotine | | Their legs are crossed behind your back and they lean away to stretch you. | see: guillotine-closed-guard
+keep-head-centred | technique | Walk your head back under their chest | centre-line, read-the-type, in-closed-guard | Step your knees towards the choking side and drive the crown of your head to their sternum so your spine is straight again. |
+if-high-elbow-closed | decision | If the elbow is high over your shoulder | keep-head-centred | They sit up into you and the wrist is deep under the chin. |
+four-point-closed | technique | Rise to hands and feet | hip-connection, if-high-elbow-closed | Come up on all fours with your hips above theirs. They now hang from your neck with their own weight on their shoulders and cannot arch. |
+if-low-or-arm-in | decision | If it is a low elbow or an arm-in | keep-head-centred | They pull from the ribs with the legs squeezing your waist. |
+stack-closed | technique | Stack their hips over their head | hip-connection, if-low-or-arm-in | Drive forward and up so their knees fold towards their face. A folded body cannot pull the elbow back, and their grip is jammed between your chests. |
+back-step-closed | technique | Back-step away from the choking arm as the guard opens | four-point-closed, stack-closed | When their feet uncross, turn your hips and step over their leg to the side opposite the arm. The head slides out as you land. | see: back-step
+closed-out | finish | Head free beside them on top | back-step-closed | You are in side control on the safe side, often with their arm still extended. | see: von-flue
+
+@stage top-open | On top in open guard and half guard
+passing-open | start | They catch the neck as you pass open guard | | You are over a seated or supine guard, your head drops and they wrap it before their legs are locked. | see: butterfly-guillotine
+centre-avoid-legs | technique | Centre the head and keep your hips out of their legs | centre-line, read-the-type, passing-open | Recentre first, then keep your hips back or to the side so that neither a closed guard nor a shin across the belt line can be set. |
+if-legs-miss | decision | If their legs have not caught you | centre-avoid-legs | The neck is held but your hips are free. |
+pass-to-side | technique | Pass to side control away from the arm | if-legs-miss | Circle to the side opposite the choking elbow and put your shoulder into their neck. | see: von-flue
+if-angle-bad | decision | If you cannot circle, or the wrist is high | centre-avoid-legs | They have the angle, or a high wrist is finishing quickly. |
+conservative-roll | technique | Roll through, small and controlled | if-angle-bad | Tuck the head and roll over the shoulder across their body, staying tight to them so that you land beside them rather than under a mount. Against a high wrist, go early. |
+four-point-open | technique | Four point if a leg hooks you | hip-connection, centre-avoid-legs | If a leg comes round your back, go to hands and feet above them before the second leg arrives, and pass as it drops. |
+passing-half | start | They catch the neck from bottom half guard | | One of your legs is trapped and your head is wrapped on one side of their body. |
+clear-the-legs | technique | Clear the legs before you move the head | read-the-type, passing-half | Free or at least loosen the trapped knee. A locked half guard lets them extend, and no head position is safe while they can. | see: hg-pass-tripod
+if-head-bottom-side | decision | If your head is on the side of their bottom hip | clear-the-legs | Your head is low, towards the mat, on the side they lie on. |
+bottom-side-answers | technique | Four point or stack from the bottom-side head | hip-connection, if-head-bottom-side | Raise your hips over them on hands and feet, or fold them with a stack. If neither holds, take the defensive roll over that shoulder. |
+if-head-top-side | decision | If your head is on the side of their top hip | clear-the-legs | Your head is higher, on the side facing the ceiling. |
+top-side-answers | technique | Four point or stack from the top-side head | hip-connection, if-head-top-side | The same two tools with the direction reversed: get above them and walk towards the centre, or stack and slide the knee free on the far side. |
+top-open-out | finish | Guard passed with the head out | pass-to-side, conservative-roll, four-point-open, bottom-side-answers, top-side-answers | Your head is free and you are past their legs on the side away from the arm. | see: pass-consolidate
+
+@stage bottom | Underneath: guard, side control and mount
+open-bottom | start | They wrap the neck while you play open guard | | You sit up or shoot in from seated guard and they snap the head down, or they jump on the neck from above. | see: guillotine-vs-shot
+fall-supine | technique | Fall back to supine with your knees in | chin-and-hands, open-bottom | Lie back with your knees between you. On your back they must come down to you, your legs can work and the stretch is gone. |
+if-they-follow-down | decision | If they follow you down holding the neck | fall-supine | Their weight comes forward over your legs. |
+counter-ashi | technique | Enter ashi garami on the near leg | if-they-follow-down | Their head is busy and their legs are in front of you. Slide under, tie up a leg and off-balance them, so they must release the neck to defend. | see: supine-to-slx
+counter-sumi | technique | Throw them overhead with a sumi gaeshi | if-they-follow-down | Put a foot or butterfly hook inside their thigh and roll them over your head in the direction they are leaning. | see: butterfly-sweep
+bottom-counter | finish | Neck released as you sweep or enter the legs | counter-ashi, counter-sumi | They let go to save their base and you come up on top or with a leg. |
+half-bottom | start | They attack the neck from top half guard | | You come up on an underhook, dive to deep half or reach for a leg, and your head ends up under their arm. | see: hip-bump-to-guillotine
+knees-to-chest | technique | Bring your knees to your chest | hip-connection, half-bottom | Curl up so your hips are under your shoulders and close to theirs. They need you long to finish. |
+head-safe-underhook | technique | Keep the head high on the underhook and tight in deep half | half-bottom | With an underhook, put your head on their chest or far shoulder rather than by their hip. In deep half, keep it glued to their thigh so no arm fits under the chin. | see: darce-vs-underhook
+if-they-commit-half | decision | If they sit back and commit to the choke | knees-to-chest | Both hands are on your neck, so nothing is posting. |
+sweep-under-choke | technique | Sweep them with a knee lever or butterfly hook | if-they-commit-half | Lift with the knee lever or an inside hook towards the side they have no hand to post on. | see: hg-knee-lever
+lower-leg-shift | technique | Shift your legs across to change the side | if-they-commit-half | Move your lower body to the other side of theirs so that your hips face the choking arm. The bend in your neck straightens and the grip slides to the back of your head. |
+side-bottom | start | They guillotine you from top side control | | You are flat underneath and they wrap the neck, often as you turn in or reach an underhook. |
+bump-hands-down | technique | Bump so their hands go to the floor | chin-and-hands, side-bottom | A sharp bridge into them makes them post or carry their grip to the mat beneath your head, where it holds nothing. | see: side-elbow-escape
+far-underhook | technique | Win the far-side underhook and come up | side-bottom | Dig under the arm that is not choking, drive your head up their chest and come to your knees. The same leg shift as in half guard helps you turn. | see: side-underhook-escape
+to-front-headlock | technique | Come up under the front headlock | bump-hands-down, far-underhook | You rise to your knees with your head still under their arm. That is a better place to finish the escape from than flat on your back. |
+mount-bottom | start | They hold a guillotine from mount | | Their weight is on your chest, the neck is wrapped and your head is pulled to one side. | see: mounted-guillotine
+if-head-side-mount | decision | If the grip limits your bridge | mount-bottom | With the head lifted you cannot bridge fully, and which side your head is on decides which way you can still turn. |
+kip-out | technique | Kip your hips and bring a knee inside | if-head-side-mount | Throw both legs up and down sharply to bump them forward, then slide a knee in under their hip and trap a leg. | see: mount-kipping-escape
+under-out | finish | Guard or half guard with the neck free | sweep-under-choke, lower-leg-shift, head-safe-underhook, kip-out | Your legs are between you again and the arm is off the neck. |
+
+@stage headlock | In the front headlock
+front-headlock | position | You are on your knees under a front headlock | to-front-headlock | Your head is beneath their chest with a chin strap or neck wrap. They threaten the guillotine if you stay and the go-behind if you only defend the neck. | see: front-headlock
+defensive-hands | technique | Set your hands: one on the wrist, one on the elbow | chin-and-hands, front-headlock | Pull the choking wrist down with one hand and control the far elbow or knee with the other, so you can block both the choke and the spin behind. | see: fhl-def
+elbow-pad | technique | Push on their elbow to centre the head | centre-line, defensive-hands | Pad your palm against the choking elbow and push it across while you walk your head back under their sternum. |
+if-they-jump-guard | decision | If they sit or jump to lock the legs | elbow-pad | They leave the front headlock to finish from guard. |
+beat-the-legs | technique | Anticipate the legs and move first | if-they-jump-guard | Step your hips to the side as they sit so the legs close on air, then pass to side control away from the arm. If a leg catches you, use a small roll through. |
+if-they-stay-up | decision | If they stay on top and squeeze | elbow-pad | They sprawl their weight on your neck and shoulders. |
+sit-to-half | technique | Sit through to half guard | if-they-stay-up | Slide a leg through and sit to a hip, catching one of their legs between yours with your knees to your chest. The choke loses its height. | back: knees-to-chest
+peek-out | technique | Peek out and take a leg | if-they-stay-up | Once the head is centred and the wrist held down, drive in on a single leg or look out the back door under their armpit. | see: fhl-def-single, fhl-def-peek-out
+headlock-out | finish | Out of the front headlock | beat-the-legs, peek-out | Your head is free and you are beside them on top or attacking a leg. |

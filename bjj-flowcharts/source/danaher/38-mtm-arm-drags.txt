@@ -1,0 +1,81 @@
+@course Master The Move: Arm Drags
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2024
+@volumes 8
+@url https://bjjfanatics.com/products/master-the-move-arm-drags-by-john-danaher
+@basis outline
+@summary The arm drag treated as a whole game: control a wrist, pull the arm across while you move past the shoulder, and treat the drag as the start of a chain. From seated, supine and half butterfly guard, from defensive positions and on the feet, the opponent's reaction to the drag decides whether you take the back, a takedown, a sweep or the legs.
+
+@stage grip | Wrist control and the drag
+wrist-control | concept | The drag starts with the wrist | | You cannot drag an arm you do not hold. One hand controls the wrist so the arm cannot retract or post; the other reaches behind the triceps. Where and how you hold the wrist decides which drags are open. | see: wrist-control, hand-fighting
+move-yourself | concept | Pull the arm and move your body past the shoulder | wrist-control | A drag done with the arms alone only turns them a little. Your hips, hooks or feet carry you to the outside of the shoulder at the moment the arm crosses, so you finish chest to the back of their arm. | see: kuzushi
+both-sides | concept | Attack both arms | wrist-control | When they pull one arm away the other comes forward. Being able to drag either side from the same grips means a defended drag sets up the next one. | see: dilemma
+the-drag | technique | Wrist in one hand, cup the triceps and pull across | wrist-control, move-yourself, both-sides | Send the wrist across your centre line, catch above the elbow with the other hand, and pull the elbow past your hip while your chest closes on their shoulder. | see: arm-drag-standing
+if-hands-on-floor | decision | If their hand or elbow is on the floor | the-drag | They post on the mat after a snap, a shove or a failed pass. A posted arm carries weight and cannot be pulled back in time. |
+drag-posted-arm | technique | Drag the posted arm | if-hands-on-floor | Take the planted wrist or the elbow and pull it out from under them as you go around the same side. These are the drags that work most often. |
+if-hands-high | decision | If they keep their hands high and elbows in | the-drag | The wrists are out of reach by their own collar bones. |
+bring-hands-down | technique | Make them reach or post first | if-hands-high | Push, pull the head, lift with a hook or threaten a leg, so a hand comes forward or down to the mat. Then drag that arm. | back: the-drag
+angle-won | position | Past the shoulder with the arm across | the-drag, drag-posted-arm | Your chest is behind their elbow and their far hand cannot reach you. For a moment they must turn to face you or lose the back. |
+
+@stage guard | From seated and supine guard
+seated-vs-kneeling | start | You are seated, they are on two knees | | You sit in front of a kneeling opponent with at least one foot between their knees. | see: seated-guard
+rising-drag | technique | Rising arm drag | seated-vs-kneeling, the-drag | Drag and come up at the same time: post on your free hand, rise to your knees and arrive beside and above them. | see: seated-arm-drag
+falling-drag | technique | Falling arm drag | seated-vs-kneeling, the-drag | Drag and drop back to your hip, so your body weight pulls them forward onto their hands and past you. | see: butterfly-arm-drag
+elevator-drag | technique | Elevator drag or off-balancing drag | seated-vs-kneeling, the-drag | Lift with a butterfly hook, or tilt them first with a push and pull, so their weight is travelling when the arm is pulled across. | see: butterfly-guard
+supine-guard | start | You are on your back | | Supine butterfly, reverse de la Riva or half guard, with them over you. | see: supine-guard
+supine-drag | technique | Sit up into the drag from supine | supine-guard, the-drag | Shift forward under them with your hooks, catch the arm that reaches for your knee or collar and pull it across as you come up onto a hip. From half guard you drag the arm that goes for the cross-face. | see: zg-arm-drag
+half-butterfly | start | You hold half butterfly guard | | One of their legs is between yours and your instep is under the thigh. | see: half-butterfly
+drag-opposite-arm | technique | Drag the arm opposite your hook | half-butterfly, the-drag | Lift with the hook to bring their weight forward and drag the arm on the other side, so the hook turns them while the drag pulls them across. | see: half-butterfly-sweep
+seated-vs-standing | start | You are seated, they are standing | | They stand over your seated guard and reach down for your head or legs. |
+drag-standing-arm | technique | Drag the reaching arm and get to the leg | seated-vs-standing, the-drag | Catch the wrist as it comes down, pull it across and slide your hips forward so you arrive beside their lead leg. | see: seated-arm-drag
+drag-landed | position | The drag has landed from guard | rising-drag, falling-drag, elevator-drag, supine-drag, drag-opposite-arm, drag-standing-arm, angle-won | You are at an angle, connected to the arm and a leg or hip. What they do in the next second picks your attack. |
+
+@stage react | Reading the reaction
+if-slow-to-turn | decision | If they are slow to turn back | drag-landed | The arm stays across and their back is open. |
+climb-to-back | technique | Climb to the back | if-slow-to-turn | Hand over the far hip or lat, chest on the back of the shoulder, and bring your hips behind theirs before you look for hooks. | see: cg-arm-drag-back
+back-finish | finish | Back control | climb-to-back | Seat belt and hooks, or a rear body lock if they stand. | see: back-control
+if-fight-grips | decision | If they strip your grip on that arm | drag-landed | They free the wrist or elbow before you get the angle. |
+switch-sides | technique | Switch and drag the other arm | if-fight-grips | The hand that fought your grip is now forward. Take it and drag to the other side. | back: the-drag
+if-pull-away | decision | If they pull back and away | drag-landed | They lean back and retract the arm, which leaves their legs in front of you. |
+double-leg | technique | Follow with a double leg | if-pull-away | Go with them: come up to your knees, head on the ribs, and wrap both legs low or lock your hands behind the knees. | see: double-leg, wrestle-up
+if-spin-to-face | decision | If they spin away to face you again | drag-landed | They circle out fast and end bent over in front of you. |
+snap-down | technique | Snap the head down | if-spin-to-face | Their head is low and moving. Pull it to the mat with a collar tie, and drag again if a hand posts. | see: snap-down, butterfly-snap-down; back: if-hands-on-floor
+if-post-a-leg | decision | If they step a leg up to post | drag-landed | A foot comes forward beside you to stop them falling. |
+overhead-sweep | technique | Lift them overhead (sumi gaeshi) | if-post-a-leg | Hook under the thigh of the posted leg, keep the dragged arm and roll back over your shoulder so they are carried over you. | see: butterfly-sumi-gaeshi
+cross-ashi-entry | technique | Enter cross ashi garami on the posted leg | if-post-a-leg | The posted leg is beside your hips: slide under it, bring it across your body and lock your legs around it. | see: butterfly-to-saddle
+leg-lock-finish | finish | Heel hook from cross ashi | cross-ashi-entry | Their knee is trapped and the heel is exposed before they have understood the change of attack. | see: inside-heel-hook
+if-crowd-back-in | decision | If they drive back into you from half butterfly | drag-opposite-arm | They push in to square up, head low over your shoulder. |
+shoulder-crunch | technique | Shoulder crunch or underhook | if-crowd-back-in | Lock your hands over the shoulder of the arm that came through and lever it, or slip an underhook on that side and come up. | see: butterfly-shoulder-crunch, hg-underhook
+sweep-finish | finish | Sweep: you come up on top | overhead-sweep, shoulder-crunch, snap-down | You roll or drive through and finish above them. |
+if-standing-step-back | decision | If the standing opponent steps the leg away | drag-standing-arm | You have the arm but their feet move out of range. |
+double-kouchi | technique | Hook both heels, or pick the ankle | if-standing-step-back | Scoot in and hook behind both heels with your feet as you push, so they sit down. If one foot escapes, hold the other ankle and drive forward. | see: kouchi-gari, seated-ankle-pick
+takedown-finish | finish | Takedown: they are down, you are on top | double-leg, double-kouchi | You finish in front of or past their legs. | see: takedown-to-pass
+
+@stage defend | Defensive arm drags
+underneath | start | You are underneath a sprawl or a front headlock | | They are over your head and shoulders, after your shot or from turtle. | see: fhl-def
+double-pits | position | Double pits: a hand in each armpit | underneath | Both of your hands push up into their armpits, your head is free and their weight is held off you. This is the base for the defensive drags. |
+if-reach-over | decision | If they reach over to lock your head or body | double-pits | An arm comes down around your neck or past your shoulder. |
+drag-from-under | technique | Drag the reaching arm and come out the side | if-reach-over | Catch the elbow of the arm that reaches, pull it across under your chest and step out to that side, turning the front headlock into your angle. | see: fhl-def-peek-out; back: drag-landed
+on-top-vs-wrestle-up | start | They wrestle up or shoot on you | | They come up from guard or in on your legs, arms extended towards your hips. |
+drag-the-shot | technique | Drag the arm that reaches for your leg | on-top-vs-wrestle-up | Their reaching arm is committed. Block it at the wrist, pull it across and step around behind. On the feet, the same drag answers a tie-up or a shot. | see: shot-def-hands
+behind-them | finish | Go-behind from a defensive drag | drag-the-shot | You finish behind their hips while they are still on hands and knees. | see: fhl-go-behind
+
+@stage standing | Standing arm drags
+standing | start | You are both standing | | You hand fight in a wrestling stance. | see: standing-position
+if-closed-stance | decision | If you stand in a closed stance | standing | Same foot forward: their lead arm is on your lead side. |
+outside-step-drag | technique | Wrist control, outside step and drag | if-closed-stance, the-drag | Hold the wrist, step your lead foot outside theirs and pull the arm across as you slide past the shoulder. | see: arm-drag-standing
+if-open-stance | decision | If you stand in an open stance | standing | Opposite feet forward (kenka yotsu): the inside tie and the far arm come into play. |
+open-stance-drags | technique | Drag from the inside tie, the wrist or a two-on-one | if-open-stance, the-drag | Win an inside tie, an inside wrist or a two-on-one on the near arm and drag it. Or hold an underhook and reach across for the far arm, with your head inside or outside. | see: two-on-one-attacks
+if-brace-feet | decision | If they brace their feet against the pull | outside-step-drag, open-stance-drags | They stiffen and lean back. |
+ashi-waza-drag | technique | Add a foot: block the ankle or the far leg | if-brace-feet | As you drag, put the sole of your foot on their lead ankle in a closed stance, or block the far leg in an open stance. The pull now tips them over a leg that cannot step. |
+if-head-comes-down | decision | If they bend at the waist | standing | Their head drops under your collar tie. |
+snap-to-drag | technique | Snap their hands to the floor, then drag | if-head-comes-down | Snap the head so the hands touch the mat and drag the arm that posted. | back: if-hands-on-floor
+if-too-strong-upright | decision | If you cannot move the arm standing | outside-step-drag, open-stance-drags | They are strong in the shoulders and your pull only moves you. |
+knee-drop-drag | technique | Drop to one or both knees as you drag | if-too-strong-upright | Let your falling body weight do the pulling. You land beside their leg with the arm across. |
+standing-angle | position | Beside them standing, arm across | outside-step-drag, open-stance-drags, knee-drop-drag | Your head is by their shoulder, ear to ear or inside on the chest, and their hips are within reach. |
+if-turn-to-face-standing | decision | If they turn in to face you | standing-angle | They square their hips before you get behind. |
+drag-to-legs | technique | Shoot a double or single, or wrap and trip | if-turn-to-face-standing | Their turn brings the legs to you: change level into a double, take a head-inside single, or hook inside the near leg and fall with the arm wrapped (kouchi makikomi). | see: double-leg, single-leg, kouchi-gari
+standing-back | finish | Rear body lock standing | standing-angle, ashi-waza-drag | You step behind and lock your hands around the waist. | see: arm-drag-to-back-standing, standing-back-control
+standing-takedown | finish | Takedown from the drag | drag-to-legs, ashi-waza-drag | They go down with you on top or behind. |

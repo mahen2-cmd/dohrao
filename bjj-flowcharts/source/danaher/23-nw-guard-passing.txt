@@ -1,0 +1,90 @@
+@course New Wave Jiu Jitsu: No Gi Guard Passing
+@teacher danaher
+@series new-wave
+@attire nogi
+@year 2022
+@volumes 8
+@url https://bjjfanatics.com/products/new-wave-jiu-jitsu-no-gi-guard-passing-by-john-danaher
+@basis outline
+@summary A no-gi passing system built on putting the legs where they are weak. You open a closed guard, beat a supine guard with toreando footwork and grips to reach the hip and knee post or toes to mat, change to floating pommels or a body lock when the legs stay in the way, and complete most passes through half guard, hips first and head second.
+
+@stage closed | Opening a closed guard
+leg-asymmetries | concept | Make their legs pull, curl and flex | | Legs are far stronger pushing and extending than pulling, curling or flexing. Each pass puts you where their legs can only do the weak thing: past the feet, beside the knees, or with their knees folded to the chest. |
+in-closed-guard | start | You are inside their closed guard | | They have their legs locked around your waist and want to break your posture. |
+negate-first | technique | Shut down their attacks before you open | in-closed-guard | Keep your head up and back straight, elbows inside their thighs and hands on their hips or biceps so they cannot pull you down or make an angle. Only then start to open. | see: cg-top-posture
+stand-in-guard | technique | Rise to a squat on your feet inside the guard | negate-first | Bring one foot up, then the other, staying low and balanced with your hips over your heels so their locked legs have to carry your weight. | see: cg-open-standing
+if-grip-legs | decision | If they grab your ankles or hook a leg | stand-in-guard | From their back they take both ankles from the outside, or thread one arm inside your leg, to tip you over or stop you moving. |
+strip-leg-grips | technique | Free your legs before you go on | if-grip-legs | Against two outside grips, bring your knees in and settle your weight onto their hips. Against one inside arm, turn that knee in and peel the hand, or step the leg back out of the hook. | see: double-ankle-sweep-def; back: stand-in-guard
+if-ankles-stay-locked | decision | If they keep their ankles locked | stand-in-guard | You are up and stable and their feet are still crossed behind your back. |
+reach-back | technique | Reach back and peel the feet apart | if-ankles-stay-locked | Turn slightly, reach one hand behind you to the crossed ankles and push the top foot down while your hips press back into the lock. |
+two-on-one-knee | technique | Push one knee down with both hands | if-ankles-stay-locked | Put both hands on one of their knees and straighten your arms as you step that side back, so one leg is driven off your hip. |
+knee-post | technique | Post a knee in the middle and sit back | if-ankles-stay-locked | Wedge one knee up between their hips, keep your back straight and sit your hips back and down until the ankles cannot stay crossed. | see: cg-open-log-splitter
+guard-open | position | Their guard is open and you are above the legs | reach-back, two-on-one-knee, knee-post | The lock is broken. Control a knee or shin at once so they cannot close again or shoot the legs up, and start passing in the same motion. | see: cg-open-to-pass
+
+@stage toreando | Toreando against a supine guard
+facing-supine | start | They are on their back, feet towards you | | You are standing in front of an opponent in supine open guard who wants grips on your legs or wrists. | see: vs-supine-guard
+between-the-knees | concept | Control lives between the knees | leg-asymmetries | Whoever owns the space between the guard player's knees decides what happens next. You either take that space or go completely around it; standing half inside it is where you get swept. |
+step-to-an-angle | technique | Use footwork to get an angle on their hips | facing-supine, guard-open, between-the-knees | Use short crescent, side, cross, jab and fake steps to move off the line of their feet, and read which way their knees and hips point before you commit. | see: passing-posture
+grip-asymmetry | technique | Get your grips on their legs first | step-to-an-angle | Take two grips while they have none on you: V grips on both shins, both soles, a knee and a shin, or two hands on one knee and ankle. Strip any grip they land before you move. | see: passing-grips
+throw-by | technique | Throw the legs by and step past the feet | grip-asymmetry | Push both legs to one side as you step to the other, so their feet point away from you and you are standing next to their hip. | see: toreando
+if-legs-chase | decision | If they swing the legs back in front of you | throw-by | They turn on their back and bring their feet between you again before you can settle. |
+misdirect | technique | Fake one way and throw by the other | if-legs-chase | Start the throw by to one side to make them turn, then redirect the legs and step back the other way while they are still turning. | see: toreando-side-switch
+if-turn-knees-away | decision | If they turn their knees away from you | throw-by | To hide the hip they roll onto their side with the top leg extended and the back of the legs towards you. |
+leg-drag | technique | Pull the top leg across into a leg drag | if-turn-knees-away | Drag the ankle across your body to your far hip, pin it there with your hip and step in behind their thighs. | see: toreando-to-leg-drag
+hip-knee-post | position | Hip and knee post | throw-by, misdirect | You stand beside them with one stiff hand on the near hip and the other on the near knee. They cannot turn their hips to you or bring the knee inside, and you can still move freely. |
+toes-to-mat | position | Toes to mat (the plow) | throw-by, misdirect | You push their feet over their head until the toes touch the mat behind them. Their hips are off the floor, the legs are folded and cannot push, and you can walk around either side. |
+
+@stage post | Working from the post
+if-spin-to-face | decision | If they spin on their back to square up | hip-knee-post | They pivot on their shoulders to follow you and get their feet back in front. |
+run-the-circle | technique | Run the circle towards their head | if-spin-to-face, toes-to-mat | Keep both posts stiff and run around them faster than they can turn, heading for north-south until their legs fall behind you. | see: north-south-pass
+if-knee-comes-inside | decision | If they force the near knee back inside | hip-knee-post | They beat the knee post and bring a shin across your hips as a frame. |
+step-back-knee-cut | technique | Step back and cut the knee through | if-knee-comes-inside | Step your outside leg back to make room, then slide your inside knee across their bottom thigh as you drop your chest towards theirs. | see: toreando-to-knee-cut
+if-stiff-arm | decision | If they sit up and push you away | hip-knee-post | They come up on an elbow or hand and stiff-arm your shoulder or hip to make distance. |
+spinning-toreando | technique | Spin around the legs and take a tight waist | if-stiff-arm | Turn your back towards their legs and spin past them, blocking the near hip with your hip or hand, and wrap the far side of their waist as you land. |
+if-track-side-to-side | decision | If they follow every change of side | hip-knee-post, toes-to-mat | Their hips are quick enough to face you each time you change direction. |
+side-to-side | technique | Go side to side with an arm swim or foot step | if-track-side-to-side | Change sides again and again, swimming your arm over and inside their top knee or stepping across their bottom foot, so each turn of their hips arrives late. |
+cross-shin-pin | technique | Pin their shin to the mat with yours | side-to-side, hip-knee-post | When a leg is caught low, drop your shin across theirs and keep the hip and knee post with your hands. That leg is dead and you pass around it. | see: leg-pin-pass
+if-hook-your-leg | decision | If they hook or entangle one of your legs | step-to-an-angle, hip-knee-post | A foot hooks behind your knee or they wrap a leg, as in de la Riva or a shin-to-shin, so you cannot step freely. |
+front-back-step | technique | Front step, then back step to clear the hook | if-hook-your-leg | Step the caught leg forward over their hook to loosen it, then swing it back behind you so the hook slides off, and set your posts again. | see: back-step; back: hip-knee-post
+
+@stage tight | Floating pommels and body locks
+if-knees-to-chest | decision | If they keep the knees to the chest and shin you off | grip-asymmetry, toes-to-mat | They stay compact with both shins between you, so a throw by moves their whole body instead of the legs. |
+floating-start | position | Floating on their shins | if-knees-to-chest | You are on your toes with your hips light over their shins and your hands posted on their body. Your weight folds their legs and your own legs are free to move. | see: float-pass
+pommel-in-out | technique | Pommel a leg inside or outside their shin | floating-start | Circle one of your legs around a shin, to the inside to split the knees or to the outside to get beside the hip, while your weight stays on top. |
+pommel-across | technique | Pommel across to the far knee or foot | floating-start | Bring your knee or foot across to their far leg so both of their legs are stacked to one side under you, or step a foot to the front between their shin and thigh. |
+pommel-to-knee-cut | technique | Drop from the pommel into a knee cut | pommel-in-out, pommel-across | As soon as one knee is past the shin, slide it over their thigh to the mat and take the head and an underhook. | see: knee-cut, loose-to-tight
+facing-seated | start | They are sitting up in front of you | | A seated or butterfly player with the chest upright and hands ready to grip. | see: vs-seated-guard
+expose-the-waist | technique | Lift their elbows and shoot your arms to the waist | facing-seated, floating-start | Push or pull to make them reach, put your head on their chest and slide both arms past their elbows, inside or outside, to lock your hands behind the lower back. |
+front-body-lock | position | Front body lock | expose-the-waist | Hands locked around the waist and head tight to the chest, you drive them onto their back. Their hips are held, so the legs cannot follow you. | see: body-lock-pass
+if-butterfly-hooks | decision | If they put butterfly hooks in and lift | front-body-lock | Both shins come inside your thighs and they try to elevate you. |
+double-shin | technique | Sit on both shins and scissor a leg free | if-butterfly-hooks | Drop your hips so both of their shins are pinned under you, then scissor one leg back and over, or kick it out, to clear a hook. | see: vs-butterfly
+lumbar-to-high-lock | technique | Walk the lock from the low back up to the ribs | front-body-lock | Start low on the lumbar spine to break them down onto their back. Once they are flat, move the lock high under the shoulder blades so they cannot sit up or shrimp away. |
+step-over-or-knee-drive | technique | Step over a leg or drive a knee through | lumbar-to-high-lock, double-shin | Step one leg over their thigh, or drive a knee across the thigh as in a knee cut, and keep the lock closed until you are past the knee. | see: body-lock-to-mount
+if-shift-forward | decision | If they sit forward into you | front-body-lock | They post a hand and push their weight forward to get off their back or come up. |
+go-to-side-lock | technique | Turn the corner with a tight waist | if-shift-forward | Let them come forward, keep one arm tight around the waist and move to their side so their push goes past you. Change the tight waist arm if they turn the other way. | see: body-lock-pass-side-switch
+side-body-lock | position | Side body lock | go-to-side-lock, expose-the-waist | You are locked around the waist from an angle beside them, with your top leg riding on their bottom leg so it cannot come back inside. |
+ride-the-legs | technique | Ride the legs and walk your hips past | side-body-lock | Keep the lock, press their knees away with your leg and hip, and walk around until your hips are beyond theirs. |
+
+@stage half | Half guard passing
+in-half | start | You are on top in their half guard | | They hold one of your legs between theirs. You may have chosen this: most of the passes above can be steered into it. | see: half-guard-top
+if-knee-shield | decision | If they have a knee shield between you | in-half, step-back-knee-cut, pommel-to-knee-cut | Their top shin is across your chest or hip and keeps your weight off them. |
+clear-knee-shield | technique | Shift to the centreline and get past the shield | if-knee-shield | Move your hips to their centreline so the shield points past you, or front step and back step around it, and bring your chest down onto theirs. | see: hg-pass-knee-shield
+chest-to-chest | position | Chest to chest in half guard | in-half, clear-knee-shield, step-over-or-knee-drive, step-back-knee-cut, pommel-to-knee-cut | They are flat on their back, you hold the upper body and only your lower leg is still caught. From here the pass is a short sequence: control head and shoulders, bring the trapped knee to a strong position, free the knee, free the foot. | see: hg-top-crossface-underhook
+head-and-arm | technique | Pass with top head and arm or half kata gatame | chest-to-chest | Wrap their head and near arm together, or trap the far arm across their neck with your head, so they cannot turn in while you work the leg. | see: arm-triangle-from-half
+underhook-and-head | technique | Pass with underhooks and a head block or cross-face | chest-to-chest | Take the far underhook, or both, and fix their head with your own head, a cross-face or a reverse cross-face so the shoulders stay flat. | see: crossface
+if-prop-your-leg | decision | If they prop your trapped leg up to make space | chest-to-chest | They lift with the legs to raise your hips and come onto their side. |
+sink-and-switch | technique | Sink your hips and switch them to the legs | if-prop-your-leg | Drop your weight back onto their bottom leg and turn your hips to face their legs so the lift has nothing to push on. | see: hg-pass-hip-switch; back: chest-to-chest
+if-half-butterfly | decision | If they slip a butterfly hook under your thigh | chest-to-chest | The top foot comes inside your free leg and starts to lift it. |
+kill-the-hook | technique | Kill the hook with a grapevine or a hand post | if-half-butterfly | With a near side underhook, wrap your leg around the hooking leg, or post your hand on the mat past their hip so the lift cannot tip you. A cross-face that turns their head away also takes the power out of the hook. |
+own-butterfly-hook | technique | Put in your own butterfly hook and lift their leg | if-half-butterfly | Slide your free foot under their top leg and raise it so the hook comes off and your trapped knee can come out. |
+free-the-knee | technique | Free the knee, then the foot | head-and-arm, underhook-and-head, kill-the-hook, own-butterfly-hook | With the upper body pinned, walk your trapped knee out to the mat and push their bottom leg off your ankle with your free foot. | see: hg-pass-knee-slide
+
+@stage finish | Completing the pass
+hips-then-head | concept | Beat the hips first and the head second | run-the-circle, spinning-toreando, cross-shin-pin, leg-drag, ride-the-legs, free-the-knee | Being past the feet is not a pass. First fix their hips so they cannot turn in, then win head and shoulder control. Reaching for the head early lets the hips escape. |
+if-knee-back-in | decision | If they get a knee back inside as you settle | hips-then-head | Their hips turned in before you held them and a shin is between you again. |
+reset-and-repass | technique | Back out to the post and pass again | if-knee-back-in | Do not fight the frame from your knees. Stand back to the hip and knee post and go again in the other direction. | back: hip-knee-post
+if-turn-away | decision | If they turn away to their knees | hips-then-head, spinning-toreando, leg-drag | They refuse the pin by giving you their back. |
+take-the-back | finish | Back take | if-turn-away | Follow the turn with a seat belt or tight waist and put your hooks in. Every pass should be made ready for this. | see: pass-to-turtle-attack, leg-drag-to-back
+side-pin | finish | Pass to side control | hips-then-head | Hips blocked and chest to chest, with head and shoulder control, beside them. | see: pass-consolidate
+north-south-pin | finish | Pass to north-south | run-the-circle | The circle carries you past their shoulders and you settle over the head. |
+mount-pin | finish | Pass straight to mount | free-the-knee, step-over-or-knee-drive | Instead of sliding off to the side, bring the freed leg across their hips and sit up into mount. | see: hg-pass-to-mount

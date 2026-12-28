@@ -1,0 +1,68 @@
+@course Systematically Attacking The Guard 2.0
+@teacher ryan
+@series sa-passing
+@attire nogi
+@year 2022
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-the-guard-2-0-by-gordon-ryan
+@basis outline
+@summary A second version of the passing system that starts loose and ends tight. Toreando footwork and feints get you past the feet of a supine guard, then you camp close to the hips and win the fight between their knee and elbow, using the high step when they block the toreando, set answers when they grab your legs, and north south or a forced half guard as the way to finish.
+
+@stage approach | Approaching the guard
+head-away | concept | Pass to where their head is turned away | | A pass holds when their head and shoulders face away from you (the cranial shift). Getting past the legs is only half of it; you need the upper body turned before they can follow. | see: crossface
+half-is-fine | concept | Half guard is a good place to land | head-away | The loose passing here is partly a way to force half guard, where your weight is on them and their movement is gone. Leg lock skill helps too: knowing the entanglements tells you which leg positions are safe. | see: loose-to-tight
+vs-supine | start | They lie back in supine guard | | On their back with both feet toward you, hands ready to grip your ankles. | see: vs-supine-guard
+vs-outside-dlr | start | They hook de la Riva from the outside | | One foot hooks around the outside of your lead leg with a hand on the ankle. | see: dlr
+vs-half-frames | start | You are over a knee shield or split squat | | You are already close, in a split squat against reverse de la Riva, a knee shield or butterfly half. | see: split-squat-position
+approach | technique | Approach with staggered feet and hands on the shins | head-away, vs-supine | Stand close enough to grip the shins or knees, weight back so nothing can pull you forward, lead foot ready to step either way. | see: passing-posture, passing-grips
+tension | technique | Push the legs to load them, and feint | approach | Push their knees in so they push back, then use that tension: let go and they extend, or feint to one side so the legs follow the wrong way. |
+
+@stage toreando | Toreando
+toreando | technique | Toreando around the legs | tension | Throw both legs to one side and step around them with short quick steps, hips low, until you are level with their hip. | see: toreando
+if-slow-to-turn | decision | If they are slow to turn | toreando | The legs go by and the hips stay flat. |
+shin-pin | technique | Drop a cross shin pin | if-slow-to-turn | Put your shin across their top thigh or both thighs so the legs stay folded away from you, then walk up to the chest. | see: leg-pin-pass
+knee-on-belly | finish | Knee on belly | if-slow-to-turn | Place the knee on the stomach before they turn, hand on the far hip. | see: knee-on-belly-pass
+if-turn-to-face | decision | If they turn to face you in time | toreando | Their knees and feet come back between you. | see: retention-vs-toreando
+side-to-side | technique | Toreando back to the other side | if-turn-to-face | Redirect the legs the way they are already turning and run to the opposite hip. A few changes of side put them behind. | see: toreando-side-switch; back: toreando
+toreando-to-camp | technique | Stop at the hip and camp | if-turn-to-face, toreando | Do not chase the chest. Keep your knees and hips tight to the side of their hips, past the feet, and settle there. |
+
+@stage camp | Camping and the knee and elbow
+camp | position | Camping beside the hips | toreando-to-camp, shin-pin | You are past the feet but not yet pinning: chest low over their near side, a hand on the knee, a shin across the thigh if needed. Against a naive opponent you simply walk in from here. | see: headquarters
+knee-elbow | concept | Separate their knee from their elbow | camp | The guard is recovered by joining the near knee to the near elbow. Keep them apart and there is space for your chest; let them touch and you start again. | see: elbow-knee
+if-knee-up | decision | If their knee points up at the ceiling | knee-elbow | They are flat on their back with the near knee raised between you. |
+pass-knee-up | technique | Push the knee across and drop your chest behind it | if-knee-up | Push the knee over toward the far side so the hips turn away, and fill the gap with your chest and crossface. |
+if-knee-out | decision | If their knee points out at you | knee-elbow | They are on their side with the knee aimed at your chest or hip. |
+pass-knee-out | technique | Pin the knee down and step over it | if-knee-out | Push the knee to the mat, pin it with your shin and bring your hips over it to the chest. | see: leg-pin-pass
+if-grip-knee-hand | decision | If they fight your hand on the knee | knee-elbow | They two-on-one or strip the hand that controls the knee. |
+pass-on-strip | technique | Pass as they strip the grip | if-grip-knee-hand | Stripping takes both of their hands away from framing. As the grip comes off, your chest goes in, with a shin holding the camp. |
+if-extend-leg | decision | If they push you away with a straight leg | camp | A foot goes to your hip or the leg extends to make distance. |
+pommel-extended | technique | Pommel around the straight leg | if-extend-leg | Circle your arm or leg inside the extended leg so it lies across you instead of pushing into you. | see: leg-pummel; back: camp
+force-half | technique | Force half guard | half-is-fine, if-extend-leg, pass-knee-up, pass-knee-out | Step a leg between theirs and bring your chest down, taking half guard with head control. | see: half-guard-top
+
+@stage highstep | High step passing
+if-block-toreando | decision | If they block the toreando with frames or hooks | tension, camp | They hold a knee high or hook a leg, so running around no longer works. |
+high-step | technique | High step over the leg | if-block-toreando, vs-half-frames, camp | Lift your knee high and swing the foot over their top leg so it lands beside the far hip, hips turned toward their legs. Threatened with the toreando, it gives a choice between two bad defences. | see: long-step-pass
+if-reap | decision | If they try to reap as you step | high-step | Their leg swings across your hip to turn your knee in as you cross from an ashi garami. | see: reaping-awareness
+stop-reap | technique | Turn the knee out and sit on the leg | if-reap | Point your knee outward, hide the heel and drop your hip onto their thigh before the leg crosses. | see: leg-entry-def; back: high-step
+if-naive | decision | If they just watch the leg go over | high-step | No hook follows and the hips stay still. |
+if-talented | decision | If they follow with a hook or turn in | high-step | They chase your leg with theirs or come up to face you. |
+back-step-or-pommel | technique | Backstep, or front pommel the leg | if-talented | If they follow the leg, backstep through to the other side; if they block the backstep, bring your foot in front of their knee and slide across. | see: back-step, knee-cut-to-back-step
+
+@stage legs | When they grab your legs
+if-grab-leg | decision | If they grab your ankle or leg | approach, high-step, vs-outside-dlr | A hand catches the ankle, or the arm scoops deep behind the knee. |
+loose-grip | technique | High step out of a loose grip | if-grab-leg | A light hold on the ankle breaks when the knee goes up and the foot circles over their arm. | back: high-step
+tight-grip | technique | Kick out of a tight grip | if-grab-leg | Against a firm ankle grip, kick the foot straight back against the thumb. If it is very sticky, threaten the high step and the kick out in turn until one comes free. | see: dlr-hook-strip; back: approach
+scoop-grip | technique | Punish the deep scoop | if-grab-leg | A scoop under the thigh is strong but brings their head and far side close: turn your foot out to hide the ankle and drop your weight on their chest. |
+bait-rdlr | technique | Clear the grip and invite reverse de la Riva | vs-outside-dlr | Free the ankle and step so they change to a reverse de la Riva hook on the near or far leg. That brings you to a split squat. | see: vs-dlr, dlr-rdlr-switch
+if-invert | decision | If they invert fully | high-step, bait-rdlr | They roll onto their shoulders to spin under you. | see: retention-inversion
+stop-inversion | technique | Step back and pin the hips as they come round | if-invert | Do not follow the spin. Take your leg out, wait for the hips to land and sit your weight on them. | see: vs-inversion; back: camp
+if-lose-far-leg | decision | If you lose control of their far leg | camp, high-step | The far leg comes free and starts back across. |
+reboot | technique | Reboot: step out and start the toreando again | if-lose-far-leg | Give up the position before it turns into their guard. Back to shins, tension and feints. | back: approach
+
+@stage finish | North south and finishing
+if-flank | decision | If they turn hard and move to your flank | camp, scoop-grip | They reguard by spinning their hips toward you faster than you can follow sideways. |
+to-north-south | technique | Shuffle to north south | if-flank, camp, high-step | Keep going past the head instead of fighting at the hip. Above their shoulders the legs cannot reach you. | see: north-south-pass
+north-south-camp | position | North south camp | to-north-south | You are over their head with your chest on theirs and hands on the hips, able to come back down either side. | back: camp
+north-south | finish | North south pin | north-south-camp | Lower the hips and lock the hips or arms. | see: north-south
+side-control | finish | Side control | pass-knee-up, pass-knee-out, pass-on-strip, if-naive, back-step-or-pommel, scoop-grip, north-south-camp, if-slow-to-turn | Chest to chest with the head turned away and the near hip blocked. | see: side-control, pass-consolidate
+half-guard-top | finish | Chest to chest half guard | force-half, bait-rdlr, back-step-or-pommel | You hold the head and an underhook with one leg still to free. A strong place to pass from. | see: hg-top-crossface-underhook

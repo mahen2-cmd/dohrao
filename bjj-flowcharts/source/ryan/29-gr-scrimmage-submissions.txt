@@ -1,0 +1,98 @@
+@course Systematically Attacking The Scrimmage: Submission Offense
+@teacher ryan
+@series sa-scrimmage
+@attire nogi
+@year 2026
+@url https://bjjfanatics.com/products/systematically-attacking-the-scrimmage-submission-offense-by-gordon-ryan
+@basis outline
+@summary Submissions as a way to win the standing exchange: choose when to wrestle and when to attack, strangle from snap downs and front headlocks, turn sacrifice throws, your own singles and doubles and the opponent's shots into guillotines, kimuras and leg entanglements, and add flying attacks and rolling entries, always with a way back to a takedown or a guard when the submission is lost.
+
+@stage choice | Wrestle or submit
+deny-the-score | concept | A submission threat denies them the score | | A takedown only counts once they settle on top. If you are attacking a neck, an arm or a leg as you both go down, they must defend before they can settle, and the exchange is decided by the submission instead. | see: scoring
+takedown-or-leg-lock | concept | Takedown or leg lock dilemma | | With a leg in your hands they have to stay up on the other one, which fixes it in place for an entanglement, or sit down to protect the leg, which is the takedown. Threatening both makes each easier. |
+neutral-standing | start | You are both standing | | No one has scored and the positions are even. | see: standing-position
+wrestle-or-attack | technique | Decide whether to wrestle or attack a submission | neutral-standing, deny-the-score | Let the score, the time left and how you compare with them on the feet and on the mat decide. Go for a submission at the moment they are busy with balance or grips, not when they are set and waiting. |
+upper-body-tie | position | You hold an upper body tie | wrestle-or-attack | A collar tie, an overhook, an underhook or a wrist: enough to feel which way their weight is going. | see: collar-tie, overhook
+
+@stage headlock | Snap downs and guillotines
+snap-the-head | technique | Snap the head down | upper-body-tie | Pull the head below the hips as you step back and circle, so their hands go to the floor or to your legs. Keep moving: the snap works because they step late. | see: snap-down
+bait-the-leg | technique | Offer a leg to bring the head in | wrestle-or-attack | Leave the lead leg where they can reach it. When they dip for it the head travels under your arm. | see: guillotine-vs-shot
+standing-front-headlock | position | You hold a standing front headlock | snap-the-head, bait-the-leg | Chin strap with your chest over the head, back rounded and stomach hollow so there is no space under you, and your centerline shifted to the side of their head rather than straight in front. | see: front-headlock
+if-arm-stays-out | decision | If their arms stay outside your wrap | standing-front-headlock | You have the head alone. |
+high-elbow-or-high-wrist | technique | High elbow or high wrist guillotine | if-arm-stays-out | Set the wrist high under the chin. Lift the choking elbow over their shoulder to finish standing, or sit down with the high wrist and pull them into your legs. | see: guillotine-high-elbow, fhl-guillotine
+if-arm-comes-in | decision | If an arm is inside with the head | standing-front-headlock | They reach for your leg or hip and the arm is caught in the wrap. |
+arm-in-guillotine | technique | Arm-in guillotine | if-arm-comes-in | Keep the trapped arm pinned by your ribs, turn the choking wrist up into the throat and finish over the arm side. | see: guillotine-arm-in, fhl-arm-in-guillotine
+if-drop-to-knees | decision | If they drop to hands and knees | standing-front-headlock | They go down to stop the choke and bring the elbows in. |
+darce-or-anaconda | technique | Thread a D'Arce or an anaconda | if-drop-to-knees, if-arm-comes-in | Slide the arm through under the neck and armpit from one side or the other, lock the figure four and walk the hips in. | see: fhl-darce, fhl-anaconda, darce-anaconda-switch
+guillotine-to-cradle | technique | Change the guillotine to a cradle | if-drop-to-knees | When the near knee comes up by the head, let the neck go, lock head and knee together and tip them over. |
+if-posture-out | decision | If they pull the head up and out | standing-front-headlock, high-elbow-or-high-wrist | They stand tall to free the neck, with the hands busy at your wrists. |
+neck-to-legs | technique | Drop from the neck to the legs | if-posture-out | As the head rises the legs are unguarded: change level to a single or a double, or sit and slide a leg in for an entanglement. | see: single-leg
+if-drive-into-you | decision | If they drive forward into your hips | standing-front-headlock, upper-body-tie | They push in to run you over or lift you. |
+
+@stage sacrifice | Sacrifice throws and pulls
+sumi-gaeshi | technique | Sit under them for sumi gaeshi | if-drive-into-you | Drop your hips under theirs, put an instep inside the thigh and lift them over your head, then roll up after them. | see: sumi-gaeshi
+if-stand-side-on | decision | If they stand side-on or circle | upper-body-tie | Their weight moves across you instead of into you. |
+side-throws | technique | Throw to the side: yoko sumi gaeshi or uki waza | if-stand-side-on | Fall onto your side across their path, with a hook lifting the near leg or with your leg blocking the far foot and no hook at all, and turn them over the top. | see: sumi-gaeshi
+if-bend-under-you | decision | If they bend low under your chest | upper-body-tie, standing-front-headlock | Their back is flat under you and their arms go round your legs. |
+tawara-gaeshi | technique | Lock over the back for tawara gaeshi | if-bend-under-you | Reach over the back and lock round the waist, sit back and throw them over you like a sack. |
+if-post-and-stay-up | decision | If they post and the throw stalls | sumi-gaeshi, side-throws, tawara-gaeshi | They base on a hand or foot and stay above you. |
+slide-to-legs-or-heist | technique | Slide under to a leg or hip heist up | if-post-and-stay-up | You are already beneath them with a hook in: keep it, turn to face a leg and close an ashi garami, or heist the hips out and come up on a single. | see: butterfly-to-slx
+jump-guard | technique | Jump to closed guard with a grip | upper-body-tie | With the head or an arm controlled, lock the guard high on their back so you land already attacking. Know the rules first, since jumping guard is restricted in some events. | see: guard-pull-closed
+
+@stage yourshot | From your own single or double
+you-hold-a-leg | start | You are in on a single or a double | | Head outside or head inside, you have a leg and they are defending well. | see: single-leg
+if-hop-and-balance | decision | If they hop and keep their balance | you-hold-a-leg, takedown-or-leg-lock | The takedown is stalling with their leg on your hip. |
+shelf-to-ashi | technique | Shelf the leg and sit into ashi garami | if-hop-and-balance | Carry the leg on the outside or inside hip, then sit and bring your legs round it. Which hip it is on decides which entanglement you land in. | see: outside-ashi-entry-standing
+ouchi-to-ashi | technique | Reap inside, then keep the leg between yours | if-hop-and-balance | Attack the standing leg with ouchi gari. If they stay up, your reaping leg is already through, so sit to the entanglement. | see: ouchi-gari
+if-sit-from-the-pipe | decision | If they sit when you run the pipe | you-hold-a-leg | They go to the seat with you still holding the leg. |
+pipe-to-ashi | technique | Step in to ashi garami instead of on top | if-sit-from-the-pipe | Against a dangerous guard, keep the leg, step your near leg through and sit back with it. | see: ashi-garami
+three-way-double | technique | Threaten two doubles and the legs together | you-hold-a-leg, takedown-or-leg-lock | From one double leg entry you can lift, drive across, or drop your hips and pull into ashi. Their answer to one opens another. | see: double-leg
+if-sprawl-on-your-shot | decision | If they sprawl on your shot | you-hold-a-leg, three-way-double | Their hips are heavy on your shoulders. | see: double-leg-def-sprawl
+under-sprawl-to-legs | technique | Pull a leg in and turn under into the legs | if-sprawl-on-your-shot | Keep hold of one leg, sit to a hip and thread your legs round it for ashi garami or 50/50. | see: failed-shot-to-guard
+if-turn-away-from-shot | decision | If they limp the leg and turn away | you-hold-a-leg | You come up behind them. |
+rear-body-lock | position | You hold a rear body lock | if-turn-away-from-shot | Hands locked round the waist, standing behind them. | see: standing-back-control
+if-reach-back-whizzer | decision | If they reach back with a whizzer | rear-body-lock | They overhook your arm from the front and turn the hips out. |
+roll-under-whizzer | technique | Roll under the whizzer into the legs | if-reach-back-whizzer | Go with the whizzer: roll under the hips and come out holding a leg in 50/50 or ashi garami. If the leg slips out, come back up on a single. |
+
+@stage theirshot | When they shoot or get behind you
+they-snap-you | start | They snap your head down | | Your posture is broken and your hands are near their feet. |
+ashi-pull | technique | Pull into ashi garami from the low position | they-snap-you | Grip a leg from the inside or the outside, sit and slide your hips under it. If the arm on your head is in the way, pass its elbow first. | see: guard-pull-to-slx
+if-step-back-from-slide | decision | If they step the leg back out | ashi-pull | The leg leaves and they lean over you. | back: sumi-gaeshi
+they-shoot | start | They shoot for your legs | | They change level and come in. |
+if-shot-head-outside | decision | If their head is outside your hip | they-shoot | The neck is under your armpit and the far arm is reaching. |
+wrap-outside-neck | technique | Wrap the neck: head-only or high wrist | if-shot-head-outside | Shoot the arm under the chin before they connect, set the wrist high and sit to the hip on the choking side. | see: guillotine-vs-shot
+kimura-on-shot | technique | Lock a kimura over the back | if-shot-head-outside | Figure-four the arm that holds your leg and use the lock to stop the drive, roll them or pull the arm free. | see: kimura-vs-single-leg
+switch-to-legs | technique | Switch, and slide to a leg | if-shot-head-outside | Against a double, reach back over their arm and hip out as in a wrestling switch. From there slide under to the near leg rather than fight to come up. |
+if-counter-from-legs | decision | If they answer your leg entry with a guillotine | switch-to-legs, ashi-pull | Their arm wraps your neck while you hold a leg. |
+defend-neck-keep-leg | technique | Free the neck and keep the leg | if-counter-from-legs | Bring your head to the non-choking side, fight the wrist and stay tight on the leg. | see: guillotine-def
+if-shot-head-inside | decision | If their head is on the inside | they-shoot | Their head is against your chest or stomach. A high head gives you the neck and arm, a low head does not. |
+push-head-outside | technique | Force their head to the outside | if-shot-head-inside | Move the low head across to the outside of your hip, where the neck attacks are. | back: if-shot-head-outside
+neck-or-kimura-inside | technique | Guillotine or kimura on the inside head | if-shot-head-inside | With a high head, wrap the neck where it is or figure-four the far arm. | see: guillotine, kimura
+far-leg-ashi-slide | technique | Slide to ashi garami on their far leg | if-shot-head-inside | Sit to the outside and send your legs to the leg they are not holding with. |
+if-shelf-your-leg | decision | If they lift your leg onto a hip | they-shoot | They stand with your leg shelved outside or inside. |
+jump-from-the-shelf | technique | Jump: triangle from outside, scissor from inside | if-shelf-your-leg | From the outside shelf throw the free leg over the neck for a flying triangle. From the inside shelf it is placed for kani basami, where that is allowed. |
+they-take-your-back | start | They lock your waist from behind | | A rear body lock, standing. | see: standing-back-def
+switch-or-roll-to-legs | technique | Switch, roll or reach back into their legs | they-take-your-back | Hip out with a switch and slide to a leg, roll forward under them into an entanglement, or reach back with a whizzer and scissor the legs. | see: standing-back-def, leg-entry-from-turtle
+
+@stage flying | Flying attacks and rolls
+if-straight-arm-on-you | decision | If they post a straight arm on you | upper-body-tie | A stiff arm on your collar, shoulder or head. |
+flying-or-sitting-armbar | technique | Flying or sitting armbar | if-straight-arm-on-you | Hold the arm with both hands. Jump the legs across the head and chest, or step on the hip and sit under it, or swing behind the shoulder for the version over the lat. | see: flying-armbar
+if-one-arm-in-front | decision | If one arm reaches and the other hangs back | upper-body-tie | Their head and one arm are forward of the shoulders. |
+flying-triangle | technique | Flying triangle | if-one-arm-in-front | Control the reaching arm and the head, jump one leg over the far shoulder and lock on the way down. | see: flying-armbar, triangle
+if-legs-close-side-on | decision | If they stand side-on with the feet together | upper-body-tie | You have a tie at their side. |
+kani-basami | technique | Kani basami | if-legs-close-side-on | Post a hand, scissor one leg in front of the hips and one behind the knees and turn them backward. It is banned in many rule sets because of the risk to the knees. |
+if-stay-at-distance | decision | If they keep away from every tie | wrestle-or-attack | They will not engage and keep the hands low. |
+imanari-roll | technique | Imanari roll or its reverse | if-stay-at-distance | Roll over a shoulder toward their lead leg, forward or backward, and come out with it between yours. | see: imanari-roll
+pull-to-near-or-far-leg | technique | Pull into ashi on the near or far leg | upper-body-tie, if-stay-at-distance | From a wrist, a collar tie or an overhook, sit and slide to the near leg or swing across to the far one. | see: guard-pull-to-slx
+
+@stage ground | Finishing, or getting back
+leg-entanglement | position | You are in a leg entanglement | neck-to-legs, slide-to-legs-or-heist, shelf-to-ashi, ouchi-to-ashi, pipe-to-ashi, three-way-double, under-sprawl-to-legs, roll-under-whizzer, ashi-pull, switch-to-legs, defend-neck-keep-leg, far-leg-ashi-slide, switch-or-roll-to-legs, kani-basami, imanari-roll, pull-to-near-or-far-leg, jump-from-the-shelf | Ashi garami, outside ashi or 50/50 with their knee trapped and their hips on the mat. | see: ashi-garami, fifty-fifty
+leg-lock | finish | Heel hook or ankle lock | leg-entanglement | They stay to defend the takedown and the lock comes on. | see: heel-hook-grips
+if-pull-leg-and-stand | decision | If they pull the knee free and stand | leg-entanglement | The entanglement is going and they are getting up. |
+back-up-on-single | technique | Come back up on the single | if-pull-leg-and-stand | Follow the leg as it leaves and stand with it. | see: wrestle-up; back: you-hold-a-leg
+if-submission-is-lost | decision | If the submission slips and they settle on top | high-elbow-or-high-wrist, arm-in-guillotine, jump-guard, flying-or-sitting-armbar, flying-triangle, wrap-outside-neck | You are underneath with the grip gone. |
+recover-a-guard | technique | Let go early and build a guard | if-submission-is-lost | Do not hang on to a dead grip. Get your knees and frames in front of them before they pass. |
+strangled-in-front | finish | Guillotine, D'Arce or anaconda | high-elbow-or-high-wrist, arm-in-guillotine, darce-or-anaconda, wrap-outside-neck, neck-or-kimura-inside | The strangle is finished standing, sitting or on the mat. | see: guillotine
+arm-or-triangle | finish | Armbar, triangle or kimura | flying-or-sitting-armbar, flying-triangle, jump-guard, kimura-on-shot, neck-or-kimura-inside, jump-from-the-shelf | You land with the arm or the neck already locked. | see: armbar, triangle, kimura
+thrown-on-top | finish | They go over and you come up on top | sumi-gaeshi, side-throws, tawara-gaeshi, guillotine-to-cradle, kimura-on-shot, neck-to-legs | The throw or the roll finishes with you above them. |
+guard-kept | finish | Guard recovered with no pass | recover-a-guard | The attempt failed but you are facing them with your legs in. |

@@ -1,0 +1,96 @@
+@course The Front Headlock System
+@teacher danaher
+@series enter-the-system
+@attire nogi
+@year 2018
+@volumes 8
+@url https://bjjfanatics.com/products/the-front-headlock-system-by-john-danaher
+@basis outline
+@summary The front headlock as a position of control that appears in four settings: standing, kneeling over a downed opponent, seated in guard, and on top against a guard. From each you first hold the head and an arm, then choose by their reaction between guillotines, the head and arm strangles (anaconda and D'Arce), a go-behind to the back, or a pass.
+
+@stage standing | Catching the head standing
+control-first | concept | Hold the head and an arm before you strangle | | The front headlock is first a way to hold someone down and in front of you. A strangle attempted before the head, the arm and their base are under control is easy to pull out of or shoot under. |
+standing-tieup | start | You are both standing, fighting for ties | | Neither of you has a takedown and you are hand fighting at arm's length or closer. |
+they-shoot | start | They shoot for your legs | | They drop level and come in on a single or double leg, which puts their head below your chest. |
+collar-tie-snap | technique | Snap the head down from an inside collar tie | control-first, standing-tieup | Hand behind the neck with your elbow inside theirs. Pull sharply down and toward you as you step back, so their hands go to the mat or their head drops under your chest. | see: snap-down, collar-tie
+if-posture-back | decision | If they pull the head back up | collar-tie-snap | They feel the straight snap coming and brace the neck against it. |
+side-snap | technique | Snap side to side or across your body | if-posture-back | A neck braced against a straight pull is weak sideways. Pull the head to one side and then the other, or drag it across to your far hip, and it comes down. |
+fake-shot-snap | technique | Fake a shot, then snap | if-posture-back | Drop your level as if to shoot. Their hands and head come down to defend, and that is the moment to pull the head under you. |
+if-they-tie-first | decision | If they hold a tie on you first | standing-tieup | They have their own collar tie, an underhook or a grip on your wrist, so the plain inside tie is not there. |
+other-tie-snap | technique | Snap from an over tie, an overhook or a two-on-one | if-they-tie-first | Use the tie you have: weight their tying arm down with your elbow over it, or pull on an overhook, underhook or two-on-one, to bring the shoulder and then the head forward and down. |
+down-block | technique | Block the shot down and cover the head | control-first, they-shoot | Hips back, hands on their head and shoulders, and push the head to the mat under your chest before they reach your legs. | see: sprawl, double-leg-def-sprawl
+if-hold-single | decision | If they get hold of a single leg | they-shoot | The shot arrives and they clasp one leg with the head against your body. |
+single-counter | technique | Push the head down and lock it over the single | if-hold-single | Overhook the near arm, move your hips back, press the head below your chest and take the chin. Their grip on the leg becomes the trapped arm. | see: single-leg-def-whizzer
+standing-headlock | position | Standing front headlock | collar-tie-snap, side-snap, fake-shot-snap, other-tie-snap | Their head is under your chest with your hand cupping the chin and the other hand on their arm. They are bent over but still on their feet. | see: snap-to-front-headlock
+circle-down | technique | Circle them down to their knees | standing-headlock | Walk backward in a circle toward the arm you hold. They cannot keep their feet under a head that is being pulled down and around, and the hands and knees go to the mat. |
+if-drive-in | decision | If they stay up and drive into you | standing-headlock | They refuse to go down and push forward, trying to run you backward or lift the head. |
+sumi-gaeshi | technique | Take them over with sumi gaeshi | if-drive-in | Sit under them with a foot inside the thigh and lift them over you with the head and arm held. Follow the roll and come up on top. | see: sumi-gaeshi
+
+@stage seated | From seated guard
+seated-start | start | You sit in guard and they kneel in front | | You are on your seat with your knees between you, and they are on their knees looking for a way past. | see: seated-guard
+seated-snap | technique | Snap them down from seated guard | control-first, seated-start | With a collar tie, pull the head down past your shoulder. A foot behind their knee or on the hip stretches their base so that the head falls into your arm. | see: butterfly-snap-down
+if-head-away | decision | If they keep the head high and far | seated-snap | They sit back on their heels and you cannot pull the head to you. |
+forward-shift | technique | Shift your hips forward under them | if-head-away | Do not pull the head to you, take yourself to the head: scoot in until your chest meets it, then lock it. |
+seated-headlock | position | Seated front headlock | seated-snap, forward-shift | You are seated with their head under your arm and their chin in your hand, your knees and feet between you as a guard. |
+if-drive-seated | decision | If they drive forward to flatten you | seated-headlock | They push in to put your back on the mat and stack the head free. |
+yoko-sumi-gaeshi | technique | Throw them over to the side (yoko sumi gaeshi) | if-drive-seated | Fall to your side with a hook under their thigh and use their push to carry them over you. Keep the head, and roll up on top. | see: butterfly-sumi-gaeshi
+if-pull-back | decision | If they pull back to posture out | seated-headlock | They lean away and try to drag the head out backward. |
+hip-heist | technique | Hip heist up to your knees | if-pull-back | Post on a hand, or brace on the collar tie, their shoulder or an overhook, and swing your hips back and under you so that you rise to your knees above their head. |
+if-go-around | decision | If they move around your knees | seated-headlock | They circle to the side to get past your legs while you hold the head. |
+heist-to-face | technique | Heist your hips to keep your knees in front | if-go-around | Use the same hip movement to turn with them, so that your knees stay between you and they never reach your side. | back: seated-headlock
+if-neck-given | decision | If they leave the neck in your grip | seated-headlock | They stay in front of you with the chin still in your hand and work only on your legs. |
+
+@stage top | On top against a guard
+top-vs-guard | start | You are on top and they sit up in guard | | You stand or kneel in front of a seated guard player who reaches for your legs or a tie. | see: passing-posture
+top-half | start | You are in top half guard | | They hold one of your legs between theirs and fight for the underhook. |
+catch-head-top | technique | Catch the head as they reach for you | control-first, top-vs-guard | When they lean forward to grip your legs the head comes away from the shoulders. Cup the chin and put your chest on the back of the neck. |
+if-fall-back | decision | If they fall back and pull you into guard | catch-head-top | They sit back and try to close their legs around you to take away your angle. |
+guillotine-from-top | technique | Keep your hips high and set the guillotine grip | if-fall-back | Stay on your feet or knees with your hips above theirs, so that their legs cannot lock high on your back, and fit the wrist under the chin. |
+if-defend-seated | decision | If they stay seated and guard the neck | catch-head-top | Both of their hands go to your chin grip and the neck is closed, but their head is still under you. |
+headlock-pass | technique | Hold the head down and walk around the legs | if-defend-seated | A guard player whose head is held down cannot turn the hips to follow. Move around the legs toward the side with their head pinned. |
+pass-to-pin | finish | Pass to a pin with the head held | headlock-pass | You arrive chest to chest at their side with the head and an arm still wrapped. | see: side-control
+if-legs-follow | decision | If their legs follow you around | headlock-pass | They manage to turn and keep their knees between you. |
+inverted-north-south | finish | Go over the head to north-south | if-legs-follow | Walk past the head instead of past the legs and settle above them, facing their feet, with the head still locked. | see: north-south-pass
+if-underhook-up | decision | If they underhook and come up on their side | top-half | From half guard they win the underhook and rise to an elbow, which brings the head forward under your arm. |
+whizzer-chin | technique | Overhook the underhook and take the chin | if-underhook-up | Whizzer their underhooking arm, sprawl the free leg back and wrap the head. The underhook is now the arm inside your headlock. | see: darce-vs-underhook, whizzer-vs-underhook
+if-flat-half | decision | If they stay flat and hold your leg | top-half | No underhook comes, but they keep the leg locked. |
+chin-lift-pass | technique | Lift the chin and free the knee | if-flat-half | Wrap the head, lift the chin to turn their shoulders flat and away, and slide the trapped knee out while they deal with the neck. |
+half-pass | finish | Pass half guard with the head controlled | chin-lift-pass | The knee comes free and you settle in mount or at the side with the head and arm still tied up. | see: hg-pass-to-mount
+
+@stage kneeling | Kneeling front headlock
+kneeling-headlock | position | Kneeling front headlock | circle-down, sumi-gaeshi, down-block, single-counter, yoko-sumi-gaeshi, hip-heist | They are on elbows and knees. You hold the chin with one hand and the arm with the other, your chest is on the back of their neck and your hips are back out of reach. | see: front-headlock
+if-grab-legs | decision | If they reach for your legs | kneeling-headlock | The hold leaves your legs in front of them, and a shot from the knees is the first thing they try. | see: fhl-def-single
+hips-back | technique | Hips back, weight on the neck | if-grab-legs | Sprawl the legs away and press down through the back of the neck so that the hands have to return to the mat. | back: kneeling-headlock
+if-peek-out | decision | If they look up and circle out to the side | kneeling-headlock | They lift the head to the outside of your arm and try to come up behind your elbow. | see: fhl-def-peek-out
+drop-on-shoulder | technique | Drop on the shoulder and turn with them | if-peek-out | Put your weight on the shoulder of the arm you hold and circle the same way, so that you stay square in front of the head. | back: kneeling-headlock
+if-chin-reachable | decision | If the neck is open | kneeling-headlock | The head is up enough that your wrist can go across the throat. |
+high-wrist | position | High wrist grip across the throat | if-chin-reachable, if-neck-given, guillotine-from-top | The chin hand slides through until the wrist, not the forearm, lies high under the jaw. Every guillotine of the system is finished from this fit. |
+centre-line-shift | technique | Shift off their centre line | high-wrist | Move your chest from directly above the head toward the side of the strangle, so that their neck bends and your second hand can join the grip. |
+if-chin-tucked | decision | If they tuck the chin and you hold the arm | kneeling-headlock | The throat is closed but one of their arms is in front of the head inside your hold. |
+front-kata-gatame | position | Front head and arm lock (kata gatame) | if-chin-tucked, whizzer-chin | Your arms encircle the head and one arm together from the front. Their own shoulder will close one side of the neck. |
+if-hands-on-grip | decision | If both hands fight your chin grip | kneeling-headlock | They put everything into defending the neck, which leaves their hips and back unguarded. |
+if-knee-up | decision | If they step a knee up near the head | kneeling-headlock | Trying to stand or shoot, they bring one knee forward close to their own elbow. |
+
+@stage strangles | Strangles
+high-elbow-guillotine | finish | High-elbow guillotine | centre-line-shift | No arm inside. Join the hands, lift the strangling elbow high over their shoulder and draw the grip up toward your own breastbone so that no space is left. | see: fhl-guillotine, guillotine-high-elbow
+if-shoulder-blocked | decision | If they block your elbow from rising | centre-line-shift | They hug your hips or post on your shoulder so that the high elbow is not available. |
+low-elbow-guillotine | finish | Low-elbow guillotine | if-shoulder-blocked | Keep the elbow down along their back and finish by pulling the wrist up through the throat while your chest drives over the head. | see: guillotine
+if-arm-inside | decision | If one of their arms is inside the grip | centre-line-shift | You have caught the head together with an arm. |
+arm-in-guillotine | finish | Arm-in guillotine | if-arm-inside | Lock around the neck and the arm, turn toward the trapped arm and close your elbow to your ribs. | see: fhl-arm-in-guillotine, guillotine-arm-in
+if-strip-hand | decision | If they strip your second hand | centre-line-shift | They catch your free hand and stop you from joining the grip. |
+one-hand-guillotine | finish | One-handed guillotine | if-strip-hand | With the wrist already high, the strangling arm finishes alone: elbow tight, shoulder driving over the head, the free hand posting or holding their arm. |
+if-stay-square | decision | If they stay on their knees with the head low | front-kata-gatame | They hold the turtle shape and wait. |
+anaconda | finish | Anaconda strangle | if-stay-square | Thread the chin arm under the neck to the far armpit and lock it on your other biceps. Roll them toward the trapped arm, walk your hips to theirs, and hook a leg if they try to roll on. | see: fhl-anaconda, anaconda
+if-turn-side | decision | If they turn to a side or reach for a leg | front-kata-gatame | Their elbow leaves their knee and there is space under the armpit. |
+darce | finish | D'Arce strangle | if-turn-side | Thread the arm under the near armpit and across the neck, lock it on the other biceps with your elbows close together, and drive your chest down on the shoulder. | see: fhl-darce, darce
+if-sit-to-hip | decision | If they sit to a hip to ease the pressure | front-kata-gatame | They leave their knees and sit out to the side with the head and arm still wrapped. |
+seated-kata-gatame | finish | Seated head and arm strangle | if-sit-to-hip | Sit beside them with the lock closed, keep their shoulder pressed against their own neck and finish by leaning your weight through it. |
+if-arm-pulled-out | decision | If they pull the trapped arm back out | front-kata-gatame | The elbow slides back to the ribs and you hold only the head again. | back: kneeling-headlock
+
+@stage position | Position instead of submission
+block-go-behind | technique | Block the knee or the hand and spin behind | if-hands-on-grip | Release the arm, block their near knee or posted hand so they cannot turn with you, and run around that side to their hips. | see: fhl-go-behind
+arm-drag-go-behind | technique | Drag the arm across and spin behind | if-hands-on-grip | Pull the arm you hold across under their chest. Their shoulder folds and the way to the back opens on that side. |
+if-turn-to-face | decision | If they turn to face you as you spin | block-go-behind, arm-drag-go-behind | To stop the go-behind they lift the head and square up, which offers the neck again. | see: guillotine-to-go-behind; back: kneeling-headlock
+take-the-back | finish | Take the back | block-go-behind, arm-drag-go-behind | You arrive behind the hips with a body lock or seat belt and put the hooks in. | see: fhl-to-back
+cradle | technique | Lock the head and the knee together | if-knee-up | Reach the free arm behind the raised knee and join your hands, folding them head to knee. Your own leg can hook theirs to help tip them. |
+cradle-pin | finish | Roll them to their back in the cradle | cradle | Drive across and turn them over. Folded in two, they land on their back under you. | see: fhl-roll

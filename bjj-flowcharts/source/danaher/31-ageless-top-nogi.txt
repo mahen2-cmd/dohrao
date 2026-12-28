@@ -1,0 +1,78 @@
+@course Ageless Jiu Jitsu: Winning When You're Older or Less Athletic - Top Game No Gi
+@teacher danaher
+@series ageless
+@attire nogi
+@year 2023
+@volumes 8
+@url https://bjjfanatics.com/products/ajj-top
+@basis outline
+@summary A top game that avoids racing around open guards: force the opponent into half guard, clear the knee shield to get chest to chest, win the head and shoulders with underhooks and cross-faces, free the trapped knee in whichever direction opens, then hold moving pins and finish with low-effort locks and strangles.
+
+@stage enter | Getting into half guard top
+connection-is-control | concept | Trade open space for connection | | A loose passing game is a foot race the slower player loses. With one leg between theirs and your chest on them, their speed has nowhere to go, so every guard is steered into half guard first. | see: loose-vs-tight
+vs-supine | start | You stand over a supine open guard | | They are on their back with feet and knees between you and their chest. | see: vs-supine-guard
+vs-seated | start | They sit up in seated or butterfly guard | | They are upright on their hips, hands ready to grip or wrestle up. | see: vs-seated-guard
+if-feet-on-hips | decision | If they push with their feet or leave the legs long | vs-supine | Their legs are extended towards you and their knees are far from their chest. |
+toreando-entry | technique | Toreando entry: redirect the legs and drop in | if-feet-on-hips | Grip both shins, steer the legs to one side and, instead of running past, step your knee between their thighs and lower your chest. | see: toreando, loose-to-tight
+if-knees-tight | decision | If they keep the knees pulled to the chest | vs-supine | The shins form a wall and there is no leg to throw aside. |
+scoop-knee-drive | technique | Scoop one leg and drive your knee through | if-knees-tight | Scoop under one of their legs with your arm to lift it off line and slide your knee across the other thigh into the gap. | see: split-squat-position
+over-under-entry | technique | Over-under entry | if-knees-tight | One arm under a leg and one over the other thigh, shoulder heavy on the hips, then walk a knee over the lower leg so it is caught between yours. | see: over-under-pass
+if-sit-up | decision | If they sit up into you | vs-seated | Their chest is close and their back is off the mat. |
+bodylock-entry | technique | Body lock or tight waist entry | if-sit-up | Close your arms around the waist, or one arm deep around the hips, put them on their back and step one knee over a leg. | see: body-lock-pass
+underhook-entry | technique | Underhook entry | if-sit-up | Win an underhook as they reach, drive them down to the opposite hip and let your near leg settle between theirs. | see: underhook
+half-top | position | Half guard top, one leg caught | connection-is-control, toreando-entry, scoop-knee-drive, over-under-entry, bodylock-entry, underhook-entry | Your knee is between their thighs and your weight is on them. You hold the advantage as long as they cannot keep you away with a knee or lift you with an underhook. | see: half-guard-top
+
+@stage chest | Getting chest to chest
+if-knee-shield | decision | If they put a knee shield in | half-top | Their top knee is across your chest or hip and holds you at a distance. |
+clear-shield | technique | Fold the shield down and step over it | if-knee-shield | Push the knee towards the mat with hand or hip, sink your hips back and low, then come forward over the shin so it ends under your stomach. | see: hg-pass-knee-shield
+if-shield-high | decision | If the shield sits high on your chest | if-knee-shield | The shin is near your collar bones and pushing it down does nothing. |
+go-under-high-shield | technique | Lower your level under the high shield | if-shield-high | Drop your chest below the knee and close the gap between their thigh and body, so the shin slides over your shoulder instead of blocking you. | see: hg-pass-z-guard
+if-shield-unbreakable | decision | If the shield will not move at all | if-knee-shield | They are strong and well framed and every push costs you energy. |
+go-around-shield | technique | Stop pushing and go around it | if-shield-unbreakable | Leave the knee where it is. Turn your hips and pass towards their legs or their back, where the shield points at nothing. | see: hg-pass-hip-switch
+keep-shield-out | technique | Block the knee from coming back in | clear-shield, go-under-high-shield, go-around-shield | Once past the shin, fill the space with your hip and elbow and keep your knee tight against the back of their thigh. |
+if-dig-underhook | decision | If they dig an underhook or frame on your neck | half-top, keep-shield-out | These are the two moves that keep a half guard player alive. |
+shut-down-frames | technique | Whizzer or head block, and take the wrist | if-dig-underhook | Overhook the underhooking arm and put your head on the mat beside theirs, or pull the framing hand off your neck. They must not be allowed to come up onto an elbow. | see: whizzer-vs-underhook
+chest-to-chest | position | Chest to chest, their back flat | keep-shield-out, shut-down-frames | Your sternum is on theirs and their shoulders are on the mat. Now the upper body battle and the lower body battle can each be won in turn. | see: hg-top-crossface-underhook
+
+@stage pass | Freeing the knee
+upper-battle | concept | Pin the head and shoulders before you move the leg | chest-to-chest | A trapped leg comes out easily once they cannot turn towards you. Underhooks and head position hold the shoulders, and only then do you work on the knee. | see: pin-concept
+if-far-underhook | decision | If you win the far-side underhook | upper-battle | Your arm is under their far arm and their near side is open to a cross-face. |
+far-underhook-pass | technique | Far underhook with cross-face or head block | if-far-underhook | Cross-face with the other arm, or plant your head on the mat beside their far ear, so their face turns away. | see: crossface
+if-they-have-underhook | decision | If they hold the underhook on your trapped-leg side | upper-battle | You cannot get the far underhook because their arm is already under yours. |
+near-underhook-pass | technique | Near-side underhook and head block | if-they-have-underhook | Underhook their near arm instead and block their head from the far side, turning their shoulders away from the trapped leg. |
+double-underhooks | technique | Double underhooks | upper-battle | Both arms under both of theirs and your chest high on theirs, so neither hand can frame or reach your hips. |
+shoulders-pinned | position | Head and shoulders pinned | far-underhook-pass, near-underhook-pass, double-underhooks | They cannot turn in or sit up. Make them carry your weight here, since a younger opponent tires faster under a still pin than you do holding it. |
+three-directions | concept | The knee can leave in three directions | shoulders-pinned | Forward to mount, across to the side with a knee cut, or backwards with a hip switch. Whatever they block opens one of the other two. | see: headquarters-options
+if-hold-leg-tight | decision | If they lock their legs hard on your ankle | three-directions | The knee is out but the foot is stuck. |
+quasi-mount | technique | Climb to a quasi mount and pry the foot | if-hold-leg-tight | Bring the free knee up beside their hip so you sit almost in mount, then push on their knee with your free foot until the ankle slides out. | see: hg-pass-to-mount, hg-pass-tripod
+if-turn-in | decision | If they turn their hips in to face you | three-directions | They get onto their side and start to bring the knee back. |
+reverse-crossface | technique | Reverse cross-face and flatten the far hip | if-turn-in | Switch your cross-face arm to the near side of the head, face their legs and push the far hip to the mat with your hand, then ride the leg with yours as you free the knee. | see: hg-pass-back-step
+if-block-one-side | decision | If they block the side you are passing to | three-directions | Their frame or knee stops the knee cut or the mount. |
+switch-direction | technique | Switch the cross-face and pass the other way | if-block-one-side | Their block commits them to one side. Change the cross-face and take the knee out in the direction they just left open. | see: hg-pass-knee-slide
+if-half-butterfly | decision | If they slip a butterfly hook under your thigh | half-top, chest-to-chest | The hook lifts your hips, which is a different problem from an ordinary half guard. | see: half-butterfly
+kill-butterfly-hook | technique | Sit on the hook and take the near underhook | if-half-butterfly | Lower your hips and turn the knee out so the hook has nothing to lift, underhook the near arm and walk your feet around until the hooked leg is pinned. | see: vs-butterfly; back: shoulders-pinned
+passed | position | The knee is free: you are past the guard | quasi-mount, reverse-crossface, switch-direction | Settle before you attack. Which pin you land in depends on the direction the knee came out. | see: pass-consolidate
+
+@stage pin | Holding moving pins
+side-pin | position | Side pin | passed | Chest across chest with head and hips under control. The goal is to hold the person, so you change the form of the pin as they move. | see: side-control
+if-turn-into-you | decision | If they turn in and bring the knee back | side-pin | They frame and shrimp to recover guard. |
+change-side-pin | technique | Change to another side pin variation | if-turn-into-you | Follow the hips: switch to facing the legs, to a scarf hold, or walk towards north-south, always keeping chest contact. | see: side-control-follow, side-to-north-south; back: side-pin
+if-flat-and-framing | decision | If they lie flat and only frame | side-pin | Their hips are still and both arms are busy holding you off. |
+go-to-mount | technique | Slide the knee across to mount and settle | if-flat-and-framing | Clear the near elbow, slide the knee over the belt line and sit low with knees and feet tight until the bridging stops. | see: side-to-mount-knee, mount-maintain
+if-turn-away | decision | If they turn away to their knees | side-pin, go-to-mount | They show their back to escape the pin. |
+rear-mount | position | Rear mount, held with the upper body first | if-turn-away | Seat belt, chest to back, then hooks. Stay on the side of your lower arm and keep following when they try to put their shoulders on the mat. | see: side-control-to-back, back-control, back-follow
+mount-held | position | Mount, stable | go-to-mount | They have bridged and failed, and their elbows are starting to rise away from their ribs. | see: mount
+
+@stage submit | Low-effort submissions
+if-arm-bent-up | decision | If a bent arm lies with the hand by their head | side-pin, mount-held | Their forearm points up the mat as they frame or defend the neck. |
+american-lock | finish | American lock | if-arm-bent-up | Pin the wrist to the mat, thread your other arm under the elbow to a figure-four and slide the elbow down and up while the wrist stays on the floor. | see: americana, americana-side, americana-mount
+if-arm-reaches-down | decision | If the far arm reaches for your hip or their own leg | side-pin | The hand points towards their feet with the elbow bent. |
+kimura-lock | technique | Kimura grip from the side or north-south | if-arm-reaches-down | Figure-four the wrist, lift their shoulder off the mat and bring the elbow tight to your chest. | see: kimura-side
+kimura-finish | finish | Kimura | kimura-lock | Step over the head, keep the elbow high and turn the wrist behind their back. If they roll through to relieve it, keep the grip, roll with them and finish on the other side. | see: kimura
+if-arm-out-of-the-way | decision | If their near arm is clear of the neck | side-pin, change-side-pin | From a side pin you can slide your arm under the head with nothing in the way. |
+north-south-strangle | finish | North-south strangle | if-arm-out-of-the-way | Circle towards the head with your arm deep around the neck, your biceps on one side and your ribs on the other. Lower your hips, sink the shoulder and wait. A second hand on your own wrist adds pressure if one arm is not enough. | see: north-south-choke, north-south-choke-entry
+if-arm-across-face | decision | If their arm gets pushed across their own face | mount-held, shoulders-pinned | They reach or frame and the elbow passes the centre line. |
+kata-gatame | finish | Kata gatame with a shoulder drop | if-arm-across-face | Trap the arm with your head, lock your hands, step off to the side of your head and lower your shoulder into the neck instead of squeezing with the arms. | see: arm-triangle, arm-triangle-mount, arm-triangle-from-half
+if-defend-neck-from-back | decision | If they defend the neck with both hands on the back | rear-mount | Two hands on your strangle arm, chin down. |
+upper-lower-threat | technique | Threaten the legs to open the neck, and the reverse | if-defend-neck-from-back | Trap an arm with your leg or shift your hooks. When a hand goes down to deal with it, the neck is unguarded. | see: back-hand-fight, back-arm-trap
+rear-strangle | finish | Rear strangle | upper-lower-threat | Slide the arm under the chin, lock it and draw your elbows back. | see: rnc-back

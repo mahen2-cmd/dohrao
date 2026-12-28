@@ -1,0 +1,81 @@
+@course Standing2Ground: Takedowns & Standing Skills For Jiu Jitsu
+@teacher danaher
+@series standing2ground
+@attire nogi
+@year 2022
+@volumes 10
+@url https://bjjfanatics.com/products/standing2ground-takedowns-standing-skills-for-jiu-jitsu-by-john-danaher
+@basis outline
+@summary A no-gi takedown method for jiu-jitsu players: build a safe stance, hand fight with a direction until the opponent's stance breaks, snap them down, then attack the legs, the body or the feet with takedowns that make them fall without you carrying their weight, and control the moments after the takedown so that it scores.
+
+@stage prelim | Stance and first contact
+no-weight | concept | Take them down without carrying their weight | | Lifting a resisting person is tiring and risky. Prefer takedowns where you move their base or their head and they fall, and learn the easy ones from close range before the long shots. |
+neutral | start | You are both standing out of contact | | No ties yet. Either of you can reach or shoot. | see: standing-position
+build-stance | technique | Stand to defend first and attack second | no-weight, neutral | Knees bent, head up, elbows in and hands in front of your legs so a shot meets your hands and head before your hips. Notice whether you have the same lead leg as they do or the opposite one, and keep your feet moving. | see: stance
+first-contact | technique | Touch first and take an angle inside the elbows | build-stance | Reach the head or a wrist before they reach you, then step so that you face their side while your hands are still inside their elbows. | see: hand-fighting
+tied-up | position | You are in contact with inside control | first-contact | A collar tie, a wrist, an inside biceps tie or an underhook, with your head positioned under or beside theirs. | see: collar-tie
+
+@stage handfight | Hand fighting and snap downs
+hand-fight | technique | Hand fight with a direction | tied-up | Every grip should move them somewhere. Grip, tighten your arm and move your feet together. Push to get a pull and pull to get a push, hold uneven grips instead of mirrored ones, and attack an arm when its elbow comes away from the ribs. | see: hand-fighting
+if-lose-grips | decision | If they win the inside and control your head | hand-fight | Their ties are on and yours are outside or stripped. |
+reset | technique | Break off and start again | if-lose-grips | Clear the hand on your neck, step out to distance and come back in on your terms. Fighting on from a losing grip only gets worse. | back: first-contact
+if-head-low | decision | If their head drops in front of you | hand-fight | They lean on your tie or bend to protect the legs, with the head below yours and weight on the hands. |
+snap-down | technique | Snap the head to the mat | if-head-low | Drop your weight and step back as the hand on the neck pulls down past your hip. It works from a collar tie with either hand, collar with triceps or forearm, an overtie, an underhook or a two-on-one. Snap several times in a row; each one costs you nothing. | see: snap-down
+if-hands-to-mat | decision | If the snap puts their hands on the mat | snap-down | They fall forward onto hands or knees under you. |
+front-headlock | position | Front headlock over a broken stance | if-hands-to-mat | Chest on the back of their head, one arm around the chin and the other controlling an arm or armpit. Their legs are close and they cannot see them. | see: snap-to-front-headlock
+if-pop-up | decision | If they jerk the head back up from the snap | snap-down | They resist the pull by standing tall, which lifts their hands and brings the hips under them. |
+if-push-in | decision | If they lean in and push on you | hand-fight | Their weight comes forward onto the lead leg as they press with head and hands. |
+if-arm-reaches | decision | If they reach and the elbow leaves the body | hand-fight | An arm extends for your head or wrist and stays out. |
+arm-drag | technique | Arm drag past the reaching arm | if-arm-reaches | Catch the wrist, hook behind the triceps with the other hand and pull the arm across as you step to the hip behind it. | see: arm-drag-standing
+
+@stage double | Double leg
+four-phases | concept | Set up, catch, connect, complete | tied-up | A leg attack has four parts: a setup that moves their hands and weight, the catch of the leg or legs, tightening your head, chest and arms into a strong structure, and only then the finish. Most failures come from skipping the third. |
+short-double | technique | Short double from the front headlock | front-headlock, four-phases | With their head down you are already past their hands. Let the head go, drop both hands behind the knees and step in. A reverse grip over their back works the same way. No long shot is needed, so learn this one first. |
+contact-double | technique | Double leg off a tie-up | if-pop-up, if-push-in, arm-drag, four-phases | Go as they rise from a snap, pull them onto you as they push, post their arm up and go under it, drag an arm across and shoot behind it, or fake to one side and enter on the other. | see: double-leg
+if-keep-distance | decision | If they will not tie up and stay at range | build-stance | They circle outside with hands low and give you no contact to work from. |
+distance-shot | technique | Fake a reach high and shoot from outside | if-keep-distance, four-phases | Reach for the head so their hands come up, then change level and take a penetration step. Slide in on both knees if you need to get under their hands. | see: penetration-step, level-change
+double-caught | position | Both legs caught, elbows deep | short-double, contact-double, distance-shot | Arms wrapped behind the knees as far as the elbows, head tight to the ribs, back straight and your hips under you. | see: blast-double
+if-sprawl-on-double | decision | If they sprawl their hips back | double-caught | Their weight comes down on your shoulders and the legs slide away. |
+turn-finishes | technique | Finish by turning, not by lifting | if-sprawl-on-double, double-caught | Corkscrew down and around the near leg, flare across to the far side, or slide your ear to their back and come out behind the hip. Each takes one support away so they sit. |
+if-underhook-double | decision | If they underhook and lift you upright | double-caught | They dig an arm under yours and straighten you so the legs come out of your grip. |
+high-double | technique | Go high: hips, crotch lift or one leg | if-underhook-double | Lock around the hips and bend them backward, reach through the crotch and tip them over your hip (te guruma), or snatch one leg with one arm and change to a single. |
+double-finish | finish | They land on their back and you cover the hips | turn-finishes, high-double | Finish with your chest on them and their hips pinned so the takedown holds. | see: takedown-to-pass
+
+@stage single | Single leg
+if-lead-leg-heavy | decision | If they stand with the lead leg forward and loaded | hand-fight, tied-up | The near leg has weight on it and is closer than their hands can guard. |
+single-entry | technique | Catch a single leg with head inside | if-lead-leg-heavy, arm-drag, high-double, four-phases | Reach to the inside or the outside of the knee, for the front leg or the back one, pull it to your chest and stand up with it at once. | see: single-leg
+high-single | position | High single: standing with the leg in your knees | single-entry | You are upright, the leg pinched between your thighs, hands locked above the knee and your head pressing on their chest. | see: single-leg-finishes
+if-hop-square | decision | If they hop facing you and hold your head | high-single | They balance on one foot and push your head down or outside. |
+one-leg-finishes | technique | Run the pipe, cut back or trip the foot | if-hop-square | Step back in a circle and drive your shoulder down the thigh, cut back across behind the standing leg from standing or kneeling, pry the thigh out with your arm, or kick out the foot they are standing on. |
+if-turn-away-single | decision | If they turn their back and try to kick out | high-single | They face away and pull, leaving their hip and waist in front of you. |
+back-side-finish | technique | Follow to the back side with a tight waist | if-turn-away-single | Keep the leg with one arm, wrap the waist with the other and drive forward so they fall to their hands. |
+if-whizzer-lean | decision | If they overhook and lean their weight on you | high-single | A hard whizzer and hips back, so finishing on one leg is slow. |
+single-to-double | technique | Change to the second leg | if-whizzer-lean | Reach for the far leg and drive across or toward you, drop under for a fresh double, block the far knee while you lift the near leg, or go to both legs from the back side. | see: single-to-double
+if-leg-high | decision | If you lift the leg to hip height | high-single | You bring the foot up to your hip or armpit and they hop on a straight leg. |
+high-leg-finishes | technique | Take the standing leg away | if-leg-high | Sweep the hopping foot (de ashi harai), press on the knee of the leg you hold, turn your hip in and sweep (harai goshi), lift the leg higher until they tip back, or step outside the leg and drive. | see: foot-sweep
+if-limp-leg | decision | If they go limp and slide the leg out | high-single | They relax the leg, point the toes and pull it through your hands. |
+keep-the-leg | technique | Follow the leg and rebuild your posture | if-limp-leg | Lock your hands lower as it slips, step with them and stand tall again with hips under you. If the leg goes, the other leg or the hips are right there. | back: high-single, double-caught
+single-finish | finish | They go to the mat and you stay over the leg | one-leg-finishes, back-side-finish, single-to-double, high-leg-finishes | You finish on top beside or past the leg you held. |
+
+@stage upper | Body lock and picks
+if-stop-shot | decision | If they stop your leg attack with hips back | double-caught, high-single | The legs are out of reach but their upper body is over you and their arms are busy. |
+rise-to-body-lock | technique | Come up to a body lock | if-stop-shot, if-push-in | Climb from the legs to the waist as they pull the hips away, or pummel to double underhooks, and lock your hands low around the body with your head tight. | see: body-lock
+body-lock | position | Standing body lock | rise-to-body-lock | Hands joined behind their lower back, their spine bent. Where your hips are against theirs decides the finish. |
+if-hip-in-front | decision | If your hip gets in front of theirs | body-lock | They stand tall and square, and you can step a hip across. |
+power-twist | finish | Power twist (uki goshi) | if-hip-in-front | Put your hip just in front of theirs and turn hard so they wheel over it. A turn, not a lift. | see: hip-throw
+if-hips-behind | decision | If they keep their hips back and away | body-lock | They bend and step back so your hips stay behind theirs. |
+body-lock-trips | finish | Walk them over a blocked leg | if-hips-behind | Pull the waist in and step outside a leg in two or three steps, turn them in a circle, sweep behind the knee, or lift briefly and set them down off balance. | see: body-lock-takedown
+if-turn-in-lock | decision | If they turn away inside the lock | body-lock | They twist to free the hips and show you their side. |
+slide-to-back | finish | Slide by to the back | if-turn-in-lock | Let them turn, slip your head past the arm and tighten the lock from behind. | see: slide-by
+knee-pick | finish | Knee pick (kuchiki daoshi) | if-stop-shot, tied-up | From a stopped shot or an underhook, cup behind the near knee and push their upper body over it with head and shoulder. | see: knee-tap
+ankle-pick | finish | Ankle pick (kibisu gaeshi) | front-headlock, tied-up | Pull the head over the lead foot and scoop the heel. Enter from the front headlock (same or cross ankle), both armpits, a collar tie, an overtie or an underhook, and post a hand on the floor if you need to reach further. | see: ankle-pick
+
+@stage feet | Foot attacks and the aftermath
+if-step-in-tie | decision | If they step while you hold a tie | tied-up, arm-drag | In an upper-body tie they move a foot forward, back or sideways and for a moment stand on one leg. |
+kouchi-ouchi | technique | Reap from the inside (kouchi and ouchi gari) | if-step-in-tie | After an arm drag or from over-under, hook the near heel from inside and drive, helping with a hand if needed. With double triceps or collar and elbow, step between the legs and reap the far leg. | see: kouchi-gari, ouchi-gari
+sweep-prop | technique | Sweep or prop the moving foot | if-step-in-tie | Sweep the foot as it lands (de ashi harai) from a collar tie, an overhook or a two-on-one, or block the ankle and wheel them over it (sasae) from an underhook or collar tie. | see: foot-sweep
+aftermath | concept | The takedown is not over when they hit the mat | kouchi-ouchi, sweep-prop, double-caught, high-single | Under jiu-jitsu rules a takedown must be held to score, and the opponent will try to get up, turtle or scramble at once. Plan the seconds after the fall as part of the technique. | see: scoring
+if-go-to-knees | decision | If they turn to their knees and try to stand | aftermath | They land but build back to all fours with a foot coming up. |
+break-down | finish | Break them down and hold for the score | if-go-to-knees | Stay behind the hips, take away a hand or a foot and flatten them to a hip or the belly until the takedown counts. | see: turtle-breakdown
+if-stay-on-back | decision | If they stay on their back and bring the legs in | aftermath | They accept the fall and try to put guard between you. |
+land-past-legs | finish | Settle on top past the legs | if-stay-on-back | Cover the hips and pin the legs to one side before the knees come between you. | see: takedown-to-pass

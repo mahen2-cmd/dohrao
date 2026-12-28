@@ -1,0 +1,91 @@
+@course Feet To Floor: Volume 1 Fundamental Standing Skills
+@teacher danaher
+@series feet-to-floor
+@attire gi
+@year 2020
+@volumes 8
+@url https://bjjfanatics.com/products/feet-to-floor-volume-one-fundamental-standing-skills-by-john-danaher
+@basis outline
+@summary The gi standing game built from the ground up: read the stance match-up, win a power hand and a control hand, break the opponent's stance, then attack with low-risk takedowns that suit jiu-jitsu (collar drag, ankle pick, leg tackles, snap downs and attacks from behind), with a short set of takedowns kept for self-defence.
+
+@stage stance | Stance and grips
+safe-takedowns | concept | Choose takedowns that cannot cost you position | | A failed attack in jiu-jitsu should not leave you underneath or with your back taken. Favour attacks that are low risk, fit the bent-over stance of the sport and lead straight into groundwork. |
+neutral | start | You are both standing with no grips | | Both of you are on your feet in the gi, at arm's length or just touching hands. | see: standing-position
+read-stance | technique | Read their lead leg against yours | safe-takedowns, neutral | See which foot each of you has forward. That one observation decides which grips are easy, which are contested and which attacks are open. | see: stance
+if-same-stance | decision | If they stand same foot forward as you (ai-yotsu) | read-stance | Right against right or left against left. Each of you can reach a lapel and a sleeve without the arms clashing. |
+if-opposite-stance | decision | If they stand opposite foot forward (kenka-yotsu) | read-stance | Right against left. The lead hands meet on the same side and compete for the inside line to the lapel. |
+power-control-hands | technique | Set a power hand and a control hand | if-same-stance | One hand on the lapel or collar moves their head and upper body (power hand). The other holds a sleeve and takes away their best arm (control hand). Take each grip for an attack you have in mind, not only to hold on. | see: gi-collar-sleeve-grips
+win-inside-lapel | technique | Win the inside lapel grip | if-opposite-stance | Slip your lapel hand inside theirs with the elbow down so their arm rides outside yours, then catch the sleeve of their lead arm with the other hand. | see: gi-standing-grips
+if-lose-inside | decision | If they beat you to the inside position | win-inside-lapel | Their lapel hand sits inside yours and your arm is left on the outside with little pull. |
+outside-answer | technique | Change to a cross grip or a reverse power hand | if-lose-inside | Do not stay in the losing grip. Cross grip their lead sleeve or lapel, or bring the power hand over the top to the back of the shoulder, and step to an angle where the outside arm becomes useful. |
+if-they-grip-first | decision | If they set a strong grip on you first | read-stance | Their lapel or sleeve grip lands before yours and they start to steer you. |
+break-grip | technique | Break the grip and keep the hand | if-they-grip-first | Strip it with two hands against one and a sharp movement of your body away, then keep hold of the cuff you freed so the break leaves you ahead instead of back at neutral. | see: gi-grip-breaks
+grips-set | position | Your grips are on and theirs are not | power-control-hands, win-inside-lapel, outside-answer, break-grip | Both your hands are placed and at least one of theirs is stripped, blocked or late. This is the moment to attack, before they settle. |
+
+@stage kuzushi | Breaking their stance
+grip-and-move | concept | Grip, then move at once | grips-set | A grip is worth most in the first second. As soon as it lands move your feet and make them move theirs. Standing still with a grip gives them time to answer it. |
+break-stance | technique | Break their stance before you attack | grip-and-move | Pull, snap, circle or push until their head passes their feet or they have to step. The best moments are when they step, when they push or pull back against you, when their own attack misses and when they reach to re-grip. | see: kuzushi
+if-they-step | decision | If they step the lead foot toward you | break-stance | Your pull brings them forward and the lead foot lands with weight on it. |
+if-head-down | decision | If their head drops and they bend forward | break-stance | They resist by sinking the hips back, so the head comes low and forward. |
+if-upright | decision | If they stand tall with the hips in | break-stance | They straighten up to avoid being pulled down, which hides the ankles but shows the legs and hips. |
+if-stiff-arm | decision | If they stiff-arm to keep you away | break-stance | They lock an arm into your collar or shoulder and hold the distance. |
+
+@stage drag | Collar drag
+collar-drag-entry | technique | Collar drag with a heavy hand on the cross lapel | if-they-step, if-head-down | Hang the power hand on the cross lapel like a dead weight and hold the cuff with the other. Rock them forward, then slide to your hip beside their lead foot, head high, and drag them into the space you just left. | see: collar-drag
+kenka-drag | technique | Drag from opposite stances with a cuff or cross grip | outside-answer | With no inside lapel, pin their lead cuff or take a cross grip, then sit to the same single slide and pull them across and past you. |
+if-drag-read | decision | If they brace back because they expect the drag | collar-drag-entry, kenka-drag | The grip announces the drag, so they sit the hips back and stiffen as soon as it is on. |
+drag-combo | technique | Show another attack first, then drag | if-drag-read | Block a foot, snap as if turning in for a shoulder throw, or reap a leg they will step out of, and drag as they recover their feet. A drag that half works can be followed straight away by a second. | back: collar-drag-entry
+if-drag-stay-up | decision | If they keep their feet and stand over you | collar-drag-entry, kenka-drag | They stumble but do not go down, and you are on your hip beside their lead leg. |
+drag-to-single | technique | Come up on the near leg | if-drag-stay-up | You are already at an angle with your chest by their knee. Hug the leg, get your feet under you and stand up with it. | see: wrestle-up
+if-drag-step-away | decision | If they pull free and step right back | collar-drag-entry, kenka-drag | They rip the grip loose or back out of range before you can follow. |
+seated-guard | finish | Keep your grips and play seated guard | if-drag-step-away | The drag fails safely: you are sitting with grips in front of a standing opponent, which is a guard pull on your terms. | see: guard-pull
+
+@stage legs | Picks and leg tackles
+ankle-pick | technique | Ankle pick as the foot takes weight | if-they-step, if-head-down | Pull their head down over the lead foot with the collar hand, keep your head at the height of theirs, and send the other hand in a straight line to the heel as you step in. Cuff, inside and cross grips all work. | see: ankle-pick
+if-foot-back | decision | If they pull the foot back out of reach | ankle-pick | The target foot retreats, which leaves the other foot forward. |
+other-ankle | technique | Switch to the other ankle | if-foot-back | Go from the outside pick to the inside one or reach across for the far ankle. Two quick attempts on different feet usually catch one. | back: ankle-pick
+knee-pick | technique | Knee pick (kuchiki daoshi) | if-upright, if-foot-back | When they stand too tall for the ankle, cup behind the knee of the lead leg and drive the lapel hand across their chest so they fall over the leg you hold. It is at its best in opposite stances, where that leg is near. | see: knee-tap
+if-hop-on-leg | decision | If they hop and keep their balance on one leg | ankle-pick, knee-pick | You have the leg off the mat but they bounce on the other and hold your collar. |
+tani-otoshi-combo | finish | Step behind and sit them back (tani otoshi) | if-hop-on-leg | Keep the leg, slide your far leg behind their standing foot and sit, taking them backward over it. |
+pick-drive | technique | Drive off the back leg and slide the knee through | ankle-pick, knee-pick | Lift the heel while you run forward off a planted rear leg, then slide your knee over their shin as they sit so you arrive past the legs. |
+picked-down | finish | They sit down and you land past the knee | pick-drive | The takedown scores and you are already most of the way through the guard. | see: takedown-to-pass
+morote-gari | technique | Double leg (morote gari) under the grips | if-upright, break-grip | Lift or clear their arms with a cuff, a cross grip or an arm drag, or go the instant a grip breaks. Change level, take both legs with your head to the side and turn the corner. | see: double-leg
+double-down | finish | Double leg finishes with you on top | morote-gari | They land on their back or hip and you cover the hips before the guard closes. |
+gi-single | technique | Single leg from a lapel or cuff grip | if-upright | Keep one gi grip to pull them onto the lead leg and take the leg with the other arm, then bring the grip hand down to join it. Cloth grips make the entry slower than without the gi, so the pull matters more than the shot. | see: single-leg
+leg-caught | position | You are standing with one of their legs | drag-to-single, gi-single, if-hop-on-leg | The leg is pinched between your knees or held at your hip, your head is on their chest and they hop on the other foot. | see: single-leg-finishes
+single-dump | finish | Dump them over the trapped leg | leg-caught | Step back in a circle and press down with your shoulder on the thigh so they sit to the hip, then cover them. |
+
+@stage front | Snaps and arm attacks
+snap-down | technique | Snap them down with a cross grip or an arm trap | if-head-down, grips-set | In same stances take a cross collar grip and snap as they step. In opposite stances trap their lead arm against your body and snap over it. Pull with your weight going back, not with the arms alone. | see: snap-down
+seoi-snap | technique | Seoi snap | grips-set, if-they-step | Turn in under the arm as for a drop shoulder throw, on one knee or both, but use the drop to jerk them forward onto their hands in front of you instead of lifting them over. |
+if-pull-upright | decision | If they wrench back upright against the snap | snap-down, seoi-snap | They refuse to go down and haul their head and hips back. |
+follow-back | technique | Go with them into a drag or a pick | if-pull-upright | Their pull backward brings a foot forward and lightens it. Follow the motion into the collar drag or reach for the ankle. | see: collar-drag-to-ankle-pick; back: collar-drag-entry, ankle-pick
+two-on-one-tai | technique | Two-on-one with a half tai otoshi | if-stiff-arm | In opposite stances take their stiff arm with both hands, turn side-on and put your leg across in front of their near shin, then pull the arm down and across so they trip forward. | see: tai-otoshi
+ude-gaeshi | technique | Ude gaeshi: roll them over the trapped arm | if-stiff-arm | Wrap the extended arm tightly above the elbow, with a normal or a cross grip, and drop to your back at their side so they roll over that shoulder. Keep the arm and follow them over. |
+ude-pin | finish | Come up on top with the arm pinned | ude-gaeshi | You finish the roll chest on chest with their arm still wrapped, in side control or with the arm isolated. |
+if-hands-and-knees | decision | If they land on their hands and knees | collar-drag-entry, kenka-drag, snap-down, seoi-snap, two-on-one-tai | The drag, snap or trip brings them to all fours in front of you or beside you. |
+go-behind | finish | Circle behind and take the back | if-hands-and-knees | Keep a hand on the collar or the far hip, run around the near side and lock your chest to their back before they stand or turn in. | see: fhl-go-behind
+
+@stage rear | From behind
+if-they-turn | decision | If they show you their side or back standing | break-stance, drag-to-single | They turn away from a grip or an attack, or they stand up fast from all fours. |
+arm-drag-behind | technique | Arm drag to get behind | grips-set, if-they-turn | Pull their arm across your body by the cuff and the back of the arm and step to the hip behind it. Getting behind is far easier after a front attack has made them turn or step. | see: arm-drag-to-back-standing
+rear-body-lock | position | Standing rear body lock | arm-drag-behind, if-they-turn | Hands locked low around the waist, head tight to their back, hips under theirs. Keep them off balance by pulling them onto their heels or walking them forward so they cannot fight your hands. | see: standing-back-control
+if-lean-forward | decision | If they bend forward and base out | rear-body-lock | They push the hips back into you and reach forward with the hands. |
+rear-forward-trips | technique | Take a foot from behind and drive forward | if-lean-forward | Hook or sweep one foot from behind (reverse kouchi, kosoto or de ashi) or reach down and pick the ankle, and run them forward onto their hands. | see: mat-return
+if-lean-back | decision | If they stand tall and lean back into you | rear-body-lock | They straighten to stop the forward drive, so their weight is on their heels. |
+rear-back-throws | technique | Sit behind their heels | if-lean-back | Block behind both feet and sit to the side (tani otoshi), drop a leg across behind them (reverse tai otoshi), or lift with a hook between the legs as you fall back (reverse sumi gaeshi). |
+rear-down | finish | They go down and you stay on the back | rear-forward-trips, rear-back-throws | You land behind them with the lock still on, ready to put the hooks in. |
+
+@stage pull | Guard pulls
+if-they-pull | decision | If they sit down to pull guard | read-stance, grips-set | They take a grip and drop to the mat rather than wrestle. |
+counter-pull | technique | Move your legs out of the way as they sit | if-they-pull | Keep your posture, post on them as they drop and step your lead leg back or around so they land with no hook on you. | see: guard-pull-def
+pull-countered | finish | Start on top with their guard not yet set | counter-pull | You begin the ground fight standing over open legs with grips, the best time to pass. |
+
+@stage street | Self-defence takedowns
+sd-start | start | A standing confrontation with no rules | | No points and no mat. The opponent may strike, the clothing may give you nothing to grip and the ground may be hard. |
+sd-rules | concept | Stay on your feet and put them on the ground | sd-start | Do not go to your knees. Prefer low takedowns that need little room and no cloth, that keep their hands too busy to hit you, and that end with them down and you standing. Attacks from behind are the safest of all. |
+sd-safe-grips | technique | Close to a safe tie and improve it | sd-rules | Cover up and take a neutral hold on the arms or clothing that stops them swinging freely, then work to a grip that gives you their side, their back or a hidden angle. |
+sd-high-single | technique | High single leg without kneeling | sd-safe-grips | Capture the leg at the knee from standing, lift it to your hip so they are on one foot, and put your head on their chest so they are off balance at once. | see: single-leg
+sd-ankle-block | finish | Block the standing ankle and turn them down | sd-high-single | Put your foot against the ankle they are hopping on and turn. They fall and you stay standing over them. |
+sd-tai-otoshi | finish | Classic tai otoshi | sd-safe-grips | From an upper-body hold turn in, put your leg across both of theirs and pull them over it. They go down hard and you remain on two feet. | see: tai-otoshi
+sd-get-behind | technique | Arm drag to the back | sd-safe-grips | Drag an arm across and step behind. From there the high single and the trips still work and they cannot reach you with punches. | back: rear-body-lock

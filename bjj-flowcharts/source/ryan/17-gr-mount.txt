@@ -1,0 +1,71 @@
+@course Systematically Attacking From Top Pins: Mount
+@teacher ryan
+@series sa-top
+@attire nogi
+@year 2021
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-from-top-pins-mount-by-gordon-ryan
+@basis outline
+@summary A mount system in three jobs: get there from side control without giving half guard, stay there by matching hip height and foot position to their escape, then lift the elbows. A cross wrist grip passes an arm across and leads to a head and arm, the back or a triangle; an underhook leads to kata gatame; high mount and S mount lead to an arm bar and triangle dilemma. When it stalls, reset or dismount.
+
+@stage mounting | Getting to mount
+side-control | start | You hold side control | | You are across their chest and want to mount without letting a knee or a half guard in the way. | see: side-control
+already-mounted | start | You are already in mount | | You arrive in mount from a pass, a sweep or a back escape and they are about to bridge or frame. | see: mount
+clear-near-arm | technique | Isolate the near arm first | side-control | Lift the near elbow off their ribs and get your knee or shin under it, so there is no frame at the hip you are about to cross. | see: near-side-armbar
+shin-mount | technique | Slide across in a shin mount | clear-near-arm | Lay your shin across their belt line with the foot still hooked on the near hip, then bring the knee to the mat on the far side when the legs stop fighting. | see: side-to-mount-knee
+head-arm-mount | technique | Mount behind a top head and arm | side-control | Lock head and far arm, walk your hips up and step over while their turning is blocked by your shoulder. | see: side-to-mount-step, arm-triangle-side
+upper-body-mount | technique | Mount with underhooks | side-control | With double underhooks or an over-under, or a reverse underhook facing their legs, lift their elbows first so the knee slides across unopposed. | see: side-to-mount-knee
+if-bridge-on-entry | decision | If they bridge as your leg crosses | shin-mount, head-arm-mount, upper-body-mount | They explode with the hips while you are half on. |
+ride-entry-bridge | technique | Post, ride the bridge and finish the step | if-bridge-on-entry | Base your head and free hand on the far side, let the bridge peak, and drop the knee across as their hips come back down. | see: mount-maintain
+
+@stage maintain | Staying in mount
+mount | position | Mount | shin-mount, head-arm-mount, upper-body-mount, ride-entry-bridge, already-mounted | You sit astride their torso with your knees on the mat. Before attacking, settle hips, feet and their arms. | see: mount
+hips-and-feet | concept | Match hips and feet to their escape | mount | Hips down and feet hooked under their legs beats the bridge; hips up with knees wide and feet free beats the elbow escape and lets you follow a turn. Change as they change. | see: mount-low, mount-maintain
+pin-or-pass-arms | concept | Pin their arms or pass them, never ignore them | hips-and-feet | Their elbows are the door. Either pin the wrists and elbows to the mat or their chest, or pass an arm across the centre line. Hands left free on your hips start every escape. | see: mount-maintain
+if-elbow-escape | decision | If they shrimp and catch a leg | pin-or-pass-arms | An elbow and knee meet and they trap your foot or shin in a three-quarter mount. | see: mount-elbow-escape
+remount | technique | Free the leg and remount | if-elbow-escape | Use the grip you have: a near-side underhook, a far-side underhook, both, or only a cross-face. Turn their shoulders flat, put weight on the far hip and slide the knee back out and up. | see: hg-pass-to-mount; back: mount
+if-push-and-bridge | decision | If they push your hips and bridge | pin-or-pass-arms | Both hands drive into your hips or knee as they buck. | see: mount-upa
+answer-push-bridge | technique | Take the pushing arms away | if-push-and-bridge | Float your hips, post wide and pull a pushing wrist across or scoop under the elbows, so the bridge has no hands behind it. |
+lift-elbows-setup | technique | Start lifting the elbows | pin-or-pass-arms, answer-push-bridge | Walk your knees up under their armpits a little at a time, using your hands on the wrists and your chest on their face to pry the elbows from the ribs. | see: mount-high
+
+@stage cross-wrist | Cross wrist and head and arm
+cross-wrist | position | Cross wrist grip | lift-elbows-setup | You hold one of their wrists with your opposite-side hand and pin it across their own chest, your weight behind it. | see: wrist-control
+if-knee-elbow-under-wrist | decision | If they still try the elbow escape | cross-wrist | They shrimp with the free side to bring a knee in. |
+wrist-blocks-escape | technique | Turn them with the wrist to kill the escape | if-knee-elbow-under-wrist | Drive the pinned wrist across so their shoulders turn towards it, which stretches the escaping elbow away from the knee. | back: cross-wrist
+pass-arm-across | technique | Pass the arm to a back head and arm | cross-wrist | Feed the wrist past their neck and drop your chest behind the elbow, wrapping head and arm from the back side. | see: gift-wrap
+back-head-arm | position | Back head and arm in mount | pass-arm-across | Their arm is across their own neck with your chest behind it and they are tilted onto a shoulder. | see: gift-wrap, technical-mount
+if-turn-away | decision | If they turn further away | back-head-arm | They roll to their side or knees to escape the weight. |
+take-back | technique | Slide in behind them | if-turn-away | Keep the head and arm, sit your hips back and insert the hooks as they turn. | see: gift-wrap-to-back, mount-to-back
+if-turn-back-in | decision | If they fight to turn back flat | back-head-arm | They pull the arm back and face you again. |
+front-triangle | technique | Step over into a front triangle | if-turn-back-in | As the arm pulls back, bring your knee over that shoulder and lock your legs around head and the other arm. | see: triangle-mount
+
+@stage seated | Seated head and arm
+seated-head-arm | position | Seated head and arm | back-head-arm | You sit up behind their shoulder holding head and arm, with them on their side between your legs. | see: technical-mount
+back-triangle | technique | Enter the back triangle | seated-head-arm | Pass your top leg over the shoulder and across the neck from behind, and lock it under your other knee with the arm inside. | see: rear-triangle, straitjacket-to-rear-triangle
+back-triangle-attacks | technique | Attack five ways from the back triangle | back-triangle | Finish the strangle, arm bar or kimura the trapped arm, or take an arm lock or wrist lock on the free arm. | see: triangle-arm-attacks
+side-triangle | technique | Fall to a side triangle | seated-head-arm | When they sit up into you, lock the legs from the side with their head and arm inside. | see: reverse-triangle-side
+three-quarter-juji | technique | Sit back for a three-quarter juji | seated-head-arm | Keep the arm, swing only the head-side leg over and extend, leaving the other knee behind their back to stop the turn. | see: armbar-mount
+if-clasp-hands | decision | If they clasp their hands | three-quarter-juji | The arm stays bent in a locked grip. | see: armbar-def-grip
+grip-breaks | technique | Break the grip three ways | if-clasp-hands | Pry at the wrist with your forearm, push the far arm away with a foot, or turn the elbow towards the head. | see: armbar-grip-breaks
+armbar-triangle | technique | Switch to the triangle and back | if-clasp-hands | Defending the arm bar with a grip keeps the arms together under your leg: bring it across the neck. Pulling out of the triangle straightens the arm again. | see: mount-armbar-triangle, armbar-to-triangle
+
+@stage kata-high | Kata gatame and high mount
+if-arm-comes-up | decision | If they lift an elbow to free the wrist | cross-wrist | Pulling the pinned wrist out raises the elbow. |
+underhook | technique | Swim to an underhook | if-arm-comes-up | Slide your hand under the raised elbow and walk it up beside their head. | see: underhook
+enter-kata-gatame | technique | Lock kata gatame | underhook | Drop your head to the mat beside theirs with their arm across their neck, lock your hands and dismount to that side. | see: arm-triangle-mount, arm-triangle
+if-turn-from-kata | decision | If they turn away from the strangle | enter-kata-gatame | They roll onto the far shoulder to make space at the neck. |
+kata-to-back | technique | Chase the back | if-turn-from-kata | Keep the head and arm and follow them over with your hooks. | see: mount-to-back
+double-underhooks | technique | Take double underhooks | underhook, lift-elbows-setup | Get under both elbows and walk them over their head; ride a bridge by posting your head and widening the knees. | see: mount-high
+high-mount | position | High mount | double-underhooks | Your knees are in their armpits and their elbows are above their shoulders, so they cannot bridge you or push. | see: mount-high
+s-mount | technique | Turn to S mount | high-mount | Slide one knee beside the head and bring the other foot up by the hip, sitting on the chest and facing one arm. | see: s-mount
+if-hands-locked-s | decision | If they hug their arms together | s-mount | Both elbows are clamped with hands joined. |
+separate-hands | technique | Separate the hands | if-hands-locked-s | Pull the near elbow up with a deep hook of your arm and lean your weight away from the grip until it opens. | see: armbar-grip-breaks
+mounted-triangle | technique | Enter the mounted triangle | high-mount, if-hands-locked-s | Lift the head, slide a shin under it and lock your legs with one arm in, on top or rolling to the back triangle if they turn. | see: triangle-mount
+if-stall-high | decision | If nothing opens | high-mount, mount | Elbows are glued down and they wait. |
+reboot | technique | Reset or dismount to side control | if-stall-high | Drop back to a low mount and start on the elbows again, or step off to side control to attack the near arm and remount. | see: side-control; back: mount, side-control
+
+@stage ends | Where the lines end
+back-finish | finish | Back control | take-back, kata-to-back | They turned away and you are behind with hooks in. | see: back-control
+triangle-finish | finish | Triangle from mount | front-triangle, back-triangle-attacks, side-triangle, armbar-triangle, mounted-triangle | A front, side, back or mounted triangle with an arm trapped. | see: triangle-finish
+arm-bar-finish | finish | Juji gatame | grip-breaks, separate-hands, armbar-triangle, back-triangle-attacks | The arm is extended from S mount or a three-quarter juji. | see: armbar-mount
+kata-finish | finish | Kata gatame | enter-kata-gatame | You are off to the side, hips low, with head and arm closed. | see: arm-triangle

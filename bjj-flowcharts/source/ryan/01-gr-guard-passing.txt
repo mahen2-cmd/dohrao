@@ -1,0 +1,85 @@
+@course Systematically Attacking The Guard
+@teacher ryan
+@series sa-passing
+@attire nogi
+@year 2019
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-the-guard-by-gordon-ryan
+@basis outline
+@summary A tight, pressure-first approach to no-gi passing: get a foot inside or open the legs, bring the guard down to a split squat, a half guard or a body lock, remove the knee shield, hook or underhook that holds you off, and finish chest to chest in a pin. It also answers leg entanglements and loose supine guards.
+
+@stage approach | Opening and approaching
+tight-over-loose | concept | Bring every guard down to half guard or a body lock | | Moving loosely around the legs gives a good guard player room to recover. The system closes the distance, pins the hips and passes from places where their legs can no longer follow you. | see: loose-vs-tight
+in-closed-guard | start | You are in their closed guard | | Their ankles are locked behind your back; nothing can start until the legs open. | see: cg-top-posture
+vs-seated | start | They sit up in seated guard | | They sit facing you with their feet on the mat, looking for shin to shin, a drag or your legs. | see: vs-seated-guard
+vs-supine | start | They lie back in supine guard | | They are on their back with both feet in front of you and nothing attached yet. | see: vs-supine-guard
+caught-in-legs | start | They have entangled one of your legs | | They got under you into ashi garami, an X guard, 50/50 or cross ashi before you could settle. |
+open-closed | technique | Posture, stand and open the closed guard | in-closed-guard | Control their hips or biceps, get your head up, stand and push a knee down or step back until the ankles open. | see: cg-open-standing
+if-rubber | decision | If they hold you down in a rubber guard | in-closed-guard | They break your posture and bring a shin over your shoulder and neck. | see: rubber-guard
+open-rubber | technique | Free the head and stack out of the rubber guard | if-rubber | Bring the trapped elbow back inside, drive forward to fold their hips, then turn your head out and posture as the shin slides off. | back: open-closed
+inside-foot | technique | Step one foot between their legs | tight-over-loose, vs-seated, open-closed | Hand fight until you can step a foot inside to their hamstring, so your knee sits behind theirs and they cannot build a guard around that leg. | see: inside-position
+if-shin-to-shin | decision | If they catch shin to shin on your lead leg | vs-seated | They hug your leg with a shin across yours before your foot is inside. | see: shin-to-shin
+clear-shin | technique | Turn the knee out and step inside again | if-shin-to-shin | Push their head or shoulder away, rotate your knee outward so the shin slides off and put your foot back between their legs. | back: inside-foot
+if-hug-leg | decision | If they reach for your leg or hips from seated | vs-seated | Their arm reaches forward past your hands, leaving the shoulder exposed. |
+rolling-kimura | technique | Lock a kimura and roll them over | if-hug-leg | Take the figure-four grip on the reaching arm, roll over your shoulder and come up on top holding the lock. | see: kimura-trap
+if-rdlr | decision | If they hook reverse de la Riva | inside-foot | Their inside foot hooks behind your lead knee and they start to spin under you. | see: rdlr
+kill-rdlr | technique | Sit your weight on the hook and pin the knees | if-rdlr | Drop your hips onto the hooking leg, turn your knee out and hold their top knee so they cannot turn. If they invert all the way, follow the hips and settle behind their legs, or sit back to cross ashi on the hooking leg. | see: rdlr-def, vs-inversion
+if-dlr | decision | If they hook de la Riva on the outside | inside-foot | With your foot at their straight hamstring they wrap the outside hook around your lead leg. | see: dlr
+straight-hamstring-pass | technique | Drive the knee across from the straight hamstring | if-dlr, inside-foot | Turn the knee out to shed the hook, push their far knee to the mat and cut your knee over the thigh, or put a knee on their top hip to hold them still. | see: dlr-hook-strip, vs-dlr
+split-squat | position | Split squat over their bottom leg | inside-foot, kill-rdlr, straight-hamstring-pass | One of their legs is trapped between yours, your lead knee is up and your hips are low. It is half guard on your terms and the hub of the system. | see: split-squat-position
+
+@stage shields | Split squat and knee shields
+if-wrap-leg | decision | If they lasso your leg in the split squat | split-squat | They thread a leg around your trapped leg to stop you coming forward. |
+back-step | technique | Back-step out of the split squat | if-wrap-leg, split-squat | Swing your rear leg behind you and sit through to the other side of their legs, keeping their top knee pinned so they cannot follow. | see: hg-pass-back-step, back-step
+if-follow-back-step | decision | If they sit up after you on the back step | back-step | They come up and reach for your hips as you turn. |
+back-step-guillotine | finish | Guillotine off the back step | if-follow-back-step | Their head comes up under your arm as you turn: wrap the neck, fall to your hip and finish. | see: guillotine-high-elbow
+if-low-shield | decision | If they hold a low knee shield | split-squat | Their shin sits across your hips with the knee below your ribs. | see: knee-shield
+low-shield-pass | technique | Sprawl the low shield down and take the head | if-low-shield | Push the knee toward the mat with your hip, walk your chest over it and take a crossface or a cross shoulder post so they cannot sit back up. | see: hg-pass-knee-shield
+if-high-shield | decision | If they hold a high knee shield | split-squat | Their knee is in your chest or shoulder and their hands frame, keeping you a full shin away. | see: z-guard
+high-shield-pass | technique | Collapse the high shield or go around it | if-high-shield | Pin the bottom leg first. Then drive the knee down across them, overwrap the shield leg and hip switch past it, or back-step around it. | see: hg-pass-z-guard
+if-reach-under | decision | If they reach for an underhook as the shield falls | high-shield-pass, low-shield-pass | Their top arm leaves the frame and reaches for your back or leg, with the head low. |
+darce-off-shield | finish | D'Arce strangle | if-reach-under | Thread your arm under the reaching arm and across the neck, lock it and sprawl. | see: knee-cut-to-darce
+flat-half | position | Chest to chest in half guard | low-shield-pass, high-shield-pass | The shield is gone, you hold the head and an underhook and only your foot or shin is still held. | see: hg-top-crossface-underhook
+
+@stage half | Underhooks, hooks and deep half
+if-underhook | decision | If they win the underhook | split-squat, flat-half | They get an arm under your armpit and start to come up on their side. | see: hg-underhook
+whizzer-flatten | technique | Whizzer and drive them back down | if-underhook | Overhook the arm hard, bring your hip forward and your head to the far side until they are flat again. | see: whizzer-vs-underhook; back: flat-half
+lock-over-underhook | technique | Lock your hands around the waist over the underhook | if-underhook | Their underhook leaves their hips open: reach around the body, lock your hands and you are in a body lock. |
+if-lockdown | decision | If they lock down your leg | flat-half | They triangle their legs around your calf (the scorpion or lockdown) and stretch it. | see: lockdown
+free-lockdown | technique | Stay heavy and unhook their feet | if-lockdown | Keep your weight on the head and underhook, straighten the leg and step your free foot on theirs to open the lock. If they also have the underhook, whizzer first. | see: lockdown-def; back: flat-half
+if-deep-half | decision | If they dive under to deep half | flat-half, split-squat | They get under your hips and hug your thigh. | see: deep-half
+deep-half-pass | technique | Sit back, free the knee and turn to face them | if-deep-half | Underhook their far arm, sit your hips to the mat, pull your knee out and turn back to face them. | see: deep-half-def; back: flat-half
+if-half-butterfly | decision | If they insert a butterfly hook | split-squat, flat-half | Their top shin hooks inside your thigh to lift you. | see: half-butterfly
+half-butterfly-pass | technique | Kill the butterfly hook | if-half-butterfly | From the split squat, lower your hips onto the hook and pin the knee. Then cut across, use a cross shoulder post, or take a guillotine grip to hold the head while you step free. | see: vs-butterfly
+over-under | technique | Drop to over-under | flat-half, split-squat | One arm under a leg and one over the other, shoulder in the belly, head on the far hip, walking around the bottom leg. | see: over-under-pass
+if-straighten-leg | decision | If they straighten the leg you carry | over-under | The leg over your shoulder extends across you to block the pass. |
+knee-bar | finish | Knee bar from over-under | if-straighten-leg | Hug the straight leg, step over and fall to your hip with their knee over your hips. | see: kneebar-from-top
+
+@stage bodylock | Body lock passing
+side-body-lock | technique | Take a side body lock on a seated guard | vs-seated | Duck to one side of their legs and lock your hands around the waist from the flank, head on their chest, then walk behind the knees. |
+front-body-lock | position | Front body lock | lock-over-underhook, vs-seated, half-butterfly-pass | Your hands are locked behind their back, your chest is on their belly and their back is pushed to the floor. Their hips cannot move, so the legs lose their power. | see: body-lock-pass
+double-under-lock | technique | Pass with double underhooks, long arm and short arm | front-body-lock | With both arms under theirs, slide one arm deep to a tight waist and keep the other short to block the hip while you clear the knee. | see: body-lock-pass-side-switch
+under-over-lock | technique | Pass with an underhook and overhook lock | front-body-lock | Lock one arm under and one over their arm, shut down the side where they could underhook and pass toward your underhook. |
+if-double-under-you | decision | If they take double underhooks from butterfly | front-body-lock | They sit up with both arms under yours to lift you with the hooks. | see: butterfly-guard
+double-over-lock | technique | Lock double overhooks and sprawl | if-double-under-you | Clamp over both arms, lock around the back and sprawl your hips back so their hooks are stretched, then walk around. |
+if-hooks-lift | decision | If their hooks lift your hips | front-body-lock | You are light on both butterfly hooks and cannot step over a knee. |
+cartwheel | technique | Cartwheel over the hooks holding the lock | if-hooks-lift | Keep the hands locked, post your head beside them and throw your legs over to land past the hooks. | see: cartwheel-pass
+
+@stage legs | Leg entanglements and supine guard
+if-ashi | decision | If they hold straight or outside ashi | caught-in-legs | Their legs are around one of yours with feet on or across your hip. | see: slx
+clear-ashi | technique | Turn the knee out and push the foot off your hip | if-ashi | Hide the heel, strip the foot from your hip, point the knee to the mat outside their legs and sit your weight down. | see: slx-def, vs-slx; back: split-squat
+if-x-guard | decision | If they hold X, reverse X or their ushiro versions | caught-in-legs | Both of their feet hook your far leg or hips while a shoulder is under your near leg. | see: x-guard
+clear-x | technique | Lower your base and strip the top hook | if-x-guard | Squat so they cannot stretch you, push the upper foot off and step that leg back over their knee. | see: x-guard-def; back: split-squat
+if-5050-or-cross | decision | If they hold 50/50 or cross ashi | caught-in-legs | Your leg is drawn across their body with their legs locked around it. | see: cross-ashi
+clear-cross | technique | Free the knee line and come up over the legs | if-5050-or-cross | Win the hands, hide the heel, pull your knee past their hips and turn up to face them. | see: cross-ashi-escape; back: split-squat
+v-grips | technique | Pin the shins with V grips | vs-supine | Cup both shins with thumbs spread and push their knees to their chest or to one side so the feet cannot post on you. | see: passing-grips
+toreando | technique | Toreando past the feet | v-grips | Throw the legs aside and step around to the hip with good foot position before they can turn. | see: toreando
+if-feet-return | decision | If their feet come back in front | toreando | They turn their hips and face you again before your chest lands. | see: retention-vs-toreando
+step-in-from-toreando | technique | Step inside as the legs open | if-feet-return | Their recovery separates the knees: put a foot between them. | see: loose-to-tight; back: inside-foot
+
+@stage pin | Securing the pass
+free-the-leg | technique | Free the last leg and settle your chest | flat-half, back-step, over-under, double-under-lock, under-over-lock, double-over-lock, cartwheel, side-body-lock, toreando, rolling-kimura | Keep head and hips pinned, slide the knee out or step over the last knee and stay chest to chest. | see: hg-pass-knee-slide, pass-consolidate
+if-turn-away | decision | If they turn away to their knees | free-the-leg | They give up the pass but roll to turtle to avoid the pin. | see: turtle-from-guard
+take-the-back | finish | Back take | if-turn-away | Follow the hips, lock the seat belt and insert the hooks. | see: pass-to-turtle-attack
+side-control | finish | Side control | free-the-leg | Chest to chest across them with the head and near hip blocked. | see: side-control
+mount | finish | Mount | free-the-leg | From a body lock or flattened half guard, slide the knee straight across the belly. | see: body-lock-to-mount, hg-pass-to-mount

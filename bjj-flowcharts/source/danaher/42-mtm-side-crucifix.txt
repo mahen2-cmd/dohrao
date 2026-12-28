@@ -1,0 +1,66 @@
+@course Master The Move: The Side Crucifix
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2025
+@volumes 6
+@url https://bjjfanatics.com/products/master-the-move-the-side-crucifix-by-john-danaher
+@basis outline
+@summary A side pin that takes both arms away: the far arm is underhooked and lifted into chancery, the near arm is trapped under a leg or shin, and from there the kimura, side triangle, reverse triangle, armbar and north-south strangle follow one another as the opponent defends.
+
+@stage underhook | Getting the far underhook
+two-arms | concept | Take both arms out of the fight | | Under a side pin they defend with two arms: the far one guards the neck and shoulder, the near one frames on your hip. Lift the first and trap the second and nothing is left to stop an attack on the upper body. | see: position-before-submission
+side-top | start | You hold side control and their elbows are tight | | You are chest to chest across them. Their far elbow is glued to the ribs and their near forearm is wedged between you. | see: side-control
+mount-top | start | You are mounted and they hide their elbows | | From mount they keep both elbows down so that you cannot climb higher. | see: mount
+pass-top | start | You are still passing or on top of turtle | | You are in top half guard, cutting a knee through, holding a body lock, or beside a turtled opponent. The pin is not settled yet. |
+if-elbow-shut | decision | If they keep the far elbow shut | two-arms, side-top | The far arm stays bent against the body, so there is no room to slide an arm under it. |
+ten-fingers | technique | Open the elbow with both hands together | if-elbow-shut | Put all ten fingers on the far arm near the elbow and draw it away from the ribs with your body weight instead of one arm, then let one arm slip into the gap. |
+reverse-overhook | technique | Wrap over the arm and swim under | if-elbow-shut | Reach over their far arm from the head side like a backwards overhook, drag the elbow up towards their ear, then circle your hand under it into an underhook. |
+wrist-pass | technique | Pass the far wrist from hand to hand | if-elbow-shut | Catch the far wrist, push it across and hand it to your other hand. The elbow has to follow the wrist away from the ribs, and your free arm goes under. | see: wrist-control
+fake-american | technique | Threaten the American lock to lift the elbow | if-elbow-shut | Pin the far wrist to the mat and thread under the elbow as if for the lock. When they straighten or pull the arm to defend, keep the threaded arm as your underhook. | see: americana-side
+mount-step-off | technique | Take the underhook in mount and step off | mount-top | In mount they have to push or turn, and that lifts an elbow. Take the underhook there and dismount to the side with it already in place. |
+early-underhook | technique | Win the underhook before the pass ends | pass-top | From top half guard, a knee cut, a tight waist with a tripod, or as a turtled opponent turns in, pummel the far underhook first and land in the pin already holding it. It is easier while they are still busy with your legs. | see: hg-top-crossface-underhook, underhook
+far-underhook | position | Side control with the far underhook | ten-fingers, reverse-overhook, wrist-pass, fake-american, mount-step-off, early-underhook | Your arm is under their far arm up to the shoulder, their elbow is off the ribs and your head is low on that side. |
+if-pull-back | decision | If they pull the elbow back down | far-underhook | They drop the shoulder and try to scrape the elbow back to the ribs, or turn towards you to hide it. |
+keep-underhook | technique | Lift the elbow past their shoulder line | if-pull-back | Drive the underhook high so the elbow points at the ceiling, keep your ear on their shoulder and walk your hips towards their head so the arm cannot come back. | back: far-underhook
+
+@stage near-arm | Pinning the near arm
+if-near-frames | decision | If the near arm frames against your hip | far-underhook | The arm closest to you pushes on your hip or knee to make room for their knee to come in. |
+long-arm | technique | Push a long arm down by the wrist | if-near-frames | When the arm is reaching, hold the wrist, straighten the arm to the mat beside their hip and step your leg over it. | see: wrist-control
+short-arm | technique | Pin a bent arm at the bicep | if-near-frames | When the arm is bent and tight, press on the bicep just above the elbow, flatten the upper arm to the mat and slide your knee over it. |
+lead-leg-scoop | technique | Guide the arm with an open hand under your lead leg | if-near-frames | Do not grip. Steer their arm with an open palm and bring the leg nearest their head forward over it, so the arm is caught behind your knee. |
+near-underhook-lift | technique | Underhook the near arm and lift it over your thigh | if-near-frames | Slip your hip-side arm under their near elbow, raise it and slide your knee beneath, so the arm ends up lying across your thigh. |
+reverse-crossface | technique | Pin the near arm first from a reverse crossface | side-top | The other order: turn towards their legs with your arm blocking the near side of their head, pass the near wrist down to your legs and trap it, then come back for the far arm. |
+from-back-crucifix | start | You hold a back crucifix and they roll to their back | | Behind a turtled opponent you hold one arm with your legs. They turn face up to escape, and the arm stays caught as you come across them. | see: crucifix
+side-crucifix | position | Side crucifix | long-arm, short-arm, lead-leg-scoop, near-underhook-lift, reverse-crossface, from-back-crucifix | You are across them with the near arm trapped by your legs and the far arm underhooked. Both shoulders are open and neither hand can reach your hips. |
+
+@stage chancery | Chancery control
+enter-chancery | technique | Slide into chancery and secure the elbow | side-crucifix, far-underhook | Change the underhook into a wrap: their far arm goes under your armpit with your forearm beneath the elbow, lifted until the elbow is higher than their shoulder. |
+chancery-pin | position | Chancery | enter-chancery | The far arm is locked to your chest with the elbow held high and your weight sits on their far shoulder. The arm, the shoulder and the neck are all open from here. |
+if-bridge-in | decision | If they bridge into you to turn | chancery-pin | They drive off their feet towards you and try to roll you over the trapped arm. |
+widen-base | technique | Sprawl the hips and post the head | if-bridge-in | Drop your hips, widen your knees and put your forehead on the mat beyond their shoulder, keeping the elbow lifted the whole time. | back: chancery-pin
+if-grip-leg | decision | If they grip inside their own leg | chancery-pin | They reach the far hand down and hook it inside their own thigh, anchoring the arm so that it cannot be turned. |
+strip-leg-grip | technique | Move your body to drag the hand off the thigh | if-grip-leg | Do not fight the grip with your arms. Walk towards their head with the elbow clamped so the hand is pulled away from the leg, or step over the head so the arm has to straighten. | back: chancery-pin
+if-you-tip | decision | If they bridge so hard that you lose your balance | chancery-pin | The bridge carries you over the top and the pin cannot be saved. |
+
+@stage shin-pin | Shin pin and north-south
+if-near-slips | decision | If they keep freeing the near arm | side-crucifix | Your legs cannot hold the near arm and the frame keeps coming back to your hip. |
+back-shin-pin | technique | Pin the near arm with your back shin | if-near-slips | Lay the shin of the leg nearest their hips across the near bicep and put your weight through it. The arm is nailed down and both of your hands are free for the far arm. |
+front-shin-pin | technique | Pin the near arm with your front shin | if-near-slips | Use the leg nearest their head instead: the shin crosses the upper arm with your knee by their ear, which leaves that leg right beside the neck. |
+shin-pin-triangle | technique | Feed the front leg behind the neck | front-shin-pin | Lift their head, slide the pinning leg under it and close a triangle with the far arm inside. | see: triangle
+shin-triangle-finish | finish | Triangle from the shin pin | shin-pin-triangle | Turn to the angle, pull the trapped arm across and squeeze. | see: triangle-finish
+if-turn-in | decision | If they turn in and hide the far arm | reverse-crossface, side-crucifix | With the near arm pinned they roll towards you and tuck the far arm away, which opens the space beside the neck. |
+slide-north-south | technique | Circle to north-south around the head | if-turn-in | Keep the near arm trapped, walk around until your chest is over their face and slide your arm under the neck with the shoulder in the throat. | see: north-south-choke-entry
+ns-strangle | finish | North-south strangle | slide-north-south | Lock your hands, settle your weight back towards their hips and let your bicep and ribs close the neck. | see: north-south-choke
+
+@stage attacks | Kimura, triangle and armbar
+kimura-grip | technique | Convert chancery to the kimura grip | chancery-pin, back-shin-pin | Slide the wrapping hand to their wrist, bring the other arm through to your own wrist and lock the figure four with their elbow still raised. | see: kimura-side
+if-lock-hands | decision | If they grab their own hand or shorts | kimura-grip | They hold on so that the wrist cannot be taken behind their back. |
+kimura-angles | technique | Change the angle: behind the back or sit out | if-lock-hands | Step over the head, or sit out towards north-south, so the pull comes from a new direction. Break the grip with your whole body and carry the wrist behind their back. | see: kimura-trap
+kimura-finish | finish | Kimura | kimura-grip, kimura-angles | With their elbow held to your chest, take the wrist towards the far shoulder blade. | see: kimura
+yoko-sankaku | technique | Step over the head into the side triangle | chancery-pin, if-lock-hands | Swing your leg over their face, thread it under the neck and lock a triangle around the head and the trapped arm from the side (yoko sankaku). | see: kimura-to-triangle
+side-triangle | finish | Side triangle strangle or arm lock | yoko-sankaku | Squeeze the triangle for the strangle, or keep it as a pin and break the arm caught inside it. | see: triangle-arm-attacks
+fall-to-juji | technique | Swing over the head into juji gatame | if-you-tip, back-shin-pin, if-lock-hands | Keep the arm, throw a leg over the head and sit back. Go with a bridge instead of resisting it. If the second leg cannot clear, clamp it against their side in a three-quarter position. | see: kimura-to-armbar
+armbar-finish | finish | Armbar | fall-to-juji | Hips tight to the shoulder, knees pinched, their thumb up, then lift your hips. | see: armbar, far-side-armbar
+fall-to-reverse-triangle | technique | Fall into the reverse triangle with the kimura | if-you-tip, chancery-pin | Keep the figure four and let your legs catch the head and near arm from the opposite direction (gyaku sankaku) as you land on your side. | see: reverse-triangle-side
+reverse-triangle | finish | Reverse triangle with the kimura | fall-to-reverse-triangle | The legs strangle and hold them flat while the kimura turns the free arm. |

@@ -1,0 +1,68 @@
+@course Systematically Attacking The Guillotine
+@teacher ryan
+@series sa-submissions
+@attire nogi
+@year 2024
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-the-guillotine-by-gordon-ryan
+@basis outline
+@summary The guillotine followed through every position: closed guard, open guard, on top of guard and half guard, the pins, the back and the front headlock. The constants are a chin turned to your chest, a grip chosen to suit how their head and arm sit, and your hips connected to theirs; when the strangle is defended it becomes a sweep, a mount, a triangle or a leg entry.
+
+@stage rules | Head, grip and hips
+chin-to-chest | concept | Turn their chin down to your chest | | The head must be bent forward and wrapped under your armpit, carried like a football. A head that can look up or slide out to the side is not being strangled. | see: strangle-mechanics
+hip-to-hip | concept | Keep your hips connected to theirs | chin-to-chest | A guillotine with the hips apart is only an arm squeeze, and they can roll or walk around it. Legs, hooks or your weight hold the lower body in line so your whole trunk can extend into the neck. |
+read-defensive-hands | technique | Read where their hands are | hip-to-hip | No hands near the neck means you can lock straight away. A hand on your wrist or inside your elbow has to be beaten, trapped inside the lock, or drawn away by another threat. | see: hand-fighting
+choose-the-grip | technique | Choose the guillotine that fits | read-defensive-hands | No arm inside: low elbow, high elbow or high wrist. Their arm inside: arm-in. When you cannot join hands cleanly: a power grip on your own wrist or a figure-four. | see: guillotine
+
+@stage closed-guard | From closed guard
+closed-guard-start | start | You have them in closed guard | | They are postured or leaning in, hands on your hips or chest. | see: closed-guard
+hip-bump-threat | technique | Sit up for the hip bump | closed-guard-start | Come up onto a hand and drive your hip into them as if to sweep. | see: hip-bump-sweep
+if-drive-into-bump | decision | If they push forward to stop the sweep | hip-bump-threat | Their weight comes back into you and the head drops beside your ribs. |
+wrap-from-bump | technique | Wrap the head as it comes forward | if-drive-into-bump, choose-the-grip | Your arm is already over their shoulder: circle the neck, fall back and close the guard with their chin on your chest. | see: hip-bump-to-guillotine, guillotine-closed-guard
+closed-guard-guillotine | position | Guillotine locked in closed guard | wrap-from-bump | Your legs own their hips, which is the best lower-body control the guillotine has. Finish according to the grip you hold. |
+finish-by-elbow | technique | Finish low elbow, high elbow or high wrist | closed-guard-guillotine | Low elbow: crunch and pull the wrist up through the throat. High elbow: lift the choking elbow over their shoulder and turn to that side. High wrist: the blade of the wrist rides up under the jaw line. | see: guillotine-high-elbow
+finish-by-grip | technique | Finish with the power, figure-four or arm-in grip | closed-guard-guillotine | Power and figure-four grips let the second arm add force when the hands cannot meet palm to palm. Arm-in: move your hips out to the side of the trapped arm before you squeeze. | see: guillotine-arm-in
+if-posture-and-pull-out | decision | If they posture and pull the head out | finish-by-elbow, finish-by-grip | They straighten up and the head slides back, usually leaving a hand behind on your chest. |
+guillotine-to-triangle | finish | Triangle | if-posture-and-pull-out | One arm is still inside your legs and the head is rising: throw a leg over the shoulder. | see: triangle-closed-guard
+if-drive-and-stack | decision | If they drive forward and stack you | finish-by-elbow, finish-by-grip | They put their weight over your shoulders to take the bend out of the neck. |
+pummel-hooks-in | technique | Open the guard and pummel your feet inside | if-drive-and-stack | Bring butterfly hooks or a shin in between you. Now their forward drive can be lifted instead of absorbed. | see: butterfly-guillotine
+sumi-gaeshi-to-mount | technique | Lift them over and follow to mount | pummel-hooks-in | Elevate with the hooks, roll them over the trapped head with a sumi gaeshi and land in mount with the grip still on. | see: guillotine-to-mount
+
+@stage open-guard | From open guard, bottom
+open-guard-start | start | You are seated and their head comes low | | They shoot, reach for your legs or lean in to pass with the head down. | see: seated-guard
+football-the-head | technique | Catch the head and football it | open-guard-start, choose-the-grip | Guide the head under your armpit with your free hand and wrap before they lift it. Keep your shoulder over theirs and your hips close as you lock. | see: guillotine-vs-shot
+sumi-to-guillotine | technique | Use a sumi gaeshi attempt to drop the head | open-guard-start | Load them with a hook as if to throw. Basing against it brings the head down and forward into the wrap. | see: butterfly-sumi-gaeshi
+open-guard-guillotine | position | Guillotine locked from open guard | football-the-head, sumi-to-guillotine | You have the neck but not yet their hips. Take closed guard, half guard or a cross shin, whichever their legs allow, before committing to the squeeze. |
+if-defensive-roll | decision | If they roll to escape | open-guard-guillotine | They tuck and roll over a shoulder, sometimes getting their legs away from yours as they go. |
+follow-the-roll | technique | Roll with them and re-connect the hips | if-defensive-roll | Stay on the head and go over with them. If the lower body has come apart, chase the hips first and squeeze second. | back: open-guard-guillotine
+if-side-body-lock | decision | If they lock your body from the side | open-guard-start | They pass with a tight body lock at your side and their head stays low by your ribs. |
+guillotine-vs-body-lock | technique | Wrap the low head and lift | if-side-body-lock | Their hands are busy holding you, so the neck is unguarded. Wrap it, put a hook in and switch to a sumi gaeshi or a yoko sumi gaeshi as they resist. |
+if-base-against-throw | decision | If they base out and the throw fails | guillotine-vs-body-lock, pummel-hooks-in | They sprawl back and survive the lift with their legs now within reach. |
+guillotine-to-legs | finish | Enter the legs | if-base-against-throw | Let the head go and slide under the hips into an ashi garami. |
+if-pass-to-side | decision | If they try to pass around your legs | open-guard-guillotine | They run to one side to get out of your legs and take the pressure off the neck. |
+punish-wrong-side | technique | Finish if they pass to the choking side | if-pass-to-side | Passing towards the side of your choking arm tightens it. Turn into them, connect a leg over the back and finish. |
+counter-pass-to-side | technique | Turn in or let go if they reach the far side | if-pass-to-side | On the far side their shoulder can pin your own arm into your neck. Either turn hard to your knees with the head, or release and recover guard at once. | back: open-guard-start
+
+@stage top | From on top of guard and half guard
+top-open-start | start | You are on top and they sit up into you | | From seated guard they come forward for your legs or hips with the head leading. |
+top-half-start | start | You are on top in half guard | | They rise on an underhook with the head against your chest or ribs. | see: half-guard-top
+wrap-on-top | technique | Football the head from on top | top-open-start | Push the head down past your hip and wrap it as they reach, keeping your hips back out of their hands. |
+fall-or-roll | technique | Fall to guard or forward roll with the head | wrap-on-top | If you cannot keep them down, sit to guard with the lock, or roll over your shoulder so they are carried onto their back under you. |
+knee-slide-guillotine | technique | Knee slide with the head wrapped | wrap-on-top | Keep the lock and cut your knee across their thigh. They have to defend the pass and the neck at once. | see: knee-cut
+half-guard-set-up | technique | Wrap the head on their underhook | top-half-start | As they rise on the underhook, overhook that arm, bring your other arm around the neck and sprawl your weight onto the head. A failed kimura on the same arm lands you here too. | see: whizzer-vs-underhook
+if-hold-your-leg | decision | If they keep holding your leg in half guard | half-guard-set-up | The neck is caught but their legs still trap one of yours. |
+pass-with-guillotine | technique | Free the leg and pass to side control or mount | if-hold-your-leg, knee-slide-guillotine | Use the lock to keep their shoulders flat while you slip the knee out, finishing from the pin you land in. |
+roll-to-high-wrist | technique | Roll over the head to a high-wrist guillotine | if-hold-your-leg | If the leg will not come out, roll forward over their head with the wrist set high under the jaw, landing on your back with them between your legs. |
+
+@stage pins-front | Pins, the back and the front headlock
+pin-start | start | You hold side control or mount | | They turn in or lift the head to escape. | see: side-control
+back-start | start | You are on their back and losing it | | They slide down or turn to face you. |
+front-headlock-start | start | You have a front headlock | | They are on elbows and knees under your chest. | see: front-headlock
+pin-guillotine | technique | Lock the neck as they lift the head | pin-start, pass-with-guillotine | From side control wrap when they turn in for an underhook. From mount, slide an arm under the neck when they bridge and lock low on their chest. | see: mounted-guillotine
+back-guillotine | technique | Catch the neck as they turn in | back-start | A turn to face you from the back brings the head across your chest: wrap it before they settle in your guard. |
+if-no-hands | decision | If they have no hands defending | front-headlock-start | Their hands are on the mat or your legs. |
+if-hands-defend | decision | If they have hands on your choking arm | front-headlock-start | One or both hands are peeling the wrist. |
+shift-and-lock | technique | Shift off the centreline and lock | if-no-hands | Step to the side of your choking arm, set the elbow and bring the wrist through to the far side of the neck. | see: fhl-guillotine
+misdirect | technique | Threaten the arm or the go-behind first | if-hands-defend | Start an anaconda or a D'Arce, or begin to circle behind. When their hands leave the neck to deal with it, come back to the guillotine. | see: guillotine-to-go-behind
+finish-on-top | finish | Guillotine from mount | sumi-gaeshi-to-mount, pin-guillotine, pass-with-guillotine, fall-or-roll | Sit over them with the lock, knees wide for base, and lift the wrist as you lean forward. | see: mounted-guillotine
+guillotine-finish | finish | Guillotine | finish-by-elbow, finish-by-grip, punish-wrong-side, roll-to-high-wrist, back-guillotine, shift-and-lock, misdirect, fall-or-roll | Chin to chest, elbow closed, hips connected and extending. | see: guillotine

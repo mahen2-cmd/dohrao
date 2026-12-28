@@ -1,0 +1,70 @@
+@course Master The Move: The Straight Arm Bar Ude Gatame - The Fastest Arm Lock
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2024
+@volumes 6
+@url https://bjjfanatics.com/products/master-the-move-the-straight-arm-bar-ude-gatame-the-fastest-arm-lock-by-john-danaher
+@basis outline
+@summary Ude gatame is the straight arm lock taken on the spot: an extended arm is caught with the wrist on your shoulder and both hands above the elbow, with no need to swing the hips around as for juji gatame. The course builds the lock from the bottom, adds legs, hooks and triangles to hold the shoulder, and uses the defences it provokes to sweep or to move into juji gatame, kimura and te gatame.
+
+@stage setup | Catching the straight arm
+speed-of-entry | concept | The lock is where the arm already is | | An arm that reaches past your head is one small turn from being locked. Because you do not have to change position, the lock arrives before they know they are in danger, and every defence to it costs them posture or balance. | see: joint-lock-mechanics
+in-guard | start | You are on the bottom with them in front of you | | Seated, butterfly, half or closed guard, with their upper body within reach. |
+if-hands-on-floor | decision | If they post a hand on the floor beside you | in-guard | The arm is straight and loaded with their weight, so it cannot be pulled back quickly. This is the setup that matters most. |
+catch-posted-arm | technique | Turn to the posted arm and put it on your shoulder | if-hands-on-floor | Shift your hips so your shoulder comes under the wrist or forearm, and reach both hands over the back of the elbow. |
+if-you-underhook | decision | If you have an underhook | in-guard | Your arm is under theirs and their arm lies over your shoulder. |
+underhook-setup | technique | Lift the underhook until the arm straightens | if-you-underhook | Raise your elbow and shoulder under their armpit so the arm slides up to your neck, then drop the underhook hand onto the elbow. | see: underhook
+if-you-overhook | decision | If you have an overhook | in-guard | Their arm is under yours, hand behind your back or ribs. |
+overhook-setup | technique | Slide the overhook up to the elbow | if-you-overhook | Turn onto the hip on that side and walk the overhook from the upper arm to just above the elbow, their wrist trapped behind your shoulder. | see: cg-overhook, straight-armlock-guard
+if-crossface-from-half | decision | If they reach across to cross-face you in half guard | in-guard | The cross-face arm travels straight past your face. |
+catch-crossface | technique | Catch the cross-face arm before it lands | if-crossface-from-half | Shrug it over your shoulder with your head on the outside of the arm and clamp above the elbow. The same catch works from half butterfly as the hook tips them forward. | see: hg-crossface-def
+arm-caught | position | Wrist on your shoulder, hands above the elbow | catch-posted-arm, underhook-setup, overhook-setup, catch-crossface, speed-of-entry | Their forearm is pinned between your neck and shoulder and both of your palms sit on the back of the upper arm. | see: straight-armlock-shoulder
+
+@stage lock | Mechanics of the lock
+ear-to-elbow | technique | Close your head on the arm: ear towards elbow | arm-caught | Tilt your head down onto the forearm so the wrist cannot slide off your shoulder. The trap must hold without your hands. |
+arrowhead | technique | Point your elbows together over their elbow | ear-to-elbow | Stack your hands and bring your own elbows in and down, so your forearms form a narrow wedge pressing on one spot just above the joint. |
+side-shift | technique | Shift sharply to the side of the arm | arrowhead | Move your hips out to that side in one sharp motion. The angle turns their elbow so that it faces your hands and takes the bend out of the arm. | see: cg-angle
+lower-body | concept | Your legs must hold the shoulder still | arrowhead | If the shoulder can roll or move forward the elbow escapes. The legs fix the torso so the hands only have to break. | see: wedges
+if-kneeling-close | decision | If their chest is close between your legs | lower-body | You can reach around the torso. |
+legs-around-torso | technique | Lock your legs around the torso | if-kneeling-close | Close your guard high on the back and pull them into the lock. This is the form used from a side-on supine position. | see: closed-guard
+if-posture-up | decision | If they are upright or at a distance | lower-body | Your legs cannot close around the body. |
+knees-on-shoulders | technique | Put a knee on each shoulder, or both on one | if-posture-up | Shins and knees push into the shoulders to stop them driving forward. Both knees on the trapped shoulder give the strongest block, and suit the seated form. |
+if-shoulder-still-moves | decision | If the shoulder still rolls free | lower-body | They turn the shoulder in and out of your knees. |
+feet-as-hooks | technique | Use your feet as hooks: one, two, or on the head | if-shoulder-still-moves | A butterfly hook under a thigh lifts and tilts them into the lock, two hooks hold them above you, and a foot hooked on the far side of the head stops them turning it away. | see: butterfly-guard
+triangle-ude | technique | Throw a triangle around the arm and head | if-shoulder-still-moves | Close a triangle over the trapped shoulder. Even when it is not locked as a strangle it holds the shoulder, and with both arms caught each one can be attacked in turn. | see: triangle, triangle-arm-attacks
+locked | position | Arm straight, shoulder fixed | side-shift, legs-around-torso, knees-on-shoulders, feet-as-hooks, triangle-ude | Nothing is loose: the wrist is trapped, the elbow faces your hands and their body cannot follow the arm. |
+ude-gatame | finish | Ude gatame | locked | Bring your head towards them and your hips away while the hands draw the elbow into your chest. The pressure comes from the whole body bending the arm backwards over your shoulder. | see: straight-armlock-shoulder
+
+@stage react | Scoring from their defence
+real-goal | concept | A good attack forces a bad reaction | arm-caught | Even when the arm survives, the defender has to give up posture, base or head position to save it. Read which one they gave up and take what follows from it. | see: dilemma
+if-rotate-elbow | decision | If they shift the head and turn the elbow down | locked, real-goal | The commonest defence: they turn the thumb down and bring their head to the other side of yours, so the elbow points at the mat and will not bend back. | see: straight-armlock-def
+shoulder-crunch | position | Shoulder crunch: hands locked over the shoulder | if-rotate-elbow | Their turn puts the shoulder under your hands. Lock your palms over it and pull it to your chest, their arm still trapped past your head. | see: butterfly-shoulder-crunch
+crunch-sumi-gaeshi | technique | Shoulder crunch sumi gaeshi | shoulder-crunch | Hook under the thigh and roll them over the crunched shoulder, where there is no arm to post. | see: zg-shoulder-crunch, butterfly-sumi-gaeshi
+crunch-ude-gatame | technique | Go back to the lock from the crunch | shoulder-crunch | As they pull the shoulder back out of the crunch the arm straightens again. Slide your hands back to the elbow, or pinch their head and arm together in a headlock grip and lock from there. | back: locked
+if-pull-arm-out | decision | If they pull the arm straight back out | locked, real-goal | They sit back hard to drag the wrist off your shoulder. |
+follow-up | technique | Follow them up as they pull | if-pull-arm-out | Their pull lifts you. Keep the elbow, come up with them and push them onto their back, or take the other arm as it comes forward. |
+if-drive-forward | decision | If they drive forward and stack into you | locked, real-goal | They push their weight over the arm to bend it and flatten you. |
+roll-to-juji | technique | Roll under into juji gatame | if-drive-forward | Keep the arm, turn underneath them and bring a leg over the head, so their forward pressure carries them into the armbar. | see: armbar
+sweep-finish | finish | Sweep to the top | crunch-sumi-gaeshi, follow-up | You come up on top, often still holding the arm. |
+
+@stage related | Juji gatame, kimura and te gatame
+juji-gatame | finish | Juji gatame | roll-to-juji | The arm they saved from one straight lock is caught in the other, now with your hips under the elbow. A shoulder crunch can be turned into the same armbar. | see: armbar, armbar-belly-down
+if-bend-arm | decision | If they bend the arm to hide the elbow | locked, arm-caught | The elbow folds and the hand drops towards your hip or the mat. |
+to-kimura | technique | Switch to the kimura | if-bend-arm | A bent arm with the wrist low is the kimura position. Slide one hand to the wrist and thread the other through. | see: kimura-closed-guard
+if-straighten-from-kimura | decision | If they straighten the arm to escape the kimura | to-kimura | They punch the hand away to break the figure-four. | see: kimura-def-grip
+back-to-ude | technique | Hand over hand, take the straight arm again | if-straighten-from-kimura | Walk your hands up the arm from the wrist to above the elbow as it straightens and put the wrist back on your shoulder. | back: locked
+kimura-finish | finish | Kimura | to-kimura | They keep the arm bent and the shoulder lock finishes. | see: kimura
+if-wrist-in-your-hands | decision | If the wrist ends in your hands, off the shoulder | arm-caught, if-pull-arm-out | You still hold the hand but the forearm is no longer trapped by your head. |
+te-gatame-legs | technique | Brace with your legs for te gatame | if-wrist-in-your-hands | Hold the wrist with both hands and let your legs supply the lever: feet on the hips, a shin in the armpit, a loose triangle, or a leg across the face from either side. |
+if-they-stand | decision | If they stand up with the arm held | te-gatame-legs | They rise to pull away, which straightens the arm further. |
+standing-te-gatame | technique | Keep the wrist and lock the standing arm | if-they-stand | Feet on the hips or a shin under the armpit, hips lifted, and pull the hand to your chest as they lean back. |
+te-gatame | finish | Te gatame | te-gatame-legs, standing-te-gatame | The hands hold the wrist, the leg blocks above the elbow and the arm is straightened between them. |
+
+@stage top | From top and from the legs
+on-top | start | You are on top and they reach up | | From a pin or inside their guard, an arm pushes straight into your neck or wraps over your shoulder. |
+if-stiff-arm-from-below | decision | If they stiff-arm or underhook from below | on-top | The arm is extended and the wrist rests by your neck. |
+top-ude-gatame | finish | Ude gatame from top | if-stiff-arm-from-below | Trap the wrist with your head, turn your chest towards the arm and clasp above the elbow, using your weight to keep their shoulder on the mat. | see: straight-armlock-shoulder
+in-ashi | start | You are in an ashi garami exchange | | Legs are entangled and hands are fighting over feet and knees. | see: ashi-garami
+if-reach-for-your-feet | decision | If they reach forward to clear your feet or grips | in-ashi | An arm stretches out past your knees and shoulder. |
+ashi-ude-gatame | finish | Ude gatame from ashi garami | if-reach-for-your-feet | Catch the reaching arm on your shoulder. Your legs already hold their hips, so the body cannot follow and the lock is quick. |

@@ -1,0 +1,79 @@
+@course The Pillars of Defense: Back Escapes
+@teacher ryan
+@series defense
+@attire nogi
+@year 2021
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-escaping-the-back-by-gordon-ryan
+@basis outline
+@summary Escaping back control in a fixed order. First win the defensive hand fight so you cannot be strangled, then go down on the overhook side or the underhook side, beat the upper body grip, clear the hooks or the body triangle and turn in, so that you finish in half guard, on top or in a leg entanglement and not under mount.
+
+@stage hands | Defensive hand fighting
+neck-first | concept | Make the neck safe before you try to leave | | An escape that ignores the hands ends in a strangle. You first take away their ability to strangle, and only then work on the grips and legs that hold you in place. | see: back-defensive-posture
+seat-belt-back | start | They hold your back with a seat belt and hooks | | One arm comes over your shoulder (the overhook side, the strangle arm) and one under your armpit (the underhook side), with both feet hooked inside your thighs. |
+double-over-back | start | They hold your back with double overhooks | | Both of their arms come over your shoulders, so either can strangle but neither lifts you from below. |
+double-under-back | start | They hold your back with double underhooks | | Both of their arms are under your armpits, locked around your chest. Your neck is safer, but you are held tightly to them. |
+sticky-hands | technique | Stick both hands to the strangle hand | neck-first, seat-belt-back | Chin down, and both hands on the wrist and hand of the arm that comes over your shoulder. Follow that hand wherever it goes, without letting daylight in between. | see: rnc-def
+if-second-hand | decision | If they bring the second hand to help | sticky-hands | The supporting hand comes to peel your grip or to take over as the strangle hand. |
+intercept-second | technique | Intercept the second hand | if-second-hand | Keep one hand glued to the first wrist and catch the second at the wrist before it connects, pinning it low against your chest. | back: sticky-hands
+if-garrote | decision | If they slide one arm across your neck | sticky-hands | They tighten a one-arm strangle (a garrote) and reach back with either hand to lock it in place. |
+counter-garrote | technique | Drag the elbow down and stop the reaching hand | if-garrote | Hang your weight on the strangle arm near the elbow so the forearm leaves your neck, turn your chin into the elbow and block the hand that reaches back before it finds a grip. | back: sticky-hands
+if-under-chin | decision | If the strangle arm gets under your chin | sticky-hands | The arm is across your throat and they are about to lock it, or have just locked it. |
+thumb-post | technique | Thumb post and push the arm over your head | if-under-chin | Wedge a thumb inside the wrist, or behind the elbow of the strangle arm or the support arm if the hands are already locked, and push up as you slide your head down and out. | see: rnc-def
+if-locked-strangle | decision | If the strangle stays locked | thumb-post | The post did not open the lock and the pressure is building. |
+late-strangle-escape | technique | Peel the top hand and turn your hips | if-locked-strangle | Strip the hand behind your head. If their legs are unlocked, slide your hips down and turn towards the strangle elbow to take the angle away; if the legs are locked you cannot move your hips, so the hands have to do it all. | back: sticky-hands
+if-arm-trap | decision | If they trap one of your arms with a leg | sticky-hands | They push a wrist down and step a leg over it, leaving you one hand to defend with. |
+free-trapped-arm | technique | Kip the arm free or pull it out limp | if-arm-trap | Early, keep the elbow tight and the hand high so the leg cannot come over. Late, kick your hips and legs sharply to lift their leg for a moment, or relax the arm and slide it out elbow first. | see: back-arm-trap-escape
+make-over-under | technique | Turn a double grip into an over-under | double-over-back, double-under-back | Against two overhooks, guard the neck with one hand and pass one arm over your head two-on-one. Against two underhooks, lift one elbow over an arm. Either way you now have a side to go to. | back: sticky-hands
+hands-safe | position | Your neck is safe: pick a side | sticky-hands, thumb-post, free-trapped-arm, make-over-under | They cannot strangle you for the moment. Fall to one side on purpose, because the two sides have different escapes. |
+
+@stage upper | Beating the upper body grip
+overhook-side | position | You are down on the overhook side | hands-safe | You lie on the side of their strangle arm. Your head can slide to the mat on this side, but their arm stays around it. |
+underhook-side | position | You are down on the underhook side | hands-safe | You lie on the side of the arm under your armpit. The hand fight changes: they hold cross wrist grips more easily and the underhook holds your shoulder up. |
+if-cross-wrist | decision | If they hold your wrists across your body | underhook-side | On the underhook side they pin your arms with cross grips to open the neck or to trap an arm. |
+strip-cross-grips | technique | Break the cross grips and return to the hand fight | if-cross-wrist | Circle the wrist out towards the thumb, bring your elbows back to your ribs and put your hands back on the strangle hand. | back: sticky-hands
+two-on-one-pass | technique | Pass an arm over your head two-on-one | overhook-side, underhook-side | Take one of their wrists in both hands and lift it over your head to the other shoulder. This changes which grip they hold, sets up the next escape, or moves you from the underhook side to the overhook side. |
+double-over-conversion | technique | Convert the grip to double overhooks | overhook-side, two-on-one-pass | Move the underhook arm over your shoulder so that both arms are above your shoulders. Nothing holds you up from below now, so your shoulders can slide down. |
+headlock-escape | technique | Slide down and turn in under a headlock | double-over-conversion | Put your shoulders on the mat, slide your head below their armpit and turn towards them. Their arm ends up around your head as a loose headlock while your back is on the floor. | see: back-escape-slide
+if-half-claw | decision | If they recover with a half claw | headlock-escape | As you slide out they reach over your shoulder with one hooked hand to pull themselves behind you again. |
+strip-half-claw | technique | Strip the claw and keep the shoulder down | if-half-claw | Peel the hand off your shoulder two-on-one and keep that shoulder pinned to the mat so they cannot climb back. | back: overhook-side
+elbow-cut | technique | Cut your elbow down through the underhook | underhook-side, two-on-one-pass | On this side there is no headlock to slip under. Drive your elbow down inside their underhooking arm to the mat and follow it with the shoulder, so your back reaches the floor. |
+convert-on-underhook-side | technique | Convert to double overs or double unders | underhook-side | If the elbow cut is blocked, change the grip. Make it two overhooks and slide down, or two underhooks and work their hands low towards your hips where they hold much less. | back: two-on-one-pass
+shoulders-down | position | Your shoulders are on the mat | headlock-escape, elbow-cut | The upper body grip is beaten. Only their legs hold you now, and they will try to follow you to mount. |
+
+@stage lower | Hooks and the body triangle
+if-hooks-only | decision | If two ordinary hooks hold your hips | shoulders-down | Each foot is hooked inside one of your thighs. |
+step-over-hook | technique | Step over the bottom hook | if-hooks-only, free-trapped-arm | Push the bottom hook down with your foot or straighten your leg to shed it, then step that leg over theirs so their leg is caught between yours. |
+if-change-hook | decision | If they change to a long, deep or butterfly hook | shoulders-down | They stretch the bottom leg across your hips, hook it deep behind your knee or lift your thigh with the instep, so the simple step-over misses. |
+answer-hook-change | technique | Beat the new hook before you step over | if-change-hook | Take away what the new hook needs: turn your hips to shorten a long hook, push a deep hook below your knee, and drop your weight on a butterfly hook, then step over as before. | see: back-hooks-def
+if-top-hook-stays | decision | If the top hook keeps you from turning | step-over-hook, answer-hook-change | The bottom leg is beaten, but the top foot still pulls your hip back. |
+hand-assist-top-hook | technique | Push the top hook off with your hand | if-top-hook-stays | Once your neck is safe, use the lower hand to push the foot off your hip and bring your knee over it. |
+if-body-triangle | decision | If they lock a body triangle | hands-safe, shoulders-down | Their legs are figure-foured around your waist. There are four cases: the lock sits on the top side or the bottom side, on the overhook side or the underhook side. |
+triangle-top-side | technique | Trap the locking foot and turn towards it | if-body-triangle | When the lock is on the top side, catch the foot behind your knee, bridge into it and turn your hips so their own lock is put under pressure and opens. | see: body-triangle-escape
+if-trap-fails | decision | If they pull the foot away or change sides | triangle-top-side | They feel the trap coming and pass the lock to the other side. |
+switch-sides | technique | Follow the lock and switch sides with it | if-trap-fails | Do not chase a foot that is gone. Roll to the other hip so the lock is on a side where you can attack it again. | back: if-body-triangle
+triangle-bottom-side | technique | Wedge your elbow at the knee and turn your hips down | if-body-triangle | When the lock is under you, wedge an elbow inside their top knee to make a gap, then turn your hips towards the mat so your weight is on the lock. | see: body-triangle-escape
+legs-beaten | position | One of their legs is caught between yours | step-over-hook, answer-hook-change, hand-assist-top-hook, triangle-top-side, triangle-bottom-side | Their hooks no longer control your hips. You hold one of their legs and you can turn. |
+
+@stage rides | High ball ride and cross body ride
+high-ball-ride | start | They ride high on your back | | They sit high, knees pinched up by your ribs and hips, with their weight forward. Sliding your shoulders down does not work here, because they are already above you. |
+knee-off-hip | technique | Take their knee off your hip and turn to turtle | high-ball-ride | Push the knee off your hip line with your hand or elbow and turn to your knees under them. | see: turn-to-knees
+if-follow-to-turtle | decision | If they follow and put the hooks back in | knee-off-hip | They come down from the high ride to chase you with ordinary hooks. |
+bait-step-over | technique | Use the turn as bait and step over the bottom hook | if-follow-to-turtle | The threat of turtle made them lower their legs. Sit back to the hip and step over the bottom hook as it comes in. | back: legs-beaten
+if-cover-hip | decision | If they cover your hip so you cannot turn | high-ball-ride | They block the hip with a knee or a hand before you can move it. |
+two-ways-off-hip | technique | Go the other way, or go back to the hands | if-cover-hip | Turn to the other hip, where nothing is blocked yet, or peel the hand that covers the hip two-on-one and take the first turn again. | back: knee-off-hip
+turtle-out | finish | Turtle with their weight off your back | knee-off-hip | You are on your knees with no hooks in and their chest is no longer tight to your back. Stand up or roll to guard from here. | see: turtle
+cross-body-ride | start | They ride across you with one leg hooked | | They sit at an angle across your back with one of your legs controlled by theirs, as in wrestling, and may or may not hold your upper body. |
+if-no-upper-control | decision | If they hold no upper body grip | cross-body-ride | Only the leg ride connects them to you. |
+turn-in-on-ride | technique | Free the leg and turn to face them | if-no-upper-control | Straighten and kick the hooked leg back to shed the ride, post on a hand and turn your chest towards them. | back: legs-beaten
+if-arm-or-chest-control | decision | If they also hold an arm or your upper body | cross-body-ride | The ride is backed by a wrist, an arm or a grip around your chest. |
+hands-then-leg | technique | Free the upper body first, then the leg | if-arm-or-chest-control | Break the arm control or win the hand fight as you would on the back, and only then shed the leg ride and turn. | back: sticky-hands
+
+@stage out | Turning in and coming out
+if-chase-mount | decision | If they come over the top for mount | legs-beaten | As you turn in they give up the back and try to step over to mount. |
+keep-leg-trapped | technique | Keep the trapped leg and block the hip | if-chase-mount | Pinch their leg between yours and frame at the hip or knee so they cannot swing over. They are stopped in half guard or with one leg in your hands. |
+half-guard-out | finish | Half guard facing them | keep-leg-trapped | You are on your side with their leg trapped and frames in place. The back is lost for them. | see: half-guard
+ashi-out | finish | Enter ashi garami on the trapped leg | keep-leg-trapped, legs-beaten | Instead of only turning in, wrap the leg you stepped over and bring your feet to their hip for a leg entanglement. | see: ashi-garami
+if-stay-behind | decision | If they stay on their side behind you | legs-beaten | They do not chase mount but try to hold on from behind with what is left. |
+turn-and-come-up | technique | Turn in over their leg | if-stay-behind | Turn your chest towards them, put your weight over the trapped leg and bring your head above theirs. |
+top-out | finish | On top inside their guard | turn-and-come-up | You finish above them, in their half guard or open guard, ready to pass. | see: back-escape-turn-in

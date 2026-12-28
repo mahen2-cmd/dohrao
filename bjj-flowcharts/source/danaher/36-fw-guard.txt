@@ -1,0 +1,74 @@
+@course The Fastest Way: To Develop An Unpassable Guard
+@teacher danaher
+@series fastest-way
+@attire nogi
+@year 2024
+@volumes 8
+@url https://bjjfanatics.com/products/the-fastest-way-to-develop-an-unpassable-guard-by-john-danaher
+@basis outline
+@summary Guard retention organised by how the passer is trying to get through. Start from a compact stance and a handful of body movements, recognise the kind of pass (around the legs from distance, through the hips with a body lock or scoop grips, or over the head and shoulders by way of the knee cut and half guard) and answer each with a few set recoveries that put your knees and feet back between you.
+
+@stage base | Stance and reading the pass
+supine-guard | start | You are on your back and they are standing | | Open guard with a passer in front of you who has not yet got hold of anything important. | see: supine-guard
+movements | concept | Retention is a few movements done on time | supine-guard | Shrimping out and back in, bridging, turning on your shoulders, pummeling the legs, swinging a leg over, rolling over a shoulder, sitting up on an elbow or hand. Every recovery in this chart is one or two of these, so they are drilled alone first. | see: shrimp, guard-rotation
+retention-stance | technique | Set a compact stance | movements | Shoulders off the mat, knees pulled towards the chest, feet up and pointing at them, elbows inside the knees and hands ready to frame. Nothing is extended for them to hold. | see: open-guard
+passing-steps | concept | A pass is a sequence, and you can break any link | retention-stance | To pass they must get grips, get past your feet, then your knees, then control your hips, then your head and shoulders. The dangerous moments are the last ones: an angle on your hips, chest on chest, and control of the head. Act at the earliest step you can. | see: retention-layers
+read-the-pass | position | You see which way they are passing | passing-steps | Three families cover nearly everything: going around the legs from distance, locking up the hips, and pressing over the head and shoulders. Name it and use the matching answer. |
+
+@stage distance | Against toreando and distance passing
+if-throw-legs-by | decision | If they throw your legs aside and step round | read-the-pass | Standing, they push both legs one way and move to your hip. | see: retention-vs-toreando
+high-leg | technique | Swing the far leg high over and across | if-throw-legs-by | Turn on your shoulders and bring the leg furthest from them up and over their arm or head, so a shin lands in front of them again. | see: retention-high-leg
+inside-leg | technique | Thread the near leg back inside | if-throw-legs-by | Shrimp a little and pull the knee of the leg nearest them to your chest, then slide that foot or knee in front of their hip or thigh. | see: retention-leg-pummel
+if-past-your-knees | decision | If they are already past your knees | high-leg, inside-leg | Their chest is coming down beside you and your legs point the wrong way. |
+outside-shoulder-roll | technique | Roll over the outside shoulder | if-past-your-knees | Turn away, go up onto the shoulder furthest from them and bring your legs over the top so you spin back to face them. | see: retention-inversion
+elbow-prop | technique | Prop up on an elbow and stiff-arm | if-past-your-knees | Sit up onto the far elbow, push their shoulder or head away with the other hand and move your hips back until a knee fits in. | see: retention-stiff-arm
+turn-away | technique | Turn away to your knees | if-past-your-knees | When nothing can come back inside, turn your back on purpose with elbows tight to knees and keep moving. | see: turtle-from-guard
+if-grab-head | decision | If they take hold of your head | read-the-pass, elbow-prop | A hand cups your neck or head to stop you turning and to pull you forward. |
+clear-the-head | technique | Post their elbow and scissor a leg inside | if-grab-head | Push the elbow of the gripping arm up and across to take the hand off, and pass a leg inside their arm so your knee is between you again. | see: inside-position
+if-run-to-head | decision | If they run round towards your head | if-throw-legs-by | They pin your legs and circle to north-south. |
+leg-frames | technique | Frame with the legs before they arrive | if-run-to-head | Follow by turning on your back and put a shin or foot on their shoulder, biceps or hip, so they stay at your feet. |
+if-reach-north-south | decision | If they reach north-south anyway | leg-frames | They are above your head with hands on your hips. |
+north-south-recovery | technique | Sit up or frame and spin under | if-reach-north-south | Before their chest lands, sit up into them and turn to your knees or back to guard. If it has landed, frame on the hips, swing your legs to one side and bring them back in between. | see: north-south-escape
+
+@stage hips | Against passing through the hips
+if-body-lock | decision | If they lock their hands round your waist | read-the-pass | Head on your chest, hands joined behind your back, driving you flat. | see: retention-vs-body-lock
+negate-body-lock | technique | Stop the lock or get to a safe position | if-body-lock | Keep your elbows on your ribs and fight the hands before they join. If they join, get both shins or hooks inside, or a knee across the chest, with your shoulders off the mat. From there the lock holds you but cannot pass you. | see: butterfly-guard
+if-clear-a-leg | decision | If they get past one of your legs with the lock | negate-body-lock | You are flat and they are moving to the side with the lock still on. |
+chin-post-shrimp | technique | Post on the chin and shrimp | if-clear-a-leg | Put a hand under the chin or on the forehead and straighten the arm to lift the head off your chest, then move your hips away and bring the knee back in. | see: retention-hip-escape
+hip-slip | technique | Slip your hips out or roll over the shoulder | if-clear-a-leg | Turn your hips to slide them down through the lock so their hands end up high on your ribs, or roll over the outside shoulder to bring the legs back. |
+if-double-scoop | decision | If they scoop under both of your legs | read-the-pass | Both arms are under your knees or thighs and your hips are being lifted. | see: retention-vs-stack
+if-hands-locked | decision | If their hands are locked together | if-double-scoop | The scoop is closed round your thighs. |
+answer-locked-scoop | technique | Sit your weight down and control the wrists | if-hands-locked | Keep your hips heavy so you are not folded, take hold of their wrists to stop the grip moving up your body, and push the head to one side as you shrimp out. | see: wrist-control
+answer-open-scoop | technique | Pommel a leg free | if-double-scoop | While their hands are apart, circle one leg out and over an arm to put the foot on the hip or the shin across the chest. Then do the other. | see: leg-pummel
+
+@stage kneecut | Against the knee cut
+if-knee-cut | decision | If their knee slides across your thigh | read-the-pass | One knee is cutting to the mat, and they are reaching for your head and an underhook. | see: retention-vs-knee-cut
+knee-shield | technique | Put a knee shield across the chest | if-knee-cut | Turn to face them on your side and prop the top shin across the chest or shoulder before the weight comes down. | see: knee-shield
+elbow-prop-knee-cut | technique | Get up on the elbow and frame the head | if-knee-cut | Stay off your back: come up onto the bottom elbow, block the head or shoulder with the other hand so no cross-face lands, and shrimp the bottom leg free. |
+if-shield-is-smashed | decision | If they collapse the shield | knee-shield | Your knee is pushed down or across and they are coming over the top. |
+shield-to-roll | technique | Go from the shield to the outside shoulder roll | if-shield-is-smashed | Let the knee go with the push, turn away and roll over the far shoulder to bring both legs round in front. | see: retention-inversion
+
+@stage half | Against head and shoulder control in half guard
+caught-in-half | start | You are flat in half guard | | You have one of their legs but they are chest to chest, working on your head and shoulders. | see: hg-flat-recovery
+if-head-and-arm | decision | If they hold your head and near arm from the top | caught-in-half, elbow-prop-knee-cut | Your head and arm are wrapped together and your shoulders are pinned. |
+inside-knee-escape | technique | Elbow escape a knee back inside | if-head-and-arm | Make a frame at the hip, shrimp and slide the inside knee through to the front of their hips, as in an elbow escape from mount. | see: hg-reguard
+outside-knee-shield | technique | Bring the outside knee across as a shield | if-head-and-arm | Free the top leg and swing its knee in front of their shoulder so you are on your side again. | see: knee-shield
+if-weight-comes-forward | decision | If their weight comes far forward | caught-in-half | They are high on your chest and light on the trapped leg. |
+knee-lever | technique | Lift with a knee lever or a butterfly hook | if-weight-comes-forward | Raise their trapped leg with your knee, or slip your top foot under their thigh as a half butterfly, and use the lift to get your hips out and a shin in. | see: hg-knee-lever, half-butterfly
+if-near-underhook | decision | If they dig a near side underhook | caught-in-half | Their arm comes under yours from the leg side and lifts the shoulder. |
+answer-near-underhook | technique | Keep the elbow in and turn to face them | if-near-underhook | Pull the elbow back to your ribs before it is lifted over the shoulder line, frame on the head and get onto your side with a knee in. | see: hg-crossface-def
+if-double-underhooks | decision | If they have both underhooks | caught-in-half | Both of your arms are raised and their chest is locked to yours. |
+answer-double-underhooks | technique | Lock the leg and work one elbow down | if-double-underhooks | Hold the trapped leg firmly so they cannot mount, frame on the face, and bring one elbow at a time back inside before you try to move your hips. |
+
+@stage sitout | Against sit-out half guard passes
+if-sit-out | decision | If they switch their hips to face your legs | caught-in-half | They sit on a hip beside you, looking at your knees, and start pushing the top knee down. |
+if-sit-out-crossface | decision | If they hold a cross-face from the sit out | if-sit-out | Your head is turned away and the far shoulder is pinned. |
+answer-crossface | technique | Clear the cross-face and turn in | if-sit-out-crossface | Tuck your chin, push the elbow over your head and bring the far shoulder off the mat so that you face them again. Keep the leg locked while you do it. |
+if-reverse-crossface | decision | If their arm is across the far side of your neck | if-sit-out | A reverse cross-face: the arm nearest your legs has come round under your head from the far side. |
+answer-reverse-crossface | technique | Turn towards them and sit up behind the arm | if-reverse-crossface | The reverse cross-face leaves your near shoulder free. Get an underhook on that side and come up onto your elbow towards their back. | see: hg-underhook
+if-reverse-underhook | decision | If they underhook your far arm from behind | if-sit-out | Sitting with their back to your head, they hook under the far arm. |
+answer-reverse-underhook | technique | Pull the elbow down and get a knee in front | if-reverse-underhook | Bring the hooked elbow back to your ribs, push on their hip to keep the weight off, and slide the top knee across before the foot is pulled free. |
+guard-recovered | finish | Guard recovered, square to them | high-leg, inside-leg, outside-shoulder-roll, clear-the-head, leg-frames, north-south-recovery, chin-post-shrimp, hip-slip, answer-locked-scoop, answer-open-scoop, shield-to-roll, negate-body-lock | Knees and feet are between you again and you go back to your stance. | see: open-guard
+sitting-up | finish | Seated guard behind a stiff arm | elbow-prop, north-south-recovery | You are upright, they are at arm's length, and you can wrestle up or pull them into your guard. | see: seated-guard
+turtle | finish | Turtle, ready to move | turn-away | A safer place than underneath a pin, as long as you keep moving to guard or to your feet. | see: turtle
+half-guard-on-side | finish | Half guard on your side with a knee in | knee-shield, elbow-prop-knee-cut, inside-knee-escape, outside-knee-shield, knee-lever, answer-near-underhook, answer-double-underhooks, answer-crossface, answer-reverse-crossface, answer-reverse-underhook | No longer flat: a shin or underhook is between you and you can attack from half guard. | see: half-guard

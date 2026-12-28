@@ -1,0 +1,79 @@
+@course The Fastest Way: To Increase Your Submission Percentage (No Gi)
+@teacher danaher
+@series fastest-way
+@attire nogi
+@year 2023
+@volumes 8
+@url https://bjjfanatics.com/products/the-fastest-way-to-increase-your-submission-percentage-no-gi-by-john-danaher
+@basis outline
+@summary One idea carried through every position: the quickest way to submit more people is to get to the back and use the rear strangle. The course collects routes to the back from the front headlock, open, half and closed guard, top and bottom pins and the leg entanglements, then how to stay there, win the hand fight and strangle, with a few neighbouring strangles for when the back is lost.
+
+@stage neutral | Going behind from the front headlock
+back-first | concept | Go to the back before anything else | | Behind them you can attack and they cannot, and the rear strangle works on everyone regardless of size. So in every position the first question is whether there is a way behind the elbow and shoulder. | see: positional-hierarchy
+front-headlock | start | You have a front headlock | | They are on their knees or bent over in front of you. You hold the chin with one hand and control an arm with the other, chest on the back of their head. | see: front-headlock
+chin-strap-go-behind | technique | Circle behind with the chin strap | front-headlock, back-first | Keep the chin pulled into your chest, move the controlled arm across and run your feet around to the side and then behind their hips. | see: fhl-go-behind
+if-turn-with-you | decision | If they turn to keep facing you | chin-strap-go-behind | They walk their knees round as fast as you circle. |
+block-and-go | technique | Block a wrist, knee or the head, then go | if-turn-with-you | Stop the part that lets them turn: pin the near wrist, put a hand or your knee against their near or far knee, or post on the head. With that blocked they cannot square up. Faking one way and going the other does the same job. |
+if-reach-for-leg | decision | If they reach for your leg | chin-strap-go-behind | An arm comes off the mat towards your knee or ankle. |
+drag-the-reach | technique | Arm drag the reaching arm and go behind | if-reach-for-leg | Catch the arm above the elbow, pull it across under their chest and step behind the shoulder you have just moved. | see: guillotine-to-go-behind
+if-four-point | decision | If they rise to hands and feet | chin-strap-go-behind, block-and-go | Their knees come off the mat and the hips go high so they can stand or circle. |
+break-four-point | technique | Trip or break them down from four point | if-four-point | Hook the outside of the near foot as you pull them over it, fake to one side and go behind on the other, or snap the hands out so the knees drop again. | see: kosoto-gari
+behind-on-knees | position | Behind them with a leg still to clear | chin-strap-go-behind, block-and-go, drag-the-reach, break-four-point | You are at their hip or behind it with your chest on their back, but an elbow and knee are tight together or a leg is in your way. Clear it before you put hooks in. | see: turtle-top
+
+@stage guard | Back takes from guard
+seated-guard | start | You are seated and they are in front of you | | Open guard, on your seat, with the opponent kneeling or standing within reach of your hands. | see: seated-guard
+arm-drag | technique | Arm drag and come up behind the arm | seated-guard | Take the wrist, then the back of the upper arm with your other hand. Post on the mat and pull yourself to them rather than pulling them to you, rising to your knees or scooting your hips as the arm goes past. | see: seated-arm-drag
+if-pull-arm-back | decision | If they pull the arm back and square up | arm-drag | The drag is half done and they are turning in to face you. |
+drag-with-the-legs | technique | Add a hook or a trip to the drag | if-pull-arm-back | Lift with a butterfly hook as you drag, block their knee with your foot, or load them for sumi gaeshi so they must post. Each makes their weight travel past you so you can finish behind. | see: butterfly-arm-drag
+if-stand-over-you | decision | If they are standing | seated-guard | They are on their feet and reaching down. |
+drag-standing | technique | Drag the arm of a standing opponent | if-stand-over-you | Catch the reaching arm, pull it across as you come up on a hand, and wrap the far hip or a leg as you get behind them. | see: arm-drag-standing
+if-head-comes-down | decision | If their head comes low | seated-guard | They lean in with the hands on the mat or dive for a body lock. |
+snap-and-go-behind | technique | Snap the head down and go behind | if-head-comes-down | Heist your hips up as you pull the head and an arm to the mat, catch the front headlock and circle behind. From the front headlock you can also sit under for sumi gaeshi and come up on the back. | see: butterfly-snap-down; back: front-headlock
+if-back-away | decision | If they back away with a leg forward | seated-guard | They stay out of arm reach and leave a lead leg near you. |
+rdlr-inversion | technique | Invert under from reverse de la Riva | if-back-away | Hook inside the lead leg, spin under between the legs and come out behind their hips. | see: kiss-of-the-dragon
+bottom-half | start | You are underneath in half guard | | You are on your side with one of their legs trapped and want the underhook side. | see: half-guard
+half-to-back | technique | Come up on the underhook side to the back | bottom-half | Lift their trapped leg with a knee lever and post their elbow, or duck your head under the armpit, so you come out behind the shoulder. Hooking the far leg, or coming out the back door from deep half, gets you to the same place. | see: hg-back-take, hg-deep-half-back
+if-whizzer | decision | If they whizzer your underhook | half-to-back | An overhook clamps down on your arm and their hips move away. |
+limp-arm | technique | Limp arm out or walk around the whizzer | if-whizzer | Turn the thumb down and slide the arm out behind them, or keep the underhook, pull the trapped leg through and walk around the hips until you are behind. | see: knee-lever-to-back
+closed-guard | start | You have them in closed guard | | Posture broken, their hands on the mat. | see: closed-guard
+closed-guard-to-back | technique | Post the elbow or slide out from double underhooks | closed-guard | Push an elbow across and climb onto the back behind it, or hug both underhooks and slip your head out under one arm. | see: cg-arm-drag-back
+
+@stage pins | From pins, on top and underneath
+on-top-pin | start | You are holding mount or side control | | They are flat and defending the arms and neck. | see: mount
+chest-wrap-to-back | technique | Turn them from mount with a single chest wrap | on-top-pin | Wrap an arm under theirs and behind the shoulders, lift the head and shoulder off the mat and step up beside them as they turn onto a side. When they roll to all fours, roll over the hip and bring them into your hooks. | see: mount-to-back
+side-to-rear-mount | technique | Go behind from side control | on-top-pin | When they turn away, block the near elbow so it cannot come back and slide your knee in behind them. Or sit beside the head, lift them to a seated position and take your place behind. | see: side-control-to-back
+under-mount | start | You are underneath mount | | Elbows in, working your knees back inside. | see: pin-defensive-posture
+escape-to-back | technique | Escape mount straight to their back | under-mount | Elbow escape to half guard and keep going: with the leg trapped, get the underhook and come out behind. Or kip them forward so they post over your head and slide out between the legs. | see: mount-elbow-escape, mount-kipping-escape
+under-side | start | You are underneath side control | | Frames in, on your side, with room to turn in. | see: pin-defensive-posture
+come-up-inside | technique | Turn in and come up to the hips | under-side | Get to your knees with a tight waist, a single leg or a lock around the chest, and do not stop there: circle behind, or sit out under the arm so you end up on the back. | see: side-underhook-escape, pin-escape-to-single
+if-sprawl-on-you | decision | If they sprawl on your head | come-up-inside | You are on your knees with their chest on your neck. |
+reverse-the-headlock | technique | Come out and take the front headlock yourself | if-sprawl-on-you | Clear the arm over your head, pop out to the side and cover their head as they are still extended. | see: fhl-def-peek-out; back: front-headlock
+
+@stage legs | From leg entanglements
+in-the-legs | start | You hold a leg entanglement | | Ashi garami, cross ashi or 50/50, and the opponent is defending the heel well. | see: ashi-garami
+if-turn-away-in-legs | decision | If they turn away to save the heel | in-the-legs | They rotate belly down and show the back of the hips. |
+climb-the-hips | technique | Let the leg go and climb up the hips | if-turn-away-in-legs | Keep a hand on the hip or waist, release the entanglement and follow up the back before they finish turning. | see: heel-hook-to-back
+if-turn-in-and-sit-up | decision | If they turn towards you and sit up | in-the-legs | They come up over your legs to fight the hands. |
+side-bolo | technique | Roll under them to the back | if-turn-in-and-sit-up | Hold the far hip, roll under on your shoulder and bring them over you so you arrive behind with a hook in. From 50/50, get to the back side first and climb from there. | see: fifty-fifty-to-backside, baby-bolo
+
+@stage maintain | Staying on the back
+grip-the-upper-body | technique | Take a grip around the upper body or waist | behind-on-knees, arm-drag, drag-with-the-legs, drag-standing, rdlr-inversion, half-to-back, limp-arm, closed-guard-to-back, come-up-inside, climb-the-hips | Seat belt, reverse seat belt, a body lock or a tight waist. A hand cupped on the far lat or prying the near thigh keeps you attached while you change between them. | see: seatbelt
+hooks-in | technique | Get them to a hip and put the hooks in | grip-the-upper-body | Sag back with the seat belt, pull a leg in with two hands, or break them down to a side, and put in the far hook first if you can. Sometimes the near hook goes first and the seat belt second. | see: turtle-to-back-seatbelt, turtle-breakdown
+back-control | position | Back control | hooks-in, chest-wrap-to-back, side-to-rear-mount, escape-to-back, side-bolo | Chest to back, arms around the shoulders and legs around the hips or locked in a body triangle. | see: back-control, body-triangle
+diagonal-control | concept | Control them on a diagonal | back-control | Hold one shoulder and the opposite hip. If you keep that diagonal, they can slide in neither direction. Keep your knees and elbows close together around them, so there is no gap to turn in. |
+if-slide-off | decision | If they slide down or turn to the mat | diagonal-control | The shoulders slip below your chest or they bring their back to the floor on one side. |
+follow-and-rehook | technique | Follow with your hips and replace the hook | if-slide-off | Move your hips behind theirs again, change which arm is over the shoulder if you need to, and put the bottom hook or the body triangle back. | see: back-follow; back: back-control
+if-escape-completely | decision | If they get their shoulders to the mat | if-slide-off | The back is gone and they are turning to face you. |
+kata-gatame-family | technique | Catch the head and arm as they turn | if-escape-completely | The arm that was your seat belt stays around head and shoulder. Finish as kata gatame from the top, from underneath or from behind with their bottom elbow trapped, or move over the head for the north-south strangle. | see: back-to-mount
+head-and-arm-strangle | finish | Kata gatame or north-south strangle | kata-gatame-family | The escape from the back is punished with another strangle. | see: arm-triangle, north-south-choke
+
+@stage strangle | Winning the hands and strangling
+if-hands-guard-neck | decision | If both hands guard the neck | diagonal-control | Chin down, both hands fighting your strangling arm. This is the problem to solve: two of their hands against yours. |
+straight-jacket | technique | Trap an arm (the straight jacket) | if-hands-guard-neck | Take one of their wrists with your under arm and push it down, then step your leg over it. Now your two hands face their one. | see: straitjacket, back-arm-trap
+no-trap-methods | technique | Beat the hands without a trap | if-hands-guard-neck | Keep your strangling hand on top of theirs where it cannot be gripped, hide it behind their shoulder until the chin lifts, or drop them to the side so gravity pulls the defending arm away. | see: back-hand-fight
+strangle-first | technique | Put the strangle on first and fix it after | diagonal-control | When the neck is open for a moment, get the arm across before the hooks and control are perfect, and tidy the position afterwards. |
+if-chin-is-down | decision | If the chin is down and you cannot get under | straight-jacket, no-trap-methods, strangle-first | Your forearm is across the jaw, not the neck. |
+mandible-strangle | finish | Strangle across the jaw | if-chin-is-down | Squeeze straight back along the jawline, or turn the head with your forearm, until the pressure reaches the neck or they give up. | see: rnc-over-jaw
+rear-strangle | finish | Rear strangle | straight-jacket, no-trap-methods, strangle-first | Elbow under the chin, hand to your own shoulder or biceps, head tight to theirs. It can be closed with one arm or palm to palm when the second hand is tied up. | see: rnc-back, rnc-one-handed
+if-arm-stays-trapped | decision | If the hand fight will not end | straight-jacket | The arm is trapped but they defend the neck with the free hand. |
+rear-triangle | finish | Rear triangle (ushiro sankaku) | if-arm-stays-trapped | Bring the leg that trapped the arm over the shoulder and lock a triangle from behind. | see: straitjacket-to-rear-triangle

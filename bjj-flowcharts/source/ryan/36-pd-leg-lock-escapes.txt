@@ -1,0 +1,96 @@
+@course The Pillars Of Defense: Leg Lock Escapes and Counter Locks
+@teacher ryan
+@series defense
+@attire nogi
+@year 2023
+@volumes 10
+@url https://bjjfanatics.com/products/the-pillars-of-defense-leg-lock-escapes-and-counter-locks-by-gordon-ryan
+@basis outline
+@summary Leg lock defence worked out entanglement by entanglement: straight (irimi) ashi, outside ashi, cross and inside ashi, 50/50 and mutual ashi. In each, you first make the foot safe, then use the second leg, a sit-up, a half roll or full rolls to free the knee, and finish by re-pummeling to inside position, building up on top, or locking their leg in return.
+
+@stage first | Inside position and the order of defence
+inside-first | concept | Win inside position before they enter | | Nearly every entanglement starts with their feet and knees getting between your legs. If your feet stay inside theirs there is nothing to defend, so the pummel is the first layer of leg lock defence. | see: inside-position, leg-pummel
+foot-then-knee | concept | Make the foot safe, then free the knee, then leave | | Deal with the danger in order: hide the heel or toes so no lock is on, get the knee back past their hips, and only then extract the leg or come up. Pulling the leg out with the heel exposed is how knees get hurt. | see: leg-lock-defense-principles
+legs-threatened | start | Their feet come inside and they reach for a leg | | In an open guard exchange or as you stand over them, one of their feet gets between your legs and their hands go to your ankle or knee. |
+pummel-neutral | technique | Pummel your feet back to the inside | inside-first, legs-threatened | Circle each foot back inside theirs, one at a time, and bring your knees together behind them. Drill it until it happens without thought. | see: leg-entry-def, leg-pummel
+neutral | finish | Back to neutral with inside position | pummel-neutral | Their legs are outside yours again and it is you who can attack. |
+
+@stage irimi | Irimi ashi garami
+irimi | start | They lock irimi ashi (straight ashi) on your leg | | Your leg is between theirs with a foot on your hip, and you are seated or on your back facing them. | see: ashi-garami
+ir-protect-foot | technique | Hide the heel and point the knee out | foot-then-knee, irimi | Turn the knee away from the centre and tuck the heel against their body or under your own leg, with your hands ready to break grips. Nothing else starts until the foot is safe. | see: heel-slip
+if-ir-holding | decision | If they hold the position without a grip on the foot | ir-protect-foot | They keep the legs tight and wait for you to move. |
+ir-build-knee | technique | Build to a knee and high step out | if-ir-holding | Sit up, post and bring the knee of the trapped leg over your foot. From the knee, lift it high and forward so the knee clears their hips, then pull the foot through. | see: ashi-escape; back: pummel-neutral
+ir-stand | technique | Build to standing and step out | if-ir-holding | Get both feet under you, push their top knee down and either step the trapped leg forward across their body or back-step around it. Their feet end up outside yours. | see: back-step; back: pummel-neutral
+if-achilles | decision | If they take an Achilles grip | ir-protect-foot | Your foot is under their armpit with the wrist blade across the tendon. | see: straight-ankle-lock
+boot-and-press | technique | Boot the foot and bring your weight forward | if-achilles | Flex the foot hard as though pushing into a boot, drive the heel deep past their armpit and come up over them so they carry your weight. | see: ankle-lock-def-boot
+keep-belly-up | technique | Keep them on their back | boot-and-press | The lock is at its worst when they turn face down. Sit towards them, control the far shoulder or knee and block the turn, so they have to finish flat where you can keep coming forward. |
+step-over-legs | technique | Separate their feet and step over | keep-belly-up | Peel the foot off your hip, push the knees apart and step your free leg over to straddle them. Their legs no longer close around yours. | see: ankle-lock-def-hand-fight
+if-belly-down | decision | If they turn belly down anyway | boot-and-press | They beat your block and roll to their stomach with the ankle. | see: ankle-lock-belly-down
+roll-through | technique | Roll through in the direction they turn | if-belly-down | Follow their turn with a forward roll over your shoulder, keeping the foot booted. You come out facing them belly up again. | back: keep-belly-up
+if-reap | decision | If they reap across your hip | ir-protect-foot | Their outside leg crosses your thigh to turn your knee inward. | see: reaping-awareness
+undo-reap | technique | Push the reaping leg down and turn your knee out | if-reap | Take the reaping foot or knee with both hands, shove it below your knee and rotate your leg outward again. If you are late, roll with it first and strip it as you land. | back: ir-protect-foot
+if-butterfly-ashi | decision | If they hook under your far leg (butterfly ashi) | ir-protect-foot | A butterfly hook under your free thigh lets them lift you and threatens a belly-down turn. | see: butterfly-ashi
+pass-free-leg | technique | Pass your free leg over the hook | if-butterfly-ashi | The hook is the whole problem. Hold the elbow of the arm on your foot so the grip cannot tighten, boot, and kick the free leg back and over their shin so it lands outside. Keep your chest over them so they cannot turn face down. |
+if-toe-hold | decision | If they grip a toe hold | ir-protect-foot | A figure four closes on your toes and they start to turn the foot. | see: toe-hold
+slip-toe-grip | technique | Slip the first grip and bring the second foot in | if-toe-hold | Straighten the ankle and pull the toes out of the first hand before the figure four closes, and put your other foot on their hands or behind your own heel. | see: toe-hold-def
+if-heel-caught | decision | If they catch the heel | ir-protect-foot | The heel is in the crook of their elbow. | see: outside-heel-hook
+slip-heel | technique | Slip the heel and kick in with the second leg | if-heel-caught | Point the toes, turn the knee out and pull the heel down along their forearm, while the free foot pushes on their hands or hip. | see: heel-slip
+sit-over-leg | technique | Sit up over their top leg | slip-toe-grip, slip-heel | Come up and put your weight over the leg they have across you. Your knee line moves past their hips and their grip has less and less leg to turn. |
+half-roll | technique | Half roll to separate their legs | slip-toe-grip, slip-heel | Turn a quarter or half turn with the lock so their knees come apart, then use the gap to draw your knee back. |
+full-rolls | technique | Roll all the way, as many times as it takes | half-roll | If the grip is deep, roll fully in the direction of the twist and keep rolling, working the heel or toes loose a little on each turn. | see: heel-hook-roll; back: sit-over-leg
+if-on-knee-or-feet | decision | If the lock comes while you are kneeling or standing | irimi | You are already up when they reach the foot. |
+defend-upright | technique | Turn the knee over the foot and strip the grip | if-on-knee-or-feet | Bring the knee down and forward over the toes so the heel points away from them, break the grip with both hands and step out of the legs. |
+irimi-out | finish | Leg out and on top of their guard | step-over-legs, pass-free-leg, sit-over-leg, defend-upright | The knee is clear and you are above them, ready to pass. | see: leg-lock-to-pass
+
+@stage outside | Outside ashi and top ushiro
+outside | start | They hold outside ashi on your leg | | Both of their legs are outside yours with the feet crossed or on your hip, so your knee turns inward and the heel shows. | see: outside-ashi
+split-ankles | technique | Separate their crossed ankles | foot-then-knee, outside | Their crossed feet are the lock on the position. Push the top foot off with your hand or your free leg so the knees open, and keep that free foot on their hands so they cannot scoop the heel while you work. | see: outside-ashi-escape
+out-sit-over | technique | Sit over the leg and build to a knee or your feet | split-ankles | With the ankles apart, come up over their legs to a knee and then standing, and either pull the leg straight out or pummel it back inside. | back: pummel-neutral
+feed-mutual | technique | Feed your free leg in for mutual ashi | split-ankles | If you cannot come up, thread your free leg between theirs so that you hold their leg as they hold yours. |
+if-out-achilles | decision | If they attack the Achilles from outside ashi | outside | They wrap the ankle and often reap or post to follow you. |
+out-boot | technique | Boot, press forward and turn all the way through | if-out-achilles | The same boot and forward pressure applies. If they start to turn, rotate fully with them so they end belly up, strip a reaping leg on the way, and get up before they can post and follow. | back: keep-belly-up
+if-out-heel | decision | If they dig for the heel from outside ashi | outside | They scoop for an outside heel hook. | see: outside-heel-hook
+out-heel-slip | technique | Slip the heel with the second leg helping | if-out-heel | Point the toes and drag the heel down their forearm while your top foot pushes on their hands. |
+knee-down-escape | technique | Half roll to put your knee on the mat | out-heel-slip | Turn away until the knee of the trapped leg faces the floor. The heel is now hidden under you and you can drive the knee forward out of their legs. |
+if-heel-kneebar | decision | If they hold the heel and extend into a kneebar | out-heel-slip | They keep the heel grip and arch their hips into the back of your knee. |
+bend-against-kneebar | technique | Bend the leg and turn the knee off their hips | if-heel-kneebar | Pull the heel to your own backside, grab your shin or lock your feet, and rotate the kneecap away from the line of their hips so there is nothing to extend. | see: kneebar-def
+top-ushiro | position | You are knee-down on top with them behind your leg | knee-down-escape | You have turned away and are above them, but they still hold the leg from behind (top ushiro). The heel is safer; the kneebar is now the threat. |
+knee-slip | technique | Slip the knee forward out of their hips | top-ushiro | Drive your hips down and forward and walk the knee past their thighs before they can close their legs high. |
+if-ushiro-kneebar | decision | If they extend a kneebar from behind | top-ushiro | They hug the leg to their chest from either side of it and push their hips in. | see: kneebar
+sit-on-heel | technique | Sit your weight back onto the foot | if-ushiro-kneebar | Keep the leg bent by sitting your hips to your heel, lock your free leg over the trapped ankle and turn to face them. Which side they hold from changes the direction you turn, not the rule. | see: kneebar-def
+if-toe-kneebar | decision | If they switch between the toe hold and the kneebar | top-ushiro | Hiding the foot straightens the leg, and bending the leg shows the foot. |
+hide-foot-stay-bent | technique | Hide the toes without straightening the leg | if-toe-kneebar | Tuck the foot under your own hip or behind your other knee while the leg stays bent, and keep slipping the knee forward so neither lock gets a second try. | see: toe-hold-def; back: knee-slip
+outside-out | finish | Knee free, facing them from on top | bend-against-kneebar, knee-slip, sit-on-heel | The leg is out from behind you and you turn to pass. |
+
+@stage cross | Cross ashi and inside ashi
+cross | start | They lock cross ashi on your leg | | Your leg is pulled across their body with their legs triangled around it. This is their strongest hold and your heel is on the inside. | see: cross-ashi
+cross-protect | technique | Hide the heel and tie up their hands | foot-then-knee, cross | Turn the knee out, press the heel to their ribs or hide it behind your free leg, and grip their wrists. | see: cross-ashi-escape
+slip-when-loose | technique | Slip a leg whenever the triangle opens | cross-protect | Each time they adjust, one leg comes loose. Take the chance on either leg: the trapped one if the knee can slide back, or the free one if they reach for it. |
+if-leg-lace | decision | If they lace or attack your second leg | cross-protect | They thread your free foot across their hip, or wrap its ankle for an Achilles lock, to hold both legs. | see: double-trouble
+free-second-first | technique | Free the second leg, then the first | if-leg-lace | Boot and kick the second leg out, plant that foot on their hip or the mat, and use it to push the triangle down past the knee of the first. | back: pummel-neutral
+if-cross-heel | decision | If they catch the inside heel | cross-protect | The heel is in the elbow and the inside heel hook is a moment away. | see: inside-heel-hook
+cross-heel-slip | technique | Slip the heel and separate their legs | if-cross-heel | Clasp your hands on theirs to stop the turn, point the toes, draw the heel down the forearm and push the top leg of the triangle off your thigh. | see: heel-slip
+cross-roll | technique | Roll with the lock, then turn knee-down | if-cross-heel | If the grip stays, roll in the direction of the twist, once or several times, and finish with the knee of the trapped leg on the mat so you can drive it out forwards. | see: heel-hook-roll
+to-5050 | technique | Bring the leg across to 50/50 | cross-heel-slip, cross-roll | When you cannot get the knee out, clear it to the other side of their hips. 50/50 is symmetrical, so you have traded their best position for an even one. |
+inside-ashi | start | They hold inside ashi without the triangle | | Your leg lies across their body as in cross ashi, but their legs are looser around it and the second leg is free. |
+ia-hide-separate | technique | Hide the heel, split their legs and extract | foot-then-knee, inside-ashi | With the heel turned away, push their top knee down, pull your knee through the gap and re-pummel. If they follow with the legs, pass the leg over to outside ashi, which is easier to leave. | back: pummel-neutral, split-ankles
+ia-roll | technique | Go knee-down or roll to change the leg position | inside-ashi | Turn until the knee faces the mat, or roll fully so their legs end on the other side of yours, and repeat the roll if they keep the heel. | see: heel-hook-roll
+cross-out | finish | Leg extracted from the inside entanglement | slip-when-loose, cross-roll, ia-roll | The knee is behind their hips and you are up on a knee or your feet. |
+
+@stage even | 50/50 and mutual ashi
+first-mover | concept | In an even entanglement, attacking first can lose | | When both have a leg, the hands you send to their foot are hands that leave your own heel. Make yours safe and take away their grips before you reach. |
+fifty | position | 50/50 | to-5050 | Each of you has a leg across the other's hip. It also arises directly from guard exchanges. | see: fifty-fifty
+fifty-hide | technique | Hide the heel and set your leg position | first-mover, fifty | Turn the knee out, keep the foot behind their hip or under their armpit line and fight their hands. | see: fifty-fifty-heel-def
+chest-extraction | technique | Bring the knee to the centre of your chest | fifty-hide | Pull the knee of the trapped leg up to your sternum so the shin slides out between your bodies. Separate their crossed ankles first if they have locked them. | see: fifty-fifty-escape
+pass-over | technique | Pass their leg over to outside ashi | fifty-hide | Lift their leg from one hip to the other so that you hold outside ashi on them while your own leg comes free. | see: counter-leg-lock
+toe-hold-counter | technique | Take a toe hold on the foot at your hip | fifty-hide | Their foot is in front of you. A toe hold makes them straighten or turn the leg, which either opens the way to pull yours out or uncrosses their ankles. | see: toe-hold
+counter-lock | finish | Counter lock on their leg | pass-over, toe-hold-counter | They defend your escape instead of the foot and you finish the toe hold or a heel hook. | see: counter-leg-lock
+fifty-stand | technique | Build to a knee, then stand and extract | fifty-hide | Come up when they unlock their feet to follow, get to standing and push their knee down as you draw your leg back. | see: fifty-fifty-escape
+if-fifty-heel | decision | If they catch your heel in 50/50 | fifty | The inside heel hook is on, often with their leg extending to stretch yours. | see: heel-hook-5050
+fifty-heel-slip | technique | Slip the heel as they extend, or roll with it | if-fifty-heel | Their leg extension gives a moment of slack: point the toes and pull the heel out, with your second leg on their hands. If it is too late, roll in the direction of the twist. | see: heel-slip, heel-hook-roll; back: fifty-hide
+if-backside | decision | If they get behind your knee or cross your waist | fifty | They turn to backside 50/50, or use crossed or waist-high leg variations that stop you facing them. | see: backside-5050
+turn-to-face | technique | Turn back to face them and clear the top leg | if-backside | Everything starts with getting your knee pointing at them again. Follow their rotation, strip the leg that crosses your waist or thigh and return to plain 50/50. | see: backside-5050-escape; back: fifty-hide
+mutual | position | Mutual ashi | feed-mutual | Each of you holds a straight ashi on the other, whether you fed your leg in or they attacked into yours. |
+inside-knee-out | technique | Win the inside knee and extract | first-mover, mutual | Bring your knee inside theirs so their foot comes off your hip, then pull your leg out while keeping theirs. |
+mutual-threat | technique | Threaten their foot to force them to let go | mutual | With your own foot safe, attack a toe hold or heel hook. Their defence opens their legs and you extract. | see: counter-leg-lock
+even-out | finish | Leg free, standing or on top | chest-extraction, fifty-stand, inside-knee-out, mutual-threat | You have left the entanglement with your leg and often with theirs still in your hands. |

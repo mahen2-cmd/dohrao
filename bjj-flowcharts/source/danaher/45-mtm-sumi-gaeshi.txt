@@ -1,0 +1,78 @@
+@course Master The Move: The Butterfly Guard Sweep Sumi Gaeshi
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2025
+@volumes 6
+@url https://bjjfanatics.com/products/master-the-move-the-butterfly-guard-sweep-sumi-gaeshi-by-john-danaher
+@basis outline
+@summary The butterfly hook sweep treated as one throw with many grips: read where the opponent's base is missing, tie the upper body so a post is removed on that side, bring their weight over your hips and lift. Each way they resist (posture, a posted hand, leg or elbow, stacking, standing) changes the grip or the direction, not the throw.
+
+@stage mechanics | Base and fixtures
+clock | concept | Throw to the hour where no support stands | | Picture their knees, feet and hands as points on a clock face around them. They are strong along the lines between those points and fall easily towards the empty corners. The sweep is aimed at a corner, never at a post. | see: kuzushi
+weight-over-hips | concept | Bring their weight over your hips before you lift | | A hook cannot lift a person whose weight is still behind their own knees. First they must be drawn forward until they are above you; then a small kick of the leg turns them. | see: butterfly-sweep
+seated-facing | start | You sit in butterfly guard, they kneel | | You are sitting up with your feet between their knees and they are on their knees in front of you. | see: butterfly-guard
+holding-ashi | start | You hold ashi garami and they base above you | | You have one leg entangled and they are up on a knee or a foot, leaning over you to defend. | see: ashi-garami
+both-standing | start | You are both standing | | You are tied up on the feet without the gi. | see: standing-position
+fixtures | technique | Set the hook, the elbow and your head | clock, weight-over-hips, seated-facing | Three things are in place every time: a foot hooked under the thigh on the lifting side, control of the elbow on the side they will fall to so it cannot post, and your head tight beside theirs so you move as one. | see: butterfly-sumi-gaeshi
+
+@stage grips | Picking the grip
+if-upright | decision | If they kneel upright and reach for you | fixtures | Their head is up and the hands come forward to grip. |
+collar-elbow | technique | Collar tie and elbow | if-upright | One hand behind the neck pulls the head down and in, the other cups the opposite elbow from outside and draws it across. | see: collar-tie
+rear-delt-elbow | technique | Rear deltoid and elbow | if-upright | When the neck is short or pulled away, reach over the shoulder and hook the back of it instead. It pulls the whole shoulder forward and is harder to duck out of. |
+if-elbow-free | decision | If they pull the controlled elbow free | collar-elbow, rear-delt-elbow | The elbow slides back out of your hand and they can post on that side again. |
+fix-elbow-grip | technique | Cup above the elbow and pin it to your ribs | if-elbow-free | Grip higher, behind the joint, with your own elbow tight to your side, so their arm is clamped between your forearm and body instead of held by fingers. | back: fixtures
+if-underhook-you | decision | If they take an underhook on you | fixtures | An arm comes under yours to lift you or to drive you flat. |
+overhook-grip | technique | Overhook the arm and lock it down | if-underhook-you | Wrap over the underhooking arm and clamp it. That arm is now tied to your side and cannot reach the mat. | see: overhook
+if-armpit-open | decision | If they leave an armpit open | fixtures | An elbow floats away from the ribs. |
+underhook-elbow | technique | Underhook one side, hold the other elbow | if-armpit-open | Drive an underhook high into the armpit to lift that shoulder and control the far elbow, then throw towards the elbow you hold. | see: underhook
+if-stiff-arm | decision | If they post a straight arm on you | fixtures | A hand pushes your shoulder, chest or head to keep distance. |
+arm-drag-grip | technique | Drag the arm across, or throw it over your head | if-stiff-arm | Pull the arm past your body and take the back of the shoulder, or lift the wrist over your head and duck under it. Either way you end up beside the shoulder with that arm out of use. | see: butterfly-arm-drag
+arm-trap-grip | technique | Hug the arm to your chest | if-stiff-arm | Wrap the whole arm against your body with both of yours. Throw them straight back over it, or sideways across it. |
+if-head-low | decision | If they drop the head | fixtures | The head comes down below your shoulder line to block your hook or to drive in. |
+headlock-grip | technique | Take the front headlock or a head chancery | if-head-low | Wrap the head, with or without an arm, and lock your hands. The head leads and the body has to follow it over. | see: butterfly-snap-down, front-headlock
+if-side-on | decision | If they turn a shoulder towards you | fixtures | They angle the body so you face their side instead of their chest. |
+over-back-grip | technique | Reach over the back for a reverse grip | if-side-on | Throw your arm over the near shoulder and across the back to the far side of the body, and sit in close to the hip. This sets a throw to the side. |
+scoop-grip | technique | Add a scoop under the leg or arm | if-side-on, if-armpit-open | Cup one hand underneath, palm up, so the arm lifts together with your hook. The hand helps the leg raise the same side. |
+tied-up | position | Upper body tied to you, one side without a post | collar-elbow, rear-delt-elbow, overhook-grip, underhook-elbow, arm-drag-grip, arm-trap-grip, headlock-grip, over-back-grip, scoop-grip | Whatever the grip, their chest is connected to yours and the arm on the falling side cannot reach the mat. |
+
+@stage throw | The throw and its outcome
+load | technique | Pull them forward on to your hips | tied-up | Scoot your hips under, lean back a little and draw them until their knees are light. |
+front-throw | technique | Fall back to the corner and kick the hook through | load | Drop on to the shoulder of the falling side and extend the hooking leg, turning them over that corner. | see: sumi-gaeshi
+yoko-throw | technique | Fall to your side for yoko sumi gaeshi | load, holding-ashi | Lie down sideways, at right angles to them, and lift across. Used with the over-the-back and arm trap grips, and from ashi garami when they lean over you. |
+if-land-flat | decision | If they land flat on their back | front-throw, yoko-throw | They go right over and stay facing up. |
+finish-mount | finish | Follow over to mount | if-land-flat | Keep the grip, roll with them and sit up on top before they can turn. | see: mount
+if-turn-on-landing | decision | If they turn away as they land | front-throw, yoko-throw | They twist to their knees to avoid being pinned. |
+finish-back | finish | Take the back | if-turn-on-landing | Stay chest to back through the turn and put the hooks in. | see: butterfly-sweep-to-back
+
+@stage resistance | Breaking through resistance
+if-posture-up | decision | If they straighten up and lean back | tied-up | They lift the head and sit the hips back so their weight never comes over you. |
+follow-posture | technique | Sit up into them and pull down again | if-posture-up | Go forward with them instead of hanging. Close the distance with your hips, re-take the head and pull at the moment they push back in. | back: load
+if-post-hand | decision | If they post a hand on the mat | load | The free hand goes to the floor on the side you were throwing to. |
+switch-corner | technique | Throw to the other corner | if-post-hand | A posted hand loads weight on to that side and empties the opposite one. Change the hook or the direction and take them where the hand is not. | back: load
+if-post-leg | decision | If they post a leg out wide | load | A knee or foot steps out to the side as a brace. |
+hook-posted-leg | technique | Lift the posted leg with your hook | if-post-leg | Move your hook or your free foot under that leg and raise it. They are left on one support. |
+if-elbows-in | decision | If they keep both elbows glued to the ribs | fixtures | There is no elbow to cup and no armpit to enter. |
+double-underhooks | technique | Go around the body with double underhooks | if-elbows-in | Scoot in, put both arms around the trunk under theirs and lock your hands. With no arm to isolate you lift the whole body. | see: body-lock; back: load
+if-post-elbow | decision | If they drop to an elbow | load | They base low on a forearm, which is far stronger forwards than a hand. |
+throw-across-elbow | technique | Go sideways across the elbow | if-post-elbow | Do not lift into it. Angle off and throw to the side, where a forearm on the mat gives no support. | back: yoko-throw
+if-head-inside | decision | If they bury the head in your chest | tied-up | Their forehead presses under your chin or on your sternum and your head is forced back. |
+win-head | technique | Slide your head outside or wrap theirs | if-head-inside | Move your head to the side of theirs so you can sit up again, or accept the head and lock it in a front headlock grip. | see: head-position; back: tied-up
+if-stack | decision | If they drive their weight on to you | tied-up | They push forward to flatten you on your back. |
+use-the-drive | technique | Roll back under the drive | if-stack | Their push does the loading for you. Keep the hooks in, roll straight back and lift them overhead. | back: front-throw
+if-stand | decision | If they stand up | tied-up | They get to their feet to take the thighs away from your hooks. |
+double-kouchi | technique | Hook both heels and drive forward | if-stand | Put your feet behind their ankles, pull the heels in and push your weight into the knees so they sit down (double kouchi). If they lean forward to resist, they have loaded themselves for the sumi gaeshi. | see: kouchi-gari; back: load
+kouchi-top | finish | Come up on top from the double kouchi | double-kouchi | They fall backwards and you follow up over the legs. |
+if-headquarters | decision | If they step into headquarters | tied-up | One of their legs comes up between yours and they pin your lower leg with a shin. | see: headquarters
+hook-the-raised-thigh | technique | Free the pinned leg and hook the raised thigh | if-headquarters | Pull your trapped foot back in front of the shin, put the hook under the leg that is up and throw to the side of the knee that is down. | back: yoko-throw
+
+@stage beyond | Submissions and the standing version
+if-arm-straight | decision | If they post a straight arm as they go over | front-throw, switch-corner | The arm reaches for the mat mid-throw and is left extended. |
+throw-armbar | finish | Arm lock out of the throw | if-arm-straight | Keep that arm, swing a leg over the head as you come up and lock the elbow. | see: armbar
+legs-entry | technique | Slide under the lifted leg into an entanglement | hook-posted-leg, hook-the-raised-thigh | With one leg raised and their weight on the other, bring your hips beneath the raised leg and close your legs around it. | see: butterfly-to-slx, butterfly-to-saddle
+leg-lock | finish | Leg lock | legs-entry | Bring them to a hip, control the knee and attack the heel or ankle. | see: heel-hook-grips
+standing-grip | technique | Tie up over the back or with an overhook | both-standing | On the feet, take an overhook, an over-the-back grip or a front headlock so that their upper body is bent towards you. |
+if-your-head-outside | decision | If they bend forward with your head outside | standing-grip | You are beside their shoulder with an arm over the back. |
+standing-yoko | finish | Standing yoko sumi gaeshi | if-your-head-outside | Step in beside them, sit to the side and hook inside the thigh, throwing them across you. | see: sumi-gaeshi
+if-your-head-inside | decision | If they bend forward with your head inside | standing-grip | Your head is under their chest on the centre line, as in a front headlock. |
+standing-inside | finish | Sumi gaeshi with the head inside | if-your-head-inside | Sit straight down between their feet, hook a thigh and take them directly over your head. |

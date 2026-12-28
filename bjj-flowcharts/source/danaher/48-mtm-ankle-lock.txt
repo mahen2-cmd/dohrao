@@ -1,0 +1,72 @@
+@course Master The Move: The Ankle Lock
+@teacher danaher
+@series master-the-move
+@attire nogi
+@year 2026
+@volumes 6
+@url https://bjjfanatics.com/products/master-the-move-the-ankle-lock-by-john-danaher
+@basis outline
+@summary The straight ankle lock rebuilt as a two-step attack: change the old Achilles squeeze into a grip that bends the foot, then pin the opponent's hips so they cannot sit up, stand or spin. A decision tree answers each escape, and the same lock is used on the crossed leg, from a leg lace and as a counter when your own legs are attacked.
+
+@stage entries | Entering ashi garami
+seated-vs-kneeling | start | You are seated and they kneel | | You sit in front of an opponent on both knees. | see: seated-guard
+seated-vs-one-knee | start | They are up on one knee | | One of their feet is on the mat in front of you with the knee raised. |
+seated-vs-standing | start | They are standing over you | | You are seated or supine and they are on both feet. | see: supine-guard
+on-top-two-legs | start | You are on top holding both legs | | You stand or kneel over a supine guard with a hand on each of their legs. |
+enter-first | technique | Enter before they settle their grips | seated-vs-kneeling | Do not wait for them to engage. Lift a knee with a butterfly hook or pull them forward on to you, slide your hips under that leg and close your legs around it. | see: butterfly-to-slx
+enter-raised-leg | technique | Hug the raised leg and slide under it | seated-vs-one-knee | Wrap the shin of the posted leg, scoot your hips beneath the knee and put your outside foot on the hip. |
+enter-standing | technique | Shin to shin, lift and bring them down | seated-vs-standing | Connect your shin to theirs, lift into a single-leg X and tip them to the mat so they land on a hip with the leg still held. | see: shin-to-shin-to-slx, slx-to-ashi
+enter-from-top | technique | Sit back with one leg and keep the other | on-top-two-legs | Step over one leg and sit down with it between your knees while a hand or your feet keep hold of the second leg, so they cannot use it to push or stand. | see: sit-back-ankle-lock, double-trouble
+ashi | position | Ashi garami with the foot under your arm | enter-first, enter-raised-leg, enter-standing, enter-from-top | Their leg is between yours, your knees are closed above their knee and the foot is in your armpit. | see: ashi-garami
+
+@stage grip | Grip, then hips
+two-steps | concept | Hold the hips still before you bend the foot | ashi | The classical lock fails because the opponent can move: sit up, stand, or turn. The grip is only step one. Step two, fixing their hips to the mat, is what lets the grip work. | see: leg-control-first
+ankle-grip | technique | Move from the Achilles to the ankle | two-steps | Slide your wrist down from the tendon to just above the heel, with the top of their foot deep behind your armpit. The aim is to bend the foot at the ankle, not to squeeze the tendon. | see: straight-ankle-lock
+lock-hands-high | technique | Lock your hands high on your chest | ankle-grip | Join the hands with the elbow of the wrapping arm tight to your ribs and both hands pulled up towards your sternum, so there is no space around the ankle. | see: hand-locks
+if-turn-foot | decision | If they turn the foot inward or outward | lock-hands-high | They rotate the foot so that the blade of your wrist is no longer behind the ankle. An inverted foot is the usual problem. |
+match-foot | technique | Turn your wrist and shoulders to match the foot | if-turn-foot | The foot can point straight, in or out. For each, re-angle the forearm and lean your upper body so the pressure still runs through the back of the ankle. | back: lock-hands-high
+if-fight-hand | decision | If they catch your second hand | ankle-grip | They hold your free wrist so the hands cannot join. | see: ankle-lock-def-hand-fight
+one-hand | technique | Finish with one arm | if-fight-hand | Clamp the wrapping arm to your ribs, hold your own chest or thigh with that hand and use your back to arch. The free hand posts or pushes their knee. |
+half-foot | technique | Put half your foot past the outside hip | lock-hands-high, one-hand | Place the outside foot on their far hip so that part of it reaches beyond the hip bone. It blocks the hip from lifting and is hard to push off. The first move of the decision tree. | see: ashi-off-balance
+hips-held | position | Their hips are pinned and the grip is set | half-foot | They are on their back or hip and cannot rise. |
+side-finish | finish | Straight ankle lock on your side | hips-held | Turn on to the hip of the wrapping arm, drive the hips forward and take your shoulders back. | see: straight-ankle-lock
+if-no-half-foot | decision | If they block the foot from the hip | lock-hands-high | They push your foot down or turn the hip away so it cannot be placed. |
+belly-down | finish | Belly-down ankle lock | if-no-half-foot | Turn towards the mat with the leg still clamped, come to your knees and elbows and arch. Their own leg holds their hips down. | see: ankle-lock-belly-down
+if-foot-slides | decision | If the foot slips half way out | lock-hands-high | They pull the heel through until you hold only the front of the foot. |
+short-ankle | finish | Short ankle lock | if-foot-slides | Hold what is left: with only the toes behind your armpit, arch so that the front of the foot is folded downwards. A shorter lever, but it comes on fast. |
+
+@stage tree | The decision tree
+if-come-to-knee | decision | If they rise to a knee to plant the foot | ashi | They sit up and push the trapped foot towards the floor (the boot), coming up on the other knee. | see: ankle-lock-def-boot
+flat-back-butterfly | technique | Lie flat and lift with a butterfly hook | if-come-to-knee | Go to your back, put the inside foot under their thigh as a hook and raise it. The foot cannot reach the mat while the leg is lifted. | see: butterfly-ashi
+butterfly-finish | finish | Flat-back butterfly ankle lock | flat-back-butterfly | Keep lifting with the hook and arch from your back. |
+inside-knee-edge | technique | Wedge the edge of your inside knee in | if-come-to-knee | Turn the inside knee across the front of their thigh so its edge stops the knee from driving forward over you. | back: half-foot
+if-stand-two-feet | decision | If they stand on both feet | ashi | They get all the way up with the ankle still under your arm. |
+back-sweep | finish | Back sweep to the top | if-stand-two-feet | Push with the foot on the hip and pull the ankle. If their weight is back they sit down and you come up with the leg. | see: slx-sweep
+overhead-roll | technique | Roll them overhead | if-stand-two-feet | If they lean forward to resist the back sweep, lift with your legs and take them over your head. They land with the leg still in your grip. | back: lock-hands-high
+dlr-ankle-lock | finish | Ankle lock with a de la Riva hook | if-stand-two-feet | Keep the ankle wrapped, hook your outside leg around their standing leg from outside and turn your hips out. The hook stretches the leg while your back bends the foot. | see: ankle-lock-gi-dlr
+if-spin-inside | decision | If they spin towards the inside | hips-held | They roll over the shoulder nearer your inside leg to unwind the pressure. |
+follow-outside-leg | technique | Follow with your outside leg | if-spin-inside | Step the outside leg over as they turn so that it stays across the hip through the roll. | back: hips-held
+if-spin-outside | decision | If they spin towards the outside | hips-held | They turn the other way, away from your inside leg. |
+follow-inside-leg | technique | Follow with your inside leg | if-spin-outside | Take the inside leg through after them and end belly down or seated behind the leg. | back: hips-held
+
+@stage cross | Cross ankle lock and leg lace
+if-second-foot-near | decision | If the second foot comes within reach | ashi | The free leg pushes on you or crosses over, and its ankle is closer than the one you hold. |
+pass-the-foot | technique | Pass the foot to the opposite armpit | if-second-foot-near | Catch the foot and feed it across your body so it is wrapped by the arm on the far side. |
+cross-grip | position | Cross ankle lock grip | pass-the-foot | You hold the ankle of the leg that lies across you. The usual foot on the outside hip is not available, so their hips are controlled differently. |
+cross-half | technique | Get the half position and win the inside hip | cross-grip | Bring a foot or knee on to the hip nearest you, on the inside, and keep it there. Whoever owns that hip decides whether they can sit up. |
+if-fight-cross-hand | decision | If they strip your second hand again | cross-grip | The hands cannot be joined in the normal way. |
+cross-other-grips | technique | One hand, or a reverse figure four | if-fight-cross-hand | Finish with the wrapping arm alone, or lock a figure four the other way round, with the free hand on their shin and the wrapping hand on your own wrist. |
+cross-finish | finish | Cross ankle lock | cross-half, cross-other-grips | Finish on your side, on your back or belly down. In each, think of taking your shoulders away from your hips rather than pulling with the arms. |
+lace-legs | technique | Lace their legs together with yours | ashi | Thread your legs around both of theirs and cross your feet (a leg lace or a Z-shaped lock of the legs), so neither leg can push or step. | see: double-trouble
+lace-finish | finish | Ankle lock from the leg lace | lace-legs | With both legs bound they cannot follow the pressure. Wrap the ankle and arch. |
+
+@stage counters | Ankle locks as counters
+caught-in-ashi | start | They hold you in ashi garami | | Your leg is entangled and one of their feet is on your hip. | see: leg-lock-defense-principles
+caught-in-lace | start | They have laced your legs | | Their legs are wrapped around yours with their feet crossed near your hip or stomach. |
+in-5050 | start | You are in 50/50 | | Each of you has the other's leg in the same position. | see: fifty-fifty
+caught-short | start | They attack a short ankle lock | | They hold the front of your foot and have come up or leaned in to bend it. |
+free-knee-first | technique | Hide your own heel and knee first | caught-in-ashi, caught-in-lace, in-5050, caught-short | Before you counter, make your own leg safe: turn the knee, point or boot the foot and stop their hands joining. | see: ankle-lock-def-boot
+wrap-their-foot | technique | Wrap the foot they left on you | free-knee-first | The foot on your hip, the crossed feet of a lace or the mirror leg in 50/50 is right beside your arm. Wrap its ankle with the ankle lock grip. | see: counter-leg-lock
+if-they-let-go | decision | If they let go to defend | wrap-their-foot | They release their attack and pull the foot back. |
+escape-out | finish | Leg free and on top | if-they-let-go | Use the moment to take your knee out and come up. | see: ashi-escape
+counter-finish | finish | Counter ankle lock | wrap-their-foot | Their legs are occupied holding yours, so their hips cannot follow. Arch first. | see: ankle-lock-5050

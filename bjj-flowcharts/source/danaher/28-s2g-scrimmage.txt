@@ -1,0 +1,83 @@
+@course Standing2Ground: Positional Dominance & Scrimmage Wrestling
+@teacher danaher
+@series standing2ground
+@attire nogi
+@year 2022
+@volumes 8
+@url https://bjjfanatics.com/products/standing2ground-positional-dominance-scrimmage-wrestling-by-john-danaher
+@basis outline
+@summary Standing wrestling treated as a fight for position: get behind the opponent or get their head down in front of you before you try to take them down, re-attack the moment their own shot fails, finish so the takedown counts under jiu-jitsu scoring, defend leg attacks in two phases, escape a standing back hold, and use submissions as the wild card.
+
+@stage behind | Getting behind
+hierarchy | concept | Positions are ranked on the feet too | | Behind the opponent is best, over a bent opponent with their head down is next, an angle on their side is better than square, and neutral is last. Win a better position first and the takedown from it is easy. |
+neutral-tie | start | You are standing in a neutral tie-up | | Collar ties, wrists, underhooks and overhooks are being traded and neither of you is ahead. | see: hand-fighting
+if-arm-across | decision | If they reach and leave an arm extended | hierarchy, neutral-tie | A hand comes for your head or wrist and the elbow leaves their side. |
+arm-drag | technique | Arm drag and step behind | if-arm-across | Pull the arm across by the wrist and the back of the triceps and step to the hip. Your head can go inside the arm or over it, you can slide in low, or you can block their foot as you drag so they cannot turn with you. | see: arm-drag-to-back-standing
+if-press-underhook | decision | If they press back against your underhook | hierarchy, neutral-tie | You have an underhook and they clamp down and drive into it. |
+throw-by | technique | Throw the arm by | if-press-underhook | Lift the underhook suddenly and throw their arm past your head as you step behind the shoulder. The same motion works from a front headlock when they push up into you. | see: underhook
+if-lean-on-tie | decision | If they hang their weight on your neck | hierarchy, neutral-tie | Their collar tie is heavy and their head is close, so they are leaning forward. |
+slide-by | technique | Slide by | if-lean-on-tie | Shrug the tie off or post under the elbow with the web of your hand, pull them forward by your own tie and slip your head past their arm to the back. From a body lock, do the same as they turn. | see: slide-by
+if-elbow-lifts | decision | If their elbow comes up or they post on you | hierarchy, neutral-tie | A tie, a post or a snap reaction raises the elbow and opens the space under the arm. |
+duck-under | technique | Duck under the arm | if-elbow-lifts | Lift the elbow with a post or a wrist grip, or snap first so they pull up, then lower your level, step through and bring your head up behind the shoulder. Works from a collar tie, an underhook or wrist control. | see: duck-under
+two-on-one | position | Two-on-one on their arm | neutral-tie | Both of your hands hold one arm, one at the wrist and one high under the armpit, with your shoulder on theirs and the arm tight to your chest. | see: two-on-one
+if-pull-arm-out | decision | If they pull the trapped arm back hard | two-on-one | They lean away and drag the elbow toward their hip. |
+two-on-one-drag | technique | Drag or climb the arm to the back | if-pull-arm-out | Go with the pull: drag the arm across and step behind, or walk your hands up the arm to the far shoulder and waist. | see: two-on-one-attacks
+if-square-up-2on1 | decision | If they square up and brace against you | two-on-one | They step in to face you and push to free the shoulder. |
+figure-four-snap | technique | Figure-four the arm and snap, or turn in and lift | if-square-up-2on1 | Thread your arm through to lock a figure four on the wrist and snap them to the mat, then circle behind. If they stay upright, turn in as for uchi mata to lift a leg and step around behind as they hop. |
+rear-body-lock | position | Standing rear body lock | arm-drag, throw-by, slide-by, duck-under, two-on-one-drag, figure-four-snap | Hands locked at the waist from behind, head tight to the back, your hips below theirs. | see: standing-back-control
+
+@stage rear | Takedowns from behind
+if-base-forward | decision | If they bend forward and spread the feet | rear-body-lock | Hips back into you, hands reaching for the mat or for your grip, feet wide. |
+rear-foot-attacks | technique | Take a foot away from behind | if-base-forward | Hook outside a heel and drive (reverse kosoto gake), sweep a foot as they walk or as they stand still, prop an ankle and turn them, sweep behind the knee, or reap a heel from the inside. | see: mat-return
+if-lean-back-lock | decision | If they straighten and lean back on you | rear-body-lock | They stand tall, weight on the heels, to stop the forward trips. |
+reverse-tai-otoshi | technique | Put a leg behind theirs and turn them over it | if-lean-back-lock | Step a leg across behind both of theirs and rotate them backward and down (reverse tai otoshi), or crank the hips sideways with the lock. |
+if-fight-hands-low | decision | If they sink the hips and peel your hands | rear-body-lock | They drop their weight and work two hands on one to break the lock. |
+rear-leg-attacks | technique | Drop to the legs or lift from the side | if-fight-hands-low | Let the waist go and take both legs from behind, turning the corner as you drive, or step to the side, lift briefly with your hip under theirs and put them down. |
+rear-down | finish | They go down with you still behind | rear-foot-attacks, reverse-tai-otoshi, rear-leg-attacks | You land on the back side with a grip on the waist, ready for hooks. |
+
+@stage short | Short offence and reshots
+head-down-start | start | Their head is down in front of you | | You snapped them down, or they shot and you stopped it. Their hands are near the mat and your chest is over their head. | see: snap-down
+short-offence | position | Short offence | head-down-start, figure-four-snap | You are close above a bent opponent, holding a front headlock, a head and arm, or both armpits. They cannot see your legs and you do not need a long shot. | see: front-headlock
+if-stay-low | decision | If they stay low and hold their base | short-offence | They keep hands and knees under them and wait. |
+short-go-behind | technique | Drag an arm and go behind | if-stay-low | From both armpits or the front headlock, pull one arm across under them and run around that side. If they start to rise as you arrive, you are already in the rear body lock. | see: fhl-go-behind; back: rear-body-lock
+reshot-idea | concept | A reshot is easier than a shot | head-down-start | Right after a failed attack the opponent is out of stance, their hands are out of place and they are moving backward. An attack launched in that instant meets far less defence than one from neutral. |
+if-back-out | decision | If they back out and stand up from a failed shot | short-offence, reshot-idea | They pull their head free and retreat to their feet. |
+reshot | technique | Shoot as they come up | if-back-out | Follow the retreating hips with a double or single before the stance is rebuilt, or pick the ankle of the foot they leave behind. | see: double-leg, ankle-pick
+reshot-down | finish | The reshot takes them down | reshot | They sit or fall to a hip while still recovering, and you arrive on top. |
+
+@stage score | Scoring and the aftermath
+score-shapes | concept | Know the three shapes that deny you the score | rear-body-lock, short-offence | A jiu-jitsu takedown must be held to count. Opponents avoid it by staying in turtle, by rising to hands and knees, or by standing on hands and feet. Each needs its own answer. | see: scoring
+if-turtle | decision | If they curl up in turtle | score-shapes | Knees and elbows tight under them, hips low. |
+if-hands-and-knees | decision | If they rise to hands and knees | score-shapes | Arms straight, hips up, a foot about to step forward to stand. |
+crab-ride | technique | Crab ride to stop the stand-up | if-hands-and-knees, if-turtle | Sit behind them with both feet hooked behind their knees and your hands on the hips, so every attempt to stand pulls them back onto you. | see: turtle-top
+if-four-point | decision | If they stand on hands and feet | score-shapes | Hips high, knees off the mat, trying to back out or turn to face you. |
+breakdowns | technique | Break the four-point stance down | if-four-point, crab-ride | Lift a foot by the laces, front or back, and drive. Or hook a heel from outside, pull the far arm and near hip in a spiral, lock the waist and roll them across you, cradle a leg from behind, straighten a leg by the ankle, or trip them backward with a seat belt. | see: turtle-breakdown
+control-aftermath | technique | Step over the legs and cover the hips | breakdowns, if-turtle | The moment they are on a hip, get your legs past theirs, put your weight on the hips and keep your head above their head so they cannot sit up, turn in or stand. | see: takedown-to-pass
+takedown-scores | finish | The takedown is held and scores | control-aftermath | They are on the mat under control for long enough to count, and you are past the legs or on the back. |
+
+@stage defend | Defending takedowns and holds
+they-shoot | start | They attack your legs | | The opponent changes level and reaches for one or both legs. |
+two-phases | concept | Defence has two phases | they-shoot | First stop the shot before it connects, with hands, head and hips. If they do lock onto a leg, a second and different defence begins. Do not use first-phase answers once they are locked on. | see: shot-def-hands
+if-head-inside-single | decision | If they hold a single with the head inside | two-phases | One leg is caught between their arms and their head is against your chest or ribs. |
+whizzer-hip-tilt | technique | Belly whizzer and tilt the hips | if-head-inside-single | Overhook deep with your belly facing the mat and your caught foot outside their legs, press their head down and turn your hips to break their grip. Against a high single, hook the foot behind their leg first. | see: single-leg-def-whizzer
+single-sumi | finish | Sumi gaeshi against the single | if-head-inside-single | Lock over the back or around the arm, hook inside the thigh with the caught leg and sit back so they roll over you. | see: sumi-gaeshi
+if-high-crotch | decision | If they hit a high crotch, head outside | two-phases | They have one leg high in the crotch with the head outside your hip. |
+limp-leg | technique | Limp leg out | if-head-inside-single, if-high-crotch | Relax the caught leg, point the toes and turn your knee away so the leg slides out as you rotate. Turn away to pull it through behind you, or kick it out in front, high or low according to where they hold it. | see: single-leg-def-limp-leg
+if-double | decision | If they get in on a double | two-phases | Both legs are reached and they are driving. |
+sprawl | technique | Sprawl, hip heist or roll through | if-double | Throw the hips back and down with a leg stretched behind. If you are already going over, switch your hips to turn belly-down, or keep rolling and use their drive to come up on top. | see: double-leg-def-sprawl
+shot-stopped | finish | The shot is stopped and their head is under you | whizzer-hip-tilt, limp-leg, sprawl | You are free or on top of a bent opponent, which is your own short offence. |
+they-hold-back | start | They have a rear body lock on you | | You are standing or on hands and feet with the opponent locked around your waist from behind. | see: standing-back-def
+if-hands-loose | decision | If their hands are loose or high | they-hold-back | The grip is around the ribs or you can get a hand inside it. |
+elbow-switch | technique | Drive an elbow in, switch or roll the arm | if-hands-loose | Wedge an elbow inside their arm and turn to face them, sit your hips out and reach back between their legs to reverse them (switch), or lock a kimura on the near arm and roll forward so they go over you. | see: kimura-roll-turtle
+if-lock-tight | decision | If the lock is low and tight | they-hold-back | You cannot open the hands and they are about to lift or trip you. |
+granby | technique | Granby roll or wrap and roll | if-lock-tight | Roll over your shoulders, across their body or from standing, to bring your legs back in front of them. Or clamp their arm to your side and turn so they are thrown over it (maki komi). | see: turtle-granby
+escaped-back | finish | You face them again or land on top | elbow-switch, granby | The back hold is gone and you are square, in guard, or on top after the roll. |
+
+@stage subs | Standing submissions
+if-head-outside-shot | decision | If their head is outside your hip on a shot | two-phases, short-offence | The neck is under your armpit as they drive or as you hold them down. |
+stop-then-choke | technique | Stop the takedown first, then lock the neck | if-head-outside-shot | Get your hips back and your weight on them before you commit to the hold. A submission attempted while you are still falling usually costs the takedown. | see: guillotine-vs-shot
+guillotine | finish | Guillotine, high wrist or arm in | stop-then-choke | With the neck alone, set the wrist high under the chin and the elbow high. With an arm trapped inside, lock around head and arm and finish from the side. | see: guillotine-high-elbow, guillotine-arm-in
+front-chokes | finish | D'Arce or anaconda | short-offence | From the head and arm hold, thread the arm under the neck and out by the armpit, or under the armpit and out by the neck, lock it and turn them to their side. | see: fhl-darce, fhl-anaconda
+kimura-single | finish | Kimura against the single leg | if-head-inside-single | Figure-four the arm that wraps your leg. Use it to break the grip and force them down, to roll them over, or to step over the head and finish the lock. | see: kimura-vs-single-leg
+side-triangle | finish | Side triangle (yoko sankaku) | if-head-inside-single, short-offence | Step a leg over the shoulder so head and one arm are between your legs, lock the triangle from the side and roll them. |
+leg-entry-standing | finish | Scissor or roll into a heel hook | neutral-tie, if-lock-tight | Post a hand on the mat and scissor their legs to bring them down beside you, or roll forward over a shoulder between their legs, arriving in a leg entanglement with the heel. | see: inside-heel-hook

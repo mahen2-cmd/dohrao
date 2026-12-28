@@ -1,0 +1,77 @@
+@course New Wave Jiu Jitsu: Mounted Pin Attacks - The 4x4 Mount System
+@teacher danaher
+@series new-wave
+@attire nogi
+@year 2022
+@volumes 8
+@url https://bjjfanatics.com/products/new-wave-jiu-jitsu-mounted-pin-attacks-the-4x4-mount-system-by-john-danaher
+@basis outline
+@summary The mount treated as a four-step programme: win an underhook, work that elbow above the shoulder line, settle into one of four control grips, and finish with one of four submissions (kata gatame, rear strangle, juji gatame or mounted triangle). Getting to mount and staying there by changing between mounts come first, and each step has an answer for when it stalls.
+
+@stage getting | Getting to mount and staying there
+pins-open-elbows | concept | Use the pin to separate elbow from body | | In submission grappling a pin scores nothing by itself. Its value is that your legs hold their whole body, which frees both of your arms to pry an elbow away from the ribs. Every submission here begins with that. | see: position-before-submission
+from-side | start | You are holding side control | | You are chest to chest across them and they are guarding against the mount with a knee or forearm. | see: side-control
+from-half-top | start | You are on top in half guard | | They are flat with one of your legs caught. Passing half guard and mounting are the same job here. | see: half-guard-top
+knee-drive | technique | Drive your knee across the belly to mount | from-side | Clear their near elbow, turn their knees away with your hand or hip, and slide your knee across the waist to the far side of the mat. | see: side-to-mount-knee
+step-over | technique | Step over to mount | from-side | When their knees are down or turned away, swing your leg over their hips in one step and land with your knees tight. | see: side-to-mount-step
+double-unders-mount | technique | Mount behind double underhooks | from-side, from-half-top | With both of your arms under theirs and their elbows lifted, nothing can block your knee. Free the leg or bring it across and sit up into mount. | see: hg-pass-to-mount
+mount | position | Mount | knee-drive, step-over, double-unders-mount | You sit astride the torso with your knees tight and your weight on the solar plexus. Their legs are behind you and cannot be used as frames. | see: mount
+if-bridge | decision | If they bridge to roll you | mount | They trap a side and drive off their feet to turn you over. |
+change-mounts | technique | Change mount instead of holding one | if-bridge | Go with the movement into another mount: low with grapevines when they bridge, high under the armpits when they push, side-on when they turn. Several mounts used together are harder to escape than any single one. | see: mount-maintain; back: mount
+if-catch-a-leg | decision | If they elbow escape and catch your leg | mount | They get to a hip, push a knee and lock half guard around your ankle. |
+pass-back-to-mount | technique | Pass the half guard straight back to mount | if-catch-a-leg | Flatten them, free the knee and the foot, and sit back up into mount. | back: mount
+extension-is-weak | concept | An arm away from the ribs is a weak arm | mount, pins-open-elbows | With the elbow tight to the body an arm is strong and safe. Once it is extended or lifted, it can be isolated. The contest in mount is over their elbows. |
+
+@stage underhook | Step 1: win an underhook
+if-elbows-glued | decision | If they keep the elbows glued to the ribs | extension-is-weak | Hands at the collarbones, elbows in, they give you nothing to get under. |
+cross-wrist | technique | Pin a wrist across and slip under the elbow | if-elbows-glued | Take one of their wrists with your opposite hand and push it across their chest. The elbow comes off the ribs and your free hand slides under it. | see: wrist-control
+wrist-vs-elbow | technique | Hold the wrist and lever the elbow | if-elbows-glued | Fix the wrist to the mat or their chest with one hand and work the other hand in behind the elbow, so they cannot move the whole arm together. |
+give-a-little | technique | Give a little room so an arm reaches out | if-elbows-glued | Ease your weight or let them begin an escape. The arm that pushes your knee or hip has left the ribs, and you take the space under it. |
+misdirect-underhook | technique | Threaten one elbow to open the other | if-elbows-glued | Work hard on one side so they shift to protect it, then go under the opposite elbow as it loosens. |
+arrive-with-underhook | technique | Bring the underhook with you into mount | from-half-top, from-side | Win the underhook while you are still passing half guard or sitting in side control, and keep it as you mount, so step one is already done. | see: hg-top-crossface-underhook
+underhook-won | position | Mounted with an underhook | cross-wrist, wrist-vs-elbow, give-a-little, misdirect-underhook, arrive-with-underhook, double-unders-mount | One of your arms is under theirs, behind the elbow, palm on the mat. Their elbow can no longer return to the ribs on that side. | see: underhook
+
+@stage elbow | Step 2: elbow above the shoulder line
+ratchet | technique | Ratchet the elbow up past the shoulder | underhook-won | Walk your underhooking hand up the mat a little at a time and follow with your knees. Hold each gain with your weight and take the next when they move or breathe. | see: mount-high
+if-pull-elbow-down | decision | If they drag the elbow back down | ratchet | They turn towards the arm and pull it to the ribs with the whole body. |
+hold-and-ratchet | technique | Sink your weight, keep what you have, go again | if-pull-elbow-down | Drop your chest and head to that side so the arm cannot move, wait for the effort to end and start walking the hand up again. | back: ratchet
+elbow-high | position | High mount with their elbow by their ear | ratchet | The arm points up past the head and your knees are under the armpits. They cannot frame on your hips or pull the arm down. Now choose a grip from how they react. |
+
+@stage grips | Step 3: the four control grips
+if-arm-falls-across | decision | If the raised arm drops across their face | elbow-high | The arm folds over their own neck with your head or shoulder behind the triceps. |
+single-chest-wrap | position | Single chest wrap | if-arm-falls-across | Your underhooking arm wraps behind their neck and shoulders with their arm trapped above it, chest to chest. The best grip for kata gatame and for the mounted triangle. |
+if-turn-to-side | decision | If they turn onto a side to escape | elbow-high | They roll to one shoulder to make room for a knee. |
+far-trap-underhook | position | Far trap underhook | if-turn-to-side | You keep the underhook and hold their other arm trapped across their body, so the shoulders stay turned and their back is towards you. | see: gift-wrap
+if-both-arms-up | decision | If both of their arms come up | elbow-high | They hug your body or reach with both hands, so both elbows are above the shoulder line. |
+double-chest-wrap | position | Double chest wrap | if-both-arms-up | Both of your arms are under theirs and wrapped behind the shoulders. They have no frames at all and you can sit up onto either arm. |
+if-arm-pushes | decision | If one arm straightens to push you | elbow-high | A hand goes to your chest, hip or throat and the elbow leaves the body. |
+arm-wrap | position | Arm wrap or figure-four arm wrap | if-arm-pushes, double-chest-wrap | You hug the pushing arm to your chest above the elbow, with one arm or with both locked in a figure four. The arm cannot be withdrawn. The setup for juji gatame. |
+
+@stage finishes | Step 4: the four submissions
+enter-kata-gatame | technique | Bring your head down beside theirs | single-chest-wrap | Put your head on the mat against the trapped arm, join your hands and lift their head off the mat so your arm sits deep around the neck. | see: arm-triangle-mount
+if-hand-makes-space | decision | If they make space with the trapped arm | enter-kata-gatame | They push the elbow into your neck or put a hand to their own ear to keep the arm off the throat. |
+bulldoze | technique | Walk your weight through the arm | if-hand-makes-space | Drive forward off your toes with your shoulder behind their triceps until the arm folds across the neck. If it will not, let go, return to the chest wrap and start again. | back: single-chest-wrap
+dismount-to-side | technique | Dismount to the side when the strangle is set | enter-kata-gatame, bulldoze | Step off to the side of the trapped arm only once the lock is tight. Too early and they turn in; staying mounted costs you squeezing angle. |
+kata-gatame | finish | Kata gatame (arm triangle) | dismount-to-side | Hips low, you walk towards their head and squeeze with their own shoulder closing one side of the neck and your arm the other. | see: arm-triangle
+if-turn-from-strangle | decision | If they turn away from the front strangle | enter-kata-gatame | Rolling away takes the pressure off the neck and shows you the back. |
+to-rear-mount | technique | Lift the head and slide to rear mount | far-trap-underhook, if-turn-from-strangle | Raise their head and shoulders off the mat so your arm can come around as a seat belt, then let them turn and put in your hooks or a body triangle. | see: mount-to-back, gift-wrap-to-back
+rear-mount | position | Rear mount | to-rear-mount | Chest to back with the legs controlling the hips and the arms controlling the shoulders. | see: back-control
+if-hands-defend-neck | decision | If their hands win the fight at the neck | rear-mount | Both hands guard the throat and you cannot get the strangling arm under the chin. |
+rear-triangle | finish | Strangle with the legs from the back | if-hands-defend-neck | Trap an arm, bring your top leg over the shoulder and lock a triangle around the neck and arm from behind. | see: rear-triangle
+rear-strangle | finish | Rear strangle | rear-mount | Trap one arm, win the hand fight with two hands against one, and close the strangle with your head tight behind theirs. | see: rnc-back
+enter-juji | technique | Lift the head and turn across the wrapped arm | arm-wrap | Raise their head and shoulder with the wrap, slide a knee up beside the head and swing the other leg over the face as you sit back. Keep to one side throughout: their right arm, your right hip, your right turn. | see: armbar-mount
+if-lock-hands | decision | If they lock their hands | enter-juji | They clasp the hands or hug the elbow to keep the arm bent. |
+break-the-lock | technique | Break the grip with a push or a lat grip | if-lock-hands | Push the far arm away with your leg or hands while you lean back, or reach to their lat on the far side and turn them, so the grip is pulled apart by your whole body. | see: armbar-grip-breaks
+if-turn-or-sit-up | decision | If they turn or sit up into you | enter-juji | They follow the arm up to stack you or roll to their knees. |
+follow-360 | technique | Follow the arm around the circle | if-turn-or-sit-up | Keep your knees pinched on the shoulder and change configuration as they move: across the chest, belly down, or from underneath. The lock exists all the way round. | see: armbar-belly-down
+juji-gatame | finish | Juji gatame (arm bar) | enter-juji, break-the-lock, follow-360 | Knees tight, their thumb up, you lift the hips against the elbow. | see: armbar
+enter-triangle | technique | Bring a leg over the trapped shoulder | single-chest-wrap, arm-wrap | Push the arm down and step over it, or slide the knee up the mat and over the shoulder. Lean forward, help the leg with your hand and lift their head so the leg goes behind the neck. | see: triangle-mount
+if-posture-into-you | decision | If they bridge while your leg is over | enter-triangle | With one leg up you are easier to roll. |
+roll-with-triangle | technique | Lock it and finish from where you land | if-posture-into-you | Lean forward as you step so a bridge only helps your leg go deeper. If you are rolled, keep the triangle and finish from your back or side. | see: mount-armbar-triangle
+mounted-triangle | finish | Mounted triangle | enter-triangle, roll-with-triangle | Lock the triangle on top, lift the head and squeeze, or take the trapped arm as an arm bar across your hip. | see: triangle
+
+@stage failure | When a step fails
+if-no-underhook | decision | If you cannot get any underhook | if-elbows-glued | They stay completely closed and none of the entries opens an elbow. |
+create-a-reaction | technique | Give them a different problem to solve | if-no-underhook | Change mount, put weight on the head and neck, or pin a wrist. An arm that moves to deal with the new problem has left the ribs. | back: if-elbows-glued
+if-elbow-stays-low | decision | If the elbow will not go above the shoulder | ratchet | You have the underhook but they keep the elbow at chest height. |
+change-the-angle | technique | Attack the low arm from a new angle | if-elbow-stays-low | Do not push harder in the same line. Change to the other side or to a side-on mount, or wrap the arm where it is and go to the arm wrap. | back: arm-wrap

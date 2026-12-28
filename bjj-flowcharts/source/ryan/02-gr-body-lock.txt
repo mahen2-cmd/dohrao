@@ -1,0 +1,74 @@
+@course Systematically Attacking the Guard Body Lock Study
+@teacher ryan
+@series sa-passing
+@attire nogi
+@year 2022
+@volumes 10
+@url https://bjjfanatics.com/products/systematically-attacking-the-guard-body-lock-study-by-gordon-ryan
+@basis outline
+@summary A full study of passing with the hands locked around the waist. Enter a front or side body lock, put their back on the floor, beat the legs by stuffing, shelving or splitting them, rise to a high tripod when they hook, change the lock as their arms change, and backtrack to half guard, three-quarter mount or the back whenever a pass stalls.
+
+@stage entry | Getting the lock
+hips-not-legs | concept | Pin the hips and the legs stop working | | A guard works because the hips can turn and lift. Hands locked around the waist with your chest on their belly take that away, so you can deal with the legs one at a time at your own pace. | see: body-lock
+vs-seated | start | They sit up in front of you | | A seated or butterfly guard, with you kneeling or standing in front. | see: vs-seated-guard, butterfly-guard
+vs-half | start | You are on top in half guard | | One of your legs is held and they are on their side or framing. | see: half-guard-top
+enter-kneeling | technique | Enter from the knees past the head, arms or legs | hips-not-legs, vs-seated | Beat one line of defence: move the head with a collar tie or post, pummel under an arm, or push a knee aside, then shoot both arms around the waist. | see: pummeling
+enter-standing | technique | Enter from the feet by changing level | hips-not-legs, vs-seated | Feint high or at the legs from standing, then drop your chest inside their knees and lock before the feet can come up between you. |
+if-shoot-underhook | decision | If they win an underhook in half guard | vs-half | Their arm comes under yours and they start to rise to their side. | see: hg-underhook
+repummel-or-lock-over | technique | Repummel, or lock over the underhook | if-shoot-underhook | Swim your arm back inside to recover the underhook, or simply reach over their arm and around the waist and lock there. | see: whizzer-vs-underhook
+far-side-dig | technique | Dig the far arm under from half guard | vs-half | Against an opponent who leaves the far side open, slide your far hand under their back, connect the hands and move your chest down onto their belly. |
+if-pull-guillotine | decision | If they wrap your head as you enter | enter-kneeling, enter-standing | Your head is outside their body and they circle the neck. | see: guillotine
+head-safe | technique | Keep the lock, drive to the far side of the choke | if-pull-guillotine | Stay locked, put your weight on the shoulder across from the choking arm and walk around the legs to that side so the strangle loosens. | see: guillotine-def
+front-lock | position | Front body lock with their back on the floor | enter-kneeling, enter-standing, head-safe, repummel-or-lock-over, far-side-dig | Hands locked low behind them, head on the centreline of their chest, and you have driven them flat. Upright they can still lift and tilt you; flat they cannot. | see: body-lock-pass
+lock-choice | concept | The lock follows their arms | front-lock | Double underhooks when both their arms are over yours, over-under when one is inside, double overhooks when they underhook both sides. A tight waist is the same hold with the hands apart. |
+
+@stage front | Stuff, shelve or split
+if-knees-in | decision | If their knees stay inside between you | front-lock | Their shins or hooks are in front of your hips. |
+split-legs | technique | Split the legs with your knee | if-knees-in | Slide one knee up between their thighs so one leg is under you and one outside. Check whether your knee is inside or outside theirs before you choose a side. | see: split-squat-position
+stuff-leg | technique | Stuff a leg to the mat and step over the knee | if-knees-in | Use your elbow and hip to push one knee down below your hips, then step over it so it is trapped behind your leg. |
+shelf-leg | technique | Shelf a leg on your hip | if-knees-in | Lift one of their legs up onto your thigh or hip so it rides above your waist and cannot come back between you. |
+hip-switch | technique | Hip switch past the legs | split-legs, stuff-leg, shelf-leg | Turn your hips to face their legs, sitting on your outside hip, and slide past the knees. Keep the trailing leg short and bent so there is nothing to catch. | see: hg-pass-hip-switch
+if-catch-trail-leg | decision | If they catch the trailing leg | hip-switch | Their legs close around your shin or ankle as you clear. |
+force-half | technique | Accept half guard with the lock still on | if-catch-trail-leg, split-legs | You are in half guard holding their waist. Unlock one hand for an inside elbow or underhook only when the knee is ready to slide through. | see: half-guard-top
+if-butterfly-hook | decision | If they insert a butterfly hook | front-lock, force-half | A shin lifts under your thigh to elevate you. | see: half-butterfly
+sprawl-hook | technique | Sprawl past the hook | if-butterfly-hook | Kick the hooked leg back and drop the hip so the hook straightens and falls off, then step back in over the knee. | see: vs-butterfly
+if-leg-lock-threat | decision | If stepping over would expose your knee | front-lock | They are waiting to grab the leg you lift over their knee. |
+no-knee-exposure | technique | Pass on a tight waist without lifting the knee | if-leg-lock-threat | Change to a tight waist on the near or far side, keep both knees on the mat and walk your hips around the legs with a V grip holding the knee down. |
+circle-back | technique | Circle back the other way | hip-switch, no-knee-exposure | When they turn hard into the pass, go back across the centreline and pass to the side they just left. | see: body-lock-pass-side-switch
+
+@stage tripod | High tripod and pummelling
+high-tripod | position | High tripod body lock | sprawl-hook, if-butterfly-hook | Hands locked, head down, hips high on your toes. Their hooks have nothing to lift and your legs are free to step in three directions: either side or straight over. |
+if-top-leg | decision | If you beat the top leg first | high-tripod | Your knee comes inside their upper leg. |
+top-leg-split | technique | Split the top leg and choose a hip | if-top-leg | Drive the knee through and pass to the inside hip, facing them, or step out to the outside hip behind the knee. |
+if-bottom-leg | decision | If you beat the bottom leg first | high-tripod | You step over or stuff the lower leg. |
+bottom-leg-split | technique | Split the bottom leg and choose a hip | if-bottom-leg | With the lower leg trapped, slide to the inside hip or backstep to the outside hip. |
+if-deny-inside | decision | If they deny your leg the inside | high-tripod | They keep the knees together or hook from outside so you cannot split. |
+pummel-leg | technique | Pummel a leg back inside | if-deny-inside | Circle your foot over the top of their shin (top pummel) or in front of the knee (front pummel). Blocking one opens the other. | see: leg-pummel; back: high-tripod
+flank | technique | Walk around the flank | if-deny-inside | Against someone who only guards the middle, keep the lock and step all the way around to the side. |
+knee-slide-leg-ride | technique | Knee slide to a leg ride | top-leg-split, bottom-leg-split | Slide the knee across their thigh and sit on the leg so both of their knees point away from you. | see: knee-cut
+tripod-tight-waist | technique | High tripod with a tight waist | high-tripod | One arm stays around the waist and the other hand posts or grips the knee. You see more and can hip switch or force half guard. |
+double-unders | technique | Convert to double underhooks | high-tripod, tripod-tight-waist, lock-choice | Bring both arms under theirs, lock high on the back and pass with a front pummel or a top pummel of the leg. | see: body-lock-pass
+
+@stage locks | Over-under and double over
+over-under-lock | technique | Lock over-under and pass to the underhook side | lock-choice, repummel-or-lock-over | One arm over theirs, one under. With the hands locked you go to your underhook side, tripoding up to free the legs. |
+shin-mount | technique | Finish in a shin mount | over-under-lock | Slide your shin across their belly or thigh as you clear, holding them down while you settle. | see: knee-on-belly
+v-grip-shoulder-post | technique | Finish with a V grip and cross shoulder post | over-under-lock | Unlock, push the knee down with a V grip and post on the far shoulder so they cannot turn in as your hips pass. |
+double-over-lock | technique | Lock double overhooks | lock-choice | When they underhook both sides, clamp over both arms and lock. You are higher on the body, so sprawl back and pass slowly without unlocking. |
+
+@stage side | Side body lock
+side-entry | technique | Enter a side body lock from knees or feet | vs-seated | Step outside one of their legs and lock around the waist from the flank. |
+if-shift-or-sumi | decision | If they shift forward or load a sumi gaeshi | front-lock | They sit into you or get under your hips to throw you overhead. | see: butterfly-sumi-gaeshi
+front-to-side | technique | Convert from the front lock to the side | if-shift-or-sumi | Let the lock slide around the waist and step out beside their hips so the lift has nothing above it. |
+side-lock | position | Side body lock | side-entry, front-to-side, flank | You are beside them, hands locked, crowding the hips with yours. The rule is a flat back: both of their shoulder blades on the mat before you pass. |
+if-head-outside | decision | If your head is on the outside | side-lock | Your head is behind their far shoulder, where the neck can be attacked. |
+throat-post | technique | Post on the throat and bring the head inside | if-head-outside | Push their chin away with a hand to switch your head to the chest side without losing the hips. | back: side-lock
+if-turn-away | decision | If they turn away from you | side-lock | They roll to the far hip to escape the lock. |
+if-fight-hands | decision | If they stay flat and fight your hands | side-lock | They push on your head and peel at the lock. |
+far-wrist | technique | Grab the far wrist with a claw grip | if-fight-hands | Reach across the belly, claw the far wrist and pull it down so they cannot frame as you walk past the legs. |
+
+@stage finish | Finishing and backtracking
+if-pass-stalls | decision | If the pass stalls halfway | hip-switch, circle-back, far-wrist, knee-slide-leg-ride, double-unders | Their knee comes back in or they start to turn before you are clear. |
+back-track | technique | Backtrack instead of forcing it | if-pass-stalls | Go back one step, keeping the waist: to half guard, to three-quarter mount with one foot still held, or behind them. In the worst case you are back in the front lock. | back: force-half, front-lock
+side-control | finish | Side control | hip-switch, circle-back, far-wrist, flank, shin-mount, v-grip-shoulder-post, knee-slide-leg-ride, no-knee-exposure | Clear the last knee, unlock and take the head and far hip. | see: side-control, pass-consolidate
+mount | finish | Mount or three-quarter mount | double-unders, double-over-lock, force-half, back-track, tripod-tight-waist | Walk the knees up over their hips with the waist still held. | see: body-lock-to-mount
+back | finish | Back take | if-turn-away, back-track | They turn away: keep the hands locked, follow the hips and put the hooks in. | see: side-control-to-back

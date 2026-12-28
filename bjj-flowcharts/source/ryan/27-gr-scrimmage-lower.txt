@@ -1,0 +1,89 @@
+@course Systematically Attacking The Scrimmage: Lower Body Takedowns
+@teacher ryan
+@series sa-scrimmage
+@attire nogi
+@year 2025
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-the-scrimmage-lower-body-takedowns-by-gordon-ryan
+@basis outline
+@summary Leg attacks built on a tight connection to the upper leg: enter a single, read whether the leg is inside or outside your hips and whether they defend with a whizzer or a collar tie, then run the pipe, shelf the leg, trip the standing leg or switch to a double, going back up to the upper body when the legs stall. Doubles and leg attacks from the front headlock, tight waist and rear body lock complete it.
+
+@stage entry | Getting to the legs
+legs-or-upper-body | concept | Make them guard the legs or the upper body | | Hands held low to stop shots leave the head and arms open to ties; hands lifted to fight ties leave the legs open. Leg attacks and upper body attacks are used to set each other up, and you return to one when the other stalls. |
+connect-to-upper-leg | concept | Connect your body to the upper leg | | A leg is controlled above the knee, not at the foot. Your shoulder is glued to their hip, your head is tight to their body on whichever side it ends up, and your own legs stay under your waist so you can drive and lift. |
+open-stance | start | You are both standing and you want the legs | | No one has a decisive tie and their legs are within a step. | see: stance
+read-leg-and-head-side | technique | Pick the leg and the side for your head | open-stance, legs-or-upper-body | Same or opposite stance decides which leg is near. Either leg can be taken with your head inside or outside, standing or on a knee, so know which version you are shooting before you go. | see: single-leg
+set-up-the-shot | technique | Set the shot up before you shoot | read-leg-and-head-side | Give the shot a reason to work: make them step onto the leg, move their hands off the line to it, or fake so that they react late. | see: level-change
+if-lead-leg-close | decision | If their lead leg is close and light | set-up-the-shot | The knee is within reach of both hands without a deep step. |
+two-handed-snatch | technique | Snatch the leg with two hands | if-lead-leg-close | Dip, cup behind the knee with both hands and pull it to your chest as you stand, stepping to the side so they are on one foot at once. | see: single-leg
+if-leg-further-back | decision | If the leg is further away or they stand low | set-up-the-shot | Reaching from where you stand would overextend you. |
+enter-on-a-knee | technique | Enter on a knee | if-leg-further-back | Change level with a straight back, step in deep so the lead knee touches down beside their foot, and wrap above the knee with your shoulder in the hip before you come up. | see: level-change, low-single
+if-square-in-reach | decision | If they stand square with both legs in reach | set-up-the-shot | Their feet are level and their hands are high. |
+
+@stage single | Holding the single leg
+single-leg-position | position | You are up with one leg | two-handed-snatch, enter-on-a-knee, connect-to-upper-leg | Hands locked above the knee, shoulder pressing into the hip, back straight and head up. The leg is either pinched between your legs or carried outside your hip. | see: single-leg
+foot-or-hip | technique | Work the foot against the hip | single-leg-position | Lift and pull the foot and their hips are forced to follow; press into the hip and the foot goes light. Whichever end they defend, attack the other. |
+if-inside-and-whizzer | decision | If the leg is between yours and they whizzer | foot-or-hip | Their overhook bears down on your near shoulder and the leg is trapped between your thighs. | see: single-leg-def-whizzer
+if-outside-and-whizzer | decision | If the leg is outside your hip and they whizzer | foot-or-hip | The leg rides on your hip to the outside and they whizzer and hop. |
+if-inside-and-collar-tie | decision | If the leg is between yours and they tie your head | foot-or-hip | A collar tie or a hand on the head keeps your shoulder from reaching their hip, so your connection is loose. |
+if-outside-and-collar-tie | decision | If the leg is outside your hip and they tie your head | foot-or-hip | They hold your head down with the leg carried outside. |
+roll-shoulder-free | technique | Roll the shoulder to shed the tie | if-outside-and-collar-tie | Turn the tied shoulder down and through so the hand slides off your neck, then stand tall again with the leg. | back: single-leg-position
+if-wrap-the-neck | decision | If they reach over for a guillotine | single-leg-position | An arm comes round your neck while you hold the leg. | see: guillotine-vs-shot
+if-limp-leg-out | decision | If they limp the leg and turn away | single-leg-position | The leg goes slack, slides down through your hands and they spin to run. | see: single-leg-def-limp-leg
+
+@stage finishing | Finishing the single
+run-the-pipe | technique | Run the pipe | if-inside-and-whizzer, if-outside-and-whizzer | Step back and circle away while your shoulder drives down on the thigh, so their supporting foot cannot keep up and they sit. | see: single-leg-finishes
+low-hands-pipe | technique | Slide the hands low and run the pipe | if-inside-and-collar-tie | With your shoulder held off the hip, drop the grip toward the lower leg and pull it through as you back away and turn. | see: single-leg-finishes
+inside-shelf | technique | Shelf the leg on your inside hip | if-inside-and-whizzer, if-inside-and-collar-tie | Lift the leg and rest it across your near thigh and hip so that one arm carries it and the other hand is free. |
+outside-shelf | technique | Shelf the leg on your outside hip | if-outside-and-whizzer, if-outside-and-collar-tie | Carry the leg high on the outside hip with one arm under it. |
+if-turn-knee-to-balance | decision | If they turn the knee in or out to balance | inside-shelf, outside-shelf | Hopping on one foot, they rotate the shelved leg to take pressure off, which fixes which way the standing leg can be attacked. |
+elevate-and-trip | technique | Raise the leg higher and take the standing leg | if-turn-knee-to-balance | Lift the shelved leg further so the hop gets shorter, then reap the standing leg from inside with ouchi or step behind it and sit for tani otoshi. | see: ouchi-gari, single-leg-finishes
+block-far-leg | technique | Block the far leg or scoop for te guruma | if-inside-and-collar-tie, inside-shelf | Reach the free hand to the far knee and drive across it, or scoop under the hips and lift them off the floor. |
+switch-head-outside | technique | Move your head to the outside | if-inside-and-collar-tie | Slip the head out from under the tie to the outside of their hip, where the tie has nothing to hold. | back: single-leg-position
+if-pull-you-in | decision | If they pull you in tight to stall | if-inside-and-whizzer, if-outside-and-whizzer | They hug you close with the whizzer so you cannot back away to run the pipe. |
+go-with-the-pull | technique | Go with the pull: tani otoshi or a double | if-pull-you-in | Their pull brings the far leg to you. Sit behind the standing leg for tani otoshi, or let the single go and take both legs with your head inside or outside. |
+switch-to-double | technique | Switch to a double | if-inside-and-whizzer, if-outside-and-whizzer, if-wrap-the-neck, low-hands-pipe | Strip their grip or drop to a knee and reach the far leg, driving across them. Against a neck wrap, move to the far side of the choking arm as you go. | see: single-to-double
+follow-limp-leg | technique | Follow the limp leg to the back | if-limp-leg-out | Do not chase the foot. Keep your chest on their hip, let the leg go and climb to the waist as they turn. |
+if-single-and-double-stall | decision | If both the single and the double stall | run-the-pipe, switch-to-double, low-hands-pipe | They are still up and you are spending effort for nothing. |
+rise-to-upper-body | technique | Come up to the upper body | if-single-and-double-stall | Their hands are low from defending the leg. Release, rise inside them to an underhook or a body lock, and attack with trips from there or shoot again when the hands come up. | see: underhook
+
+@stage double | Double legs
+double-entry | technique | Hit the double with good posture | if-square-in-reach | Head up, back straight, penetrate between the feet and make first contact with the shoulder in the hips and a hand behind each knee. | see: double-leg
+double-leg-position | position | You are in on both legs | double-entry, switch-to-double, go-with-the-pull | Where your head is and whether you are standing or kneeling decides the finish. | see: double-leg
+if-upright-head-high | decision | If they stay tall and your head is high | double-leg-position | You are chest to hips, standing, with your head up by their ribs or chest. |
+finish-high-head | technique | Finish the high head double | if-upright-head-high | Pull the hips in under you, lift or bump them off their feet and turn them down to the side. | see: blast-double
+if-standing-head-outside | decision | If they hop back with your head outside the hip | double-leg-position | You are on your feet with your ear on the outside of their hip and they are backing off. |
+turn-the-corner | technique | Drive across with the head and turn the corner | if-standing-head-outside | Push sideways with your head while pulling both knees the other way and run round the corner. | see: double-leg
+if-sprawl-on-you-kneeling | decision | If they sprawl with you on your knees | double-leg-position | Their hips drop on your shoulders with your head outside. | see: double-leg-def-sprawl
+finish-kneeling | technique | Step the trail leg up and circle out | if-sprawl-on-you-kneeling | Keep your head up and hips under you, bring the outside foot up, and turn toward the legs to cut the corner from the knees. |
+if-pull-one-leg-back | decision | If they pull one leg back out of reach | double-leg-position | One leg escapes and their weight sits on the other. |
+kouchi-or-sweep-double | technique | Hook the leg (kouchi) or sweep round it | if-pull-one-leg-back | Hook the remaining leg from the inside with your foot while you drive, or swing your trail leg round in an arc so that you arrive at the side of both legs. | see: kouchi-gari
+if-head-ends-inside | decision | If they force your head to the inside | double-leg-position | Your head is on their centerline, against the chest or stomach. |
+finish-head-inside | technique | Finish the head inside double | if-head-ends-inside | Lock low behind the legs, drive the forehead up into the chest and run straight through or trip a leg. |
+if-double-stuffed | decision | If they whizzer and get the hips back | double-leg-position | The drive is stopped and they are heavy on you. |
+duck-to-back | technique | Duck out the back door | if-double-stuffed | Slip the head under the whizzer arm and come up behind them. | see: duck-under
+back-to-single | technique | Switch back to a single | if-double-stuffed | Let the far leg go and gather the near one. | see: single-leg; back: single-leg-position
+
+@stage other | Legs from the front headlock, waist and back
+from-front-headlock | start | You hold a standing front headlock | | Their head is under your chest after a snap down or a stuffed shot. | see: front-headlock
+reach-below-knee | technique | Reach below the knee | from-front-headlock | Keep the head pinned with one arm and send the other hand to a leg, taking it below the knee where they cannot kick it free. |
+if-knee-near-head | decision | If the near knee is close to their head | reach-below-knee | They are bunched up with a knee forward. |
+lock-cradle | technique | Lock the cradle | if-knee-near-head | Join your hands with the head and the knee held together and drive them over onto their side. |
+if-feet-stay-back | decision | If they keep the feet back | reach-below-knee | Their legs are behind them out of cradle range. |
+ankle-pick-or-hamstring | technique | Ankle pick or trap the hamstring | if-feet-stay-back | Steer the head down toward one foot and pick that ankle, or cross to the far one. If they step up to save the ankle, catch behind the thigh of the stepping leg instead. | see: ankle-pick
+if-lift-the-head | decision | If they pull the head up and out | reach-below-knee | They posture to escape the headlock and their hips come forward. |
+fhl-to-double | technique | Drop under to a double | if-lift-the-head | As the head rises, change level into the space they made. | back: double-leg-position
+from-tight-waist | start | You have a side body lock or tight waist | | You are at their side with an arm round the waist, standing. |
+knee-pick | technique | Pick the near knee and drive | from-tight-waist | Block the outside of the near knee with your free hand and push through with the waist grip so they fall over the blocked leg. | see: knee-tap
+if-hop-to-keep-balance | decision | If they brace or hop out | knee-pick | They post wide on the far leg and overhook you. |
+uchi-mata-to-pick | technique | Uchi mata, then pick the far ankle | if-hop-to-keep-balance | Lift between the legs to put them on one foot, and when they hop to save it reach down and pick that far ankle, or gather the near leg as a single. | see: uchi-mata, ankle-pick
+from-rear-body-lock | start | You hold a rear body lock | | You are behind a standing opponent with the hands locked. | see: standing-back-control
+reverse-double | technique | Drop to both legs from behind | from-rear-body-lock | Slide down the legs, close the knees together from behind and drive the shoulder through the back of the thighs. | see: mat-return
+if-turn-to-face | decision | If they turn round to face you | from-rear-body-lock | They break the lock enough to spin in. |
+catch-leg-as-they-turn | technique | Catch a single or a double as they turn | if-turn-to-face | Stay low through the turn so their legs come to your hands. | back: single-leg-position
+
+@stage endings | Where it ends
+down-on-top | finish | They are down and you are on top | run-the-pipe, low-hands-pipe, elevate-and-trip, block-far-leg, go-with-the-pull, finish-high-head, turn-the-corner, finish-kneeling, kouchi-or-sweep-double, finish-head-inside, ankle-pick-or-hamstring, knee-pick, uchi-mata-to-pick | They land on hip or back and you follow with your chest, covering the hips before they can sit up. | see: takedown-to-pass
+cradled-down | finish | Cradled onto their side | lock-cradle | Head and knee are locked together on the mat. |
+behind-them | finish | Behind them on the mat or standing | follow-limp-leg, duck-to-back, reverse-double | You have the waist from behind and can return them to the mat or put hooks in. | see: standing-back-control
+upper-body-tie | finish | Chest to chest with a dominant tie | rise-to-upper-body | You have left the legs for an underhook or body lock with their hands still low. | see: body-lock-takedown

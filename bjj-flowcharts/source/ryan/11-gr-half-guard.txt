@@ -1,0 +1,87 @@
+@course Systematically Attacking From Half Guard
+@teacher ryan
+@series sa-guard
+@attire nogi
+@year 2021
+@volumes 8
+@url https://bjjfanatics.com/products/systematically-attacking-from-half-guard-by-gordon-ryan
+@basis outline
+@summary Half guard as an attacking position with two main shapes, butterfly half and knee shield. Deny the head, frame, and win inside position; then use underhooks, pinch headlocks, arm drags and kimuras to sweep or enter the legs, shift to the lower leg to wrestle up, and go underneath to deep half and the scorpion when they put a knee down or pressure in.
+
+@stage frames | Frames and inside position
+bottom-half | start | You are on your side in half guard | | One of their legs is between yours and they want head control and an underhook to flatten you. | see: half-guard
+deny-head | concept | Deny head control and frame first | bottom-half | Nothing works once your head is cross-faced and your back is flat. Keep your head off the mat and out of reach, frame on the shoulder and biceps, and stay on your side. | see: hg-crossface-def, frames
+inside-position | concept | Win the inside of the arms and legs | deny-head | Your knee, shin or hook inside their hips and your arm inside theirs decide who attacks. Choose butterfly half (hook inside, close and mobile) or knee shield (shin across, more distance) by how much pressure they bring. | see: inside-position, half-butterfly, knee-shield
+if-chest-close | decision | If they stay close and upright over you | inside-position | Their chest is near and there is room for your free foot inside their thigh. |
+if-drive-pressure | decision | If they drive forward to flatten you | inside-position | They put weight through the shoulder or head to pin your upper body. |
+if-flattened | decision | If they win the cross-face anyway | deny-head | Your shoulders are pinned and the frames are gone. |
+recover-side | technique | Get back to your side | if-flattened | Bridge into them, pummel an elbow and knee back inside and shrimp away until the knee shield or hook is back. | see: hg-flat-recovery; back: inside-position
+
+@stage butterfly-half | Butterfly half guard
+butterfly-half | position | Butterfly half guard | if-chest-close | You sit up or lie on your side with one leg trapping theirs and your free foot hooked inside the far thigh. | see: half-butterfly
+shoulder-post | technique | Post across on the far shoulder | butterfly-half | Stiff-arm the far shoulder across your centre line. If they push in you sweep them; if they lean away your arm swims through to an underhook. | see: frames
+underhook | position | Underhook from butterfly half | shoulder-post | Your arm is under their far armpit, head on their chest, hook still inside the thigh. | see: hg-underhook
+hook-sumi | technique | Lift with the hook into sumi gaeshi | shoulder-post, underhook | Fall back under them and kick the hook up so they go overhead or to the side, and follow on top. | see: half-butterfly-sweep
+if-base-out | decision | If they base their legs wide against the lift | hook-sumi | They sprawl a leg back or post so the hook lifts a leg without tipping them. |
+near-leg-ashi | technique | Slide under into near-leg irimi ashi | if-base-out | The lifted leg is light: bring your hips under it and lock ashi on the leg you were already holding. If that knee turns out, switch to the other leg. | see: half-butterfly-to-slx
+far-leg-entry | technique | Go to the far leg: irimi ashi or cross ashi | if-base-out, underhook | With the underhook, elevate the far leg with the hook and pull it across, into ashi on that leg or inside sankaku. | see: butterfly-to-saddle
+scoop-grip | technique | Scoop under the far leg | underhook, butterfly-half | Reach under their far thigh from the inside. From the scoop you lift into X-guard, pull the near leg across for cross ashi, or spin under to the far leg. | see: butterfly-to-x, coyote-guard
+if-head-comes-down | decision | If they drop their head beside yours | butterfly-half | They lower the head to get chest to chest. |
+pinch-headlock | technique | Wrap a pinch headlock or overhook and sweep | if-head-comes-down | Trap the head against your shoulder, or lock a shoulder crunch or overhook on the arm, and lift with the hook in whichever direction they are not posting. | see: butterfly-shoulder-crunch, zg-shoulder-crunch
+if-reach-for-head | decision | If they reach an arm across for your head | butterfly-half | The cross-face arm extends in front of you. |
+arm-drag | technique | Arm drag from butterfly half | if-reach-for-head | Catch the wrist and elbow, pull the arm past you and turn your chest behind their shoulder. | see: butterfly-arm-drag
+if-square-back-up | decision | If they pull back square from the drag | arm-drag | They retract the arm and face you again before you reach the back. |
+drag-follow-ups | technique | Knee lever, sumi gaeshi or re-drag | if-square-back-up | Lever the trapped knee as they pull away; if they base against that, lift them with the hook; if the arm comes back, drag it again. | see: hg-knee-lever, underhook-to-knee-lever
+if-post-hand-on-mat | decision | If they post a hand beside your hip | butterfly-half | A wrist is planted within reach of both of your hands. |
+bh-kimura | technique | Lock the kimura and put the hand behind the back | if-post-hand-on-mat | Figure-four the wrist, break their grip on the thigh or hands by hipping away, and drive the hand behind their back to sweep or finish. | see: zg-kimura, hg-kimura-sweep, kimura-trap
+if-hip-switch | decision | If they hip switch or lock their hands | bh-kimura | They turn their hips away to face your legs or clasp their hands to save the arm. |
+kimura-to-legs | technique | Keep the kimura and enter the legs | if-hip-switch | Use the grip to stop them turning back, elevate with the hook and slide under into an entanglement. | see: zg-to-legs
+
+@stage knee-shield | Knee shield and lower leg shift
+knee-shield | position | Knee shield, low or high | if-drive-pressure | Your top shin is across their hip (low) or chest (high) with your hands framing, keeping their weight off you. | see: knee-shield, z-guard
+shield-underhook | technique | Insert the underhook from the shield | knee-shield | Push them back with the shin, then swim your top arm under the armpit as the weight comes off. | see: hg-underhook
+lower-leg-shift | position | Lower leg shift | shield-underhook, underhook | With the underhook you slide down so your legs hold their lower leg at the shin and ankle, and you are on your elbow beside their hip. | see: dogfight
+shift-sweep | technique | Come up and drive them over | lower-leg-shift | Rise to your knees with the underhook, lift the trapped foot and run them over the far knee. | see: hg-wrestle-up-single, hg-dogfight-knee-tap
+if-whizzer | decision | If they whizzer hard | lower-leg-shift | They overhook your underhook and drive your shoulder down. | see: whizzer-vs-underhook
+roll-under | technique | Roll under the whizzer | if-whizzer | Duck your head under their chest and roll them over you. If they post and stop the roll, their hips are past you and the back is open. | see: hg-roll-under, hg-back-take
+if-free-knee | decision | If they pull their knee free of your legs | lower-leg-shift | They win the fight for the knee and start to slide it out. |
+hiza-gatame | technique | Catch the knee bar (hiza gatame) | if-free-knee | As the leg straightens to leave, hug it to your chest with your hips above the knee and extend. | see: kneebar
+if-back-step-shift | decision | If they back-step over your legs | lower-leg-shift | They turn away and step over to free the leg. |
+follow-back-step | technique | Follow the back-step to the legs or the back | if-back-step-shift | Stay tied to the leg as they turn, and either re-lock an entanglement or come up behind their hips. | see: hg-back-take
+if-they-underhook | decision | If they win the underhook on you | knee-shield | Their arm comes under yours to drive you flat. |
+answer-their-underhook | technique | Return to butterfly half or shoot a triangle | if-they-underhook | Replace the hook and overwrap the arm, or bring your shield leg over that shoulder for the triangle. | see: zg-triangle; back: butterfly-half
+if-crush-knees | decision | If they crush your knees together | knee-shield | They smash the shield down to fold your legs to one side. | see: hg-pass-knee-shield
+high-shield-reguard | technique | Re-guard with a high knee shield | if-crush-knees | Hip away and climb the knee up to their chest or shoulder before the legs are pinned. | see: hg-reguard; back: knee-shield
+one-on-one-knee-lever | technique | Knee lever with a one-on-one grip | knee-shield | Control the far wrist so that hand cannot post, hook under the trapped leg and extend your legs to tip them over the far side. | see: hg-knee-lever
+far-arm-drag | technique | Drag the far arm | knee-shield | Pull the far arm across the top of your shield and turn behind it. | see: zg-arm-drag
+if-darce-the-drag | decision | If they answer the drag with a D'Arce | far-arm-drag | They thread an arm under your neck as your head comes up. | see: darce-vs-underhook
+drag-knee-lever | technique | Lever the knee under the D'Arce | if-darce-the-drag | Their weight is high and committed to the choke: tuck your chin, hook the leg and tip them over before the hands lock. | see: hg-knee-lever
+if-posture-from-drag | decision | If they posture up out of the drag | far-arm-drag | They sit tall and pull the arm away. |
+drag-outside-ashi | technique | Enter outside ashi on the far leg | if-posture-from-drag | Their far leg is now upright beside you: swing your legs around it from the outside. | see: zg-to-legs, outside-ashi
+if-stall | decision | If they sit still and refuse to engage | knee-shield, butterfly-half | They hold a safe posture and wait. |
+pump-legs | technique | Pump your legs to make them move | if-stall | Push and pull with the shield or hook in quick beats until they shift weight, then take the grip that movement offers. | back: knee-shield, butterfly-half
+
+@stage deep-half | Deep half guard
+if-heavy-forward | decision | If their weight comes forward over your head | butterfly-half | They drive over you so their hips are light and above your shoulders. |
+enter-deep-half | technique | Dive under to deep half | if-heavy-forward | Swim your inside arm under the far leg and bring your head to their hip, hugging the trapped thigh. It also works when your foot has been pushed outside. | see: deep-half-entry
+deep-half | position | Deep half guard | enter-deep-half | You are under their hips, hugging one thigh with your head on the outside of it. Which knee they put on the mat decides your move. | see: deep-half
+if-far-knee-down | decision | If they put the far knee down | deep-half | The trapped leg stays posted on its foot and the free knee rests on the mat. |
+deep-to-leg | technique | Enter the leg that is still up | if-far-knee-down | The posted leg is over your hips: bring your legs around it into ashi garami. | see: zg-to-legs
+if-near-knee-down | decision | If they put the near knee down | deep-half | The knee of the trapped leg is on the mat and their weight sits back. |
+near-knee-options | technique | Tip them, take either leg, or exit out the back | if-near-knee-down | Rock them so the far knee drops too and sweep; wrap the near or far leg; or duck out behind the trapped leg to the back. If the back is lost, stay on the legs. | see: hg-homer-sweep, hg-deep-half-back
+if-step-over-head | decision | If they step over your head or back-step | deep-half | They swing the free leg over your face to spin out. | see: deep-half-def
+step-over-sweep | technique | Follow the step-over to sweep or take the back | if-step-over-head | Their weight is on one leg mid-step: keep the thigh, come up underneath it and run them over, or climb behind. | see: hg-deep-half-back
+
+@stage scorpion | Scorpion
+scorpion | position | Scorpion | if-far-knee-down, if-near-knee-down | From underneath, your legs curl around their leg to pin it in place while your arms are free to scoop or overwrap. |
+scorpion-attacks | technique | Heist up, pass the leg across or sweep | scorpion | Come up on your elbow and stand into them; pass their leg across your body; sweep backwards with a scoop grip, or forwards with an overwrap if they underhook. Lifting the leg onto your shoulder gives the waiter sweep. | see: hg-waiter-sweep, hip-heist
+if-return-leg | decision | If they put the far leg back on the floor | scorpion | They free the lifted leg and plant it again. |
+scorpion-shift | technique | Switch to the lower leg shift | if-return-leg | Slide down to the shin and come up with the underhook: they cannot defend both the scorpion and the shift. | back: lower-leg-shift
+if-knee-slips | decision | If they slip the knee out of the scorpion | scorpion | The trapped knee starts to slide free past your hip. |
+slip-counter | technique | Knee bar or frame an elbow inside | if-knee-slips | Extend the slipping leg for hiza gatame, or put your elbow inside their far hip and pummel your leg back to the inside. | see: kneebar, leg-pummel; back: butterfly-half
+
+@stage ends | Where the lines end
+top-finish | finish | Sweep and come up on top | hook-sumi, pinch-headlock, drag-follow-ups, bh-kimura, shift-sweep, roll-under, one-on-one-knee-lever, drag-knee-lever, near-knee-options, step-over-sweep, scorpion-attacks, scoop-grip | They are on their back or hip and you arrive on top. | see: half-butterfly-sweep
+back-finish | finish | Back take | arm-drag, roll-under, follow-back-step, far-arm-drag, near-knee-options, step-over-sweep | You are behind their hips with a seat belt or body lock. | see: hg-back-take, back-control
+legs-finish | finish | Leg entanglement | near-leg-ashi, far-leg-entry, scoop-grip, kimura-to-legs, follow-back-step, drag-outside-ashi, deep-to-leg, near-knee-options, pinch-headlock | You hold irimi ashi, outside ashi or cross ashi with their knee trapped. | see: ashi-garami, cross-ashi
+submission-finish | finish | Kimura, knee bar or triangle | bh-kimura, hiza-gatame, slip-counter, answer-their-underhook | A submission taken directly from half guard as they reach or pull a limb away. | see: kimura

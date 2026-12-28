@@ -1,0 +1,78 @@
+@course The Pillars of Defense: Leg Locks to Guard Passing
+@teacher ryan
+@series defense
+@attire nogi
+@year 2023
+@volumes 8
+@url https://bjjfanatics.com/products/the-pillars-of-defense-leglocks-to-guard-passing-by-gordon-ryan
+@basis outline
+@summary Leg lock escapes that end past the guard instead of back in front of it. From each entanglement you make the foot safe, move your head and chest forward over their legs, and clear the knee straight into a body lock, a chest-to-chest pass, a back step or a leg drag. The same routes are used when your own leg attack fails and you come up on top.
+
+@stage theory | Escaping forwards
+escape-is-pass | concept | Take the leg out forwards, not backwards | | Pulling a leg straight back leaves you in front of a fresh guard. If the knee comes out while your upper body is already moving over their legs, the end of the escape is the start of a pass. | see: leg-lock-to-pass
+cranial-shift | concept | Move the head first and the weight follows | | Where your head sits decides which side your weight falls on. Shifting it across their centre line, from over the trapped leg to the side you want to pass, loads their hips and lightens your leg (the cranial shift). |
+
+@stage irimi | From irimi ashi
+irimi | start | They hold irimi ashi (straight ashi) on your leg | | You are seated or on a hip with one leg between theirs and a foot on your hip. | see: ashi-garami
+defensive-foot | technique | Set a defensive foot position | escape-is-pass, irimi | Turn the knee out and tuck the heel so that neither the heel nor the ankle can be gripped cleanly. You pass only from a safe foot. | see: heel-slip
+press-forward | technique | Come up and pressure forward over their legs | cranial-shift, defensive-foot | Sit up, post and bring your chest towards theirs. Your weight pins their hips and their feet lose the strength to hold your hip. |
+if-stay-flat | decision | If they stay flat and hold on | press-forward | They keep the legs closed around yours and wait on their back. |
+clear-to-body-lock | technique | Clear their feet and lock your hands round the waist | if-stay-flat | Push the foot off your hip, pin both of their knees to one side with your chest and join your hands behind their lower back. The body lock holds their hips still while your leg slides out. | see: body-lock-pass
+if-they-invert | decision | If they invert to follow you | press-forward | They spin under onto their shoulders to bring their legs back in front. |
+pass-inversion | technique | Stay behind their hips as they invert | if-they-invert | Do not chase the legs. Hug the hips from behind the knees, keep your chest on the back of their thighs and walk round to the side their legs cannot reach. | see: vs-inversion
+if-cannot-reach | decision | If you cannot get chest to chest from sitting | press-forward | Their frames or legs keep your upper body away. |
+knee-then-lock | technique | Build to a knee and body lock from there | if-cannot-reach | Bring the trapped-side knee over your foot, which already clears most of the entanglement, then drop your chest and lock the waist. | see: ashi-escape
+stand-and-step | technique | Build to standing and step through | if-cannot-reach | From your feet push their top knee down. Step the trapped leg forward across their body to a knee cut, or back-step round the leg to land beside their hips. | see: back-step, knee-cut
+if-forced-to-roll | decision | If they catch the foot and you have to roll | defensive-foot | The grip is deep enough that you must turn with the lock. | see: heel-hook-roll
+pass-from-roll | technique | End your defensive roll on top | if-forced-to-roll | Roll in the direction of the twist and finish the turn above them with your trapped knee on the mat, rather than on your back in front of them. |
+knee-down-underhook | technique | From knee-down, win the underhook and turn in | pass-from-roll | With the knee on the floor your heel is hidden. Dig an underhook on the near side, turn your chest back into them and slide the knee free. |
+if-butterfly-hook | decision | If they hook under your far leg (butterfly ashi) | defensive-foot | The hook lifts your hips and stops you settling weight. | see: butterfly-ashi
+kill-hook | technique | Take your leg off the hook and pass to that side | if-butterfly-hook | Kick the free leg back and over their shin, then drop your hips. The side where the hook was is now empty, and the same hook position is one you can attack from when the roles are reversed. | back: press-forward
+irimi-pass | finish | Past the legs with a body lock or step-through | clear-to-body-lock, pass-inversion, knee-then-lock, stand-and-step, knee-down-underhook | Your leg is out and your chest is already beyond their knees. | see: pass-consolidate
+
+@stage outside | From outside ashi and top ushiro
+outside | start | They hold outside ashi on your leg | | Both of their legs are outside yours and your knee is being turned in. | see: outside-ashi
+knee-down | technique | Turn your knee to the mat | escape-is-pass, outside | Rotate until the knee of the trapped leg points at the floor. The heel disappears under you and you are now above them and facing away. | see: outside-ashi-escape
+top-ushiro | position | Knee-down on top with them behind your leg | knee-down | You are on top (top ushiro). They still hug the leg from behind, and your job is to turn back in to them and bring the knee through. |
+if-cross-lat | decision | If they grip across your back to hold you away | top-ushiro | A hand on your far lat or shoulder keeps your chest from turning in. |
+clear-cross-lat | technique | Strip the lat grip and drop your elbow inside | if-cross-lat | Bring your elbow back and down inside their arm so the grip slides off, and replace it straight away with your own underhook or cross-face. |
+chest-to-chest | technique | Turn in chest to chest and extract the leg | top-ushiro, clear-cross-lat | Head and underhook lead the turn. Once your chest is on theirs, their legs hold only your shin and you walk the knee out. |
+if-out-invert | decision | If they invert, once or twice, to keep the leg | top-ushiro | They spin under to face you again, and spin again when you follow. |
+follow-inversions | technique | Stay knee-down and keep behind the legs | if-out-invert | Each inversion puts their hips in the air. Keep the knee down, keep your weight on the back of their thighs and step round until the spin runs out. | see: vs-inversion
+kata-gatame | finish | Arm triangle as you turn in | chest-to-chest | Turning in with your head beside theirs often traps their arm across the neck. Lock the head and arm and finish, or hold it as your pass. | see: arm-triangle
+out-build-up | technique | Build to a knee or your feet and split their legs | outside | If you cannot turn knee-down, come up over them, separate their crossed feet and pass over the bottom leg. |
+outside-pass | finish | Leg out, settled in side control | chest-to-chest, follow-inversions, out-build-up | You are chest to chest, past both knees. | see: pass-consolidate
+
+@stage cross | From cross ashi and inside ashi
+cross | start | They hold cross ashi on your leg | | Your leg is across their body inside a triangle of their legs. | see: cross-ashi
+primary-extraction | technique | Extract the trapped leg forward into a body lock | escape-is-pass, cross | Hide the heel, push the triangle below your knee and bring the knee out towards their chest, locking the waist as it clears. | see: cross-ashi-escape, body-lock-pass
+if-knees-follow | decision | If their knees turn to block the side you pass | primary-extraction | They frame and point both knees at you as the leg comes out. |
+back-step-after | technique | Back-step round the knees | if-knees-follow | Turn your hips away and step the freed leg behind you to land on the far side of their legs. | see: back-step
+misdirection | technique | Show one side and pass the other | if-knees-follow | Start towards one hip until they commit their knees, then shift your head and take the open side. | see: body-lock-pass-side-switch
+cross-on-knee | technique | Build to a knee and pass from there | cross | If the body lock is not there, come up to a knee with the foot hidden and work a tight pass from that height. |
+if-cross-heel | decision | If they catch the heel in cross ashi | cross | You cannot extract and must turn. | see: inside-heel-hook
+cross-knee-down | technique | Roll or turn knee-down and pass from the top | if-cross-heel | Turn with the lock until your knee is on the mat and you are above them, then use the knee-down routes. | back: top-ushiro
+inside-ashi | start | They hold inside ashi on your leg | | Your leg lies across them as in cross ashi but without the tight triangle. |
+ia-to-outside | technique | Transfer the leg to outside ashi and go knee-down | inside-ashi | Pass your leg to the outside of their hips, where the knee-down turn is short and the passes from top ushiro are waiting. | back: knee-down
+cross-pass | finish | Past the knees after the extraction | primary-extraction, back-step-after, misdirection, cross-on-knee | Your leg is free and you hold their hips from the side. |
+
+@stage even | From 50/50 and mutual ashi
+fifty | start | You are in 50/50 or mutual ashi | | Each of you has a leg in the other's entanglement, so whoever comes up first with a safe foot is the passer. | see: fifty-fifty
+force-extraction | technique | Force the extraction and step straight over | cranial-shift, fifty | Hide the heel, push their knee down as you pull yours to your chest and step over their leg while it is still pinned. | see: fifty-fifty-escape
+to-other-ashi | technique | Move the leg to an ashi you can pass from | fifty | Pass over to outside ashi and use the knee-down turn rather than fight the 50/50 itself. | back: knee-down
+if-backside | decision | If they turn behind your knee or cross their legs | fifty | Backside 50/50 or a criss-cross of the legs stops you facing them. | see: backside-5050
+face-them-again | technique | Turn to face them and reset | if-backside | Follow their rotation until your knee points at them and strip the crossing leg before you try to come up. | see: backside-5050-escape
+fifty-build-up | technique | Build to a knee or standing and split the legs | force-extraction, face-them-again | Come up as they unlock, press their knees apart and pass over the lower leg. |
+if-mutual | decision | If they hold your leg in a straight ashi too | fifty | Mutual ashi: both feet are in danger. |
+mutual-come-up | technique | Make your foot safe and be first to sit up | if-mutual | With your heel hidden, come forward over them. On top, their ashi is a weak guard and yours is a pass. | back: press-forward
+even-pass | finish | On top and past the legs from 50/50 | fifty-build-up | The symmetrical position has become a pass. |
+
+@stage offense | When your own leg attack fails
+you-attack | start | You hold the entanglement and the lock is not there | | You have their leg in irimi, outside or cross ashi and they are defending well. |
+if-they-roll | decision | If they roll to defend the lock | you-attack | They spin with the twist to save the knee. |
+follow-roll-up | technique | Follow their roll and come up on top | if-they-roll | Stay attached through the roll and rise as it ends, so that you are the one in top ushiro, behind their legs with their knee on the mat. |
+if-they-sit-up | decision | If they free the knee and sit up into you | you-attack | The knee line is gone and they come forward. |
+leg-drag-transfer | technique | Come up with the leg and drag it across | if-they-sit-up | Keep the ankle, stand or kneel and pull the leg across your body to the far hip. | see: leg-drag
+if-they-turn-away | decision | If they turn their knees away and hide the feet | you-attack | They give up the legs' position to protect the feet. |
+switch-body-lock | technique | Let the leg go and lock the body | if-they-turn-away | Climb from the leg to the waist and pass with a body lock from behind their knees. | see: body-lock-pass
+offense-pass | finish | Pass from your own leg attack | follow-roll-up, leg-drag-transfer, switch-body-lock | The submission was missed but you finish in a pin. | see: leg-lock-to-pass
