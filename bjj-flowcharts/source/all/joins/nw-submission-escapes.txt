@@ -1,0 +1,13 @@
+free-the-neck > start-guillotine
+free-the-arm > start-armbar
+free-the-neck > start-triangle
+free-the-arm > start-kimura
+free-the-leg > start-heel
+guillotine-out > in-their-guard
+armbar-counter > leg-lock
+triangle-out > in-their-guard
+triangle-counter > leg-entanglement
+kimura-counter > arm-bar
+heel-counter > leg-entanglement
+heel-free > in-their-guard
+fifty-attack > leg-lock

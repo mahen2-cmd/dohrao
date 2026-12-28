@@ -1,0 +1,15 @@
+side-control > side-start
+side-control > north-south-start
+mount > mount-start
+front-headlock > high-crotch-start
+turtle-top > turtle-start
+the-back > failed-arm-trap-start
+crucifix > mounted-crucifix
+crucifix > belly-down-crucifix
+knee-inside-to-mount > mount
+release-to-front-headlock > front-headlock
+crotch-lock > turtle-top
+back-take > the-back
+strangle-finish > strangle-from-the-back
+triangle-finish > triangle
+kimura-finish > shoulder-lock

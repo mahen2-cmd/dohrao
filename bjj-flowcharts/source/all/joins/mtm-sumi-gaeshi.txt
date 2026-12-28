@@ -1,0 +1,7 @@
+seated-guard > seated-facing
+leg-entanglement > holding-ashi
+upper-body-takedown > both-standing
+finish-mount > mount
+finish-back > the-back
+kouchi-top > in-their-guard
+throw-armbar > arm-bar

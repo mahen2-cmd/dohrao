@@ -1,0 +1,14 @@
+front-headlock > front-headlock
+if-head-drops > they-shoot
+in-their-guard > passing
+side-control > on-a-pin
+mount > on-a-pin
+seated-guard > on-bottom
+turtle-top > behind-them
+the-back > behind-them
+anaconda-finish > front-strangle
+guillotine-finish > front-strangle
+darce-finish > front-strangle
+headlock-finish > front-strangle
+closed-guard-finish > front-strangle
+behind-finish > turtle-top

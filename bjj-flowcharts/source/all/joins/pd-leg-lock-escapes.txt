@@ -1,0 +1,8 @@
+if-they-attack-your-legs > legs-threatened
+if-they-attack-your-legs > top-ushiro
+if-it-is-a-leg-lock > irimi
+if-it-is-a-leg-lock > outside
+if-it-is-a-leg-lock > cross
+if-it-is-a-leg-lock > inside-ashi
+irimi-out > in-their-guard
+outside-out > in-their-guard

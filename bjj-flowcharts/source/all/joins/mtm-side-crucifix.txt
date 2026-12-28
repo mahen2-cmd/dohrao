@@ -1,0 +1,12 @@
+side-control > side-top
+mount > mount-top
+tight-pass > pass-top
+half-guard-pass > pass-top
+turtle-top > pass-top
+crucifix > from-back-crucifix
+side-crucifix > crucifix
+shin-triangle-finish > triangle
+side-triangle > triangle
+reverse-triangle > triangle
+kimura-finish > shoulder-lock
+armbar-finish > arm-bar

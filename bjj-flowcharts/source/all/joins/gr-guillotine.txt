@@ -1,0 +1,16 @@
+closed-guard > closed-guard-start
+attack-from-guard > closed-guard-start
+seated-guard > open-guard-start
+in-their-guard > top-standing-start
+half-guard-pass > top-half-start
+side-control > side-start
+mount > mount-start
+the-back > back-start
+crucifix > crucifix-start
+front-headlock > fhl-start
+pass-behind-the-threat > side-control
+pass-behind-the-threat > mount
+trap-triangle > triangle
+sweep-to-top > mount
+mounted-guillotine > front-strangle
+guillotine-finish > front-strangle

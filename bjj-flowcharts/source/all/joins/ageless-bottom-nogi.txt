@@ -1,0 +1,17 @@
+you-are-pinned > under-mount
+you-are-pinned > under-side
+they-have-your-back > under-back
+you-are-turtled > in-turtle
+closed-guard > neutral-ground
+seated-guard > neutral-ground
+seated-guard > neutral-standing
+pull-guard > neutral-standing
+half-guard-bottom > half-bottom
+on-top > in-their-guard
+back-finish > the-back
+kimura-roll > side-control
+kimura-whip > the-back
+ude-gatame > arm-bar
+hiza-gatame > leg-lock
+guillotine > front-strangle
+anaconda > front-strangle

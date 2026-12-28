@@ -1,0 +1,14 @@
+you-are-turtled > front-headlock
+you-are-turtled > chest-lock
+you-are-turtled > turtle-start
+guard-from-headlock > supine-guard
+half-under-headlock > half-guard-bottom
+head-free > seated-guard
+behind-them > turtle-top
+on-top > in-their-guard
+leg-caught > leg-takedown
+guard-from-turtle > supine-guard
+attack-from-roll > leg-entanglement
+attack-from-roll > triangle
+attack-from-roll > kimura-grip
+on-your-feet > on-the-feet

@@ -1,0 +1,17 @@
+in-their-guard > on-top
+half-guard-pass > on-top
+leg-entanglement > on-bottom
+leg-entanglement > in-5050
+if-it-is-a-leg-lock > caught
+kneebar-finish > leg-lock
+figure-four-finish > leg-lock
+hand-over-hand > leg-lock
+to-heel-hook > leg-lock
+inside-toehold > leg-lock
+outside-toehold > leg-lock
+clavicle-toehold > leg-lock
+estima-finish > leg-lock
+counter-toehold > leg-lock
+reverse-guard-toehold > leg-lock
+reverse-guard-heel > leg-lock
+leg-out > in-their-guard

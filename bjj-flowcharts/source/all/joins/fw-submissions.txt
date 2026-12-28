@@ -1,0 +1,15 @@
+front-headlock > front-headlock
+seated-guard > open-guard
+half-guard-bottom > half-guard
+closed-guard > closed-guard
+mount > top-mount
+side-control > top-side
+you-are-pinned > bottom-pin
+if-they-attack-your-legs > leg-entangled
+beat-the-leg-attack > leg-entangled
+the-back > rear-mount
+rear-strangle > strangle-from-the-back
+one-handed > strangle-from-the-back
+mandible > strangle-from-the-back
+back-kata-gatame > strangle-from-the-back
+leg-strangle > triangle

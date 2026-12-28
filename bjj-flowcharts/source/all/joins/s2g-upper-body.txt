@@ -1,0 +1,11 @@
+hand-fight > no-grip
+on-the-feet > they-shoot
+upper-body-takedown > clinch
+over-the-head > front-headlock
+go-behind > turtle-top
+cow-pin > side-control
+sacrifice-top > side-control
+overhook-pin > side-control
+underhook-pin > side-control
+doubles-down > side-control
+easy-down > side-control

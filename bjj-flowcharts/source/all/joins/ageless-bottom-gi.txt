@@ -1,0 +1,14 @@
+pull-guard > standing
+if-they-start-passing > passing-you
+retain-guard > passing-you
+you-are-pinned > pinned
+they-have-your-back > pinned
+supine-guard > no-contact
+seated-guard > no-contact
+knee-shield > half-guard-bottom
+closed-guard > closed-guard
+reversal > in-their-guard
+top-from-open > side-control
+top-from-half > side-control
+top-from-closed > mount
+back-take > the-back

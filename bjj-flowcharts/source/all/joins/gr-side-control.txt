@@ -1,0 +1,11 @@
+side-control > side-control
+kimura > kimura-grip
+mount-finish > mount
+kimura-finish > shoulder-lock
+side-triangle-finish > triangle
+back-triangle-strangle > triangle
+front-strangle-finish > front-strangle
+juji-finish > arm-bar
+front-triangle-finish > triangle
+back-finish > the-back
+legs-finish > leg-entanglement

@@ -1,0 +1,7 @@
+half-guard-bottom > hg-bottom
+half-guard-bottom > hg-flat
+ashi-hub > leg-entanglement
+hiza-gatame > leg-lock
+top-finish > side-control
+back-finish > the-back
+leg-finish > leg-lock

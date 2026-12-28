@@ -1,0 +1,9 @@
+leg-entanglement > leg-exchange
+enter-the-legs > leg-exchange
+outside-heel-hook-finish > leg-lock
+inverted-heel-hook-finish > leg-lock
+backside-finish > leg-lock
+achilles-finish > leg-lock
+toe-hold-knee-bar-finish > leg-lock
+top-finish > in-their-guard
+back-finish > the-back

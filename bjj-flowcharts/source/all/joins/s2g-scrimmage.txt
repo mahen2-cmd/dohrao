@@ -1,0 +1,13 @@
+hand-fight > neutral-tie
+on-the-feet > they-shoot
+they-have-your-back > they-hold-back
+you-are-turtled > they-hold-back
+scrimmage > on-the-mat
+takedown-held > in-their-guard
+rear-mount > the-back
+back-to-neutral > on-the-feet
+guillotine > front-strangle
+front-chokes > front-strangle
+side-triangle > triangle
+kimura-single > kimura-grip
+hand-kani-basami > leg-lock

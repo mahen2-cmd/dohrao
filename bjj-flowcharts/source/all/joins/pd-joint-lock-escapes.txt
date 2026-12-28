@@ -1,0 +1,12 @@
+if-it-is-a-joint-lock > clamp-from-guard
+if-it-is-a-joint-lock > kimura-threat
+if-it-is-a-joint-lock > t-kimura
+if-it-is-a-joint-lock > americana-threat
+if-it-is-a-joint-lock > armbar-from-guard
+if-it-is-a-joint-lock > armbar-from-mount
+you-are-pinned > americana-threat
+you-are-pinned > armbar-from-mount
+arm-back-in-guard > in-their-guard
+americana-beaten > escape-the-pin
+setup-stopped > in-their-guard
+juji-beaten > in-their-guard

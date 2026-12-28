@@ -1,0 +1,8 @@
+on-the-feet > both-standing
+hand-fight > both-standing
+on-the-feet > they-attack
+leg-takedown > high-single
+leg-takedown > in-their-guard
+upper-body-takedown > side-control
+score-from-behind > turtle-top
+defensive-score > turtle-top

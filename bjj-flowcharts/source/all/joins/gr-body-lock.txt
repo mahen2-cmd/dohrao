@@ -1,0 +1,4 @@
+in-their-guard > vs-seated
+tight-pass > vs-seated
+half-guard-pass > vs-half
+back > the-back

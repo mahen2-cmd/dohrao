@@ -1,0 +1,13 @@
+on-the-feet > neutral
+front-headlock > front-headlock
+ear-to-back > the-back
+te-guruma > in-their-guard
+double-finish > in-their-guard
+single-finish > in-their-guard
+back-from-post > the-back
+slide-behind > the-back
+knee-pick > in-their-guard
+ankle-pick > in-their-guard
+take-back > the-back
+break-down > the-back
+land-past-legs > in-their-guard

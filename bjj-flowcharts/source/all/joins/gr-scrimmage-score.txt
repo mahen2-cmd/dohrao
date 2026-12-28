@@ -1,0 +1,9 @@
+scrimmage > loose-takedown
+leg-takedown > single-finish
+leg-takedown > double-finish
+upper-body-takedown > chest-to-chest-takedown
+back-of-four-point > turtle-top
+top-half-secured > half-guard-pass
+pinned-chest-to-chest > side-control
+top-in-closed-guard > open-closed-guard
+on-the-back > the-back

@@ -1,0 +1,6 @@
+open-closed-guard > in-closed-guard
+in-their-guard > they-sit-up
+in-their-guard > they-lie-back
+step-to-mount > mount
+pin-secured > side-control
+back-taken > the-back

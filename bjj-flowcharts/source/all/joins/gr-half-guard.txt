@@ -1,0 +1,7 @@
+half-guard-bottom > bottom-half
+top-finish > in-their-guard
+back-finish > the-back
+back-finish > turtle-top
+legs-finish > leg-entanglement
+submission-finish > shoulder-lock
+submission-finish > triangle

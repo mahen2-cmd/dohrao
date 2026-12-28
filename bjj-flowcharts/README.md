@@ -11,6 +11,14 @@ of its boxes lists the course charts that teach it (`charts:` in its source,
 `source/all/00-whole-game.txt`), and every course is on it somewhere; the build
 fails if one is not.
 
+The page opens on "The whole game in full": every chart on one canvas. The map is
+its skeleton, in one band for each part of the game, and under each band's map sit
+the charts of the courses that start there. `source/all/joins/<course id>.txt`
+says where a course joins the map, one join to a line: `<map box> > <step>` leads
+into the course (every start needs one), `<step> > <map box>` leads back out. The
+build writes them to `joins` in `graph.json`; the course charts themselves are
+not changed.
+
 Open `index.html` in a browser and pick a course. Add `#` and a course id to
 open on that course (`index.html#ets-leglocks`), or a step's id to open on that
 step (`index.html#ets-leglocks.grip-heel`).

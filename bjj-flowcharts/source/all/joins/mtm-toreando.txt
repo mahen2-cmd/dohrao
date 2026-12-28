@@ -1,0 +1,11 @@
+in-their-guard > facing-supine
+in-their-guard > facing-seated
+in-their-guard > facing-side-on
+loose-pass > shins-held
+settle > side-control
+ns-pin > side-control
+leg-drag-pin > side-control
+drop-to-half > half-guard-pass
+toreando-knee-cut > tight-pass
+smash > tight-pass
+side-body-lock > tight-pass

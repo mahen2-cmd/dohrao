@@ -1,0 +1,10 @@
+closed-guard > guard-start
+seated-guard > seated-start
+mount > mount-start
+side-control > side-start
+turtle-top > turtle-start
+the-back > rear-mount-start
+bottom-break > arm-bar
+belly-down-break > arm-bar
+juji-break > arm-bar
+leg-attack > leg-entanglement

@@ -1,0 +1,13 @@
+front-headlock > sprawl-start
+front-headlock > snap-start
+hand-fight > snap-start
+front-headlock > four-point-start
+turtle-top > four-point-start
+ankle-pick > leg-takedown
+pin-on-top > side-control
+north-south-pin > side-control
+guillotine-finish > front-strangle
+anaconda-finish > front-strangle
+darce-finish > front-strangle
+attack-the-turtle > turtle-top
+back-crucifix > crucifix

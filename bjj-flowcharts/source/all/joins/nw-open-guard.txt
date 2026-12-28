@@ -1,0 +1,11 @@
+seated-guard > start-guard
+supine-guard > start-guard
+leg-control > leg-entanglement
+go-over > front-headlock
+sweep-or-submit > in-their-guard
+sweep-or-submit > triangle
+punch-through > triangle
+punch-through > arm-bar
+snap-behind > turtle-top
+leg-finish > leg-lock
+pass-off-finish > leg-lock

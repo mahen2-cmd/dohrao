@@ -1,0 +1,7 @@
+in-their-guard > vs-supine
+loose-pass > vs-supine
+loose-pass > vs-outside-dlr
+loose-pass > vs-rdlr
+half-guard-pass > vs-half
+north-south > side-control
+half-guard-top > half-guard-pass

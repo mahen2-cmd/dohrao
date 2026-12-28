@@ -1,0 +1,8 @@
+half-guard-pass > high-shield
+half-guard-pass > low-shield
+half-guard-pass > butterfly-half
+darce > front-strangle
+guillotine > front-strangle
+triangles > triangle
+submissions > shoulder-lock
+submissions > leg-entanglement

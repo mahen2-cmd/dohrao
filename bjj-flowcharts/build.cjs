@@ -222,6 +222,38 @@ const nodes = ordered.flatMap(c => c.steps.map(s => {
   return node;
 }));
 
+// Where each course chart joins the map of the whole game, from source/all/joins/<course id>.txt, one join
+// to a line: "<map box> > <step>" is the game leading into the course, "<step> > <map box>" the course
+// leading back out. Where a step has the name of a map box, a finish leads out and anything else is led into.
+// A finish with the very name of a map box leads out to it without being written down.
+const joins = { in: [], out: [] };
+{
+  const map = written.find(c => c.head.basis === 'map');
+  const boxes = new Set(map ? map.steps.map(s => s.local) : []);
+  const seen = new Set();
+  const add = (list, a, b) => { const k = a + '>' + b; if (!seen.has(k)) { seen.add(k); list.push([a, b]); } };
+  for (const c of written) {
+    if (c === map || !map) continue;
+    const steps = new Map(c.steps.map(s => [s.local, s]));
+    const file = path.join(srcDir, 'all', 'joins', c.id + '.txt');
+    if (!fs.existsSync(file)) { errors.push(`${c.file}: no joins to the map (source/all/joins/${c.id}.txt)`); continue; }
+    fs.readFileSync(file, 'utf8').split(/\r?\n/).forEach((raw, i) => {
+      const line = raw.trim(); if (!line || line.startsWith('#')) return;
+      const m = /^(\S+)\s*>\s*(\S+)$/.exec(line);
+      if (!m) return errors.push(`joins/${c.id}.txt:${i + 1}: not "a > b"`);
+      const [, a, b] = m;
+      const into = boxes.has(a) && steps.has(b), out = steps.has(a) && boxes.has(b);
+      if (!into && !out) return errors.push(`joins/${c.id}.txt:${i + 1}: needs one map box and one step of the course`);
+      if (out && (!into || steps.get(a).kind === 'finish')) add(joins.out, `${c.id}.${a}`, `${map.id}.${b}`);
+      else add(joins.in, `${map.id}.${a}`, `${c.id}.${b}`);
+    });
+    for (const s of c.steps) if (s.kind === 'finish' && boxes.has(s.local)) add(joins.out, `${c.id}.${s.local}`, `${map.id}.${s.local}`);
+    const led = new Set(joins.in.map(j => j[1]));
+    for (const s of c.steps) if (s.kind === 'start' && !led.has(`${c.id}.${s.local}`)) errors.push(`joins/${c.id}.txt: nothing on the map leads to the start "${s.local}"`);
+  }
+  if (errors.length) fail(errors);
+}
+
 const graph = {
   title: 'Jiu-jitsu instructional flowcharts',
   related: { 'jiu-jitsu': { page: '../bjj-graph/', title: bjj.title } },
@@ -230,6 +262,7 @@ const graph = {
   chapters: courses.map(c => ({ id: c.id, title: c.title, unit: c.unit })),
   courses,
   nodes,
+  joins,
 };
 const json = JSON.stringify(graph, null, 1) + '\n';
 fs.writeFileSync(path.join(dir, 'graph.json'), json);

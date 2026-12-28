@@ -1,0 +1,14 @@
+you-are-pinned > start-pinned
+they-have-your-back > start-pinned
+you-are-turtled > start-turtle
+mount-ashi > leg-entanglement
+half-attack > half-guard-bottom
+mount-outside-heel > leg-lock
+mount-cross-ashi > leg-entanglement
+back-top > in-their-guard
+back-leg-lock > leg-entanglement
+kob-heel-hook > leg-lock
+side-leg-finish > leg-entanglement
+ns-finish > arm-bar
+turtle-stand > on-the-feet
+turtle-attack > leg-entanglement

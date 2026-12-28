@@ -1,0 +1,12 @@
+you-are-pinned > knee-on-belly-pin
+you-are-pinned > side-control-pin
+you-are-pinned > north-south-pin
+you-are-pinned > mount-pin
+reguard > supine-guard
+attack-from-clamp > attack-from-guard
+up-and-attacking > scrimmage
+legs-from-pin > leg-entanglement
+on-top-from-side > in-their-guard
+guard-from-north-south > supine-guard
+half-from-mount > half-guard-bottom
+legs-from-mount > leg-entanglement

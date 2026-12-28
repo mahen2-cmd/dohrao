@@ -1,0 +1,6 @@
+in-their-guard > they-sit
+in-their-guard > they-lie
+loose-pass > they-lie
+half-chest > half-guard-pass
+back > the-back
+north-south > side-control

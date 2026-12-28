@@ -1,0 +1,8 @@
+half-guard-bottom > have-underhook
+scrimmage > have-underhook
+half-guard-pass > have-whizzer
+scrimmage > have-whizzer
+back-finish > the-back
+pin-finish > side-control
+front-headlock-finish > front-headlock
+legs-finish > leg-entanglement

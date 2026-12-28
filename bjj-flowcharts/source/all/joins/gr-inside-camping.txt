@@ -1,0 +1,8 @@
+in-their-guard > vs-seated
+tight-pass > vs-seated
+in-their-guard > vs-supine
+tight-pass > vs-supine
+tight-pass > vs-ankle-grip
+north-south > side-control
+outside-camp > loose-pass
+half-top > half-guard-pass

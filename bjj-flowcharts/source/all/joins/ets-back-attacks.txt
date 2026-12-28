@@ -1,0 +1,16 @@
+turtle-top > beside-turtle
+if-they-turn-away > turn-away
+side-control > turn-away
+turtle-top > four-point
+the-back > rear-mount
+crucifix > back-crucifix
+rear-naked-strangle > strangle-from-the-back
+one-arm-strangle > strangle-from-the-back
+mandible-strangle > strangle-from-the-back
+rear-triangle > triangle
+front-triangle > triangle
+arm-lock-back > arm-bar
+ride-leg-locks > leg-lock
+hammerlock > shoulder-lock
+crucifix-strangle > strangle-from-the-back
+crucifix-arm-lock > arm-bar

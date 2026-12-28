@@ -1,4 +1,4 @@
-@course The whole game: every course on one map
+@course The whole game in brief: a map of the courses
 @teacher all
 @series whole-game
 @attire both

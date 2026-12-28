@@ -1,0 +1,14 @@
+on-the-feet > start-standing
+pull-guard > start-standing
+on-the-feet > start-they-pull
+on-the-feet > start-they-attack
+ude-gatame > arm-bar
+pull-back-take > the-back
+sweep-score > in-their-guard
+safe-pull > supine-guard
+safe-pull > seated-guard
+pull-tap > in-their-guard
+pull-passed > side-control
+pull-submitted > leg-lock
+ride-finish > strangle-from-the-back
+counter-back > the-back

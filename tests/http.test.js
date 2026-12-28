@@ -440,6 +440,11 @@ test('the jiu-jitsu flowcharts are served, one chart for each course', async (t)
     for (const id of [...n.prerequisites, ...(n.back ?? [])]) assert.equal(byId.get(id)?.chapter, n.chapter, `${n.id} -> ${id}`);
     for (const r of n.related ?? []) assert.ok(skills.has(r.id), `${n.id} -> ${r.id}`);
   }
+  // The joins that make one chart of them all: the map leads into each course at its starts, and courses lead back out to the map.
+  for (const [a, b] of graph.joins.in) assert.ok(byId.get(a).chapter === map.id && byId.get(b).chapter !== map.id && byId.get(b).kind !== 'finish', `${a} > ${b}`);
+  for (const [a, b] of graph.joins.out) assert.ok(byId.get(a).chapter !== map.id && byId.get(a).kind !== 'start' && byId.get(b).chapter === map.id, `${a} > ${b}`);
+  const led = new Set(graph.joins.in.map((j) => j[1]));
+  for (const n of graph.nodes) if (n.kind === 'start' && n.chapter !== map.id) assert.ok(led.has(n.id), `nothing leads to ${n.id}`);
   for (const course of graph.courses) {
     const steps = graph.nodes.filter((n) => n.chapter === course.id);
     const after = new Set(steps.flatMap((n) => n.prerequisites));

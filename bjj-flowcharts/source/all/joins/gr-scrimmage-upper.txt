@@ -1,0 +1,10 @@
+hand-fight > both-in-stance
+upper-body-takedown > both-in-stance
+upper-body-takedown > they-hold-your-head
+upper-body-takedown > they-underhook-first
+upper-body-takedown > they-double-under-you
+standing-front-headlock > front-headlock
+front-headlock-end > front-headlock
+thrown-on-top > scrimmage
+down-from-behind > turtle-top
+back-in-stance > on-the-feet

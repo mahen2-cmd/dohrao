@@ -1,0 +1,7 @@
+closed-guard > closed-guard-start
+back-taken > the-back
+rolling-armbar > arm-bar
+armbar > arm-bar
+sweep-to-mount > mount
+clamp-submissions > shoulder-lock
+on-top-from-standing > mount

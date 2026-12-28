@@ -1,0 +1,15 @@
+if-it-is-a-strangle > front-triangle
+if-it-is-a-strangle > yoko
+if-it-is-a-strangle > guillotine-caught
+if-it-is-a-strangle > seated-kata
+if-it-is-a-strangle > anaconda-darce
+if-it-is-a-strangle > mounted-kata
+if-it-is-a-strangle > north-south
+if-it-is-a-strangle > crucifix
+you-are-turtled > guillotine-caught
+you-are-turtled > anaconda-darce
+you-are-pinned > mounted-kata
+you-are-pinned > north-south
+front-out > in-their-guard
+von-flue > side-control
+guillotine-out > in-their-guard

@@ -1,0 +1,9 @@
+seated-guard > sit-to-open-guard
+supine-guard > sit-to-open-guard
+top-from-one-knee > in-their-guard
+top-from-standing > in-their-guard
+top-from-inside-control > in-their-guard
+submission-from-default > triangle
+submission-from-default > arm-bar
+submission-from-default > shoulder-lock
+guard-recovered > supine-guard

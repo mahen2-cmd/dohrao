@@ -1,0 +1,13 @@
+attack-from-guard > in-guard
+closed-guard > in-guard
+seated-guard > in-guard
+side-control > on-top
+in-their-guard > on-top
+leg-entanglement > in-ashi
+ude-gatame > arm-bar
+top-ude-gatame > arm-bar
+ashi-ude-gatame > arm-bar
+juji-gatame > arm-bar
+te-gatame > arm-bar
+kimura-finish > shoulder-lock
+sweep-finish > in-their-guard

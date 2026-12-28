@@ -1,0 +1,11 @@
+seated-guard > seated-loose
+supine-guard > supine-loose
+retain-guard > split-squat
+retain-guard > inside-feet-standing
+retain-guard > stack-start
+retain-guard > body-lock-reach
+half-flat > half-guard-bottom
+guard-retained > supine-guard
+guard-retained > seated-guard
+swept-on-top > in-their-guard
+into-their-legs > leg-entanglement

@@ -1,0 +1,10 @@
+in-their-guard > vs-seated
+in-their-guard > vs-supine
+open-closed-guard > in-closed-guard
+beat-the-leg-attack > caught-in-legs
+darce-off-shield > front-strangle
+hiza-gatame > leg-lock
+back-take > the-back
+submission-off-pass > shoulder-lock
+submission-off-pass > front-strangle
+leg-lock-off-pass > leg-entanglement

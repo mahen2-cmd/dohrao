@@ -1,0 +1,11 @@
+they-have-your-back > seat-belt-back
+they-have-your-back > double-over-back
+they-have-your-back > double-under-back
+they-have-your-back > high-ball-ride
+they-have-your-back > cross-body-ride
+guard-out > half-guard-bottom
+guard-out > closed-guard
+ashi-out > leg-entanglement
+top-out > in-their-guard
+top-out > mount
+turtle-out > you-are-turtled

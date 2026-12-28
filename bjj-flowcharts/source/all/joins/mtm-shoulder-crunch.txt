@@ -1,0 +1,13 @@
+seated-guard > seated-facing
+ashi > leg-entanglement
+sweep-top > mount
+sweep-top > side-control
+triangle-finish > triangle
+ude-gatame-finish > arm-bar
+juji-finish > arm-bar
+pinch-ude-gatame > arm-bar
+wheel-top > in-their-guard
+outside-heel-hook > leg-lock
+inside-heel-hook > leg-lock
+tight-waist > turtle-top
+standing-body-lock > upper-body-takedown

@@ -1,0 +1,13 @@
+turtle-top > beside-turtle
+turtle-top > referee-position
+front-headlock > front-of-turtle
+seated-guard > seated-bottom
+supine-guard > supine-bottom
+in-their-guard > top-of-guard
+crucifix > back-crucifix
+to-rear-mount > the-back
+rear-strangle > strangle-from-the-back
+garrote > strangle-from-the-back
+straight-arm-lock > arm-bar
+bent-arm-lock > shoulder-lock
+reverse-omoplata > shoulder-lock

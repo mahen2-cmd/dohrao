@@ -1,0 +1,14 @@
+seated-guard > guard-vs-kneeling
+seated-guard > guard-vs-standing
+supine-guard > guard-vs-standing
+closed-guard > outside-guard
+on-the-feet > both-standing
+half-guard-bottom > half-guard-bottom
+in-their-guard > on-top
+seated-guard > both-seated
+leg-entanglement > arimi-ashi
+outside-heel-hook > leg-lock
+second-leg-finish > leg-lock
+inside-heel-hook > leg-lock
+knee-bar > leg-lock
+toe-hold > leg-lock

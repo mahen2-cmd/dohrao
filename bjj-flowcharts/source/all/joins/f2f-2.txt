@@ -1,0 +1,6 @@
+hand-fight > start-grips
+on-the-feet > start-grips
+foot-score > in-their-guard
+reap-score > side-control
+sweep-score > in-their-guard
+sacrifice-top > side-control

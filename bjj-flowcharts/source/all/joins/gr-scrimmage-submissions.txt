@@ -1,0 +1,14 @@
+on-the-feet > neutral-standing
+leg-takedown > you-hold-a-leg
+upper-body-takedown > you-hold-rear-lock
+you-are-turtled > they-front-headlock-you
+hand-fight > they-shoot
+they-have-your-back > they-take-your-back
+front-headlock > standing-front-headlock
+leg-entanglement > leg-entanglement
+strangled > front-strangle
+arm-finish > arm-bar
+arm-finish > triangle
+arm-finish > shoulder-lock
+thrown-on-top > scrimmage
+back-on-feet > on-the-feet

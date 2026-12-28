@@ -1,0 +1,10 @@
+on-the-feet > standing
+hand-fight > standing
+in-their-guard > on-top
+side-pin > side-control
+mount > mount
+turtle-top > turtle-top
+rear-mount > the-back
+sliding-collar > strangle-from-the-back
+back-ezekiel > strangle-from-the-back
+headlock-strangle > front-strangle

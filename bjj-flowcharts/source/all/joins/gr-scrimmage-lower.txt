@@ -1,0 +1,7 @@
+leg-takedown > open-stance
+front-headlock > from-front-headlock
+upper-body-takedown > from-tight-waist
+upper-body-takedown > from-rear-body-lock
+down-on-top > scrimmage
+behind-them > turtle-top
+upper-body-tie > upper-body-takedown

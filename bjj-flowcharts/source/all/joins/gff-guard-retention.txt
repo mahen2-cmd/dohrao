@@ -1,0 +1,7 @@
+supine-guard > four-points
+seated-guard > seated-start
+if-they-start-passing > defensive-cycle
+back-to-offence > supine-guard
+tight-pass-stopped > supine-guard
+guard-kept > supine-guard
+back-in-guard > supine-guard

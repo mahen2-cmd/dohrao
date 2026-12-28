@@ -1,0 +1,10 @@
+open-closed-guard > in-closed-guard
+in-their-guard > facing-supine
+loose-pass > facing-supine
+in-their-guard > facing-seated
+tight-pass > facing-seated
+half-guard-pass > in-half
+take-the-back > the-back
+side-pin > side-control
+north-south-pin > side-control
+mount-pin > mount

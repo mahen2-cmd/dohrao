@@ -1,0 +1,13 @@
+closed-guard > closed-guard-bottom
+half-guard-bottom > half-guard-bottom
+if-they-start-passing > they-body-lock
+turtle-top > you-on-top
+scrimmage > you-on-top
+scrimmage > they-single-leg
+attack-from-guard > leg-over
+omoplata-finish > shoulder-lock
+inverted-finish > shoulder-lock
+cruciplata-strangle > strangle-from-the-back
+to-triangle > triangle
+scoop-armbar > arm-bar
+head-scissor-armbar > arm-bar

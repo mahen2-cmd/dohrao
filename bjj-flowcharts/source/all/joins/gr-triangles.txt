@@ -1,0 +1,10 @@
+closed-guard > closed-guard
+seated-guard > seated-guard
+side-control > top-pin
+mount > top-pin
+the-back > back-control
+front-finish > triangle
+hantai-finish > triangle
+ushiro-finish > triangle
+yoko-finish > triangle
+legs-finish > leg-entanglement

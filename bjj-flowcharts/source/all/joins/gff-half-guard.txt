@@ -1,0 +1,7 @@
+half-guard-bottom > bottom-half
+top-from-escape > in-their-guard
+head-and-arm-trapped > attack-from-guard
+back-from-half > the-back
+roll-through-top > in-their-guard
+takedown-top > in-their-guard
+knee-lever-top > in-their-guard

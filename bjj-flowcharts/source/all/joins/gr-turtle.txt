@@ -1,0 +1,5 @@
+turtle-top > on-turtle
+crucifix > crucifix
+back-finish > the-back
+submission-finish > strangle-from-the-back
+pin-finish > side-control

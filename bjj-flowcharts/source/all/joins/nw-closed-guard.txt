@@ -1,0 +1,7 @@
+closed-guard > closed-guard
+closed-guard > standing-in-guard
+knees-to-chest > supine-guard
+heel-hook > leg-lock
+back-take > the-back
+sweep-on-top > mount
+arm-lock > arm-bar

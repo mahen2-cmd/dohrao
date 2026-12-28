@@ -202,11 +202,42 @@ nodes.forEach(n => { n.parents = n.prerequisites.map(id => byId.get(id)); n.pare
 function depthOf(n) { if (n.depth != null) return n.depth; let d = 0; for (const p of n.parents) d = Math.max(d, depthOf(p) + 1); return n.depth = d; }
 nodes.forEach(depthOf);
 
+// The whole game in full: every chart on one canvas. The map of the game is its skeleton, and each course
+// chart hangs from the map boxes that lead into it (G.joins.in). Where a course leads back out to the map
+// (G.joins.out) the join is kept like a loop back, so that a route still has a beginning and an end.
+const MAP = courses.find(c => c.basis === 'map'), JOINS = G.joins || { in: [], out: [] };
+nodes.forEach(n => {
+  n.own = { parents: n.parents, children: n.children, backTo: n.backTo, backFrom: n.backFrom };
+  n.all = { parents: n.parents.slice(), children: n.children.slice(), backTo: n.backTo.slice(), backFrom: n.backFrom.slice() };
+});
+JOINS.in.forEach(([a, b]) => { const A = byId.get(a), B = byId.get(b); B.all.parents.push(A); A.all.children.push(B); });
+JOINS.out.forEach(([a, b]) => { const A = byId.get(a), B = byId.get(b); A.all.backTo.push(B); B.all.backFrom.push(A); });
+const ALL = MAP && JOINS.in.length ? { id: 'all', all: true, title: 'The whole game in full: every course in one chart', teacher: 'All courses', unit: MAP.unit, attire: 'Gi and no-gi', basis: 'all',
+  summary: 'Every step of every course on one canvas, joined into one game. Each part of the game has its map at the top, and under it the full chart of every course that starts there. Arrows from the map lead into the courses, and the courses lead back out to the game.',
+  stages: MAP.stages, nodes } : null;
+if (ALL) {
+  courseById.set(ALL.id, ALL);
+  MAP.nodes.forEach(n => { n.band = n.s; });
+  for (const c of courses) {
+    if (c === MAP) continue;
+    const tally = MAP.stages.map(() => 0), mine = new Set(c.nodes);
+    JOINS.in.forEach(([a, b]) => { if (mine.has(byId.get(b))) tally[byId.get(a).s]++; });
+    c.band = tally.indexOf(Math.max(...tally));
+    c.nodes.forEach(n => { n.band = c.band; });
+  }
+}
+let edges = 'own';
+function useEdges(mode) {
+  if (mode === edges) return; edges = mode;
+  for (const n of nodes) { const e = n[mode]; n.parents = e.parents; n.children = e.children; n.backTo = e.backTo; n.backFrom = e.backFrom; }
+}
+const listed = ALL ? [ALL, ...courses] : courses;
+
 function closure(n, key) { const s = new Set(), st = n[key].slice(); while (st.length) { const p = st.pop(); if (!s.has(p)) { s.add(p); st.push(...p[key]); } } return s; }
 const KIND = { start: 'Starting point', position: 'Position', decision: 'What the opponent does', technique: 'What you do', finish: 'End of a line', concept: 'Principle' };
 const KIND_SHORT = { start: 'Start', position: 'Position', decision: 'If they\u2026', technique: 'Technique', finish: 'Finish', concept: 'Principle' };
 const stageName = n => n.course.stages[n.s].name;
-const whereShort = n => KIND_SHORT[n.kind] + ' \u00b7 ' + stageName(n);
+const whereShort = n => KIND_SHORT[n.kind] + ' \u00b7 ' + (course && course.all ? (n.course === MAP ? 'The game' : n.course.title) : stageName(n));
 const where = n => n.course.title + ' \u00b7 ' + stageName(n);
 const colorVar = n => 'var(--s-' + (n.s % COLORS) + ')';
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -215,10 +246,17 @@ const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;'
 // Rows = how many steps into the flow a box is, running down the page. In a row the boxes are put in the order
 // that keeps the arrows from crossing: each near the average place of the boxes it is joined to,
 // worked out forwards and backwards a few times. The colour of a box is its stage.
-function computeLayout(list) {
-  let minDepth = Infinity; for (const n of list) minDepth = Math.min(minDepth, n.depth);
+function computeLayout(list, across) {
+  // Steps of several charts at once have no row in common: count the rows afresh, inside the list.
+  let depth = n => n.depth;
+  if (across) {
+    const inside = new Set(list), d = new Map();
+    const f = n => { if (d.has(n)) return d.get(n); d.set(n, 0); let v = 0; for (const p of n.parents) if (inside.has(p)) v = Math.max(v, f(p) + 1); d.set(n, v); return v; };
+    list.forEach(f); depth = n => d.get(n);
+  }
+  let minDepth = Infinity; for (const n of list) minDepth = Math.min(minDepth, depth(n));
   const cols = [];
-  for (const n of list.slice().sort((x, y) => x.i - y.i)) { const d = n.depth - minDepth; (cols[d] || (cols[d] = [])).push(n); }
+  for (const n of list.slice().sort((x, y) => x.i - y.i)) { const d = depth(n) - minDepth; (cols[d] || (cols[d] = [])).push(n); }
   for (let d = 0; d < cols.length; d++) if (!cols[d]) cols[d] = [];
   const at = new Map();
   const place = col => col.forEach((n, i) => at.set(n, (i + 0.5) / col.length));
@@ -235,6 +273,42 @@ function computeLayout(list) {
   const pos = new Map();
   cols.forEach((col, d) => { const x0 = (width - (col.length * ACROSS - (ACROSS - W))) / 2; col.forEach((n, i) => pos.set(n, { x: x0 + i * ACROSS, y: d * DOWN })); });
   return { pos, list, width, height: (cols.length - 1) * DOWN + H };
+}
+
+// The whole game in full. One band for each part of the game, down the page: the map of that part on top,
+// then the chart of every course that starts there, side by side in rows, each under its own title.
+const GAP = 260, HEAD = 170, BANDHEAD = 420;
+// From far off there is room for a few words only: the part of a title that tells one course from the next.
+const shortTitle = c => { const t = c.title.replace(/^(Master The Move|The Fastest Way|New Wave Jiu Jitsu|Go Further Faster|Standing2Ground|Pillars of Defense|Ageless Jiu Jitsu|Systematically)\s*[:\-]?\s*/i, '').replace(/^To\s+/i, '').replace(/:? BJJ Fundamentals.*$/i, '').replace(/\s+-\s+.*$/, m => m.length > 34 ? '' : m); return t.charAt(0).toUpperCase() + t.slice(1) + (c.teacher === 'Gordon Ryan' ? ' (Ryan)' : ''); };
+function allLayout() {
+  const pos = new Map(), blocks = [], bands = [];
+  const subs = new Map(courses.map(c => [c, c === MAP ? null : computeLayout(c.nodes)]));
+  let area = 0, widest = 0;
+  subs.forEach(l => { if (l) { area += (l.width + GAP) * (l.height + GAP + HEAD); widest = Math.max(widest, l.width); } });
+  const width = Math.max(widest, Math.sqrt(area * 3));
+  let y = 0;
+  MAP.stages.forEach((stage, i) => {
+    const top = y; y += BANDHEAD;
+    const m = computeLayout(MAP.nodes.filter(n => n.s === i)), mx = (width - m.width) / 2;
+    m.pos.forEach((p, n) => pos.set(n, { x: mx + p.x, y: y + p.y }));
+    blocks.push({ map: true, band: i, x: mx, y, w: m.width, h: m.height, title: 'How this part of the game runs' });
+    y += m.height + GAP;
+    // a course goes under the map boxes that lead into it
+    const anchor = c => { let sx = 0, k = 0; for (const n of c.nodes) for (const p of n.all.parents) if (p.course === MAP && pos.has(p) && p.s === i) { sx += pos.get(p).x; k++; } return k ? sx / k : width / 2; };
+    const list = courses.filter(c => c !== MAP && c.band === i).map(c => ({ c, a: anchor(c) })).sort((p, q) => p.a - q.a).map(o => o.c);
+    let row = [], used = 0;
+    const flush = () => {
+      if (!row.length) return;
+      let x = (width - (used - GAP)) / 2, tall = 0;
+      for (const c of row) { const l = subs.get(c); l.pos.forEach((p, n) => pos.set(n, { x: x + p.x, y: y + HEAD + p.y })); blocks.push({ course: c, band: i, x, y: y + HEAD, w: l.width, h: l.height, title: c.title, short: shortTitle(c), sub: c.teacher }); x += l.width + GAP; tall = Math.max(tall, l.height); }
+      y += HEAD + tall + GAP; row = []; used = 0;
+    };
+    for (const c of list) { const w = subs.get(c).width + GAP; if (row.length && used + w - GAP > width) flush(); row.push(c); used += w; }
+    flush();
+    bands.push({ name: stage.name, band: i, y0: top, y1: y, count: list.length });
+    y += GAP;
+  });
+  return { pos, list: nodes, width, height: y - GAP * 2, blocks, bands };
 }
 
 // ---------------------------------------------------------------- state
@@ -257,7 +331,8 @@ function readTheme() {
   dirty = true;
 }
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme);
-const colorOf = n => theme.stages[n.s % COLORS];
+// Seen from far off the whole game is coloured by its parts, close up each chart by its own stages.
+const colorOf = n => theme.stages[(course.all && view.k < 0.5 ? n.band : n.s) % COLORS];
 
 // ---------------------------------------------------------------- text wrapping (once)
 const FONT = '500 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
@@ -283,7 +358,7 @@ function insets() {
   const open = !panel.classList.contains('closed');
   return { b: open ? Math.round(vh * 0.58) : 54 };
 }
-function clampK(k) { return Math.max(0.05, Math.min(2.2, k)); }
+function clampK(k) { return Math.max(0.015, Math.min(2.2, k)); }
 function animateTo(t, ms) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || ms === 0) { view = t; anim = null; dirty = true; return; }
   anim = { from: { ...view }, to: t, t0: performance.now(), ms: ms || 420 }; dirty = true;
@@ -339,13 +414,15 @@ function draw() {
   const px = 1 / k; // one screen pixel in chart units
 
   // arrows
-  const groups = sel ? theme.stages.map(() => []) : null, faint = [], plain = [], next = [];
+  const groups = sel ? theme.stages.map(() => []) : null, faint = [], plain = [], next = [], joined = [];
+  const far = !!layout.blocks && k < 0.11; // the whole game from far off: the joins between charts, not every arrow
   for (const n of layout.list) {
     const b = pos.get(n);
     for (const p of n.parents) {
       const a = pos.get(p); if (!a) continue;
-      if (Math.min(a.x, b.x) > wx1 || Math.max(a.x, b.x) + W < wx0 || a.y > wy1 || b.y + H < wy0) continue;
-      if (!sel) plain.push(a, b);
+      if (far && p.course === n.course && !sel) continue;
+      if (Math.min(a.x, b.x) > wx1 || Math.max(a.x, b.x) + W < wx0 || Math.min(a.y, b.y) > wy1 || Math.max(a.y, b.y) + H < wy0) continue;
+      if (!sel) (p.course === n.course ? plain : joined).push(a, b);
       else if ((n === sel || anc.has(n)) && anc.has(p)) groups[p.s % COLORS].push(a, b);
       else if (p === sel) next.push(a, b);
       else if (desc.has(p)) plain.push(a, b);
@@ -363,6 +440,7 @@ function draw() {
   };
   stroke(faint, theme.ink, 0.06, 1);
   stroke(plain, theme.ink, sel ? 0.34 : (k < 0.2 ? 0.2 : 0.3), 1.1);
+  stroke(joined, theme.brassEdge, far ? 0.28 : 0.6, far ? 1 : 1.5); // from the map into a course
   if (sel) { groups.forEach((arr, i) => stroke(arr, theme.stages[i], 0.95, 1.8)); stroke(next, theme.brassEdge, 0.95, 1.7, true); }
   // where the flow returns to from the chosen step: round the side, dotted
   if (sel && pos.get(sel)) {
@@ -386,6 +464,7 @@ function draw() {
     const st = statusOf(n), color = colorOf(n);
     const base = st === 'dim' ? (full ? 0.3 : 0.16) : 1;
     ctx.globalAlpha = base;
+    if (far && st !== 'sel' && st !== 'kid') { ctx.fillStyle = color; ctx.globalAlpha = base * (n.course === MAP ? 1 : 0.75); ctx.fillRect(p.x, p.y, W, H); continue; }
     shape(ctx, n, p.x, p.y);
     if (!full) {
       if (st === 'sel') { ctx.fillStyle = theme.brass; ctx.fill(); ctx.lineWidth = Math.max(3, 2.5 * px); ctx.strokeStyle = theme.ink; ctx.stroke(); }
@@ -417,9 +496,57 @@ function draw() {
       ctx.fillText('\u21ba', p.x + W - (pointed ? 14 : 8), p.y + H / 2 + 0.5); ctx.textAlign = 'left';
     }
   }
-  ctx.globalAlpha = 1; ctx.restore();
+  ctx.globalAlpha = 1;
+  if (layout.blocks) drawTitles(k, wx0, wy0, wx1, wy1);
+  ctx.restore();
 
   drawMini();
+}
+
+// The whole game in full: the name of each part of the game, and of each course over its chart. Close up a
+// name sits above its chart; from far off it is written across it, at a size that can still be read.
+function wrapTo(text, max, lines) {
+  const out = ['']; for (const w of text.split(' ')) { const cur = out[out.length - 1], t = cur ? cur + ' ' + w : w; if (!cur || ctx.measureText(t).width <= max) out[out.length - 1] = t; else if (out.length < lines) out.push(w); else { out[out.length - 1] = cur.replace(/[\s:,]*$/, '') + '\u2026'; break; } }
+  return out;
+}
+function drawTitles(k, wx0, wy0, wx1, wy1) {
+  const sans = ' system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  for (const b of layout.bands) {
+    if (b.y0 > wy1 || b.y1 < wy0) continue;
+    const fs = Math.min(BANDHEAD * 0.62, Math.max(120, 20 / k)), y = b.y0 + BANDHEAD * 0.72;
+    ctx.globalAlpha = sel ? 0.5 : 1; ctx.fillStyle = theme.stages[b.band % COLORS]; ctx.font = '700 ' + fs + 'px' + sans;
+    const x = Math.max(0, Math.min(wx0 + 24 / k, layout.width - ctx.measureText(b.name).width));
+    ctx.fillText(b.name, x, y);
+    ctx.globalAlpha = 0.5; ctx.fillRect(0, b.y0 + BANDHEAD * 0.86, layout.width, Math.max(2, 1.5 / k));
+  }
+  for (const b of layout.blocks) {
+    if (b.x > wx1 || b.x + b.w < wx0 || b.y - HEAD > wy1 || b.y + b.h < wy0) continue;
+    const near = k >= 0.3; if (b.map && !near) continue;
+    let fs = near ? 44 : 11.5 / k, lines;
+    ctx.font = '650 ' + fs + 'px' + sans;
+    if (near) lines = wrapTo(b.title, b.w, 2);
+    else {
+      // as many lines as the chart is tall, and smaller letters if a word is wider than the chart
+      const longest = Math.max(...b.short.split(' ').map(w => ctx.measureText(w).width));
+      if (longest > b.w * 1.15) { fs *= b.w * 1.15 / longest; ctx.font = '650 ' + fs + 'px' + sans; }
+      if (fs * k < 6) continue;
+      lines = wrapTo(b.short, b.w * 1.15, Math.max(2, Math.min(6, Math.floor((b.h + HEAD) / (fs * 1.2)))));
+    }
+    if (near) {
+      ctx.globalAlpha = sel ? 0.55 : 1; ctx.fillStyle = theme.ink;
+      const y0 = b.y - 36 - (lines.length - 1) * fs * 1.15;
+      lines.forEach((t, i) => ctx.fillText(t, b.x, y0 + i * fs * 1.15));
+      if (b.sub) { const tw = ctx.measureText(lines[lines.length - 1]).width; ctx.font = '500 26px' + sans; ctx.fillStyle = theme.muted; ctx.fillText(b.sub + ' \u00b7 ' + b.course.nodes.length + ' steps', b.x + tw + 24, b.y - 36); }
+    } else {
+      const h = lines.length * fs * 1.2, wide = Math.max(...lines.map(t => ctx.measureText(t).width)), cx = b.x + b.w / 2, cy = b.y + b.h / 2, pad = fs * 0.35;
+      ctx.globalAlpha = 0.78; ctx.fillStyle = theme.ground; ctx.fillRect(cx - wide / 2 - pad, cy - h / 2 - pad * 0.6, wide + pad * 2, h + pad * 1.2);
+      ctx.globalAlpha = sel ? 0.6 : 1; ctx.fillStyle = theme.ink; ctx.textAlign = 'center';
+      lines.forEach((t, i) => ctx.fillText(t, cx, cy - h / 2 + fs * (i * 1.2 + 0.92)));
+      ctx.textAlign = 'left';
+    }
+  }
+  ctx.globalAlpha = 1; ctx.textBaseline = 'middle'; ctx.font = FONT;
 }
 
 const MW = 260, MH = 70;
@@ -427,7 +554,11 @@ function drawMini() {
   if (phone.matches) return;
   const sx = (MW - 12) / layout.width, sy = (MH - 12) / layout.height;
   mctx.setTransform(dpr, 0, 0, dpr, 0, 0); mctx.clearRect(0, 0, MW, MH);
-  for (const n of layout.list) {
+  if (layout.blocks) {
+    mctx.globalAlpha = sel ? 0.4 : 0.8;
+    for (const b of layout.blocks) { mctx.fillStyle = theme.stages[b.band % COLORS]; mctx.fillRect(6 + b.x * sx, 6 + b.y * sy, Math.max(1.5, b.w * sx), Math.max(1.5, b.h * sy)); }
+    if (sel && layout.pos.get(sel)) { const p = layout.pos.get(sel); mctx.globalAlpha = 1; mctx.fillStyle = theme.ink; mctx.fillRect(6 + p.x * sx - 2.5, 6 + p.y * sy - 2.5, 6, 6); }
+  } else for (const n of layout.list) {
     const p = layout.pos.get(n), st = statusOf(n);
     mctx.globalAlpha = st === 'dim' ? 0.18 : st === 'normal' ? 0.75 : 1;
     mctx.fillStyle = st === 'sel' ? theme.ink : colorOf(n);
@@ -474,6 +605,7 @@ function hit(sx, sy) {
   for (const n of layout.list) { const p = layout.pos.get(n); if (wx >= p.x - slop && wx <= p.x + W + slop && wy >= p.y - slop && wy <= p.y + H + slop) return n; }
   return null;
 }
+function blockAt(sx, sy) { const wx = (sx - view.x) / view.k, wy = (sy - view.y) / view.k; return layout.blocks.find(b => wx >= b.x && wx <= b.x + b.w && wy >= b.y - HEAD && wy <= b.y + b.h) || null; }
 const pts = new Map(); let moved = 0, pinch = null;
 const local = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
 canvas.addEventListener('pointerdown', e => {
@@ -485,8 +617,9 @@ canvas.addEventListener('pointerdown', e => {
 canvas.addEventListener('pointermove', e => {
   const p = local(e), prev = pts.get(e.pointerId);
   if (!prev) { // plain mouse hover
-    const n = hit(p.x, p.y);
-    if (n !== hover) { hover = n; dirty = true; canvas.classList.toggle('over', !!n); }
+    const n = layout.blocks && view.k < 0.22 ? null : hit(p.x, p.y);
+    canvas.classList.toggle('over', !!n || !!(layout.blocks && view.k < 0.22 && blockAt(p.x, p.y)));
+    if (n !== hover) { hover = n; dirty = true; }
     if (n) showTip(n, p); else hideTip();
     return;
   }
@@ -504,7 +637,11 @@ canvas.addEventListener('pointermove', e => {
 function up(e) {
   const p = pts.get(e.pointerId); pts.delete(e.pointerId); canvas.classList.remove('dragging');
   if (pts.size < 2) pinch = null;
-  if (p && pts.size === 0 && moved <= 5 && e.type === 'pointerup') { const n = hit(p.x, p.y); if (n) select(n, { pan: 'gentle' }); }
+  if (p && pts.size === 0 && moved <= 5 && e.type === 'pointerup') {
+    const b = layout.blocks && view.k < 0.22 && blockAt(p.x, p.y);
+    if (b) { fitBox(b.x, b.y - HEAD, b.x + b.w, b.y + b.h, 0.8); return; }
+    const n = hit(p.x, p.y); if (n) select(n, { pan: 'gentle' });
+  }
 }
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; dirty = true; } hideTip(); });
@@ -531,8 +668,8 @@ const route = () => [...anc, sel, ...desc];
 function forget() { sel = null; anc = new Set(); kids = new Set(); desc = new Set(); isolate = false; }
 function setCourse(c, opts) {
   opts = opts || {};
-  course = c; forget();
-  fullLayout = c.layout || (c.layout = computeLayout(c.nodes));
+  course = c; forget(); useEdges(c.all ? 'all' : 'own');
+  fullLayout = c.layout || (c.layout = c.all ? allLayout() : computeLayout(c.nodes));
   setLayout(fullLayout);
   picker.value = c.id;
   document.title = c.title + ' \u00b7 Jiu-jitsu flowcharts';
@@ -540,15 +677,15 @@ function setCourse(c, opts) {
   legend.scrollLeft = 0;
   if (opts.keep) return;
   address(c.id);
-  renderPanel(); updateBanner(); fitReadable(0);
+  renderPanel(); updateBanner(); if (c.all) fitAll(0); else fitReadable(0);
 }
 function select(n, opts) {
   opts = opts || {};
-  if (n.course !== course) { setCourse(n.course, { keep: true }); opts = {}; }
+  if (!course.all && n.course !== course) { setCourse(n.course, { keep: true }); opts = {}; }
   sel = n; anc = closure(n, 'parents'); desc = closure(n, 'children'); kids = new Set(n.children);
-  if (isolate) setLayout(computeLayout(route()));
+  if (isolate) setLayout(computeLayout(route(), course.all));
   renderPanel(); openSheet(true); updateBanner();
-  address(n.id);
+  address((course.all ? 'all/' : '') + n.id);
   if (isolate) fitReadable();
   else if (opts.pan === 'gentle') { // only move if the step is off screen or hidden behind the sheet
     const p = layout.pos.get(n), ins = insets(), sx = p.x * view.k + view.x, sy = p.y * view.k + view.y;
@@ -565,7 +702,7 @@ function clearSel() {
 function setIsolate(on) {
   if (!sel || on === isolate) return;
   isolate = on;
-  if (on) { setLayout(computeLayout(route())); fitReadable(0); }
+  if (on) { setLayout(computeLayout(route(), course.all)); fitReadable(0); }
   else { setLayout(fullLayout); centerOn(sel, phone.matches ? 0.85 : 0.8, 0); }
   renderPanel(); updateBanner();
 }
@@ -600,6 +737,7 @@ function stepRow(n, cls) {
 }
 const rows = (title, list, note) => list.length ? '<h3>' + title + ' <em>' + (note || list.length) + '</em></h3><ul class="list">' + list.slice().sort((a, b) => a.i - b.i).map(n => stepRow(n)).join('') + '</ul>' : '';
 const BASIS = {
+  all: 'Every course chart, unchanged, joined to the map of the game. The joins between the charts are our own reading of where one course picks up from another, not something a course teaches.',
   map: 'Drawn from the course charts themselves: how the positions those courses teach lead into one another. It is a guide to where each course fits, not a course.',
   videos: 'Written from chapter-by-chapter summaries of the course\u2019s own videos, so it follows what the course teaches; the summaries were made by machine from the spoken words, so a detail may be off.',
   outline: 'Written from the course\u2019s published chapter list and general knowledge of jiu-jitsu, not from watching it. The course may arrange or teach things differently.',
@@ -618,7 +756,8 @@ function renderPanel() {
   h += '<div class="actions">' + (anc.size + desc.size ? '<button class="btn primary" id="aIso">' + (isolate ? 'Show whole chart' : 'Show only these routes') + '</button>' : '') +
     (anc.size + desc.size && !isolate ? '<button class="btn" id="aFit">Zoom to routes</button>' : '') + '<button class="btn" id="aClose">Close</button></div>';
   h += watchHtml(n);
-  if (n.charts) h += '<h3>Courses that teach this <em>' + n.charts.length + '</em></h3><ul class="list">' + n.charts.map(id => courseById.get(id)).filter(Boolean).map(c =>
+  if (course.all && n.course !== MAP) h += '<div class="actions"><button class="btn" data-course="' + esc(n.course.id) + '">Open this course on its own</button></div>';
+  if (n.charts && !course.all) h += '<h3>Courses that teach this <em>' + n.charts.length + '</em></h3><ul class="list">' + n.charts.map(id => courseById.get(id)).filter(Boolean).map(c =>
     '<li><button class="skill" data-course="' + esc(c.id) + '"><span class="n blank"><span class="dot"></span></span><span>' + (videosOf(c) ? '\u25B6 ' : '') + esc(c.title) + '<small>' + esc(c.teacher) + ' \u00b7 ' + c.nodes.length + ' steps</small></span></button></li>').join('') + '</ul>';
   if (n.related) h += '<h3>Learn it in the jiu-jitsu map <em>' + n.related.length + '</em></h3><ul class="xlinks">' + n.related.map(r =>
     '<li><a href="' + relatedHref(r) + '"' + (HOST ? ' target="_blank" rel="noopener"' : '') + '><span class="arrow">\u2197</span><span>' + esc(r.name) + '<small>Opens the jiu-jitsu knowledge graph</small></span></a></li>').join('') + '</ul>';
@@ -627,7 +766,7 @@ function renderPanel() {
   const theirs = n.children.length && n.children.every(c => c.kind === 'decision');
   h += rows(n.kind === 'decision' ? 'Your answer' : theirs ? 'What the opponent may do' : 'What can follow', n.children);
   if (!n.children.length && !n.backTo.length) h += '<h3>What can follow</h3><p class="hint">This line of the chart ends here.</p>';
-  h += rows('Then back to', n.backTo) + rows('Returned to from', n.backFrom);
+  h += rows(course.all ? 'Then on to, or back to' : 'Then back to', n.backTo) + rows(course.all ? 'Reached from' : 'Returned to from', n.backFrom);
   if (ends.length && n.children.length) h += rows('Where it can end', ends);
   body.innerHTML = h; body.scrollTop = 0;
 }
@@ -643,16 +782,24 @@ function introHtml() {
     '<li><span class="k step"></span><span><b>Technique or position</b>: what you do, or where you get to.</span></li>' +
     '<li><span class="k finish"></span><span><b>Finish</b>: a submission, a score, an escape, or a better position.</span></li></ul>' +
     '<p class="hint">Arrows run downwards. Click a box to light up every route to it and from it. \u21ba marks a step that sends you back to an earlier one.</p>';
-  h += '<h3>The steps, by stage</h3>';
-  c.stages.forEach((s, i) => {
+  if (c.all) {
+    h += '<p class="hint">From far off, click a chart to go to it. Arrows in gold lead from the map into a course. Click any box to light up every route to it, through every course, and what follows it.</p>';
+    h += '<h3>The parts of the game</h3>';
+    c.stages.forEach((s, i) => {
+      const list = courses.filter(x => x.band === i);
+      h += '<details><summary style="--c:var(--s-' + (i % COLORS) + ')"><span class="dot"></span>' + esc(s.name) + ' <span class="count">' + list.length + '</span></summary><ul class="list">' +
+        list.map(x => '<li><button class="skill" data-block="' + esc(x.id) + '" style="--c:var(--s-' + (i % COLORS) + ')"><span class="n blank"><span class="dot"></span></span><span>' + (videosOf(x) ? '\u25B6 ' : '') + esc(x.title) + '<small>' + esc(x.teacher) + ' \u00b7 ' + x.nodes.length + ' steps</small></span></button></li>').join('') + '</ul></details>';
+    });
+  } else h += '<h3>The steps, by stage</h3>';
+  if (!c.all) c.stages.forEach((s, i) => {
     const list = c.nodes.filter(n => n.s === i);
     h += '<details><summary style="--c:var(--s-' + (i % COLORS) + ')"><span class="dot"></span>' + esc(s.name) + ' <span class="count">' + list.length + '</span></summary><ul class="list">' + list.map(n => stepRow(n)).join('') + '</ul></details>';
   });
   h += '<h3>All courses <em>' + courses.length + '</em></h3>';
   for (const u of G.units) {
-    const list = courses.filter(x => x.unit === u.id);
+    const list = listed.filter(x => x.unit === u.id);
     h += '<details' + (u.id === c.unit ? ' open' : '') + '><summary>' + esc(u.teacher) + ': ' + esc(u.name) + ' <span class="count">' + list.length + '</span></summary><ul class="list">' +
-      list.map(x => '<li><button class="skill' + (x === c ? ' target' : '') + '" data-course="' + esc(x.id) + '"><span class="n blank">' + (x === c ? '\u25b8' : '') + '</span><span>' + esc(x.title) + '<small>' + x.year + ' \u00b7 ' + esc(x.attire) + ' \u00b7 ' + x.nodes.length + ' steps</small></span></button></li>').join('') + '</ul></details>';
+      list.map(x => '<li><button class="skill' + (x === c ? ' target' : '') + '" data-course="' + esc(x.id) + '"><span class="n blank">' + (x === c ? '\u25b8' : '') + '</span><span>' + esc(x.title) + '<small>' + (x.year ? x.year + ' \u00b7 ' : '') + esc(x.attire) + ' \u00b7 ' + x.nodes.length + ' steps</small></span></button></li>').join('') + '</ul></details>';
   }
   h += '<p class="hint" style="margin-top:16px">' + esc(G.source) + '</p>';
   return h;
@@ -661,6 +808,7 @@ body.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.id) { select(byId.get(b.dataset.id)); return; }
   if (b.classList.contains('watch')) { if (sel) HOST.play(sel.course.id, +b.dataset.v, +b.dataset.t, sel.name); if (phone.matches) openSheet(false); return; }
+  if (b.dataset.block) { const k = layout.blocks && layout.blocks.find(x => x.course && x.course.id === b.dataset.block); if (k) fitBox(k.x, k.y - HEAD, k.x + k.w, k.y + k.h, 0.8); if (phone.matches) openSheet(false); return; }
   if (b.dataset.course) { setCourse(courseById.get(b.dataset.course)); if (phone.matches) openSheet(false); return; }
   if (b.id === 'aIso') setIsolate(!isolate);
   else if (b.id === 'aFit') { const [x0, y0, x1, y1] = boxOf(route()); fitBox(x0, y0, x1, y1, 0.9); if (phone.matches) openSheet(false); }
@@ -710,26 +858,28 @@ document.addEventListener('keydown', e => {
 
 // ---------------------------------------------------------------- picker, legend + start
 document.getElementById('counts').textContent = courses.length + ' courses \u00b7 ' + nodes.length + ' steps';
-picker.innerHTML = G.units.map(u => '<optgroup label="' + esc(u.teacher + ': ' + u.name) + '">' + courses.filter(c => c.unit === u.id).map(c => '<option value="' + esc(c.id) + '">' + (videosOf(c) ? '\u25B6 ' : '') + esc(c.title) + '</option>').join('') + '</optgroup>').join('');
+picker.innerHTML = G.units.map(u => '<optgroup label="' + esc(u.teacher + ': ' + u.name) + '">' + listed.filter(c => c.unit === u.id).map(c => '<option value="' + esc(c.id) + '">' + (videosOf(c) ? '\u25B6 ' : '') + esc(c.title) + '</option>').join('') + '</optgroup>').join('');
 legend.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const list = layout.list.filter(n => n.s === +b.dataset.u); if (!list.length) return;
+  if (layout.bands && !isolate) { const d = layout.bands[+b.dataset.u]; fitBox(0, d.y0, layout.width, d.y1, 0.8); return; }
+  const list = layout.list.filter(n => (course.all ? n.band : n.s) === +b.dataset.u); if (!list.length) return;
   const [x0, y0, x1, y1] = boxOf(list); fitBox(x0, y0, x1, y1, phone.matches ? 0.85 : 0.8);
 });
 
 // The address names a course, or one step of one.
 function openAddress() {
-  const id = HOST ? HOST.start() : decodeURIComponent(location.hash.slice(1));
+  let id = HOST ? HOST.start() : decodeURIComponent(location.hash.slice(1));
+  if (ALL && id.startsWith('all/') && byId.has(id.slice(4))) { id = id.slice(4); if (course !== ALL) setCourse(ALL, { keep: true }); }
   if (byId.has(id)) { if (byId.get(id) !== sel) select(byId.get(id)); }
   else if (courseById.has(id)) { if (courseById.get(id) !== course || sel) setCourse(courseById.get(id)); }
-  else if (!course) setCourse(courses[0]);
+  else if (!course) setCourse(listed[0]);
 }
 readTheme(); resize();
 if (!phone.matches) panel.classList.remove('closed');
 openAddress();
 window.addEventListener('hashchange', openAddress);
 requestAnimationFrame(frame);
-window.__graph = { select: id => select(byId.get(id)), open: id => setCourse(courseById.get(id)), state: () => ({ course: course.id, sel: sel && sel.id, anc: anc.size, isolate, view, shown: layout.list.length }) };
+window.__graph = { select: id => select(byId.get(id)), open: id => setCourse(courseById.get(id)), drawMs: () => { const t = performance.now(); draw(); return Math.round((performance.now() - t) * 10) / 10; }, state: () => ({ course: course.id, sel: sel && sel.id, anc: anc.size, isolate, view, shown: layout.list.length }) };
 })();
 </script>
 </body>

@@ -1,0 +1,9 @@
+seated-guard > seated-vs-standing
+supine-guard > seated-vs-standing
+seated-guard > facing-kneeling
+front-headlock > front-headlock
+triangle-finish > triangle
+armbar-finish > arm-bar
+guillotine-finish > front-strangle
+back-finish > the-back
+top-finish > in-their-guard

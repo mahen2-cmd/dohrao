@@ -1,0 +1,11 @@
+side-control > from-side
+half-guard-pass > from-half-top
+mount > mount
+rear-mount > the-back
+side-kimura > shoulder-lock
+back-step-heel-hook > leg-lock
+rear-strangle > strangle-from-the-back
+rear-triangle > strangle-from-the-back
+juji-gatame > arm-bar
+cross-ankle-break > arm-bar
+mounted-triangle > triangle

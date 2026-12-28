@@ -1,0 +1,8 @@
+on-the-feet > match-start
+hand-fight > they-shoot
+hand-fight > hands-tie-up
+control-on-top > side-control
+front-headlock-or-behind > front-headlock
+back-take > the-back
+back-in-stance > on-the-feet
+takedown-with-control > scrimmage
